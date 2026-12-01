@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.01)
+- Самовывоз из магазина: в ответах/моделях усилена валидация — добавлены обязательные поля: `isError` (в объекте с `orderId`), `ok` (api.CheckedIdentity), `code` и `message` (Error), `code` (api.Error), `orders` (api.NewOrders, api.OrderClientInfoResp, api.OrderStatusesV2), `next` и `orders` (api.Orders), `detail` (в ошибке с `origin/requestId/title`), `code` и `detail` (api.BatchErrorResponse), а также расширены required-наборы для api.NewOrder/api.Order (включая цены/валюты/идентификаторы/`options`) и для `options` добавлено обязательное `isB2b`; в api.OrderClientInfo обязательными стали `phone`, `firstName`, `orderID`, `phoneCode`; в api.OrderStatusesV2 для элемента заказа обязательны `supplierStatus`, `wbStatus`, `errors`; в структуре ошибок/решений добавлено обязательное поле `value` (в объекте с `decision/key`).
+
 ### Changed (2026.11.28)
 - Orders FBS: переименованы схемы и ответы для работы с пунктами/методом отгрузки поставок: `SupplyShippingPointsResponse` → `SupplyDispatchPointsResponse`, `SupplyShippingPoint` → `SupplyDispatchPoint`, `UpdateSuppliesShippingMethodRequest/Response` → `UpdateSuppliesDispatchMethodRequest/Response`, `UpdatedSuppliesShippingMethod` → `UpdatedSuppliesDispatchMethod` (включая пример `UpdatedSuppliesDispatchMethod`)
 - Orders FBS: обновлены названия полей `isPickupPointShipmentAllowed` → `isPickupPointDispatchAllowed` (в нескольких схемах)
