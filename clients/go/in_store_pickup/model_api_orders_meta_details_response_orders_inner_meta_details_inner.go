@@ -24,7 +24,7 @@ type ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner struct {
 	// Идентификатор маркировки:   - `imei` — [IMEI](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaImei)   - `uin` — [УИН](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaUin)   - `gtin` — [GTIN](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaGtin)   - `sgtin` — [код маркировки](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaSgtin)   - `customsDeclaration` — [номер ДТ](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaCustomsDeclaration)   - `originCountryCode` — [числовой код страны происхождения товара](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaCustomsDeclaration) из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269) 
 	Key string `json:"key"`
 	// Значение идентификатора маркировки
-	Value NullableString `json:"value,omitempty"`
+	Value NullableString `json:"value"`
 	// Статусы проверки идентификатора маркировки. <br> - `imei`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `imeiMaySell` — Товар допущен к продаже. Проверка пройдена   - `imeiSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `imeiInvalidFormat` — Указан неверный формат маркировки. Проверка не пройдена   - `imeiAlreadySold` — Товар с этим IMEI уже продан. Проверка не пройдена - `uin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена                         <br> - `sgtin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `sgtinIntroduced` — Товар допущен к продаже. Проверка пройдена   - `sgtinSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `sgtinInvalidFormat` — Указан неверный формат маркировки. Проверка не пройдена   - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru). Проверка не пройдена   - `sgtinEmitted` —  Маркировка эмитирована. Проверка не пройдена   - `sgtinApplied` — Не пройдена процедура Ввод в оборот. Проверка не пройдена   - `sgtinWrittenOff` — Списан. Проверка не пройдена   - `sgtinRetired` — Выбыл. Проверка не пройдена   - `sgtinWithdrawn` — Выбыл. Проверка не пройдена   - `sgtinDisaggregated` — Расформирован. Проверка не пройдена   - `sgtinDisaggregation` — Расформирован. Проверка не пройдена   - `sgtinAppliedNotPaid` — Не оплачен. Проверка не пройдена - `gtin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена - `customsDeclaration`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена 
 	Decision string `json:"decision"`
 }
@@ -35,9 +35,10 @@ type _ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner ApiOrdersMetaDetai
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner(key string, decision string) *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
+func NewApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner(key string, value NullableString, decision string) *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
 	this := ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner{}
 	this.Key = key
+	this.Value = value
 	this.Decision = decision
 	return &this
 }
@@ -74,16 +75,18 @@ func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) SetKey(v strin
 	o.Key = v
 }
 
-// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetValue returns the Value field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) GetValue() string {
-	if o == nil || IsNil(o.Value.Get()) {
+	if o == nil || o.Value.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.Value.Get()
 }
 
-// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) GetValueOk() (*string, bool) {
@@ -93,27 +96,9 @@ func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) GetValueOk() (
 	return o.Value.Get(), o.Value.IsSet()
 }
 
-// HasValue returns a boolean if a field has been set.
-func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) HasValue() bool {
-	if o != nil && o.Value.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetValue gets a reference to the given NullableString and assigns it to the Value field.
+// SetValue sets field value
 func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) SetValue(v string) {
 	o.Value.Set(&v)
-}
-// SetValueNil sets the value for Value to be an explicit nil
-func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) SetValueNil() {
-	o.Value.Set(nil)
-}
-
-// UnsetValue ensures that no value is present for Value, not even an explicit nil
-func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) UnsetValue() {
-	o.Value.Unset()
 }
 
 // GetDecision returns the Decision field value
@@ -151,9 +136,7 @@ func (o ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) MarshalJSON() (
 func (o ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["key"] = o.Key
-	if o.Value.IsSet() {
-		toSerialize["value"] = o.Value.Get()
-	}
+	toSerialize["value"] = o.Value.Get()
 	toSerialize["decision"] = o.Decision
 	return toSerialize, nil
 }
@@ -164,6 +147,7 @@ func (o *ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner) UnmarshalJSON(
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"key",
+		"value",
 		"decision",
 	}
 

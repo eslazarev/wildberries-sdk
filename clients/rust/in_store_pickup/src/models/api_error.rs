@@ -13,8 +13,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiError {
-    #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
-    pub code: Option<String>,
+    #[serde(rename = "code")]
+    pub code: String,
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<serde_json::Value>,
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
@@ -22,9 +22,9 @@ pub struct ApiError {
 }
 
 impl ApiError {
-    pub fn new() -> ApiError {
+    pub fn new(code: String) -> ApiError {
         ApiError {
-            code: None,
+            code,
             data: None,
             message: None,
         }

@@ -13,6 +13,8 @@ package in_store_pickup
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ApiOrder type satisfies the MappedNullable interface at compile time
@@ -21,54 +23,76 @@ var _ MappedNullable = &ApiOrder{}
 // ApiOrder struct for ApiOrder
 type ApiOrder struct {
 	// Артикул продавца
-	Article *string `json:"article,omitempty"`
+	Article string `json:"article"`
 	// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
-	CargoType *int32 `json:"cargoType,omitempty"`
+	CargoType int32 `json:"cargoType"`
 	// ID размера товара в системе WB
-	ChrtId *int32 `json:"chrtId,omitempty"`
+	ChrtId int32 `json:"chrtId"`
 	// Дата и время создания сборочного задания
-	CreatedAt *time.Time `json:"createdAt,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
 	// Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях 
-	Price *int32 `json:"price,omitempty"`
+	Price int32 `json:"price"`
 	// Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100. <br> Код валюты продажи указан в поле `currencyCode`. <br> Предоставляется в информационных целях. <br><br> Используйте значение поля `finalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `originalFinalPrice` из ответа указанного метода 
-	FinalPrice *int32 `json:"finalPrice,omitempty"`
+	FinalPrice int32 `json:"finalPrice"`
 	// Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
-	ConvertedPrice *int32 `json:"convertedPrice,omitempty"`
+	ConvertedPrice int32 `json:"convertedPrice"`
 	// Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100. <br> Предоставляется в информационных целях. <br><br>  Используйте значение поля `convertedFinalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `convertedOriginalFinalPrice` из ответа того же метода 
-	ConvertedFinalPrice *int32 `json:"convertedFinalPrice,omitempty"`
+	ConvertedFinalPrice int32 `json:"convertedFinalPrice"`
 	// Код валюты продажи
-	CurrencyCode *int32 `json:"currencyCode,omitempty"`
+	CurrencyCode int32 `json:"currencyCode"`
 	// Код валюты страны продавца
-	ConvertedCurrencyCode *int32 `json:"convertedCurrencyCode,omitempty"`
+	ConvertedCurrencyCode int32 `json:"convertedCurrencyCode"`
 	// ID сборочного задания
-	Id *int32 `json:"id,omitempty"`
+	Id int32 `json:"id"`
 	// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену 
-	IsZeroOrder *bool `json:"isZeroOrder,omitempty"`
+	IsZeroOrder bool `json:"isZeroOrder"`
 	// Артикул WB
-	NmId *int32 `json:"nmId,omitempty"`
+	NmId int32 `json:"nmId"`
 	// Уникальный ID заказа покупателя 
-	OrderCode *string `json:"orderCode,omitempty"`
+	OrderCode string `json:"orderCode"`
 	// Режим оплаты:   - `prepaid` — предоплатный   - `postpaid` — постоплатный   - `unknown` — неизвестный 
-	PayMode *string `json:"payMode,omitempty"`
+	PayMode string `json:"payMode"`
 	// Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчет о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed) 
-	Rid *string `json:"rid,omitempty"`
+	Rid string `json:"rid"`
 	// Массив баркодов товара
-	Skus []string `json:"skus,omitempty"`
+	Skus []string `json:"skus"`
 	// Адрес магазина (склада продавца), на который поступило сборочное задание
-	WarehouseAddress *string `json:"warehouseAddress,omitempty"`
+	WarehouseAddress string `json:"warehouseAddress"`
 	// ID склада продавца, на который поступило сборочное задание
-	WarehouseId *int32 `json:"warehouseId,omitempty"`
+	WarehouseId int32 `json:"warehouseId"`
 	// Указал ли покупатель, что ему требуется услуга шиномонтажа:   - `false` — нет, услуга шиномонтажа не требуется   - `true` — да, услуга шиномонтажа требуется 
 	TireService *bool `json:"tireService,omitempty"`
-	Options *ApiOrderOptions `json:"options,omitempty"`
+	Options ApiOrderOptions `json:"options"`
 }
+
+type _ApiOrder ApiOrder
 
 // NewApiOrder instantiates a new ApiOrder object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrder() *ApiOrder {
+func NewApiOrder(article string, cargoType int32, chrtId int32, createdAt time.Time, price int32, finalPrice int32, convertedPrice int32, convertedFinalPrice int32, currencyCode int32, convertedCurrencyCode int32, id int32, isZeroOrder bool, nmId int32, orderCode string, payMode string, rid string, skus []string, warehouseAddress string, warehouseId int32, options ApiOrderOptions) *ApiOrder {
 	this := ApiOrder{}
+	this.Article = article
+	this.CargoType = cargoType
+	this.ChrtId = chrtId
+	this.CreatedAt = createdAt
+	this.Price = price
+	this.FinalPrice = finalPrice
+	this.ConvertedPrice = convertedPrice
+	this.ConvertedFinalPrice = convertedFinalPrice
+	this.CurrencyCode = currencyCode
+	this.ConvertedCurrencyCode = convertedCurrencyCode
+	this.Id = id
+	this.IsZeroOrder = isZeroOrder
+	this.NmId = nmId
+	this.OrderCode = orderCode
+	this.PayMode = payMode
+	this.Rid = rid
+	this.Skus = skus
+	this.WarehouseAddress = warehouseAddress
+	this.WarehouseId = warehouseId
+	this.Options = options
 	return &this
 }
 
@@ -80,612 +104,460 @@ func NewApiOrderWithDefaults() *ApiOrder {
 	return &this
 }
 
-// GetArticle returns the Article field value if set, zero value otherwise.
+// GetArticle returns the Article field value
 func (o *ApiOrder) GetArticle() string {
-	if o == nil || IsNil(o.Article) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Article
+
+	return o.Article
 }
 
-// GetArticleOk returns a tuple with the Article field value if set, nil otherwise
+// GetArticleOk returns a tuple with the Article field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetArticleOk() (*string, bool) {
-	if o == nil || IsNil(o.Article) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Article, true
+	return &o.Article, true
 }
 
-// HasArticle returns a boolean if a field has been set.
-func (o *ApiOrder) HasArticle() bool {
-	if o != nil && !IsNil(o.Article) {
-		return true
-	}
-
-	return false
-}
-
-// SetArticle gets a reference to the given string and assigns it to the Article field.
+// SetArticle sets field value
 func (o *ApiOrder) SetArticle(v string) {
-	o.Article = &v
+	o.Article = v
 }
 
-// GetCargoType returns the CargoType field value if set, zero value otherwise.
+// GetCargoType returns the CargoType field value
 func (o *ApiOrder) GetCargoType() int32 {
-	if o == nil || IsNil(o.CargoType) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.CargoType
+
+	return o.CargoType
 }
 
-// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// GetCargoTypeOk returns a tuple with the CargoType field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetCargoTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.CargoType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CargoType, true
+	return &o.CargoType, true
 }
 
-// HasCargoType returns a boolean if a field has been set.
-func (o *ApiOrder) HasCargoType() bool {
-	if o != nil && !IsNil(o.CargoType) {
-		return true
-	}
-
-	return false
-}
-
-// SetCargoType gets a reference to the given int32 and assigns it to the CargoType field.
+// SetCargoType sets field value
 func (o *ApiOrder) SetCargoType(v int32) {
-	o.CargoType = &v
+	o.CargoType = v
 }
 
-// GetChrtId returns the ChrtId field value if set, zero value otherwise.
+// GetChrtId returns the ChrtId field value
 func (o *ApiOrder) GetChrtId() int32 {
-	if o == nil || IsNil(o.ChrtId) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ChrtId
+
+	return o.ChrtId
 }
 
-// GetChrtIdOk returns a tuple with the ChrtId field value if set, nil otherwise
+// GetChrtIdOk returns a tuple with the ChrtId field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetChrtIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.ChrtId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ChrtId, true
+	return &o.ChrtId, true
 }
 
-// HasChrtId returns a boolean if a field has been set.
-func (o *ApiOrder) HasChrtId() bool {
-	if o != nil && !IsNil(o.ChrtId) {
-		return true
-	}
-
-	return false
-}
-
-// SetChrtId gets a reference to the given int32 and assigns it to the ChrtId field.
+// SetChrtId sets field value
 func (o *ApiOrder) SetChrtId(v int32) {
-	o.ChrtId = &v
+	o.ChrtId = v
 }
 
-// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
+// GetCreatedAt returns the CreatedAt field value
 func (o *ApiOrder) GetCreatedAt() time.Time {
-	if o == nil || IsNil(o.CreatedAt) {
+	if o == nil {
 		var ret time.Time
 		return ret
 	}
-	return *o.CreatedAt
+
+	return o.CreatedAt
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.CreatedAt) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreatedAt, true
+	return &o.CreatedAt, true
 }
 
-// HasCreatedAt returns a boolean if a field has been set.
-func (o *ApiOrder) HasCreatedAt() bool {
-	if o != nil && !IsNil(o.CreatedAt) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
+// SetCreatedAt sets field value
 func (o *ApiOrder) SetCreatedAt(v time.Time) {
-	o.CreatedAt = &v
+	o.CreatedAt = v
 }
 
-// GetPrice returns the Price field value if set, zero value otherwise.
+// GetPrice returns the Price field value
 func (o *ApiOrder) GetPrice() int32 {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Price
+
+	return o.Price
 }
 
-// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetPriceOk() (*int32, bool) {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Price, true
+	return &o.Price, true
 }
 
-// HasPrice returns a boolean if a field has been set.
-func (o *ApiOrder) HasPrice() bool {
-	if o != nil && !IsNil(o.Price) {
-		return true
-	}
-
-	return false
-}
-
-// SetPrice gets a reference to the given int32 and assigns it to the Price field.
+// SetPrice sets field value
 func (o *ApiOrder) SetPrice(v int32) {
-	o.Price = &v
+	o.Price = v
 }
 
-// GetFinalPrice returns the FinalPrice field value if set, zero value otherwise.
+// GetFinalPrice returns the FinalPrice field value
 func (o *ApiOrder) GetFinalPrice() int32 {
-	if o == nil || IsNil(o.FinalPrice) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.FinalPrice
+
+	return o.FinalPrice
 }
 
-// GetFinalPriceOk returns a tuple with the FinalPrice field value if set, nil otherwise
+// GetFinalPriceOk returns a tuple with the FinalPrice field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetFinalPriceOk() (*int32, bool) {
-	if o == nil || IsNil(o.FinalPrice) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FinalPrice, true
+	return &o.FinalPrice, true
 }
 
-// HasFinalPrice returns a boolean if a field has been set.
-func (o *ApiOrder) HasFinalPrice() bool {
-	if o != nil && !IsNil(o.FinalPrice) {
-		return true
-	}
-
-	return false
-}
-
-// SetFinalPrice gets a reference to the given int32 and assigns it to the FinalPrice field.
+// SetFinalPrice sets field value
 func (o *ApiOrder) SetFinalPrice(v int32) {
-	o.FinalPrice = &v
+	o.FinalPrice = v
 }
 
-// GetConvertedPrice returns the ConvertedPrice field value if set, zero value otherwise.
+// GetConvertedPrice returns the ConvertedPrice field value
 func (o *ApiOrder) GetConvertedPrice() int32 {
-	if o == nil || IsNil(o.ConvertedPrice) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ConvertedPrice
+
+	return o.ConvertedPrice
 }
 
-// GetConvertedPriceOk returns a tuple with the ConvertedPrice field value if set, nil otherwise
+// GetConvertedPriceOk returns a tuple with the ConvertedPrice field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetConvertedPriceOk() (*int32, bool) {
-	if o == nil || IsNil(o.ConvertedPrice) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ConvertedPrice, true
+	return &o.ConvertedPrice, true
 }
 
-// HasConvertedPrice returns a boolean if a field has been set.
-func (o *ApiOrder) HasConvertedPrice() bool {
-	if o != nil && !IsNil(o.ConvertedPrice) {
-		return true
-	}
-
-	return false
-}
-
-// SetConvertedPrice gets a reference to the given int32 and assigns it to the ConvertedPrice field.
+// SetConvertedPrice sets field value
 func (o *ApiOrder) SetConvertedPrice(v int32) {
-	o.ConvertedPrice = &v
+	o.ConvertedPrice = v
 }
 
-// GetConvertedFinalPrice returns the ConvertedFinalPrice field value if set, zero value otherwise.
+// GetConvertedFinalPrice returns the ConvertedFinalPrice field value
 func (o *ApiOrder) GetConvertedFinalPrice() int32 {
-	if o == nil || IsNil(o.ConvertedFinalPrice) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ConvertedFinalPrice
+
+	return o.ConvertedFinalPrice
 }
 
-// GetConvertedFinalPriceOk returns a tuple with the ConvertedFinalPrice field value if set, nil otherwise
+// GetConvertedFinalPriceOk returns a tuple with the ConvertedFinalPrice field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetConvertedFinalPriceOk() (*int32, bool) {
-	if o == nil || IsNil(o.ConvertedFinalPrice) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ConvertedFinalPrice, true
+	return &o.ConvertedFinalPrice, true
 }
 
-// HasConvertedFinalPrice returns a boolean if a field has been set.
-func (o *ApiOrder) HasConvertedFinalPrice() bool {
-	if o != nil && !IsNil(o.ConvertedFinalPrice) {
-		return true
-	}
-
-	return false
-}
-
-// SetConvertedFinalPrice gets a reference to the given int32 and assigns it to the ConvertedFinalPrice field.
+// SetConvertedFinalPrice sets field value
 func (o *ApiOrder) SetConvertedFinalPrice(v int32) {
-	o.ConvertedFinalPrice = &v
+	o.ConvertedFinalPrice = v
 }
 
-// GetCurrencyCode returns the CurrencyCode field value if set, zero value otherwise.
+// GetCurrencyCode returns the CurrencyCode field value
 func (o *ApiOrder) GetCurrencyCode() int32 {
-	if o == nil || IsNil(o.CurrencyCode) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.CurrencyCode
+
+	return o.CurrencyCode
 }
 
-// GetCurrencyCodeOk returns a tuple with the CurrencyCode field value if set, nil otherwise
+// GetCurrencyCodeOk returns a tuple with the CurrencyCode field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetCurrencyCodeOk() (*int32, bool) {
-	if o == nil || IsNil(o.CurrencyCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CurrencyCode, true
+	return &o.CurrencyCode, true
 }
 
-// HasCurrencyCode returns a boolean if a field has been set.
-func (o *ApiOrder) HasCurrencyCode() bool {
-	if o != nil && !IsNil(o.CurrencyCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetCurrencyCode gets a reference to the given int32 and assigns it to the CurrencyCode field.
+// SetCurrencyCode sets field value
 func (o *ApiOrder) SetCurrencyCode(v int32) {
-	o.CurrencyCode = &v
+	o.CurrencyCode = v
 }
 
-// GetConvertedCurrencyCode returns the ConvertedCurrencyCode field value if set, zero value otherwise.
+// GetConvertedCurrencyCode returns the ConvertedCurrencyCode field value
 func (o *ApiOrder) GetConvertedCurrencyCode() int32 {
-	if o == nil || IsNil(o.ConvertedCurrencyCode) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ConvertedCurrencyCode
+
+	return o.ConvertedCurrencyCode
 }
 
-// GetConvertedCurrencyCodeOk returns a tuple with the ConvertedCurrencyCode field value if set, nil otherwise
+// GetConvertedCurrencyCodeOk returns a tuple with the ConvertedCurrencyCode field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetConvertedCurrencyCodeOk() (*int32, bool) {
-	if o == nil || IsNil(o.ConvertedCurrencyCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ConvertedCurrencyCode, true
+	return &o.ConvertedCurrencyCode, true
 }
 
-// HasConvertedCurrencyCode returns a boolean if a field has been set.
-func (o *ApiOrder) HasConvertedCurrencyCode() bool {
-	if o != nil && !IsNil(o.ConvertedCurrencyCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetConvertedCurrencyCode gets a reference to the given int32 and assigns it to the ConvertedCurrencyCode field.
+// SetConvertedCurrencyCode sets field value
 func (o *ApiOrder) SetConvertedCurrencyCode(v int32) {
-	o.ConvertedCurrencyCode = &v
+	o.ConvertedCurrencyCode = v
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *ApiOrder) GetId() int32 {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *ApiOrder) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given int32 and assigns it to the Id field.
+// SetId sets field value
 func (o *ApiOrder) SetId(v int32) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetIsZeroOrder returns the IsZeroOrder field value if set, zero value otherwise.
+// GetIsZeroOrder returns the IsZeroOrder field value
 func (o *ApiOrder) GetIsZeroOrder() bool {
-	if o == nil || IsNil(o.IsZeroOrder) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsZeroOrder
+
+	return o.IsZeroOrder
 }
 
-// GetIsZeroOrderOk returns a tuple with the IsZeroOrder field value if set, nil otherwise
+// GetIsZeroOrderOk returns a tuple with the IsZeroOrder field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetIsZeroOrderOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsZeroOrder) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsZeroOrder, true
+	return &o.IsZeroOrder, true
 }
 
-// HasIsZeroOrder returns a boolean if a field has been set.
-func (o *ApiOrder) HasIsZeroOrder() bool {
-	if o != nil && !IsNil(o.IsZeroOrder) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsZeroOrder gets a reference to the given bool and assigns it to the IsZeroOrder field.
+// SetIsZeroOrder sets field value
 func (o *ApiOrder) SetIsZeroOrder(v bool) {
-	o.IsZeroOrder = &v
+	o.IsZeroOrder = v
 }
 
-// GetNmId returns the NmId field value if set, zero value otherwise.
+// GetNmId returns the NmId field value
 func (o *ApiOrder) GetNmId() int32 {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.NmId
+
+	return o.NmId
 }
 
-// GetNmIdOk returns a tuple with the NmId field value if set, nil otherwise
+// GetNmIdOk returns a tuple with the NmId field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetNmIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmId, true
+	return &o.NmId, true
 }
 
-// HasNmId returns a boolean if a field has been set.
-func (o *ApiOrder) HasNmId() bool {
-	if o != nil && !IsNil(o.NmId) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmId gets a reference to the given int32 and assigns it to the NmId field.
+// SetNmId sets field value
 func (o *ApiOrder) SetNmId(v int32) {
-	o.NmId = &v
+	o.NmId = v
 }
 
-// GetOrderCode returns the OrderCode field value if set, zero value otherwise.
+// GetOrderCode returns the OrderCode field value
 func (o *ApiOrder) GetOrderCode() string {
-	if o == nil || IsNil(o.OrderCode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.OrderCode
+
+	return o.OrderCode
 }
 
-// GetOrderCodeOk returns a tuple with the OrderCode field value if set, nil otherwise
+// GetOrderCodeOk returns a tuple with the OrderCode field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetOrderCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.OrderCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderCode, true
+	return &o.OrderCode, true
 }
 
-// HasOrderCode returns a boolean if a field has been set.
-func (o *ApiOrder) HasOrderCode() bool {
-	if o != nil && !IsNil(o.OrderCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderCode gets a reference to the given string and assigns it to the OrderCode field.
+// SetOrderCode sets field value
 func (o *ApiOrder) SetOrderCode(v string) {
-	o.OrderCode = &v
+	o.OrderCode = v
 }
 
-// GetPayMode returns the PayMode field value if set, zero value otherwise.
+// GetPayMode returns the PayMode field value
 func (o *ApiOrder) GetPayMode() string {
-	if o == nil || IsNil(o.PayMode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PayMode
+
+	return o.PayMode
 }
 
-// GetPayModeOk returns a tuple with the PayMode field value if set, nil otherwise
+// GetPayModeOk returns a tuple with the PayMode field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetPayModeOk() (*string, bool) {
-	if o == nil || IsNil(o.PayMode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PayMode, true
+	return &o.PayMode, true
 }
 
-// HasPayMode returns a boolean if a field has been set.
-func (o *ApiOrder) HasPayMode() bool {
-	if o != nil && !IsNil(o.PayMode) {
-		return true
-	}
-
-	return false
-}
-
-// SetPayMode gets a reference to the given string and assigns it to the PayMode field.
+// SetPayMode sets field value
 func (o *ApiOrder) SetPayMode(v string) {
-	o.PayMode = &v
+	o.PayMode = v
 }
 
-// GetRid returns the Rid field value if set, zero value otherwise.
+// GetRid returns the Rid field value
 func (o *ApiOrder) GetRid() string {
-	if o == nil || IsNil(o.Rid) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Rid
+
+	return o.Rid
 }
 
-// GetRidOk returns a tuple with the Rid field value if set, nil otherwise
+// GetRidOk returns a tuple with the Rid field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetRidOk() (*string, bool) {
-	if o == nil || IsNil(o.Rid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Rid, true
+	return &o.Rid, true
 }
 
-// HasRid returns a boolean if a field has been set.
-func (o *ApiOrder) HasRid() bool {
-	if o != nil && !IsNil(o.Rid) {
-		return true
-	}
-
-	return false
-}
-
-// SetRid gets a reference to the given string and assigns it to the Rid field.
+// SetRid sets field value
 func (o *ApiOrder) SetRid(v string) {
-	o.Rid = &v
+	o.Rid = v
 }
 
-// GetSkus returns the Skus field value if set, zero value otherwise.
+// GetSkus returns the Skus field value
 func (o *ApiOrder) GetSkus() []string {
-	if o == nil || IsNil(o.Skus) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Skus
 }
 
-// GetSkusOk returns a tuple with the Skus field value if set, nil otherwise
+// GetSkusOk returns a tuple with the Skus field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetSkusOk() ([]string, bool) {
-	if o == nil || IsNil(o.Skus) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Skus, true
 }
 
-// HasSkus returns a boolean if a field has been set.
-func (o *ApiOrder) HasSkus() bool {
-	if o != nil && !IsNil(o.Skus) {
-		return true
-	}
-
-	return false
-}
-
-// SetSkus gets a reference to the given []string and assigns it to the Skus field.
+// SetSkus sets field value
 func (o *ApiOrder) SetSkus(v []string) {
 	o.Skus = v
 }
 
-// GetWarehouseAddress returns the WarehouseAddress field value if set, zero value otherwise.
+// GetWarehouseAddress returns the WarehouseAddress field value
 func (o *ApiOrder) GetWarehouseAddress() string {
-	if o == nil || IsNil(o.WarehouseAddress) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.WarehouseAddress
+
+	return o.WarehouseAddress
 }
 
-// GetWarehouseAddressOk returns a tuple with the WarehouseAddress field value if set, nil otherwise
+// GetWarehouseAddressOk returns a tuple with the WarehouseAddress field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetWarehouseAddressOk() (*string, bool) {
-	if o == nil || IsNil(o.WarehouseAddress) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WarehouseAddress, true
+	return &o.WarehouseAddress, true
 }
 
-// HasWarehouseAddress returns a boolean if a field has been set.
-func (o *ApiOrder) HasWarehouseAddress() bool {
-	if o != nil && !IsNil(o.WarehouseAddress) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouseAddress gets a reference to the given string and assigns it to the WarehouseAddress field.
+// SetWarehouseAddress sets field value
 func (o *ApiOrder) SetWarehouseAddress(v string) {
-	o.WarehouseAddress = &v
+	o.WarehouseAddress = v
 }
 
-// GetWarehouseId returns the WarehouseId field value if set, zero value otherwise.
+// GetWarehouseId returns the WarehouseId field value
 func (o *ApiOrder) GetWarehouseId() int32 {
-	if o == nil || IsNil(o.WarehouseId) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.WarehouseId
+
+	return o.WarehouseId
 }
 
-// GetWarehouseIdOk returns a tuple with the WarehouseId field value if set, nil otherwise
+// GetWarehouseIdOk returns a tuple with the WarehouseId field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetWarehouseIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.WarehouseId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WarehouseId, true
+	return &o.WarehouseId, true
 }
 
-// HasWarehouseId returns a boolean if a field has been set.
-func (o *ApiOrder) HasWarehouseId() bool {
-	if o != nil && !IsNil(o.WarehouseId) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouseId gets a reference to the given int32 and assigns it to the WarehouseId field.
+// SetWarehouseId sets field value
 func (o *ApiOrder) SetWarehouseId(v int32) {
-	o.WarehouseId = &v
+	o.WarehouseId = v
 }
 
 // GetTireService returns the TireService field value if set, zero value otherwise.
@@ -720,36 +592,28 @@ func (o *ApiOrder) SetTireService(v bool) {
 	o.TireService = &v
 }
 
-// GetOptions returns the Options field value if set, zero value otherwise.
+// GetOptions returns the Options field value
 func (o *ApiOrder) GetOptions() ApiOrderOptions {
-	if o == nil || IsNil(o.Options) {
+	if o == nil {
 		var ret ApiOrderOptions
 		return ret
 	}
-	return *o.Options
+
+	return o.Options
 }
 
-// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// GetOptionsOk returns a tuple with the Options field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrder) GetOptionsOk() (*ApiOrderOptions, bool) {
-	if o == nil || IsNil(o.Options) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Options, true
+	return &o.Options, true
 }
 
-// HasOptions returns a boolean if a field has been set.
-func (o *ApiOrder) HasOptions() bool {
-	if o != nil && !IsNil(o.Options) {
-		return true
-	}
-
-	return false
-}
-
-// SetOptions gets a reference to the given ApiOrderOptions and assigns it to the Options field.
+// SetOptions sets field value
 func (o *ApiOrder) SetOptions(v ApiOrderOptions) {
-	o.Options = &v
+	o.Options = v
 }
 
 func (o ApiOrder) MarshalJSON() ([]byte, error) {
@@ -762,70 +626,86 @@ func (o ApiOrder) MarshalJSON() ([]byte, error) {
 
 func (o ApiOrder) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Article) {
-		toSerialize["article"] = o.Article
-	}
-	if !IsNil(o.CargoType) {
-		toSerialize["cargoType"] = o.CargoType
-	}
-	if !IsNil(o.ChrtId) {
-		toSerialize["chrtId"] = o.ChrtId
-	}
-	if !IsNil(o.CreatedAt) {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if !IsNil(o.Price) {
-		toSerialize["price"] = o.Price
-	}
-	if !IsNil(o.FinalPrice) {
-		toSerialize["finalPrice"] = o.FinalPrice
-	}
-	if !IsNil(o.ConvertedPrice) {
-		toSerialize["convertedPrice"] = o.ConvertedPrice
-	}
-	if !IsNil(o.ConvertedFinalPrice) {
-		toSerialize["convertedFinalPrice"] = o.ConvertedFinalPrice
-	}
-	if !IsNil(o.CurrencyCode) {
-		toSerialize["currencyCode"] = o.CurrencyCode
-	}
-	if !IsNil(o.ConvertedCurrencyCode) {
-		toSerialize["convertedCurrencyCode"] = o.ConvertedCurrencyCode
-	}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	if !IsNil(o.IsZeroOrder) {
-		toSerialize["isZeroOrder"] = o.IsZeroOrder
-	}
-	if !IsNil(o.NmId) {
-		toSerialize["nmId"] = o.NmId
-	}
-	if !IsNil(o.OrderCode) {
-		toSerialize["orderCode"] = o.OrderCode
-	}
-	if !IsNil(o.PayMode) {
-		toSerialize["payMode"] = o.PayMode
-	}
-	if !IsNil(o.Rid) {
-		toSerialize["rid"] = o.Rid
-	}
-	if !IsNil(o.Skus) {
-		toSerialize["skus"] = o.Skus
-	}
-	if !IsNil(o.WarehouseAddress) {
-		toSerialize["warehouseAddress"] = o.WarehouseAddress
-	}
-	if !IsNil(o.WarehouseId) {
-		toSerialize["warehouseId"] = o.WarehouseId
-	}
+	toSerialize["article"] = o.Article
+	toSerialize["cargoType"] = o.CargoType
+	toSerialize["chrtId"] = o.ChrtId
+	toSerialize["createdAt"] = o.CreatedAt
+	toSerialize["price"] = o.Price
+	toSerialize["finalPrice"] = o.FinalPrice
+	toSerialize["convertedPrice"] = o.ConvertedPrice
+	toSerialize["convertedFinalPrice"] = o.ConvertedFinalPrice
+	toSerialize["currencyCode"] = o.CurrencyCode
+	toSerialize["convertedCurrencyCode"] = o.ConvertedCurrencyCode
+	toSerialize["id"] = o.Id
+	toSerialize["isZeroOrder"] = o.IsZeroOrder
+	toSerialize["nmId"] = o.NmId
+	toSerialize["orderCode"] = o.OrderCode
+	toSerialize["payMode"] = o.PayMode
+	toSerialize["rid"] = o.Rid
+	toSerialize["skus"] = o.Skus
+	toSerialize["warehouseAddress"] = o.WarehouseAddress
+	toSerialize["warehouseId"] = o.WarehouseId
 	if !IsNil(o.TireService) {
 		toSerialize["tireService"] = o.TireService
 	}
-	if !IsNil(o.Options) {
-		toSerialize["options"] = o.Options
-	}
+	toSerialize["options"] = o.Options
 	return toSerialize, nil
+}
+
+func (o *ApiOrder) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"article",
+		"cargoType",
+		"chrtId",
+		"createdAt",
+		"price",
+		"finalPrice",
+		"convertedPrice",
+		"convertedFinalPrice",
+		"currencyCode",
+		"convertedCurrencyCode",
+		"id",
+		"isZeroOrder",
+		"nmId",
+		"orderCode",
+		"payMode",
+		"rid",
+		"skus",
+		"warehouseAddress",
+		"warehouseId",
+		"options",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varApiOrder := _ApiOrder{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varApiOrder)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOrder(varApiOrder)
+
+	return err
 }
 
 type NullableApiOrder struct {

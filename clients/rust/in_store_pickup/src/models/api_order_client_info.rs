@@ -14,26 +14,26 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiOrderClientInfo {
     /// Телефон для связи с покупателем. Чтобы связаться с покупателем наберите этот номер и введите добавочный код. Данный номер не является прямым номером покупателя 
-    #[serde(rename = "phone", skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
+    #[serde(rename = "phone")]
+    pub phone: String,
     /// Имя покупателя
-    #[serde(rename = "firstName", skip_serializing_if = "Option::is_none")]
-    pub first_name: Option<String>,
+    #[serde(rename = "firstName")]
+    pub first_name: String,
     /// ID сборочного задания
-    #[serde(rename = "orderID", skip_serializing_if = "Option::is_none")]
-    pub order_id: Option<i32>,
+    #[serde(rename = "orderID")]
+    pub order_id: i32,
     /// Добавочный код
-    #[serde(rename = "phoneCode", skip_serializing_if = "Option::is_none")]
-    pub phone_code: Option<i32>,
+    #[serde(rename = "phoneCode")]
+    pub phone_code: i32,
 }
 
 impl ApiOrderClientInfo {
-    pub fn new() -> ApiOrderClientInfo {
+    pub fn new(phone: String, first_name: String, order_id: i32, phone_code: i32) -> ApiOrderClientInfo {
         ApiOrderClientInfo {
-            phone: None,
-            first_name: None,
-            order_id: None,
-            phone_code: None,
+            phone,
+            first_name,
+            order_id,
+            phone_code,
         }
     }
 }

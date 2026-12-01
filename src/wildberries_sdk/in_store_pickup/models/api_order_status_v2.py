@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from wildberries_sdk.in_store_pickup.models.api_orders_error_response import ApiOrdersErrorResponse
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,10 +28,10 @@ class ApiOrderStatusV2(BaseModel):
     """
     ApiOrderStatusV2
     """ # noqa: E501
-    errors: Optional[List[ApiOrdersErrorResponse]] = Field(default=None, description="Информация об ошибке")
+    errors: List[ApiOrdersErrorResponse] = Field(description="Информация об ошибке")
     order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId")
-    supplier_status: Optional[StrictStr] = Field(default=None, description="Статус сборочного задания, установленный продавцом", alias="supplierStatus")
-    wb_status: Optional[StrictStr] = Field(default=None, description="Статус сборочного задания в системе Wildberries", alias="wbStatus")
+    supplier_status: StrictStr = Field(description="Статус сборочного задания, установленный продавцом", alias="supplierStatus")
+    wb_status: StrictStr = Field(description="Статус сборочного задания в системе Wildberries", alias="wbStatus")
     __properties: ClassVar[List[str]] = ["errors", "orderId", "supplierStatus", "wbStatus"]
 
     model_config = ConfigDict(

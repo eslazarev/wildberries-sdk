@@ -25,13 +25,14 @@ export interface ApiCheckedIdentity {
      *   - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409`
      * 
      */
-    ok?: boolean;
+    ok: boolean;
 }
 
 /**
  * Check if a given object implements the ApiCheckedIdentity interface.
  */
 export function instanceOfApiCheckedIdentity(value: object): value is ApiCheckedIdentity {
+    if (!('ok' in value) || value['ok'] === undefined) return false;
     return true;
 }
 
@@ -45,7 +46,7 @@ export function ApiCheckedIdentityFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'ok': json['ok'] == null ? undefined : json['ok'],
+        'ok': json['ok'],
     };
 }
 

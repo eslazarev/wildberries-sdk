@@ -22,7 +22,7 @@ export interface ApiBatchError {
     /**
      * Детали ошибки
      */
-    detail?: object | null;
+    detail: object | null;
     /**
      * ID внутреннего сервиса WB
      */
@@ -41,6 +41,7 @@ export interface ApiBatchError {
  * Check if a given object implements the ApiBatchError interface.
  */
 export function instanceOfApiBatchError(value: object): value is ApiBatchError {
+    if (!('detail' in value) || value['detail'] === undefined) return false;
     if (!('origin' in value) || value['origin'] === undefined) return false;
     if (!('requestId' in value) || value['requestId'] === undefined) return false;
     if (!('title' in value) || value['title'] === undefined) return false;
@@ -57,7 +58,7 @@ export function ApiBatchErrorFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'detail': json['detail'] === undefined ? undefined : json['detail'] === null ? null : json['detail'],
+        'detail': json['detail'],
         'origin': json['origin'],
         'requestId': json['requestId'],
         'title': json['title'],

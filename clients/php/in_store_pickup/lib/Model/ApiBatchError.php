@@ -295,6 +295,9 @@ class ApiBatchError implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['detail'] === null && !$this->isNullableSetToNull('detail')) {
+            $invalidProperties[] = "'detail' is required";
+        }
         if ($this->container['origin'] === null) {
             $invalidProperties[] = "'origin' can't be null";
         }

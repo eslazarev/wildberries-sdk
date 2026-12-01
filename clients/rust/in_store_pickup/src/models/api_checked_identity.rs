@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiCheckedIdentity {
     /// Принадлежит ли заказ покупателю:   - `true` — принадлежит   - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409` 
-    #[serde(rename = "ok", skip_serializing_if = "Option::is_none")]
-    pub ok: Option<bool>,
+    #[serde(rename = "ok")]
+    pub ok: bool,
 }
 
 impl ApiCheckedIdentity {
-    pub fn new() -> ApiCheckedIdentity {
+    pub fn new(ok: bool) -> ApiCheckedIdentity {
         ApiCheckedIdentity {
-            ok: None,
+            ok,
         }
     }
 }

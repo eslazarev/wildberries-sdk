@@ -291,6 +291,9 @@ class ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner implements ModelIn
         if ($this->container['key'] === null) {
             $invalidProperties[] = "'key' can't be null";
         }
+        if ($this->container['value'] === null && !$this->isNullableSetToNull('value')) {
+            $invalidProperties[] = "'value' is required";
+        }
         if ($this->container['decision'] === null) {
             $invalidProperties[] = "'decision' can't be null";
         }

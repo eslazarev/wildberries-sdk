@@ -12,6 +12,8 @@ package in_store_pickup
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ApiOrderClientInfo type satisfies the MappedNullable interface at compile time
@@ -20,21 +22,27 @@ var _ MappedNullable = &ApiOrderClientInfo{}
 // ApiOrderClientInfo struct for ApiOrderClientInfo
 type ApiOrderClientInfo struct {
 	// Телефон для связи с покупателем. Чтобы связаться с покупателем наберите этот номер и введите добавочный код. Данный номер не является прямым номером покупателя 
-	Phone *string `json:"phone,omitempty"`
+	Phone string `json:"phone"`
 	// Имя покупателя
-	FirstName *string `json:"firstName,omitempty"`
+	FirstName string `json:"firstName"`
 	// ID сборочного задания
-	OrderID *int32 `json:"orderID,omitempty"`
+	OrderID int32 `json:"orderID"`
 	// Добавочный код
-	PhoneCode *int32 `json:"phoneCode,omitempty"`
+	PhoneCode int32 `json:"phoneCode"`
 }
+
+type _ApiOrderClientInfo ApiOrderClientInfo
 
 // NewApiOrderClientInfo instantiates a new ApiOrderClientInfo object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrderClientInfo() *ApiOrderClientInfo {
+func NewApiOrderClientInfo(phone string, firstName string, orderID int32, phoneCode int32) *ApiOrderClientInfo {
 	this := ApiOrderClientInfo{}
+	this.Phone = phone
+	this.FirstName = firstName
+	this.OrderID = orderID
+	this.PhoneCode = phoneCode
 	return &this
 }
 
@@ -46,132 +54,100 @@ func NewApiOrderClientInfoWithDefaults() *ApiOrderClientInfo {
 	return &this
 }
 
-// GetPhone returns the Phone field value if set, zero value otherwise.
+// GetPhone returns the Phone field value
 func (o *ApiOrderClientInfo) GetPhone() string {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Phone
+
+	return o.Phone
 }
 
-// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// GetPhoneOk returns a tuple with the Phone field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrderClientInfo) GetPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Phone, true
+	return &o.Phone, true
 }
 
-// HasPhone returns a boolean if a field has been set.
-func (o *ApiOrderClientInfo) HasPhone() bool {
-	if o != nil && !IsNil(o.Phone) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhone gets a reference to the given string and assigns it to the Phone field.
+// SetPhone sets field value
 func (o *ApiOrderClientInfo) SetPhone(v string) {
-	o.Phone = &v
+	o.Phone = v
 }
 
-// GetFirstName returns the FirstName field value if set, zero value otherwise.
+// GetFirstName returns the FirstName field value
 func (o *ApiOrderClientInfo) GetFirstName() string {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FirstName
+
+	return o.FirstName
 }
 
-// GetFirstNameOk returns a tuple with the FirstName field value if set, nil otherwise
+// GetFirstNameOk returns a tuple with the FirstName field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrderClientInfo) GetFirstNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FirstName, true
+	return &o.FirstName, true
 }
 
-// HasFirstName returns a boolean if a field has been set.
-func (o *ApiOrderClientInfo) HasFirstName() bool {
-	if o != nil && !IsNil(o.FirstName) {
-		return true
-	}
-
-	return false
-}
-
-// SetFirstName gets a reference to the given string and assigns it to the FirstName field.
+// SetFirstName sets field value
 func (o *ApiOrderClientInfo) SetFirstName(v string) {
-	o.FirstName = &v
+	o.FirstName = v
 }
 
-// GetOrderID returns the OrderID field value if set, zero value otherwise.
+// GetOrderID returns the OrderID field value
 func (o *ApiOrderClientInfo) GetOrderID() int32 {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.OrderID
+
+	return o.OrderID
 }
 
-// GetOrderIDOk returns a tuple with the OrderID field value if set, nil otherwise
+// GetOrderIDOk returns a tuple with the OrderID field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrderClientInfo) GetOrderIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderID, true
+	return &o.OrderID, true
 }
 
-// HasOrderID returns a boolean if a field has been set.
-func (o *ApiOrderClientInfo) HasOrderID() bool {
-	if o != nil && !IsNil(o.OrderID) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderID gets a reference to the given int32 and assigns it to the OrderID field.
+// SetOrderID sets field value
 func (o *ApiOrderClientInfo) SetOrderID(v int32) {
-	o.OrderID = &v
+	o.OrderID = v
 }
 
-// GetPhoneCode returns the PhoneCode field value if set, zero value otherwise.
+// GetPhoneCode returns the PhoneCode field value
 func (o *ApiOrderClientInfo) GetPhoneCode() int32 {
-	if o == nil || IsNil(o.PhoneCode) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.PhoneCode
+
+	return o.PhoneCode
 }
 
-// GetPhoneCodeOk returns a tuple with the PhoneCode field value if set, nil otherwise
+// GetPhoneCodeOk returns a tuple with the PhoneCode field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrderClientInfo) GetPhoneCodeOk() (*int32, bool) {
-	if o == nil || IsNil(o.PhoneCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PhoneCode, true
+	return &o.PhoneCode, true
 }
 
-// HasPhoneCode returns a boolean if a field has been set.
-func (o *ApiOrderClientInfo) HasPhoneCode() bool {
-	if o != nil && !IsNil(o.PhoneCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhoneCode gets a reference to the given int32 and assigns it to the PhoneCode field.
+// SetPhoneCode sets field value
 func (o *ApiOrderClientInfo) SetPhoneCode(v int32) {
-	o.PhoneCode = &v
+	o.PhoneCode = v
 }
 
 func (o ApiOrderClientInfo) MarshalJSON() ([]byte, error) {
@@ -184,19 +160,51 @@ func (o ApiOrderClientInfo) MarshalJSON() ([]byte, error) {
 
 func (o ApiOrderClientInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Phone) {
-		toSerialize["phone"] = o.Phone
-	}
-	if !IsNil(o.FirstName) {
-		toSerialize["firstName"] = o.FirstName
-	}
-	if !IsNil(o.OrderID) {
-		toSerialize["orderID"] = o.OrderID
-	}
-	if !IsNil(o.PhoneCode) {
-		toSerialize["phoneCode"] = o.PhoneCode
-	}
+	toSerialize["phone"] = o.Phone
+	toSerialize["firstName"] = o.FirstName
+	toSerialize["orderID"] = o.OrderID
+	toSerialize["phoneCode"] = o.PhoneCode
 	return toSerialize, nil
+}
+
+func (o *ApiOrderClientInfo) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"phone",
+		"firstName",
+		"orderID",
+		"phoneCode",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varApiOrderClientInfo := _ApiOrderClientInfo{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varApiOrderClientInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOrderClientInfo(varApiOrderClientInfo)
+
+	return err
 }
 
 type NullableApiOrderClientInfo struct {

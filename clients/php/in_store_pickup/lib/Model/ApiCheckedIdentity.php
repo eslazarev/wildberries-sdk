@@ -274,6 +274,9 @@ class ApiCheckedIdentity implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['ok'] === null) {
+            $invalidProperties[] = "'ok' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -292,7 +295,7 @@ class ApiCheckedIdentity implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets ok
      *
-     * @return bool|null
+     * @return bool
      */
     public function getOk()
     {
@@ -302,7 +305,7 @@ class ApiCheckedIdentity implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets ok
      *
-     * @param bool|null $ok Принадлежит ли заказ покупателю:   - `true` — принадлежит   - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409`
+     * @param bool $ok Принадлежит ли заказ покупателю:   - `true` — принадлежит   - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409`
      *
      * @return self
      */

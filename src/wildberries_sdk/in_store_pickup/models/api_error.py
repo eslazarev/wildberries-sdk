@@ -27,7 +27,7 @@ class ApiError(BaseModel):
     """
     ApiError
     """ # noqa: E501
-    code: Optional[StrictStr] = None
+    code: StrictStr
     data: Optional[Dict[str, Any]] = None
     message: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["code", "data", "message"]

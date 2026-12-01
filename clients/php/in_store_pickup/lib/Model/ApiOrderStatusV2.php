@@ -295,8 +295,17 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['errors'] === null) {
+            $invalidProperties[] = "'errors' can't be null";
+        }
         if ($this->container['order_id'] === null) {
             $invalidProperties[] = "'order_id' can't be null";
+        }
+        if ($this->container['supplier_status'] === null) {
+            $invalidProperties[] = "'supplier_status' can't be null";
+        }
+        if ($this->container['wb_status'] === null) {
+            $invalidProperties[] = "'wb_status' can't be null";
         }
         return $invalidProperties;
     }
@@ -316,7 +325,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets errors
      *
-     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrdersErrorResponse[]|null
+     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrdersErrorResponse[]
      */
     public function getErrors()
     {
@@ -326,7 +335,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets errors
      *
-     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrdersErrorResponse[]|null $errors Информация об ошибке
+     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrdersErrorResponse[] $errors Информация об ошибке
      *
      * @return self
      */
@@ -370,7 +379,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets supplier_status
      *
-     * @return string|null
+     * @return string
      */
     public function getSupplierStatus()
     {
@@ -380,7 +389,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets supplier_status
      *
-     * @param string|null $supplier_status Статус сборочного задания, установленный продавцом
+     * @param string $supplier_status Статус сборочного задания, установленный продавцом
      *
      * @return self
      */
@@ -397,7 +406,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets wb_status
      *
-     * @return string|null
+     * @return string
      */
     public function getWbStatus()
     {
@@ -407,7 +416,7 @@ class ApiOrderStatusV2 implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets wb_status
      *
-     * @param string|null $wb_status Статус сборочного задания в системе Wildberries
+     * @param string $wb_status Статус сборочного задания в системе Wildberries
      *
      * @return self
      */

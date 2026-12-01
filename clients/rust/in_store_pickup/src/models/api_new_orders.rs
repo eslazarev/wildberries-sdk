@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiNewOrders {
     /// Список сборочных заданий
-    #[serde(rename = "orders", skip_serializing_if = "Option::is_none")]
-    pub orders: Option<Vec<models::ApiNewOrder>>,
+    #[serde(rename = "orders")]
+    pub orders: Vec<models::ApiNewOrder>,
 }
 
 impl ApiNewOrders {
-    pub fn new() -> ApiNewOrders {
+    pub fn new(orders: Vec<models::ApiNewOrder>) -> ApiNewOrders {
         ApiNewOrders {
-            orders: None,
+            orders,
         }
     }
 }

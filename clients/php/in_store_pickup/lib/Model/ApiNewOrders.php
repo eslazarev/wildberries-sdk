@@ -274,6 +274,9 @@ class ApiNewOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['orders'] === null) {
+            $invalidProperties[] = "'orders' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -292,7 +295,7 @@ class ApiNewOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets orders
      *
-     * @return \Wildberries\Sdk\InStorePickup\Model\ApiNewOrder[]|null
+     * @return \Wildberries\Sdk\InStorePickup\Model\ApiNewOrder[]
      */
     public function getOrders()
     {
@@ -302,7 +305,7 @@ class ApiNewOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets orders
      *
-     * @param \Wildberries\Sdk\InStorePickup\Model\ApiNewOrder[]|null $orders Список сборочных заданий
+     * @param \Wildberries\Sdk\InStorePickup\Model\ApiNewOrder[] $orders Список сборочных заданий
      *
      * @return self
      */

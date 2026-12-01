@@ -295,6 +295,18 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['phone'] === null) {
+            $invalidProperties[] = "'phone' can't be null";
+        }
+        if ($this->container['first_name'] === null) {
+            $invalidProperties[] = "'first_name' can't be null";
+        }
+        if ($this->container['order_id'] === null) {
+            $invalidProperties[] = "'order_id' can't be null";
+        }
+        if ($this->container['phone_code'] === null) {
+            $invalidProperties[] = "'phone_code' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -313,7 +325,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets phone
      *
-     * @return string|null
+     * @return string
      */
     public function getPhone()
     {
@@ -323,7 +335,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets phone
      *
-     * @param string|null $phone Телефон для связи с покупателем. Чтобы связаться с покупателем наберите этот номер и введите добавочный код. Данный номер не является прямым номером покупателя
+     * @param string $phone Телефон для связи с покупателем. Чтобы связаться с покупателем наберите этот номер и введите добавочный код. Данный номер не является прямым номером покупателя
      *
      * @return self
      */
@@ -340,7 +352,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets first_name
      *
-     * @return string|null
+     * @return string
      */
     public function getFirstName()
     {
@@ -350,7 +362,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets first_name
      *
-     * @param string|null $first_name Имя покупателя
+     * @param string $first_name Имя покупателя
      *
      * @return self
      */
@@ -367,7 +379,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets order_id
      *
-     * @return int|null
+     * @return int
      */
     public function getOrderId()
     {
@@ -377,7 +389,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets order_id
      *
-     * @param int|null $order_id ID сборочного задания
+     * @param int $order_id ID сборочного задания
      *
      * @return self
      */
@@ -394,7 +406,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets phone_code
      *
-     * @return int|null
+     * @return int
      */
     public function getPhoneCode()
     {
@@ -404,7 +416,7 @@ class ApiOrderClientInfo implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets phone_code
      *
-     * @param int|null $phone_code Добавочный код
+     * @param int $phone_code Добавочный код
      *
      * @return self
      */

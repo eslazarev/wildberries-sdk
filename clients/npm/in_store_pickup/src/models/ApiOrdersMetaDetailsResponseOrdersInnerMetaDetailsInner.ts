@@ -33,7 +33,7 @@ export interface ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
     /**
      * Значение идентификатора маркировки
      */
-    value?: string | null;
+    value: string | null;
     /**
      * Статусы проверки идентификатора маркировки. <br>
      * - `imei`
@@ -86,6 +86,7 @@ export interface ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
  */
 export function instanceOfApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner(value: object): value is ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
     if (!('key' in value) || value['key'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     if (!('decision' in value) || value['decision'] === undefined) return false;
     return true;
 }
@@ -101,7 +102,7 @@ export function ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerFromJSONT
     return {
         
         'key': json['key'],
-        'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
+        'value': json['value'],
         'decision': json['decision'],
     };
 }

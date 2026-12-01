@@ -274,6 +274,9 @@ class ApiOrderClientInfoResp implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['orders'] === null) {
+            $invalidProperties[] = "'orders' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -292,7 +295,7 @@ class ApiOrderClientInfoResp implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets orders
      *
-     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrderClientInfo[]|null
+     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrderClientInfo[]
      */
     public function getOrders()
     {
@@ -302,7 +305,7 @@ class ApiOrderClientInfoResp implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets orders
      *
-     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrderClientInfo[]|null $orders orders
+     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrderClientInfo[] $orders orders
      *
      * @return self
      */

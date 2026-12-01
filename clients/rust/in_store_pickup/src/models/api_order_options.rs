@@ -15,15 +15,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiOrderOptions {
     /// Признак B2B-продажи:   - `false` — не B2B-продажа   - `true` — B2B-продажа 
-    #[serde(rename = "isB2b", skip_serializing_if = "Option::is_none")]
-    pub is_b2b: Option<bool>,
+    #[serde(rename = "isB2b")]
+    pub is_b2b: bool,
 }
 
 impl ApiOrderOptions {
     /// Опции заказа
-    pub fn new() -> ApiOrderOptions {
+    pub fn new(is_b2b: bool) -> ApiOrderOptions {
         ApiOrderOptions {
-            is_b2b: None,
+            is_b2b,
         }
     }
 }

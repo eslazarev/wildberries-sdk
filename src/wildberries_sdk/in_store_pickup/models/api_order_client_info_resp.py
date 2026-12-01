@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from wildberries_sdk.in_store_pickup.models.api_order_client_info import ApiOrderClientInfo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,7 @@ class ApiOrderClientInfoResp(BaseModel):
     """
     ApiOrderClientInfoResp
     """ # noqa: E501
-    orders: Optional[List[ApiOrderClientInfo]] = None
+    orders: List[ApiOrderClientInfo]
     __properties: ClassVar[List[str]] = ["orders"]
 
     model_config = ConfigDict(

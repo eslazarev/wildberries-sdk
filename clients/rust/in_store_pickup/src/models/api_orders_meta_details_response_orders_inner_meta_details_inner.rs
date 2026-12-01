@@ -17,18 +17,18 @@ pub struct ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
     #[serde(rename = "key")]
     pub key: String,
     /// Значение идентификатора маркировки
-    #[serde(rename = "value", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub value: Option<Option<String>>,
+    #[serde(rename = "value", deserialize_with = "Option::deserialize")]
+    pub value: Option<String>,
     /// Статусы проверки идентификатора маркировки. <br> - `imei`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `imeiMaySell` — Товар допущен к продаже. Проверка пройдена   - `imeiSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `imeiInvalidFormat` — Указан неверный формат маркировки. Проверка не пройдена   - `imeiAlreadySold` — Товар с этим IMEI уже продан. Проверка не пройдена - `uin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена                         <br> - `sgtin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `sgtinIntroduced` — Товар допущен к продаже. Проверка пройдена   - `sgtinSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `sgtinInvalidFormat` — Указан неверный формат маркировки. Проверка не пройдена   - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru). Проверка не пройдена   - `sgtinEmitted` —  Маркировка эмитирована. Проверка не пройдена   - `sgtinApplied` — Не пройдена процедура Ввод в оборот. Проверка не пройдена   - `sgtinWrittenOff` — Списан. Проверка не пройдена   - `sgtinRetired` — Выбыл. Проверка не пройдена   - `sgtinWithdrawn` — Выбыл. Проверка не пройдена   - `sgtinDisaggregated` — Расформирован. Проверка не пройдена   - `sgtinDisaggregation` — Расформирован. Проверка не пройдена   - `sgtinAppliedNotPaid` — Не оплачен. Проверка не пройдена - `gtin`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена - `customsDeclaration`   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна. Проверка пройдена   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена 
     #[serde(rename = "decision")]
     pub decision: String,
 }
 
 impl ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
-    pub fn new(key: String, decision: String) -> ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
+    pub fn new(key: String, value: Option<String>, decision: String) -> ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
         ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
             key,
-            value: None,
+            value,
             decision,
         }
     }

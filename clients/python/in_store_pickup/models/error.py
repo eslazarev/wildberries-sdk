@@ -27,8 +27,8 @@ class Error(BaseModel):
     """
     Error
     """ # noqa: E501
-    code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    code: StrictStr = Field(description="Код ошибки")
+    message: StrictStr = Field(description="Описание ошибки")
     data: Optional[Dict[str, Any]] = Field(default=None, description="Дополнительные данные, обогащающие ошибку")
     __properties: ClassVar[List[str]] = ["code", "message", "data"]
 

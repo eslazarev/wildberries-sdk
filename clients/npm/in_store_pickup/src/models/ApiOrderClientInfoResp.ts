@@ -30,13 +30,14 @@ export interface ApiOrderClientInfoResp {
     /**
      * 
      */
-    orders?: Array<ApiOrderClientInfo>;
+    orders: Array<ApiOrderClientInfo>;
 }
 
 /**
  * Check if a given object implements the ApiOrderClientInfoResp interface.
  */
 export function instanceOfApiOrderClientInfoResp(value: object): value is ApiOrderClientInfoResp {
+    if (!('orders' in value) || value['orders'] === undefined) return false;
     return true;
 }
 
@@ -50,7 +51,7 @@ export function ApiOrderClientInfoRespFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'orders': json['orders'] == null ? undefined : ((json['orders'] as Array<any>).map(ApiOrderClientInfoFromJSON)),
+        'orders': ((json['orders'] as Array<any>).map(ApiOrderClientInfoFromJSON)),
     };
 }
 
@@ -65,7 +66,7 @@ export function ApiOrderClientInfoRespToJSONTyped(value?: ApiOrderClientInfoResp
 
     return {
         
-        'orders': value['orders'] == null ? undefined : ((value['orders'] as Array<any>).map(ApiOrderClientInfoToJSON)),
+        'orders': ((value['orders'] as Array<any>).map(ApiOrderClientInfoToJSON)),
     };
 }
 

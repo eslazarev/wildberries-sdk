@@ -22,7 +22,7 @@ export interface ApiError {
     /**
      * 
      */
-    code?: string;
+    code: string;
     /**
      * 
      */
@@ -37,6 +37,7 @@ export interface ApiError {
  * Check if a given object implements the ApiError interface.
  */
 export function instanceOfApiError(value: object): value is ApiError {
+    if (!('code' in value) || value['code'] === undefined) return false;
     return true;
 }
 
@@ -50,7 +51,7 @@ export function ApiErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'code': json['code'] == null ? undefined : json['code'],
+        'code': json['code'],
         'data': json['data'] == null ? undefined : json['data'],
         'message': json['message'] == null ? undefined : json['message'],
     };

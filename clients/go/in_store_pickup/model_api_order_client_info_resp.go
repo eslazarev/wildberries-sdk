@@ -12,6 +12,8 @@ package in_store_pickup
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ApiOrderClientInfoResp type satisfies the MappedNullable interface at compile time
@@ -19,15 +21,18 @@ var _ MappedNullable = &ApiOrderClientInfoResp{}
 
 // ApiOrderClientInfoResp struct for ApiOrderClientInfoResp
 type ApiOrderClientInfoResp struct {
-	Orders []ApiOrderClientInfo `json:"orders,omitempty"`
+	Orders []ApiOrderClientInfo `json:"orders"`
 }
+
+type _ApiOrderClientInfoResp ApiOrderClientInfoResp
 
 // NewApiOrderClientInfoResp instantiates a new ApiOrderClientInfoResp object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrderClientInfoResp() *ApiOrderClientInfoResp {
+func NewApiOrderClientInfoResp(orders []ApiOrderClientInfo) *ApiOrderClientInfoResp {
 	this := ApiOrderClientInfoResp{}
+	this.Orders = orders
 	return &this
 }
 
@@ -39,34 +44,26 @@ func NewApiOrderClientInfoRespWithDefaults() *ApiOrderClientInfoResp {
 	return &this
 }
 
-// GetOrders returns the Orders field value if set, zero value otherwise.
+// GetOrders returns the Orders field value
 func (o *ApiOrderClientInfoResp) GetOrders() []ApiOrderClientInfo {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		var ret []ApiOrderClientInfo
 		return ret
 	}
+
 	return o.Orders
 }
 
-// GetOrdersOk returns a tuple with the Orders field value if set, nil otherwise
+// GetOrdersOk returns a tuple with the Orders field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrderClientInfoResp) GetOrdersOk() ([]ApiOrderClientInfo, bool) {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Orders, true
 }
 
-// HasOrders returns a boolean if a field has been set.
-func (o *ApiOrderClientInfoResp) HasOrders() bool {
-	if o != nil && !IsNil(o.Orders) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrders gets a reference to the given []ApiOrderClientInfo and assigns it to the Orders field.
+// SetOrders sets field value
 func (o *ApiOrderClientInfoResp) SetOrders(v []ApiOrderClientInfo) {
 	o.Orders = v
 }
@@ -81,10 +78,45 @@ func (o ApiOrderClientInfoResp) MarshalJSON() ([]byte, error) {
 
 func (o ApiOrderClientInfoResp) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Orders) {
-		toSerialize["orders"] = o.Orders
-	}
+	toSerialize["orders"] = o.Orders
 	return toSerialize, nil
+}
+
+func (o *ApiOrderClientInfoResp) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"orders",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varApiOrderClientInfoResp := _ApiOrderClientInfoResp{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varApiOrderClientInfoResp)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOrderClientInfoResp(varApiOrderClientInfoResp)
+
+	return err
 }
 
 type NullableApiOrderClientInfoResp struct {

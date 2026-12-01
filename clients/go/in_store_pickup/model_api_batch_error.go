@@ -22,7 +22,7 @@ var _ MappedNullable = &ApiBatchError{}
 // ApiBatchError struct for ApiBatchError
 type ApiBatchError struct {
 	// Детали ошибки
-	Detail map[string]interface{} `json:"detail,omitempty"`
+	Detail map[string]interface{} `json:"detail"`
 	// ID внутреннего сервиса WB
 	Origin string `json:"origin"`
 	// Уникальный ID запроса
@@ -37,8 +37,9 @@ type _ApiBatchError ApiBatchError
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiBatchError(origin string, requestId string, title string) *ApiBatchError {
+func NewApiBatchError(detail map[string]interface{}, origin string, requestId string, title string) *ApiBatchError {
 	this := ApiBatchError{}
+	this.Detail = detail
 	this.Origin = origin
 	this.RequestId = requestId
 	this.Title = title
@@ -53,16 +54,18 @@ func NewApiBatchErrorWithDefaults() *ApiBatchError {
 	return &this
 }
 
-// GetDetail returns the Detail field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDetail returns the Detail field value
+// If the value is explicit nil, the zero value for map[string]interface{} will be returned
 func (o *ApiBatchError) GetDetail() map[string]interface{} {
 	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
+
 	return o.Detail
 }
 
-// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// GetDetailOk returns a tuple with the Detail field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApiBatchError) GetDetailOk() (map[string]interface{}, bool) {
@@ -72,16 +75,7 @@ func (o *ApiBatchError) GetDetailOk() (map[string]interface{}, bool) {
 	return o.Detail, true
 }
 
-// HasDetail returns a boolean if a field has been set.
-func (o *ApiBatchError) HasDetail() bool {
-	if o != nil && !IsNil(o.Detail) {
-		return true
-	}
-
-	return false
-}
-
-// SetDetail gets a reference to the given map[string]interface{} and assigns it to the Detail field.
+// SetDetail sets field value
 func (o *ApiBatchError) SetDetail(v map[string]interface{}) {
 	o.Detail = v
 }
@@ -182,6 +176,7 @@ func (o *ApiBatchError) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"detail",
 		"origin",
 		"requestId",
 		"title",

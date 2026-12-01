@@ -25,25 +25,29 @@ export interface ApiOrderClientInfo {
      * номером покупателя
      * 
      */
-    phone?: string;
+    phone: string;
     /**
      * Имя покупателя
      */
-    firstName?: string;
+    firstName: string;
     /**
      * ID сборочного задания
      */
-    orderID?: number;
+    orderID: number;
     /**
      * Добавочный код
      */
-    phoneCode?: number;
+    phoneCode: number;
 }
 
 /**
  * Check if a given object implements the ApiOrderClientInfo interface.
  */
 export function instanceOfApiOrderClientInfo(value: object): value is ApiOrderClientInfo {
+    if (!('phone' in value) || value['phone'] === undefined) return false;
+    if (!('firstName' in value) || value['firstName'] === undefined) return false;
+    if (!('orderID' in value) || value['orderID'] === undefined) return false;
+    if (!('phoneCode' in value) || value['phoneCode'] === undefined) return false;
     return true;
 }
 
@@ -57,10 +61,10 @@ export function ApiOrderClientInfoFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'phone': json['phone'] == null ? undefined : json['phone'],
-        'firstName': json['firstName'] == null ? undefined : json['firstName'],
-        'orderID': json['orderID'] == null ? undefined : json['orderID'],
-        'phoneCode': json['phoneCode'] == null ? undefined : json['phoneCode'],
+        'phone': json['phone'],
+        'firstName': json['firstName'],
+        'orderID': json['orderID'],
+        'phoneCode': json['phoneCode'],
     };
 }
 

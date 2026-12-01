@@ -30,13 +30,14 @@ export interface ApiNewOrders {
     /**
      * Список сборочных заданий
      */
-    orders?: Array<ApiNewOrder>;
+    orders: Array<ApiNewOrder>;
 }
 
 /**
  * Check if a given object implements the ApiNewOrders interface.
  */
 export function instanceOfApiNewOrders(value: object): value is ApiNewOrders {
+    if (!('orders' in value) || value['orders'] === undefined) return false;
     return true;
 }
 
@@ -50,7 +51,7 @@ export function ApiNewOrdersFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'orders': json['orders'] == null ? undefined : ((json['orders'] as Array<any>).map(ApiNewOrderFromJSON)),
+        'orders': ((json['orders'] as Array<any>).map(ApiNewOrderFromJSON)),
     };
 }
 
@@ -65,7 +66,7 @@ export function ApiNewOrdersToJSONTyped(value?: ApiNewOrders | null, ignoreDiscr
 
     return {
         
-        'orders': value['orders'] == null ? undefined : ((value['orders'] as Array<any>).map(ApiNewOrderToJSON)),
+        'orders': ((value['orders'] as Array<any>).map(ApiNewOrderToJSON)),
     };
 }
 

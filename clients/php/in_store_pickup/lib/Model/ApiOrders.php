@@ -281,6 +281,12 @@ class ApiOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['next'] === null) {
+            $invalidProperties[] = "'next' can't be null";
+        }
+        if ($this->container['orders'] === null) {
+            $invalidProperties[] = "'orders' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -299,7 +305,7 @@ class ApiOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets next
      *
-     * @return int|null
+     * @return int
      */
     public function getNext()
     {
@@ -309,7 +315,7 @@ class ApiOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets next
      *
-     * @param int|null $next Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных
+     * @param int $next Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных
      *
      * @return self
      */
@@ -326,7 +332,7 @@ class ApiOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets orders
      *
-     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrder[]|null
+     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrder[]
      */
     public function getOrders()
     {
@@ -336,7 +342,7 @@ class ApiOrders implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets orders
      *
-     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrder[]|null $orders Список сборочных заданий
+     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrder[] $orders Список сборочных заданий
      *
      * @return self
      */

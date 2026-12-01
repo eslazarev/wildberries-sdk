@@ -30,7 +30,7 @@ export interface ApiOrder {
     /**
      * Артикул продавца
      */
-    article?: string;
+    article: string;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -38,21 +38,21 @@ export interface ApiOrder {
      *   - `3` — крупногабаритный товар (КГТ+)
      * 
      */
-    cargoType?: ApiOrderCargoTypeEnum;
+    cargoType: ApiOrderCargoTypeEnum;
     /**
      * ID размера товара в системе WB
      */
-    chrtId?: number;
+    chrtId: number;
     /**
      * Дата и время создания сборочного задания
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100.
      * Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      * 
      */
-    price?: number;
+    price: number;
     /**
      * Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100.
      * <br>
@@ -63,11 +63,11 @@ export interface ApiOrder {
      * Используйте значение поля `finalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `"data": null`. Во всех остальных случаях используйте значение поля `originalFinalPrice` из ответа указанного метода
      * 
      */
-    finalPrice?: number;
+    finalPrice: number;
     /**
      * Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      */
-    convertedPrice?: number;
+    convertedPrice: number;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100.
      * <br>
@@ -76,35 +76,35 @@ export interface ApiOrder {
      *  Используйте значение поля `convertedFinalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `"data": null`. Во всех остальных случаях используйте значение поля `convertedOriginalFinalPrice` из ответа того же метода
      * 
      */
-    convertedFinalPrice?: number;
+    convertedFinalPrice: number;
     /**
      * Код валюты продажи
      */
-    currencyCode?: number;
+    currencyCode: number;
     /**
      * Код валюты страны продавца
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode: number;
     /**
      * ID сборочного задания
      */
-    id?: number;
+    id: number;
     /**
      * Признак заказа товара с нулевым остатком:
      *   - `false` — заказ сделан на товар с ненулевым остатком
      *   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
      * 
      */
-    isZeroOrder?: boolean;
+    isZeroOrder: boolean;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId: number;
     /**
      * Уникальный ID заказа покупателя
      * 
      */
-    orderCode?: string;
+    orderCode: string;
     /**
      * Режим оплаты:
      *   - `prepaid` — предоплатный
@@ -112,7 +112,7 @@ export interface ApiOrder {
      *   - `unknown` — неизвестный
      * 
      */
-    payMode?: string;
+    payMode: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -127,19 +127,19 @@ export interface ApiOrder {
      *   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
      * 
      */
-    rid?: string;
+    rid: string;
     /**
      * Массив баркодов товара
      */
-    skus?: Array<string>;
+    skus: Array<string>;
     /**
      * Адрес магазина (склада продавца), на который поступило сборочное задание
      */
-    warehouseAddress?: string;
+    warehouseAddress: string;
     /**
      * ID склада продавца, на который поступило сборочное задание
      */
-    warehouseId?: number;
+    warehouseId: number;
     /**
      * Указал ли покупатель, что ему требуется услуга шиномонтажа:
      *   - `false` — нет, услуга шиномонтажа не требуется
@@ -150,7 +150,7 @@ export interface ApiOrder {
     /**
      * 
      */
-    options?: ApiOrderOptions;
+    options: ApiOrderOptions;
 }
 
 
@@ -169,6 +169,26 @@ export type ApiOrderCargoTypeEnum = typeof ApiOrderCargoTypeEnum[keyof typeof Ap
  * Check if a given object implements the ApiOrder interface.
  */
 export function instanceOfApiOrder(value: object): value is ApiOrder {
+    if (!('article' in value) || value['article'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
+    if (!('chrtId' in value) || value['chrtId'] === undefined) return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
+    if (!('price' in value) || value['price'] === undefined) return false;
+    if (!('finalPrice' in value) || value['finalPrice'] === undefined) return false;
+    if (!('convertedPrice' in value) || value['convertedPrice'] === undefined) return false;
+    if (!('convertedFinalPrice' in value) || value['convertedFinalPrice'] === undefined) return false;
+    if (!('currencyCode' in value) || value['currencyCode'] === undefined) return false;
+    if (!('convertedCurrencyCode' in value) || value['convertedCurrencyCode'] === undefined) return false;
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('isZeroOrder' in value) || value['isZeroOrder'] === undefined) return false;
+    if (!('nmId' in value) || value['nmId'] === undefined) return false;
+    if (!('orderCode' in value) || value['orderCode'] === undefined) return false;
+    if (!('payMode' in value) || value['payMode'] === undefined) return false;
+    if (!('rid' in value) || value['rid'] === undefined) return false;
+    if (!('skus' in value) || value['skus'] === undefined) return false;
+    if (!('warehouseAddress' in value) || value['warehouseAddress'] === undefined) return false;
+    if (!('warehouseId' in value) || value['warehouseId'] === undefined) return false;
+    if (!('options' in value) || value['options'] === undefined) return false;
     return true;
 }
 
@@ -182,27 +202,27 @@ export function ApiOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'article': json['article'] == null ? undefined : json['article'],
-        'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
-        'chrtId': json['chrtId'] == null ? undefined : json['chrtId'],
-        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
-        'price': json['price'] == null ? undefined : json['price'],
-        'finalPrice': json['finalPrice'] == null ? undefined : json['finalPrice'],
-        'convertedPrice': json['convertedPrice'] == null ? undefined : json['convertedPrice'],
-        'convertedFinalPrice': json['convertedFinalPrice'] == null ? undefined : json['convertedFinalPrice'],
-        'currencyCode': json['currencyCode'] == null ? undefined : json['currencyCode'],
-        'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
-        'id': json['id'] == null ? undefined : json['id'],
-        'isZeroOrder': json['isZeroOrder'] == null ? undefined : json['isZeroOrder'],
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'orderCode': json['orderCode'] == null ? undefined : json['orderCode'],
-        'payMode': json['payMode'] == null ? undefined : json['payMode'],
-        'rid': json['rid'] == null ? undefined : json['rid'],
-        'skus': json['skus'] == null ? undefined : json['skus'],
-        'warehouseAddress': json['warehouseAddress'] == null ? undefined : json['warehouseAddress'],
-        'warehouseId': json['warehouseId'] == null ? undefined : json['warehouseId'],
+        'article': json['article'],
+        'cargoType': json['cargoType'],
+        'chrtId': json['chrtId'],
+        'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
+        'price': json['price'],
+        'finalPrice': json['finalPrice'],
+        'convertedPrice': json['convertedPrice'],
+        'convertedFinalPrice': json['convertedFinalPrice'],
+        'currencyCode': json['currencyCode'],
+        'convertedCurrencyCode': json['convertedCurrencyCode'],
+        'id': json['id'],
+        'isZeroOrder': json['isZeroOrder'],
+        'nmId': json['nmId'],
+        'orderCode': json['orderCode'],
+        'payMode': json['payMode'],
+        'rid': json['rid'],
+        'skus': json['skus'],
+        'warehouseAddress': json['warehouseAddress'],
+        'warehouseId': json['warehouseId'],
         'tireService': json['tireService'] == null ? undefined : json['tireService'],
-        'options': json['options'] == null ? undefined : ApiOrderOptionsFromJSON(json['options']),
+        'options': ApiOrderOptionsFromJSON(json['options']),
     };
 }
 

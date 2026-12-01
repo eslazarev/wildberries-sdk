@@ -12,6 +12,8 @@ package in_store_pickup
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ApiCheckedIdentity type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &ApiCheckedIdentity{}
 // ApiCheckedIdentity struct for ApiCheckedIdentity
 type ApiCheckedIdentity struct {
 	// Принадлежит ли заказ покупателю:   - `true` — принадлежит   - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409` 
-	Ok *bool `json:"ok,omitempty"`
+	Ok bool `json:"ok"`
 }
+
+type _ApiCheckedIdentity ApiCheckedIdentity
 
 // NewApiCheckedIdentity instantiates a new ApiCheckedIdentity object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiCheckedIdentity() *ApiCheckedIdentity {
+func NewApiCheckedIdentity(ok bool) *ApiCheckedIdentity {
 	this := ApiCheckedIdentity{}
+	this.Ok = ok
 	return &this
 }
 
@@ -40,36 +45,28 @@ func NewApiCheckedIdentityWithDefaults() *ApiCheckedIdentity {
 	return &this
 }
 
-// GetOk returns the Ok field value if set, zero value otherwise.
+// GetOk returns the Ok field value
 func (o *ApiCheckedIdentity) GetOk() bool {
-	if o == nil || IsNil(o.Ok) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Ok
+
+	return o.Ok
 }
 
-// GetOkOk returns a tuple with the Ok field value if set, nil otherwise
+// GetOkOk returns a tuple with the Ok field value
 // and a boolean to check if the value has been set.
 func (o *ApiCheckedIdentity) GetOkOk() (*bool, bool) {
-	if o == nil || IsNil(o.Ok) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Ok, true
+	return &o.Ok, true
 }
 
-// HasOk returns a boolean if a field has been set.
-func (o *ApiCheckedIdentity) HasOk() bool {
-	if o != nil && !IsNil(o.Ok) {
-		return true
-	}
-
-	return false
-}
-
-// SetOk gets a reference to the given bool and assigns it to the Ok field.
+// SetOk sets field value
 func (o *ApiCheckedIdentity) SetOk(v bool) {
-	o.Ok = &v
+	o.Ok = v
 }
 
 func (o ApiCheckedIdentity) MarshalJSON() ([]byte, error) {
@@ -82,10 +79,45 @@ func (o ApiCheckedIdentity) MarshalJSON() ([]byte, error) {
 
 func (o ApiCheckedIdentity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Ok) {
-		toSerialize["ok"] = o.Ok
-	}
+	toSerialize["ok"] = o.Ok
 	return toSerialize, nil
+}
+
+func (o *ApiCheckedIdentity) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"ok",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varApiCheckedIdentity := _ApiCheckedIdentity{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varApiCheckedIdentity)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiCheckedIdentity(varApiCheckedIdentity)
+
+	return err
 }
 
 type NullableApiCheckedIdentity struct {

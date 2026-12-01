@@ -32,17 +32,19 @@ export interface ApiOrders {
      * запросе для получения следующего пакета данных
      * 
      */
-    next?: number;
+    next: number;
     /**
      * Список сборочных заданий
      */
-    orders?: Array<ApiOrder>;
+    orders: Array<ApiOrder>;
 }
 
 /**
  * Check if a given object implements the ApiOrders interface.
  */
 export function instanceOfApiOrders(value: object): value is ApiOrders {
+    if (!('next' in value) || value['next'] === undefined) return false;
+    if (!('orders' in value) || value['orders'] === undefined) return false;
     return true;
 }
 
@@ -56,8 +58,8 @@ export function ApiOrdersFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'next': json['next'] == null ? undefined : json['next'],
-        'orders': json['orders'] == null ? undefined : ((json['orders'] as Array<any>).map(ApiOrderFromJSON)),
+        'next': json['next'],
+        'orders': ((json['orders'] as Array<any>).map(ApiOrderFromJSON)),
     };
 }
 
@@ -73,7 +75,7 @@ export function ApiOrdersToJSONTyped(value?: ApiOrders | null, ignoreDiscriminat
     return {
         
         'next': value['next'],
-        'orders': value['orders'] == null ? undefined : ((value['orders'] as Array<any>).map(ApiOrderToJSON)),
+        'orders': ((value['orders'] as Array<any>).map(ApiOrderToJSON)),
     };
 }
 

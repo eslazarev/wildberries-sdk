@@ -14,18 +14,18 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiOrders {
     /// Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных 
-    #[serde(rename = "next", skip_serializing_if = "Option::is_none")]
-    pub next: Option<i32>,
+    #[serde(rename = "next")]
+    pub next: i32,
     /// Список сборочных заданий
-    #[serde(rename = "orders", skip_serializing_if = "Option::is_none")]
-    pub orders: Option<Vec<models::ApiOrder>>,
+    #[serde(rename = "orders")]
+    pub orders: Vec<models::ApiOrder>,
 }
 
 impl ApiOrders {
-    pub fn new() -> ApiOrders {
+    pub fn new(next: i32, orders: Vec<models::ApiOrder>) -> ApiOrders {
         ApiOrders {
-            next: None,
-            orders: None,
+            next,
+            orders,
         }
     }
 }

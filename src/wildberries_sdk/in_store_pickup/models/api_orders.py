@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from wildberries_sdk.in_store_pickup.models.api_order import ApiOrder
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,8 @@ class ApiOrders(BaseModel):
     """
     ApiOrders
     """ # noqa: E501
-    next: Optional[StrictInt] = Field(default=None, description="Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных ", json_schema_extra={"examples": [12345566]})
-    orders: Optional[List[ApiOrder]] = Field(default=None, description="Список сборочных заданий")
+    next: StrictInt = Field(description="Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных ", json_schema_extra={"examples": [12345566]})
+    orders: List[ApiOrder] = Field(description="Список сборочных заданий")
     __properties: ClassVar[List[str]] = ["next", "orders"]
 
     model_config = ConfigDict(

@@ -12,6 +12,8 @@ package in_store_pickup
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ApiOrders type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &ApiOrders{}
 // ApiOrders struct for ApiOrders
 type ApiOrders struct {
 	// Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных 
-	Next *int32 `json:"next,omitempty"`
+	Next int32 `json:"next"`
 	// Список сборочных заданий
-	Orders []ApiOrder `json:"orders,omitempty"`
+	Orders []ApiOrder `json:"orders"`
 }
+
+type _ApiOrders ApiOrders
 
 // NewApiOrders instantiates a new ApiOrders object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrders() *ApiOrders {
+func NewApiOrders(next int32, orders []ApiOrder) *ApiOrders {
 	this := ApiOrders{}
+	this.Next = next
+	this.Orders = orders
 	return &this
 }
 
@@ -42,66 +48,50 @@ func NewApiOrdersWithDefaults() *ApiOrders {
 	return &this
 }
 
-// GetNext returns the Next field value if set, zero value otherwise.
+// GetNext returns the Next field value
 func (o *ApiOrders) GetNext() int32 {
-	if o == nil || IsNil(o.Next) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Next
+
+	return o.Next
 }
 
-// GetNextOk returns a tuple with the Next field value if set, nil otherwise
+// GetNextOk returns a tuple with the Next field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrders) GetNextOk() (*int32, bool) {
-	if o == nil || IsNil(o.Next) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Next, true
+	return &o.Next, true
 }
 
-// HasNext returns a boolean if a field has been set.
-func (o *ApiOrders) HasNext() bool {
-	if o != nil && !IsNil(o.Next) {
-		return true
-	}
-
-	return false
-}
-
-// SetNext gets a reference to the given int32 and assigns it to the Next field.
+// SetNext sets field value
 func (o *ApiOrders) SetNext(v int32) {
-	o.Next = &v
+	o.Next = v
 }
 
-// GetOrders returns the Orders field value if set, zero value otherwise.
+// GetOrders returns the Orders field value
 func (o *ApiOrders) GetOrders() []ApiOrder {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		var ret []ApiOrder
 		return ret
 	}
+
 	return o.Orders
 }
 
-// GetOrdersOk returns a tuple with the Orders field value if set, nil otherwise
+// GetOrdersOk returns a tuple with the Orders field value
 // and a boolean to check if the value has been set.
 func (o *ApiOrders) GetOrdersOk() ([]ApiOrder, bool) {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Orders, true
 }
 
-// HasOrders returns a boolean if a field has been set.
-func (o *ApiOrders) HasOrders() bool {
-	if o != nil && !IsNil(o.Orders) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrders gets a reference to the given []ApiOrder and assigns it to the Orders field.
+// SetOrders sets field value
 func (o *ApiOrders) SetOrders(v []ApiOrder) {
 	o.Orders = v
 }
@@ -116,13 +106,47 @@ func (o ApiOrders) MarshalJSON() ([]byte, error) {
 
 func (o ApiOrders) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Next) {
-		toSerialize["next"] = o.Next
-	}
-	if !IsNil(o.Orders) {
-		toSerialize["orders"] = o.Orders
-	}
+	toSerialize["next"] = o.Next
+	toSerialize["orders"] = o.Orders
 	return toSerialize, nil
+}
+
+func (o *ApiOrders) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"next",
+		"orders",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varApiOrders := _ApiOrders{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varApiOrders)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiOrders(varApiOrders)
+
+	return err
 }
 
 type NullableApiOrders struct {

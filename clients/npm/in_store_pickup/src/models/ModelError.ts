@@ -22,11 +22,11 @@ export interface ModelError {
     /**
      * Код ошибки
      */
-    code?: string;
+    code: string;
     /**
      * Описание ошибки
      */
-    message?: string;
+    message: string;
     /**
      * Дополнительные данные, обогащающие ошибку
      */
@@ -37,6 +37,8 @@ export interface ModelError {
  * Check if a given object implements the ModelError interface.
  */
 export function instanceOfModelError(value: object): value is ModelError {
+    if (!('code' in value) || value['code'] === undefined) return false;
+    if (!('message' in value) || value['message'] === undefined) return false;
     return true;
 }
 
@@ -50,8 +52,8 @@ export function ModelErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'code': json['code'] == null ? undefined : json['code'],
-        'message': json['message'] == null ? undefined : json['message'],
+        'code': json['code'],
+        'message': json['message'],
         'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
     };
 }

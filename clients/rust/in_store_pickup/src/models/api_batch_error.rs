@@ -14,8 +14,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiBatchError {
     /// Детали ошибки
-    #[serde(rename = "detail", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub detail: Option<Option<serde_json::Value>>,
+    #[serde(rename = "detail", deserialize_with = "Option::deserialize")]
+    pub detail: Option<serde_json::Value>,
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
@@ -28,9 +28,9 @@ pub struct ApiBatchError {
 }
 
 impl ApiBatchError {
-    pub fn new(origin: String, request_id: String, title: String) -> ApiBatchError {
+    pub fn new(detail: Option<serde_json::Value>, origin: String, request_id: String, title: String) -> ApiBatchError {
         ApiBatchError {
-            detail: None,
+            detail,
             origin,
             request_id,
             title,

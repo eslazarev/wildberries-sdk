@@ -431,6 +431,12 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['article'] === null) {
+            $invalidProperties[] = "'article' can't be null";
+        }
+        if ($this->container['cargo_type'] === null) {
+            $invalidProperties[] = "'cargo_type' can't be null";
+        }
         $allowedValues = $this->getCargoTypeAllowableValues();
         if (!is_null($this->container['cargo_type']) && !in_array($this->container['cargo_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -440,6 +446,60 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
+        if ($this->container['chrt_id'] === null) {
+            $invalidProperties[] = "'chrt_id' can't be null";
+        }
+        if ($this->container['created_at'] === null) {
+            $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['price'] === null) {
+            $invalidProperties[] = "'price' can't be null";
+        }
+        if ($this->container['final_price'] === null) {
+            $invalidProperties[] = "'final_price' can't be null";
+        }
+        if ($this->container['converted_price'] === null) {
+            $invalidProperties[] = "'converted_price' can't be null";
+        }
+        if ($this->container['converted_final_price'] === null) {
+            $invalidProperties[] = "'converted_final_price' can't be null";
+        }
+        if ($this->container['currency_code'] === null) {
+            $invalidProperties[] = "'currency_code' can't be null";
+        }
+        if ($this->container['converted_currency_code'] === null) {
+            $invalidProperties[] = "'converted_currency_code' can't be null";
+        }
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['is_zero_order'] === null) {
+            $invalidProperties[] = "'is_zero_order' can't be null";
+        }
+        if ($this->container['nm_id'] === null) {
+            $invalidProperties[] = "'nm_id' can't be null";
+        }
+        if ($this->container['order_code'] === null) {
+            $invalidProperties[] = "'order_code' can't be null";
+        }
+        if ($this->container['pay_mode'] === null) {
+            $invalidProperties[] = "'pay_mode' can't be null";
+        }
+        if ($this->container['rid'] === null) {
+            $invalidProperties[] = "'rid' can't be null";
+        }
+        if ($this->container['skus'] === null) {
+            $invalidProperties[] = "'skus' can't be null";
+        }
+        if ($this->container['warehouse_address'] === null) {
+            $invalidProperties[] = "'warehouse_address' can't be null";
+        }
+        if ($this->container['warehouse_id'] === null) {
+            $invalidProperties[] = "'warehouse_id' can't be null";
+        }
+        if ($this->container['options'] === null) {
+            $invalidProperties[] = "'options' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -458,7 +518,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets article
      *
-     * @return string|null
+     * @return string
      */
     public function getArticle()
     {
@@ -468,7 +528,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets article
      *
-     * @param string|null $article Артикул продавца
+     * @param string $article Артикул продавца
      *
      * @return self
      */
@@ -485,7 +545,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets cargo_type
      *
-     * @return int|null
+     * @return int
      */
     public function getCargoType()
     {
@@ -495,7 +555,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cargo_type
      *
-     * @param int|null $cargo_type Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+)
+     * @param int $cargo_type Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+)
      *
      * @return self
      */
@@ -522,7 +582,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets chrt_id
      *
-     * @return int|null
+     * @return int
      */
     public function getChrtId()
     {
@@ -532,7 +592,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets chrt_id
      *
-     * @param int|null $chrt_id ID размера товара в системе WB
+     * @param int $chrt_id ID размера товара в системе WB
      *
      * @return self
      */
@@ -549,7 +609,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return \DateTime
      */
     public function getCreatedAt()
     {
@@ -559,7 +619,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at Дата и время создания сборочного задания
+     * @param \DateTime $created_at Дата и время создания сборочного задания
      *
      * @return self
      */
@@ -576,7 +636,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets price
      *
-     * @return int|null
+     * @return int
      */
     public function getPrice()
     {
@@ -586,7 +646,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets price
      *
-     * @param int|null $price Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
+     * @param int $price Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      *
      * @return self
      */
@@ -603,7 +663,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets final_price
      *
-     * @return int|null
+     * @return int
      */
     public function getFinalPrice()
     {
@@ -613,7 +673,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets final_price
      *
-     * @param int|null $final_price Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100. <br> Код валюты продажи указан в поле `currencyCode`. <br> Предоставляется в информационных целях. <br><br> Используйте значение поля `finalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `originalFinalPrice` из ответа указанного метода
+     * @param int $final_price Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100. <br> Код валюты продажи указан в поле `currencyCode`. <br> Предоставляется в информационных целях. <br><br> Используйте значение поля `finalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `originalFinalPrice` из ответа указанного метода
      *
      * @return self
      */
@@ -630,7 +690,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets converted_price
      *
-     * @return int|null
+     * @return int
      */
     public function getConvertedPrice()
     {
@@ -640,7 +700,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets converted_price
      *
-     * @param int|null $converted_price Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
+     * @param int $converted_price Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      *
      * @return self
      */
@@ -657,7 +717,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets converted_final_price
      *
-     * @return int|null
+     * @return int
      */
     public function getConvertedFinalPrice()
     {
@@ -667,7 +727,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets converted_final_price
      *
-     * @param int|null $converted_final_price Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100. <br> Предоставляется в информационных целях. <br><br>  Используйте значение поля `convertedFinalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `convertedOriginalFinalPrice` из ответа того же метода
+     * @param int $converted_final_price Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок, умноженная на 100. <br> Предоставляется в информационных целях. <br><br>  Используйте значение поля `convertedFinalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `\"data\": null`. Во всех остальных случаях используйте значение поля `convertedOriginalFinalPrice` из ответа того же метода
      *
      * @return self
      */
@@ -684,7 +744,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets currency_code
      *
-     * @return int|null
+     * @return int
      */
     public function getCurrencyCode()
     {
@@ -694,7 +754,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets currency_code
      *
-     * @param int|null $currency_code Код валюты продажи
+     * @param int $currency_code Код валюты продажи
      *
      * @return self
      */
@@ -711,7 +771,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets converted_currency_code
      *
-     * @return int|null
+     * @return int
      */
     public function getConvertedCurrencyCode()
     {
@@ -721,7 +781,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets converted_currency_code
      *
-     * @param int|null $converted_currency_code Код валюты страны продавца
+     * @param int $converted_currency_code Код валюты страны продавца
      *
      * @return self
      */
@@ -738,7 +798,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -748,7 +808,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id ID сборочного задания
+     * @param int $id ID сборочного задания
      *
      * @return self
      */
@@ -765,7 +825,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets is_zero_order
      *
-     * @return bool|null
+     * @return bool
      */
     public function getIsZeroOrder()
     {
@@ -775,7 +835,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets is_zero_order
      *
-     * @param bool|null $is_zero_order Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
+     * @param bool $is_zero_order Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
      *
      * @return self
      */
@@ -792,7 +852,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets nm_id
      *
-     * @return int|null
+     * @return int
      */
     public function getNmId()
     {
@@ -802,7 +862,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets nm_id
      *
-     * @param int|null $nm_id Артикул WB
+     * @param int $nm_id Артикул WB
      *
      * @return self
      */
@@ -819,7 +879,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets order_code
      *
-     * @return string|null
+     * @return string
      */
     public function getOrderCode()
     {
@@ -829,7 +889,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets order_code
      *
-     * @param string|null $order_code Уникальный ID заказа покупателя
+     * @param string $order_code Уникальный ID заказа покупателя
      *
      * @return self
      */
@@ -846,7 +906,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets pay_mode
      *
-     * @return string|null
+     * @return string
      */
     public function getPayMode()
     {
@@ -856,7 +916,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets pay_mode
      *
-     * @param string|null $pay_mode Режим оплаты:   - `prepaid` — предоплатный   - `postpaid` — постоплатный   - `unknown` — неизвестный
+     * @param string $pay_mode Режим оплаты:   - `prepaid` — предоплатный   - `postpaid` — постоплатный   - `unknown` — неизвестный
      *
      * @return self
      */
@@ -873,7 +933,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets rid
      *
-     * @return string|null
+     * @return string
      */
     public function getRid()
     {
@@ -883,7 +943,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets rid
      *
-     * @param string|null $rid Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчет о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
+     * @param string $rid Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчет о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
      *
      * @return self
      */
@@ -900,7 +960,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets skus
      *
-     * @return string[]|null
+     * @return string[]
      */
     public function getSkus()
     {
@@ -910,7 +970,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets skus
      *
-     * @param string[]|null $skus Массив баркодов товара
+     * @param string[] $skus Массив баркодов товара
      *
      * @return self
      */
@@ -927,7 +987,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets warehouse_address
      *
-     * @return string|null
+     * @return string
      */
     public function getWarehouseAddress()
     {
@@ -937,7 +997,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets warehouse_address
      *
-     * @param string|null $warehouse_address Адрес магазина (склада продавца), на который поступило сборочное задание
+     * @param string $warehouse_address Адрес магазина (склада продавца), на который поступило сборочное задание
      *
      * @return self
      */
@@ -954,7 +1014,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets warehouse_id
      *
-     * @return int|null
+     * @return int
      */
     public function getWarehouseId()
     {
@@ -964,7 +1024,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets warehouse_id
      *
-     * @param int|null $warehouse_id ID склада продавца, на который поступило сборочное задание
+     * @param int $warehouse_id ID склада продавца, на который поступило сборочное задание
      *
      * @return self
      */
@@ -1008,7 +1068,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets options
      *
-     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrderOptions|null
+     * @return \Wildberries\Sdk\InStorePickup\Model\ApiOrderOptions
      */
     public function getOptions()
     {
@@ -1018,7 +1078,7 @@ class ApiOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets options
      *
-     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrderOptions|null $options options
+     * @param \Wildberries\Sdk\InStorePickup\Model\ApiOrderOptions $options options
      *
      * @return self
      */

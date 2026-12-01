@@ -2388,6 +2388,7 @@ components:
           nullable: false
           type: boolean
       required:
+      - isError
       - orderId
       type: object
     api.CheckedIdentity:
@@ -2400,6 +2401,8 @@ components:
               - `true` — принадлежит
               - `false` — значение не применяется. Если заказ не принадлежит покупателю, вы получите ответ со статус-кодом `409`
           type: boolean
+      required:
+      - ok
       type: object
     Error:
       example:
@@ -2420,6 +2423,9 @@ components:
           description: "Дополнительные данные, обогащающие ошибку"
           nullable: true
           type: object
+      required:
+      - code
+      - message
       type: object
     api.CheckIdentityRequest:
       example:
@@ -2445,6 +2451,8 @@ components:
           type: object
         message:
           type: string
+      required:
+      - code
       type: object
     api.NewOrder:
       example:
@@ -2620,6 +2628,30 @@ components:
           type: boolean
         options:
           $ref: "#/components/schemas/api_NewOrder_options"
+      required:
+      - article
+      - cargoType
+      - chrtId
+      - convertedCurrencyCode
+      - convertedFinalPrice
+      - convertedPrice
+      - createdAt
+      - currencyCode
+      - ddate
+      - finalPrice
+      - id
+      - isZeroOrder
+      - nmId
+      - options
+      - orderCode
+      - payMode
+      - price
+      - requiredMeta
+      - rid
+      - salePrice
+      - skus
+      - warehouseAddress
+      - warehouseId
       type: object
     api.NewOrders:
       example:
@@ -2688,6 +2720,8 @@ components:
           items:
             $ref: "#/components/schemas/api.NewOrder"
           type: array
+      required:
+      - orders
       type: object
     api.Order:
       example:
@@ -2852,6 +2886,27 @@ components:
           type: boolean
         options:
           $ref: "#/components/schemas/api_Order_options"
+      required:
+      - article
+      - cargoType
+      - chrtId
+      - convertedCurrencyCode
+      - convertedFinalPrice
+      - convertedPrice
+      - createdAt
+      - currencyCode
+      - finalPrice
+      - id
+      - isZeroOrder
+      - nmId
+      - options
+      - orderCode
+      - payMode
+      - price
+      - rid
+      - skus
+      - warehouseAddress
+      - warehouseId
       type: object
     api.OrderClientInfo:
       example:
@@ -2879,6 +2934,11 @@ components:
           description: Добавочный код
           example: 3535
           type: integer
+      required:
+      - firstName
+      - orderID
+      - phone
+      - phoneCode
       type: object
     api.OrderClientInfoResp:
       example:
@@ -2896,6 +2956,8 @@ components:
           items:
             $ref: "#/components/schemas/api.OrderClientInfo"
           type: array
+      required:
+      - orders
       type: object
     api.Orders:
       example:
@@ -2959,6 +3021,9 @@ components:
           items:
             $ref: "#/components/schemas/api.Order"
           type: array
+      required:
+      - next
+      - orders
       type: object
     api.OrdersRequest:
       example:
@@ -3105,6 +3170,7 @@ components:
           example: IncorrectRequest
           type: string
       required:
+      - detail
       - origin
       - requestId
       - title
@@ -3128,6 +3194,9 @@ components:
             - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
           example: NotFound
           type: string
+      required:
+      - code
+      - detail
       type: object
     api.BatchErrorFinalPriceResponse:
       example:
@@ -3446,6 +3515,8 @@ components:
           items:
             $ref: "#/components/schemas/api.OrderStatusV2"
           type: array
+      required:
+      - orders
       type: object
     api.OrderStatusV2:
       properties:
@@ -3464,7 +3535,10 @@ components:
           description: Статус сборочного задания в системе Wildberries
           type: string
       required:
+      - errors
       - orderId
+      - supplierStatus
+      - wbStatus
       type: object
     api.OrdersMetaDetailsResponse:
       example:
@@ -3698,6 +3772,8 @@ components:
               - `false` — не B2B-продажа
               - `true` — B2B-продажа
           type: boolean
+      required:
+      - isB2b
       type: object
     api_Order_options:
       description: Опции заказа
@@ -3711,6 +3787,8 @@ components:
               - `true` — B2B-продажа
           example: false
           type: boolean
+      required:
+      - isB2b
       type: object
     api_MetaDetailsResponse_results_inner_errors_inner:
       properties:
@@ -3875,6 +3953,7 @@ components:
       required:
       - decision
       - key
+      - value
       type: object
     api_OrdersMetaDetailsResponse_orders_inner:
       example:
