@@ -40,11 +40,11 @@ tags:
       </div>
 
       Порядок работы со сборочными заданиями DBS:
-      1. [Получите новое сборочное задание](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) и сохраните информацию о нём до перевода на сборку. Если вы не сохраните данные, вы сможете получить их только после отмены или продажи заказа. Проверяйте [дату и время доставки](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersDeliveryDate).
-      2. [Переведите сборочное задание на сборку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm).
-      3. Получите [информацию о покупателе](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersClient).
-      3. [Переведите сборочное задание в доставку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver).
-      4. Сообщите, что покупатель [принял заказ](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) или [отказался от заказа](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject).
+      1. Получите [новое](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) сборочное задание и сохраните информацию о нём до перевода на сборку. Если вы не сохраните данные, вы сможете получить их только после отмены или продажи заказа. Проверяйте [дату и время доставки](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersDeliveryDate).
+      1. Переведите сборочное задание [на сборку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusConfirm).
+      1. Получите [информацию о покупателе](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersClient).
+      1. Переведите сборочное задание [в доставку](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusDeliver).
+      1. Сообщите, что покупатель [принял](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReceive) заказ или [отказался](./dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusReject) от него.
   - name: Идентификаторы маркировки DBS
     x-displayName: Идентификаторы маркировки DBS
     description: ''
@@ -64,7 +64,7 @@ tags:
         Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>
       </div>
 
-      С помощью этих методов вы можете [получать](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails), [удалять](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDelete) и редактировать идентификаторы маркировки [сборочных заданий](./dbs#tag/dbsAssemblyOrders):
+      С помощью методов этого подраздела вы можете [получать](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails), [удалять](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDelete) и редактировать идентификаторы маркировки [сборочных заданий](./dbs#tag/dbsAssemblyOrders):
         - [Код маркировки Честного знака](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin)
         - [УИН](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaUin)
         - [IMEI](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei)

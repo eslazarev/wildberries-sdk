@@ -199,7 +199,7 @@ tags:
     description: ''
     x-tagKey: sellerInformation
     x-description: |
-      С помощью этих методов вы можете получить:
+      С помощью методов этого подраздела вы можете получить:
         - [информацию о продавце](./api-information#tag/sellerInformation/operation/getV1SellerInfo)
         - [рейтинг продавца](./api-information#tag/sellerInformation/operation/getV1Rating)
         - [информацию о подписке Джем](./api-information#tag/sellerInformation/operation/getV1Subscriptions)
@@ -213,7 +213,7 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Пользователи</strong>
       </div>
 
-      С помощью этих методов вы можете:
+      С помощью методов этого подраздела вы можете:
         - [Создать приглашение для пользователя](./api-information#tag/sellerUserManagement/operation/postV1Invite) с доступом к профилю продавца
         - [Получить список активных или приглашённых пользователей продавца](./api-information#tag/sellerUserManagement/operation/getV1Users)
         - [Изменить права доступа пользователей](./api-information#tag/sellerUserManagement/operation/putV1UsersAccess) к профилю продавца
