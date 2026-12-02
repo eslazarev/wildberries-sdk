@@ -28,10 +28,10 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Поставки</strong>
       </div>
 
-      Получение информации для формирования поставок на склады WB:
-        1. [Опции приёмки](./orders-fbw#tag/informationForFormingSupplies/operation/postV1AcceptanceOptions)
-        2. [Список складов](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
-        3. [Транзитные направления](./orders-fbw#tag/informationForFormingSupplies/operation/getV1TransitTariffs)
+      С помощью методов этого подраздела вы можете получить информацию для формирования поставок на склады WB:
+        - [опции приёмки](./orders-fbw#tag/informationForFormingSupplies/operation/postV1AcceptanceOptions)
+        - [список складов](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
+        - [транзитные направления](./orders-fbw#tag/informationForFormingSupplies/operation/getV1TransitTariffs)
   - name: Информация о поставках
     x-displayName: Информация о поставках
     description: ''
@@ -41,11 +41,11 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Поставки</strong>
       </div>
 
-      Получение информации о поставках товаров для хранения на складах WB:
-        1. [Список поставок](./orders-fbw#tag/suppliesInformation/operation/postV1Supplies)
-        2. [Детали поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesId)
-        3. [Товары поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdGoods)
-        4. [Упаковка поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdPackage)
+      С помощью методов этого подраздела вы можете получить информацию о поставках товаров для хранения на складах WB:
+        - [список поставок](./orders-fbw#tag/suppliesInformation/operation/postV1Supplies)
+        - [детали поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesId)
+        - [товары поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdGoods)
+        - [упаковка поставки](./orders-fbw#tag/suppliesInformation/operation/getV1SuppliesIdPackage)
   - name: Черновики поставок
     x-displayName: Черновики поставок
     description: ''
@@ -55,13 +55,13 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Поставки</strong>
       </div>
 
-      Методы работы с черновиками поставок:
-        1. [Создать черновик](./orders-fbw#tag/supplyDrafts/operation/postV1Drafts)
-        2. [Добавить товары в черновик](./orders-fbw#tag/supplyDrafts/operation/postV1DraftsDraftIdItems)
-        3. [Список черновиков](./orders-fbw#tag/supplyDrafts/operation/getV1Drafts)
-        4. [Список товаров в черновике](./orders-fbw#tag/supplyDrafts/operation/getV1DraftsDraftIdItems)
-        5. [Удалить товары из черновика](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftIdItems)
-        6. [Удалить черновик](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftId)
+      С помощью методов работы с черновиками поставок вы можете:
+        - [создать черновик](./orders-fbw#tag/supplyDrafts/operation/postV1Drafts)
+        - [добавить товары в черновик](./orders-fbw#tag/supplyDrafts/operation/postV1DraftsDraftIdItems)
+        - [получить список черновиков](./orders-fbw#tag/supplyDrafts/operation/getV1Drafts)
+        - [получить список товаров в черновике](./orders-fbw#tag/supplyDrafts/operation/getV1DraftsDraftIdItems)
+        - [удалить товары из черновика](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftIdItems)
+        - [удалить черновик](./orders-fbw#tag/supplyDrafts/operation/deleteV1DraftsDraftId)
 paths:
   /api/v1/acceptance/options:
     servers:
@@ -1592,6 +1592,11 @@ components:
           type: string
           description: Баркод из карточки товара
     models.TransitTariff:
+      required:
+        - boxTariff
+        - destinationWarehouseName
+        - palletTariff
+        - transitWarehouseName
       type: object
       properties:
         transitWarehouseName:
@@ -1615,6 +1620,10 @@ components:
           description: Тариф за паллету, ₽
     models.VolumeTariff:
       type: object
+      required:
+        - from
+        - to
+        - value
       properties:
         from:
           type: integer
@@ -1677,6 +1686,16 @@ components:
       type: object
     models.GoodInSupply:
       type: object
+      required:
+        - acceptedQuantity
+        - barcode
+        - needKiz
+        - nmID
+        - quantity
+        - readyForSaleQuantity
+        - techSize
+        - unloadingQuantity
+        - vendorCode
       properties:
         barcode:
           description: Баркод товара
@@ -1773,6 +1792,20 @@ components:
       type: object
     models.SupplyDetails:
       type: object
+      required:
+        - acceptedQuantity
+        - actualWarehouseName
+        - boxTypeID
+        - createDate
+        - depersonalizedQuantity
+        - phone
+        - quantity
+        - readyForSaleQuantity
+        - statusID
+        - transitWarehouseName
+        - unloadingQuantity
+        - warehouseID
+        - warehouseName
       properties:
         phone:
           description: Телефон пользователя, создавшего поставку
@@ -1954,6 +1987,11 @@ components:
         - Virtual
         - UnloadedOnGate
     models.Supply:
+      required:
+        - boxTypeID
+        - phone
+        - preorderID
+        - statusID
       properties:
         phone:
           description: Телефон пользователя, создавшего поставку
@@ -2015,6 +2053,11 @@ components:
       type: object
     models.WarehousesResultItems:
       type: object
+      required:
+        - ID
+        - isActive
+        - isTransitActive
+        - name
       properties:
         ID:
           type: integer
@@ -2079,16 +2122,24 @@ components:
           description: Сервис, вернувший ошибку
     models.OptionsResultModel:
       type: object
+      required:
+        - result
       properties:
         result:
           type: array
           items:
+            required:
+              - barcode
+              - warehouses
             type: object
             properties:
               barcode:
                 type: string
                 description: Баркод из карточки товара
               error:
+                required:
+                  - title
+                  - detail
                 type: object
                 description: Данные ошибки. При наличии
                 properties:
@@ -2109,6 +2160,12 @@ components:
                 nullable: true
                 description: Список складов. При наличии ошибки будет `null`
                 items:
+                  required:
+                    - canBox
+                    - canMonopallet
+                    - canSupersafe
+                    - isBoxOnPallet
+                    - warehouseID
                   type: object
                   properties:
                     warehouseID:

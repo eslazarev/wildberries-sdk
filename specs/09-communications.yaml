@@ -9,11 +9,11 @@ info:
 
     <div class="api-block">
 
-    С помощью методов общения с покупателями вы можете работать с:
-      1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей
-      2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)
-      3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)
-      4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)
+    С помощью методов этого раздела вы можете:
+      - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей
+      - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)
+      - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них
+      - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них
 
     Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами
 
@@ -41,13 +41,14 @@ tags:
         Узнать больше о вопросах можно в <a href="https://seller.wildberries.ru/instructions/material/A-81?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b">справочном центре</a>
       </div>
 
-      Методы для получения вопросов:
-        1. [Непросмотренные отзывы и вопросы](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
-        2. [Неотвеченные вопросы](./customer-communication#tag/questions/operation/getV1QuestionsCountUnanswered)
-        3. [Количество вопросов](./customer-communication#tag/questions/operation/getV1QuestionsCount)
-        4. [Список вопросов](./customer-communication#tag/questions/operation/getV1Questions)
+      С помощью методов этого подраздела вы можете получить:
+        - [непросмотренные отзывы и вопросы](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
+        - [неотвеченные вопросы](./customer-communication#tag/questions/operation/getV1QuestionsCountUnanswered)
+        - [количество вопросов](./customer-communication#tag/questions/operation/getV1QuestionsCount)
+        - [список вопросов](./customer-communication#tag/questions/operation/getV1Questions)
+        - [один вопрос по его ID](./customer-communication#tag/questions/operation/getV1Question)
 
-        Вы можете получить [один вопрос по его ID](./customer-communication#tag/questions/operation/getV1Question) и [работать с полученными вопросами](./customer-communication#tag/questions/operation/patchV1Questions).
+      Также вы можете [обрабатывать](./customer-communication#tag/questions/operation/patchV1Questions) полученные вопросы.
   - name: Отзывы
     x-displayName: Отзывы
     description: ''
@@ -61,17 +62,18 @@ tags:
         Узнать больше об отзывах можно в <a href="https://seller.wildberries.ru/instructions/material/A-79?goBackOption=prevRoute&categoryId=3c971375-9939-45e8-ab82-376019be8942">справочном центре</a>
       </div>
 
-      Методы для получения отзывов:
-        1. [Непросмотренные отзывы и вопросы](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
-        2. [Необработанные отзывы](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCountUnanswered)
-        3. [Количество отзывов](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCount)
-        4. [Список отзывов](./customer-communication#tag/feedbacks/operation/getV1Feedbacks)
-        5. [Список архивных отзывов](./customer-communication#tag/feedbacks/operation/getV1FeedbacksArchive)
+      С помощью методов этого подраздела вы можете получить:
+        - [непросмотренные отзывы и вопросы](./customer-communication#tag/questions/operation/getV1NewFeedbacksQuestions)
+        - [необработанные отзывы](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCountUnanswered)
+        - [количество отзывов](./customer-communication#tag/feedbacks/operation/getV1FeedbacksCount)
+        - [список отзывов](./customer-communication#tag/feedbacks/operation/getV1Feedbacks)
+        - [один отзыв по его ID](./customer-communication#tag/feedbacks/operation/getV1Feedback)
+        - [список архивных отзывов](./customer-communication#tag/feedbacks/operation/getV1FeedbacksArchive)
 
-      Вы можете получить товар [один отзыв по его ID](./customer-communication#tag/feedbacks/operation/getV1Feedback) и работать с полученными вопросами через методы:
-        1. [Ответить на отзыв](./customer-communication#tag/feedbacks/operation/postV1FeedbacksAnswer)
-        1. [Отредактировать ответ на отзыв](./customer-communication#tag/feedbacks/operation/patchV1FeedbacksAnswer)
-        1. [Возврат товара по ID отзыва](./customer-communication#tag/feedbacks/operation/postV1FeedbacksOrderReturn)
+      Также вы можете:
+        - [ответить на отзыв](./customer-communication#tag/feedbacks/operation/postV1FeedbacksAnswer)
+        - [отредактировать ответ на отзыв](./customer-communication#tag/feedbacks/operation/patchV1FeedbacksAnswer)
+        - [вернуть товар по ID отзыва](./customer-communication#tag/feedbacks/operation/postV1FeedbacksOrderReturn)
   - name: Закреплённые отзывы
     x-displayName: Закреплённые отзывы
     description: ''
@@ -85,12 +87,12 @@ tags:
         Узнать больше о закреплённых отзывах можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/pinned-reviews?categoryId=3c971375-9939-45e8-ab82-376019be8942&goBackOption=prevRoute">справочном центре</a>
       </div>
 
-      С помощью этих методов вы можете:
-        1. [Получить список закреплённых и откреплённых отзывов](./customer-communication#tag/pinnedFeedbacks/operation/getV1Pins)
-        2. [Закрепить отзывы](./customer-communication#tag/pinnedFeedbacks/operation/postV1Pins). Метод доступен по [подписке Джем](https://seller.wildberries.ru/monetization/jam) или c [тарифной опцией](https://seller.wildberries.ru/tariff-constructor) **Закрепление отзыва**
-        3. [Открепить отзывы](./customer-communication#tag/pinnedFeedbacks/operation/deleteV1Pins)
-        4. [Получить количество закреплённых и откреплённых отзывов](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsCount)
-        5. [Получить лимиты закреплённых отзывов по подписке и тарифной опции](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsLimits)
+      С помощью методов этого подраздела вы можете:
+        - [получить список закреплённых и откреплённых отзывов](./customer-communication#tag/pinnedFeedbacks/operation/getV1Pins)
+        - [закрепить отзывы](./customer-communication#tag/pinnedFeedbacks/operation/postV1Pins). Метод доступен по [подписке Джем](https://seller.wildberries.ru/monetization/jam) или c [тарифной опцией](https://seller.wildberries.ru/tariff-constructor) **Закрепление отзыва**
+        - [открепить отзывы](./customer-communication#tag/pinnedFeedbacks/operation/deleteV1Pins)
+        - [получить количество закреплённых и откреплённых отзывов](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsCount)
+        - [получить лимиты закреплённых отзывов по подписке и тарифной опции](./customer-communication#tag/pinnedFeedbacks/operation/getV1PinsLimits)
   - name: Чат с покупателями
     x-displayName: Чат с покупателями
     description: ''
@@ -113,10 +115,10 @@ tags:
         Обработка заявок на возврат товара доступна только в <a class="link" target="_blank" href="https://seller.wildberries.ru/chat-with-clients">веб-версии чатов с покупателями</a>.
       </div>
 
-      Работа с чатами:
-        1. [Получите список чатов](./customer-communication#tag/buyersChat/operation/getV1SellerChats). Сохраните ID чатов в своей базе данных — это позволит обновлять информацию о чатах при получении событий.
-        2. [Получите события чатов](./customer-communication#tag/buyersChat/operation/getV1SellerEvents): сообщения. У новых чатов значение поля `isNewChat` будет `true`.
-        3. [Отправляйте сообщения в чат](./customer-communication#tag/buyersChat/operation/postV1SellerMessage)
+      С помощью методов чатов с покупателями вы можете:
+        - [получать списки чатов](./customer-communication#tag/buyersChat/operation/getV1SellerChats). Сохраняйте ID чатов в своей базе данных — это позволит обновлять информацию о чатах при получении событий
+        - [получать события чатов](./customer-communication#tag/buyersChat/operation/getV1SellerEvents) — сообщения. У новых чатов значение поля `isNewChat` будет `true`
+        - [отправлять сообщения в чат](./customer-communication#tag/buyersChat/operation/postV1SellerMessage)
   - name: Возвраты покупателями
     x-displayName: Возвраты покупателями
     description: ''
@@ -130,9 +132,9 @@ tags:
         Узнать больше о возвратах покупателями можно в <a href="https://seller.wildberries.ru/instructions/material/A-102?categoryId=8499952e-79d5-4be4-9c75-4aa29e0eb146&goBackOption=prevRoute">справочном центре</a>
       </div>
 
-      С помощью этих методов вы можете:
-        1. Отслеживать [заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)
-        2. [Отвечать на заявки](./customer-communication#tag/buyersReturns/operation/patchV1Claim)
+      С помощью методов этого подраздела вы можете:
+        - отслеживать [заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)
+        - [отвечать на заявки](./customer-communication#tag/buyersReturns/operation/patchV1Claim)
 paths:
   /api/v1/new-feedbacks-questions:
     servers:
@@ -2984,6 +2986,7 @@ paths:
                 result:
                   addTime: 1712848270018
                   chatID: 1:641b623c-5c0e-295b-db03-3d5b4d484c32
+                  sign: ''
                 errors: []
         '400':
           description: Неправильный запрос
@@ -3672,6 +3675,10 @@ components:
             description: ID дополненного отзыва (`null`, если этот отзыв дополненный)
     Chat:
       type: object
+      required:
+        - chatID
+        - replySign
+        - clientName
       properties:
         chatID:
           type: string
@@ -3708,6 +3715,10 @@ components:
             type: string
     Event:
       type: object
+      required:
+        - chatID
+        - eventID
+        - eventType
       properties:
         chatID:
           type: string
@@ -3804,6 +3815,12 @@ components:
           description: Размер файла в байтах
     Listing:
       type: object
+      required:
+        - nmID
+        - price
+        - priceCurrency
+        - rid
+        - size
       description: Информация о заказе
       properties:
         nmID:
@@ -3867,6 +3884,10 @@ components:
             type: string
         result:
           type: object
+          required:
+            - addTime
+            - chatID
+            - sign
           properties:
             addTime:
               type: integer

@@ -11,7 +11,7 @@ info:
       - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)
       - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB
 
-    Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя
+    Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.
 
     </div>
 
@@ -60,10 +60,10 @@ tags:
       </div>
 
       <div class="description_important">
-        Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>, а так же в <a href="/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs">инструкции по работе с маркировкой</a>.
+        Узнать больше об идентификаторах маркировки можно в <a href="https://seller.wildberries.ru/instructions/material/A-305?goBackOption=prevRoute&categoryId=6d85301c-719b-4145-9275-2ac8b793f345">справочном центре</a>, а также в <a href="/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs">инструкции по работе с маркировкой</a>.
       </div>
 
-      С помощью этих методов вы можете [получить](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [удалить](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) и отредактировать идентификаторы маркировки [сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders):
+      С помощью методов этого подраздела вы можете [получить](./orders-fbs#tag/fbsLabelIdentifiers/operation/postV3OrdersMeta), [удалить](./orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) и отредактировать идентификаторы маркировки [сборочных заданий](./orders-fbs#tag/fbsAssemblyOrders):
         - [Код маркировки Честного знака](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaSgtin)
         - [УИН](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin)
         - [IMEI](./orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaImei)
@@ -88,7 +88,7 @@ tags:
       Для работы с поставками:
 
         <div class="description_important">
-        Пункты 3-5 обязательны к выполнению при доставке поставки на пункт выдачи заказов (ПВЗ).
+          Пункты 3-5 обязательны к выполнению при доставке поставки на пункт выдачи заказов (ПВЗ).
         </div>
 
         1. [Создайте новую поставку](./orders-fbs#tag/fbsSupplies/operation/postV3Supplies). В ответ вернется ID созданной поставки в формате `WB-GI-1234567`.
@@ -108,7 +108,7 @@ tags:
         - получить информацию [обо всех поставках продавца](./orders-fbs#tag/fbsSupplies/operation/getV3Supplies) или [о конкретной поставке](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId)
         - [удалить поставку](./orders-fbs#tag/fbsSupplies/operation/deleteV3SuppliesSupplyId) при условии, что она активна и за ней не закреплены сборочные задания
         - [перемещать сборочные задания между активными поставками](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdOrders). Нельзя перемещать сборочное задание из уже закрытой поставки, только если оно не требует повторной отгрузки
-        - [переводить сборочные задания из доставки на сборку](/docs/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer)
+        - [переводить сборочные задания из доставки на сборку](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer)
         - получить [QR-код поставки](./orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdBarcode) в форматах SVG, ZPL или PNG. Доступно только после передачи поставки в доставку
   - name: Пропуска FBS
     x-displayName: Пропуска FBS
@@ -119,7 +119,7 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
       </div>
 
-      С помощью методов этого раздела вы можете:
+      С помощью методов этого подраздела вы можете:
         - получить [список складов WB, для которых требуется пропуск](./orders-fbs#tag/fbsPasses/operation/getV3PassesOffices)
         - получить [список пропусков](./orders-fbs#tag/fbsPasses/operation/getV3Passes)
         - [создать новые пропуска](./orders-fbs#tag/fbsPasses/operation/postV3Passes)
@@ -134,10 +134,10 @@ tags:
         Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
       </div>
 
-      С помощью методов этого раздела вы можете управлять [настройками автовозврата](https://seller.wildberries.ru/marketplace-settings) малогабаритных товаров:
-        - [получить](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) и [обновить](/openapi/orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturns) настройки автовозврата продавца
-        - [получить](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) и [обновить](/openapi/orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) настройки автовозврата товара
-        - получить [список предметов, которые не хранятся на складах WB](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
+      С помощью методов этого подраздела вы можете управлять [настройками автовозврата](https://seller.wildberries.ru/marketplace-settings) малогабаритных товаров:
+        - [получить](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturns) и [обновить](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturns) настройки автовозврата продавца
+        - [получить](./orders-fbs#tag/autoreturnSettings/operation/postV3FbsSettingsAutoreturnsItems) и [обновить](./orders-fbs#tag/autoreturnSettings/operation/patchV3FbsSettingsAutoreturnsItems) настройки автовозврата товара
+        - получить [список предметов, которые не хранятся на складах WB](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
 paths:
   /api/v3/passes/offices:
     servers:
@@ -355,6 +355,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - id
                 properties:
                   id:
                     type: integer
@@ -619,6 +621,8 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
@@ -709,6 +713,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - next
+                  - orders
                 properties:
                   next:
                     $ref: '#/components/schemas/Next'
@@ -837,12 +844,20 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - supplierStatus
+                        - wbStatus
+                        - isCancellable
+                        - isTransferable
+                        - id
                       properties:
                         id:
                           type: integer
@@ -976,12 +991,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     description: Список сборочных заданий
                     type: array
                     items:
                       type: object
+                      required:
+                        - supplyID
+                        - orderID
                       properties:
                         supplyID:
                           description: ID поставки
@@ -1044,7 +1064,7 @@ paths:
 
         <div class="description_important">
         Сборочное задание можно отменить до его передачи Wildberries.
-        Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href ="/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">статусов сборочных заданий</a>, поле <code>isCancellable</code>.
+        Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href ="./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">статусов сборочных заданий</a>, поле <code>isCancellable</code>.
         </div>
 
         <div class="description_limit">
@@ -1190,6 +1210,8 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+                - orders
               properties:
                 orders:
                   type: array
@@ -1207,12 +1229,20 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - partA
+                        - partB
+                        - barcode
+                        - file
+                        - orderId
                       properties:
                         orderId:
                           type: integer
@@ -1324,6 +1354,7 @@ paths:
 
         </div>
       requestBody:
+        required: true
         content:
           application/json:
             schema:
@@ -1345,12 +1376,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
                     nullable: false
                     items:
                       type: object
+                      required:
+                        - orderId
+                        - status
                       properties:
                         orderId:
                           type: integer
@@ -1501,12 +1537,17 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - orders
                 properties:
                   orders:
                     type: array
                     description: Список сборочных заданий
                     items:
                       type: object
+                      required:
+                        - statuses
+                        - orderID
                       properties:
                         deliveryDate:
                           type: string
@@ -1517,6 +1558,9 @@ paths:
                           type: array
                           items:
                             type: object
+                            required:
+                              - date
+                              - code
                             properties:
                               date:
                                 type: string
@@ -1574,7 +1618,7 @@ paths:
                                     - `accepted_at_wb_sc` — Принят СЦ WB
                                     - `canceled` — Отмена
                                     - `failed_to_reach_client` — Не дозвонились до клиента
-                                example: SORTED
+                                example: sorted
                         orderID:
                           description: ID сборочного задания
                           type: integer
@@ -2680,6 +2724,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - id
                 properties:
                   id:
                     type: string
@@ -2754,6 +2800,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - next
+                  - supplies
                 properties:
                   next:
                     $ref: '#/components/schemas/Next'
@@ -2820,7 +2869,7 @@ paths:
 
         <div class="description_important">
           В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.<br>
-          Поставка приобретает признаки первого добавленного в неё сборочного задания из <a href="/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">полей</a>:
+          Поставка приобретает признаки первого добавленного в неё сборочного задания из <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">полей</a>:
             <li><code>crossBorderType</code> — трансграничная или внутренняя поставка</li>
             <li><code>cargoType</code> — габаритный тип</li>
             <li><code>isB2b</code> — B2B-продажа</li>
@@ -3605,6 +3654,9 @@ paths:
               schema:
                 type: object
                 nullable: false
+                required:
+                  - barcode
+                  - file
                 properties:
                   barcode:
                     type: string
@@ -3702,6 +3754,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - trbxes
                 properties:
                   trbxes:
                     type: array
@@ -3794,6 +3848,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - trbxIds
                 properties:
                   trbxIds:
                     type: array
@@ -3985,6 +4041,8 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - stickers
                 properties:
                   stickers:
                     type: array
@@ -4091,7 +4149,7 @@ paths:
                     nullable: false
                     description: |
                       Тип автовозврата:
-                        - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+                        - `allToWarehouse` — все товары отправляются на склад WB, кроме товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
                         - `allToPickupPoint` — все товары отправляются на пункт выдачи заказов
                         - `manual` — используются ручные настройки
                     enum:
@@ -4172,7 +4230,7 @@ paths:
                   example: allToWarehouse
                   description: |
                     Тип автовозврата малогабаритных товаров:
-                      - `allToWarehouse` — отправлять все товары на склад WB, кроме товаров тех [предметов](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+                      - `allToWarehouse` — отправлять все товары на склад WB, кроме товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
                       - `allToPickupPoint` — отправлять все товары на пункт выдачи заказов
                       - `manual` — использовать ручные настройки
                   enum:
@@ -4313,7 +4371,7 @@ paths:
                               - `auto` — место возврата определяется автоматически
                               - `byWarehouse` — на склад WB
                               - `byPickupPoint` — на пункт выдачи заказов
-                              - `byCourier` — продавцу курьером. Всегда для товаров тех [предметов](/openapi/orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
+                              - `byCourier` — продавцу курьером. Всегда для товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
                         changeable:
                           type: boolean
                           description: |
@@ -5104,6 +5162,8 @@ components:
             timestamp: '2024-09-30T06:52:38Z'
   schemas:
     v3.TransferOrdersToAssemblyResponse:
+      required:
+        - transferredOrders
       properties:
         transferredOrders:
           items:
@@ -5206,6 +5266,8 @@ components:
           description: Информация о трансграничной поставке
           type: object
           nullable: true
+          required:
+            - parcel
           properties:
             parcel:
               description: ID посылки
@@ -5236,6 +5298,8 @@ components:
         options:
           description: Опции заказа
           type: object
+          required:
+            - isB2B
           properties:
             isB2B:
               description: |
@@ -5354,6 +5418,8 @@ components:
           type: integer
     v3.SupplyOrderIDsAPI:
       type: object
+      required:
+        - orderIds
       properties:
         orderIds:
           type: array
@@ -5369,6 +5435,10 @@ components:
     PassOffice:
       type: object
       description: Данные о складе, для которого требуется пропуск
+      required:
+        - name
+        - address
+        - id
       properties:
         name:
           type: string
@@ -5543,10 +5613,41 @@ components:
       example: 13833711
     Order:
       type: object
+      required:
+        - address
+        - scanPrice
+        - comment
+        - deliveryType
+        - supplyId
+        - trackNumber
+        - officeId
+        - orderUid
+        - article
+        - colorCode
+        - rid
+        - createdAt
+        - offices
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - convertedPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - crossBorderType
+        - isZeroOrder
+        - options
       properties:
         address:
           type: object
           nullable: true
+          required:
+            - fullAddress
+            - longitude
+            - latitude
           description: Точный адрес покупателя для доставки, если применимо. Из-за особенностей адреса некоторые поля могут быть пустыми
           properties:
             fullAddress:
@@ -5729,6 +5830,8 @@ components:
         options:
           type: object
           description: Опции заказа
+          required:
+            - isB2B
           properties:
             isB2B:
               type: boolean
@@ -5739,6 +5842,22 @@ components:
     Supply:
       type: object
       required:
+        - closedAt
+        - scanDt
+        - destinationOfficeId
+        - crossBorderType
+        - isB2b
+        - shippingPointId
+        - waybillUuid
+        - shippingDt
+        - shippingType
+        - id
+        - name
+        - createdAt
+        - recommendedWhId
+        - cargoType
+        - done
+        - isPickupPointShipmentAllowed
         - spotAvailable
       properties:
         id:
@@ -5754,7 +5873,7 @@ components:
               - `true` — B2B-продажа
               - `false` — не B2B-продажа
               - `null` — признак отсутствует, сборочные задания не добавлены к поставке
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -5866,10 +5985,45 @@ components:
               - `false` — нет
     OrderNew:
       type: object
+      required:
+        - address
+        - scanPrice
+        - salePrice
+        - requiredMeta
+        - optionalMeta
+        - deliveryType
+        - comment
+        - officeId
+        - finalPrice
+        - convertedFinalPrice
+        - orderUid
+        - article
+        - colorCode
+        - rid
+        - createdAt
+        - offices
+        - skus
+        - id
+        - warehouseId
+        - nmId
+        - chrtId
+        - price
+        - convertedPrice
+        - currencyCode
+        - convertedCurrencyCode
+        - cargoType
+        - crossBorderType
+        - isZeroOrder
+        - isPickupPointShipmentAllowed
+        - options
       properties:
         address:
           type: object
           nullable: true
+          required:
+            - fullAddress
+            - longitude
+            - latitude
           example: null
           description: |
             Точный адрес покупателя для доставки. <br>
@@ -6087,7 +6241,7 @@ components:
               - `false` — заказ сделан на товар с ненулевым остатком
               - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
           example: false
-        isPickupPointDispatchAllowed:
+        isPickupPointShipmentAllowed:
           type: boolean
           nullable: false
           example: true
@@ -6098,6 +6252,8 @@ components:
         options:
           type: object
           description: Опции заказа
+          required:
+            - isB2B
           properties:
             isB2B:
               type: boolean
@@ -6107,6 +6263,8 @@ components:
                   - `true` — B2B-продажа
     SupplyTrbx:
       type: object
+      required:
+        - id
       properties:
         id:
           description: ID грузоместа
@@ -6114,6 +6272,9 @@ components:
           example: WB-TRBX-1234567
     TrbxStickers:
       type: object
+      required:
+        - barcode
+        - file
       properties:
         barcode:
           type: string
@@ -6128,6 +6289,10 @@ components:
       description: Детали маркировки
       items:
         type: object
+        required:
+          - key
+          - value
+          - decision
         properties:
           key:
             type: string
@@ -6242,6 +6407,8 @@ components:
             - 234567
             - 345678
     v3.OrdersMetaAPI:
+      required:
+        - orders
       properties:
         orders:
           items:
@@ -6250,6 +6417,9 @@ components:
       type: object
     v3.OrderMetaAPI:
       type: object
+      required:
+        - metaDetails
+        - id
       properties:
         id:
           type: integer
@@ -6261,6 +6431,16 @@ components:
     Pass:
       type: object
       description: Данные о пропуске продавца
+      required:
+        - firstName
+        - dateEnd
+        - lastName
+        - carModel
+        - carNumber
+        - officeName
+        - officeAddress
+        - officeId
+        - id
       properties:
         firstName:
           type: string
@@ -6310,6 +6490,12 @@ components:
           description: ID пропуска
           example: 1
     CrossborderTurkeyClientInfo:
+      required:
+        - fullName
+        - firstName
+        - lastName
+        - middleName
+        - orderID
       properties:
         firstName:
           type: string
@@ -6331,15 +6517,9 @@ components:
           type: integer
           description: Номер заказа
           example: 134567
-        phone:
-          type: string
-          description: Телефон для связи с клиентом
-          example: '79871234567'
-        phoneCode:
-          type: string
-          description: Не используется
-          example: '0'
     CrossborderTurkeyClientInfoResp:
+      required:
+        - orders
       properties:
         orders:
           description: Информация по клиенту для трансграничных поставок из Турции
