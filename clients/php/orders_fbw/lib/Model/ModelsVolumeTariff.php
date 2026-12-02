@@ -288,6 +288,15 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['from'] === null) {
+            $invalidProperties[] = "'from' can't be null";
+        }
+        if ($this->container['to'] === null) {
+            $invalidProperties[] = "'to' can't be null";
+        }
+        if ($this->container['value'] === null) {
+            $invalidProperties[] = "'value' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -306,7 +315,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets from
      *
-     * @return int|null
+     * @return int
      */
     public function getFrom()
     {
@@ -316,7 +325,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets from
      *
-     * @param int|null $from Объём поставки от, литры
+     * @param int $from Объём поставки от, литры
      *
      * @return self
      */
@@ -333,7 +342,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets to
      *
-     * @return int|null
+     * @return int
      */
     public function getTo()
     {
@@ -343,7 +352,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets to
      *
-     * @param int|null $to Объём поставки до, литры
+     * @param int $to Объём поставки до, литры
      *
      * @return self
      */
@@ -360,7 +369,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets value
      *
-     * @return float|null
+     * @return float
      */
     public function getValue()
     {
@@ -370,7 +379,7 @@ class ModelsVolumeTariff implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets value
      *
-     * @param float|null $value Тариф, ₽ за литр
+     * @param float $value Тариф, ₽ за литр
      *
      * @return self
      */

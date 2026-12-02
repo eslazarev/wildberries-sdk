@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the GetV1Count200Response type satisfies the MappedNullable interface at compile time
@@ -20,16 +22,20 @@ var _ MappedNullable = &GetV1Count200Response{}
 // GetV1Count200Response struct for GetV1Count200Response
 type GetV1Count200Response struct {
 	// Общее количество медиакампаний всех статусов и типов
-	All *int32 `json:"all,omitempty"`
-	Adverts NullableGetV1Count200ResponseAdverts `json:"adverts,omitempty"`
+	All int32 `json:"all"`
+	Adverts NullableGetV1Count200ResponseAdverts `json:"adverts"`
 }
+
+type _GetV1Count200Response GetV1Count200Response
 
 // NewGetV1Count200Response instantiates a new GetV1Count200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV1Count200Response() *GetV1Count200Response {
+func NewGetV1Count200Response(all int32, adverts NullableGetV1Count200ResponseAdverts) *GetV1Count200Response {
 	this := GetV1Count200Response{}
+	this.All = all
+	this.Adverts = adverts
 	return &this
 }
 
@@ -41,48 +47,42 @@ func NewGetV1Count200ResponseWithDefaults() *GetV1Count200Response {
 	return &this
 }
 
-// GetAll returns the All field value if set, zero value otherwise.
+// GetAll returns the All field value
 func (o *GetV1Count200Response) GetAll() int32 {
-	if o == nil || IsNil(o.All) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.All
+
+	return o.All
 }
 
-// GetAllOk returns a tuple with the All field value if set, nil otherwise
+// GetAllOk returns a tuple with the All field value
 // and a boolean to check if the value has been set.
 func (o *GetV1Count200Response) GetAllOk() (*int32, bool) {
-	if o == nil || IsNil(o.All) {
+	if o == nil {
 		return nil, false
 	}
-	return o.All, true
+	return &o.All, true
 }
 
-// HasAll returns a boolean if a field has been set.
-func (o *GetV1Count200Response) HasAll() bool {
-	if o != nil && !IsNil(o.All) {
-		return true
-	}
-
-	return false
-}
-
-// SetAll gets a reference to the given int32 and assigns it to the All field.
+// SetAll sets field value
 func (o *GetV1Count200Response) SetAll(v int32) {
-	o.All = &v
+	o.All = v
 }
 
-// GetAdverts returns the Adverts field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAdverts returns the Adverts field value
+// If the value is explicit nil, the zero value for GetV1Count200ResponseAdverts will be returned
 func (o *GetV1Count200Response) GetAdverts() GetV1Count200ResponseAdverts {
-	if o == nil || IsNil(o.Adverts.Get()) {
+	if o == nil || o.Adverts.Get() == nil {
 		var ret GetV1Count200ResponseAdverts
 		return ret
 	}
+
 	return *o.Adverts.Get()
 }
 
-// GetAdvertsOk returns a tuple with the Adverts field value if set, nil otherwise
+// GetAdvertsOk returns a tuple with the Adverts field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetV1Count200Response) GetAdvertsOk() (*GetV1Count200ResponseAdverts, bool) {
@@ -92,27 +92,9 @@ func (o *GetV1Count200Response) GetAdvertsOk() (*GetV1Count200ResponseAdverts, b
 	return o.Adverts.Get(), o.Adverts.IsSet()
 }
 
-// HasAdverts returns a boolean if a field has been set.
-func (o *GetV1Count200Response) HasAdverts() bool {
-	if o != nil && o.Adverts.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAdverts gets a reference to the given NullableGetV1Count200ResponseAdverts and assigns it to the Adverts field.
+// SetAdverts sets field value
 func (o *GetV1Count200Response) SetAdverts(v GetV1Count200ResponseAdverts) {
 	o.Adverts.Set(&v)
-}
-// SetAdvertsNil sets the value for Adverts to be an explicit nil
-func (o *GetV1Count200Response) SetAdvertsNil() {
-	o.Adverts.Set(nil)
-}
-
-// UnsetAdverts ensures that no value is present for Adverts, not even an explicit nil
-func (o *GetV1Count200Response) UnsetAdverts() {
-	o.Adverts.Unset()
 }
 
 func (o GetV1Count200Response) MarshalJSON() ([]byte, error) {
@@ -125,13 +107,47 @@ func (o GetV1Count200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetV1Count200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.All) {
-		toSerialize["all"] = o.All
-	}
-	if o.Adverts.IsSet() {
-		toSerialize["adverts"] = o.Adverts.Get()
-	}
+	toSerialize["all"] = o.All
+	toSerialize["adverts"] = o.Adverts.Get()
 	return toSerialize, nil
+}
+
+func (o *GetV1Count200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"all",
+		"adverts",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varGetV1Count200Response := _GetV1Count200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varGetV1Count200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetV1Count200Response(varGetV1Count200Response)
+
+	return err
 }
 
 type NullableGetV1Count200Response struct {

@@ -302,6 +302,21 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     {
         $invalidProperties = [];
 
+        if ($this->container['warehouse_id'] === null) {
+            $invalidProperties[] = "'warehouse_id' can't be null";
+        }
+        if ($this->container['can_box'] === null) {
+            $invalidProperties[] = "'can_box' can't be null";
+        }
+        if ($this->container['can_monopallet'] === null) {
+            $invalidProperties[] = "'can_monopallet' can't be null";
+        }
+        if ($this->container['can_supersafe'] === null) {
+            $invalidProperties[] = "'can_supersafe' can't be null";
+        }
+        if ($this->container['is_box_on_pallet'] === null) {
+            $invalidProperties[] = "'is_box_on_pallet' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -320,7 +335,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Gets warehouse_id
      *
-     * @return int|null
+     * @return int
      */
     public function getWarehouseId()
     {
@@ -330,7 +345,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Sets warehouse_id
      *
-     * @param int|null $warehouse_id ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
+     * @param int $warehouse_id ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
      *
      * @return self
      */
@@ -347,7 +362,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Gets can_box
      *
-     * @return bool|null
+     * @return bool
      */
     public function getCanBox()
     {
@@ -357,7 +372,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Sets can_box
      *
-     * @param bool|null $can_box Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен
+     * @param bool $can_box Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен
      *
      * @return self
      */
@@ -374,7 +389,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Gets can_monopallet
      *
-     * @return bool|null
+     * @return bool
      */
     public function getCanMonopallet()
     {
@@ -384,7 +399,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Sets can_monopallet
      *
-     * @param bool|null $can_monopallet Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен
+     * @param bool $can_monopallet Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен
      *
      * @return self
      */
@@ -401,7 +416,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Gets can_supersafe
      *
-     * @return bool|null
+     * @return bool
      */
     public function getCanSupersafe()
     {
@@ -411,7 +426,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Sets can_supersafe
      *
-     * @param bool|null $can_supersafe Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен
+     * @param bool $can_supersafe Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен
      *
      * @return self
      */
@@ -428,7 +443,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Gets is_box_on_pallet
      *
-     * @return bool|null
+     * @return bool
      */
     public function getIsBoxOnPallet()
     {
@@ -438,7 +453,7 @@ class ModelsOptionsResultModelResultInnerWarehousesInner implements ModelInterfa
     /**
      * Sets is_box_on_pallet
      *
-     * @param bool|null $is_box_on_pallet Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен
+     * @param bool $is_box_on_pallet Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен
      *
      * @return self
      */

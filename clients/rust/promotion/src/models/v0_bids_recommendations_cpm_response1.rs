@@ -1,7 +1,7 @@
 /*
  * Маркетинг и продвижение
  *
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
  *
  * The version of the OpenAPI document: promotion
  * 
@@ -14,29 +14,29 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V0BidsRecommendationsCpmResponse1 {
     /// ID кампании
-    #[serde(rename = "advertId", skip_serializing_if = "Option::is_none")]
-    pub advert_id: Option<i64>,
+    #[serde(rename = "advertId")]
+    pub advert_id: i64,
     #[serde(rename = "base", skip_serializing_if = "Option::is_none")]
     pub base: Option<Box<models::V0BidRecommendationBase>>,
     /// Артикул WB
-    #[serde(rename = "nmId", skip_serializing_if = "Option::is_none")]
-    pub nm_id: Option<i64>,
+    #[serde(rename = "nmId")]
+    pub nm_id: i64,
     /// Рекомендуемые ставки для поисковых кластеров
-    #[serde(rename = "normQueries", skip_serializing_if = "Option::is_none")]
-    pub norm_queries: Option<Vec<models::V0BidRecommendationNormQuery>>,
+    #[serde(rename = "normQueries")]
+    pub norm_queries: Vec<models::V0BidRecommendationNormQuery>,
     /// Тип оплаты:   - `cpm` — за показы 
-    #[serde(rename = "paymentType", skip_serializing_if = "Option::is_none")]
-    pub payment_type: Option<PaymentType>,
+    #[serde(rename = "paymentType")]
+    pub payment_type: PaymentType,
 }
 
 impl V0BidsRecommendationsCpmResponse1 {
-    pub fn new() -> V0BidsRecommendationsCpmResponse1 {
+    pub fn new(advert_id: i64, nm_id: i64, norm_queries: Vec<models::V0BidRecommendationNormQuery>, payment_type: PaymentType) -> V0BidsRecommendationsCpmResponse1 {
         V0BidsRecommendationsCpmResponse1 {
-            advert_id: None,
+            advert_id,
             base: None,
-            nm_id: None,
-            norm_queries: None,
-            payment_type: None,
+            nm_id,
+            norm_queries,
+            payment_type,
         }
     }
 }

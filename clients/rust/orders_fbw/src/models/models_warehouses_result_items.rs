@@ -14,11 +14,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsWarehousesResultItems {
     /// ID склада
-    #[serde(rename = "ID", skip_serializing_if = "Option::is_none")]
-    pub id: Option<i32>,
+    #[serde(rename = "ID")]
+    pub id: i32,
     /// Название склада
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(rename = "name")]
+    pub name: String,
     /// Адрес склада
     #[serde(rename = "address", skip_serializing_if = "Option::is_none")]
     pub address: Option<String>,
@@ -26,22 +26,22 @@ pub struct ModelsWarehousesResultItems {
     #[serde(rename = "workTime", skip_serializing_if = "Option::is_none")]
     pub work_time: Option<String>,
     /// Доступен ли в качестве склада назначения: - `true` — да - `false` — нет 
-    #[serde(rename = "isActive", skip_serializing_if = "Option::is_none")]
-    pub is_active: Option<bool>,
+    #[serde(rename = "isActive")]
+    pub is_active: bool,
     /// Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет 
-    #[serde(rename = "isTransitActive", skip_serializing_if = "Option::is_none")]
-    pub is_transit_active: Option<bool>,
+    #[serde(rename = "isTransitActive")]
+    pub is_transit_active: bool,
 }
 
 impl ModelsWarehousesResultItems {
-    pub fn new() -> ModelsWarehousesResultItems {
+    pub fn new(id: i32, name: String, is_active: bool, is_transit_active: bool) -> ModelsWarehousesResultItems {
         ModelsWarehousesResultItems {
-            id: None,
-            name: None,
+            id,
+            name,
             address: None,
             work_time: None,
-            is_active: None,
-            is_transit_active: None,
+            is_active,
+            is_transit_active,
         }
     }
 }

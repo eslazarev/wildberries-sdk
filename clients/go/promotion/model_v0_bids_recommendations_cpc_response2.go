@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V0BidsRecommendationsCpcResponse2 type satisfies the MappedNullable interface at compile time
@@ -20,21 +22,27 @@ var _ MappedNullable = &V0BidsRecommendationsCpcResponse2{}
 // V0BidsRecommendationsCpcResponse2 struct for V0BidsRecommendationsCpcResponse2
 type V0BidsRecommendationsCpcResponse2 struct {
 	// ID кампании
-	AdvertId *int64 `json:"advertId,omitempty"`
+	AdvertId int64 `json:"advertId"`
 	// Рекомендуемые ставки для карточек товаров
-	Levels []V0BidRecommendationCPCLevels `json:"levels,omitempty"`
+	Levels []V0BidRecommendationCPCLevels `json:"levels"`
 	// Артикул WB
-	NmId *int64 `json:"nmId,omitempty"`
+	NmId int64 `json:"nmId"`
 	// Тип оплаты:   - `cpc` — за клики 
-	PaymentType *string `json:"paymentType,omitempty"`
+	PaymentType string `json:"paymentType"`
 }
+
+type _V0BidsRecommendationsCpcResponse2 V0BidsRecommendationsCpcResponse2
 
 // NewV0BidsRecommendationsCpcResponse2 instantiates a new V0BidsRecommendationsCpcResponse2 object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV0BidsRecommendationsCpcResponse2() *V0BidsRecommendationsCpcResponse2 {
+func NewV0BidsRecommendationsCpcResponse2(advertId int64, levels []V0BidRecommendationCPCLevels, nmId int64, paymentType string) *V0BidsRecommendationsCpcResponse2 {
 	this := V0BidsRecommendationsCpcResponse2{}
+	this.AdvertId = advertId
+	this.Levels = levels
+	this.NmId = nmId
+	this.PaymentType = paymentType
 	return &this
 }
 
@@ -46,132 +54,100 @@ func NewV0BidsRecommendationsCpcResponse2WithDefaults() *V0BidsRecommendationsCp
 	return &this
 }
 
-// GetAdvertId returns the AdvertId field value if set, zero value otherwise.
+// GetAdvertId returns the AdvertId field value
 func (o *V0BidsRecommendationsCpcResponse2) GetAdvertId() int64 {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.AdvertId
+
+	return o.AdvertId
 }
 
-// GetAdvertIdOk returns a tuple with the AdvertId field value if set, nil otherwise
+// GetAdvertIdOk returns a tuple with the AdvertId field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpcResponse2) GetAdvertIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AdvertId, true
+	return &o.AdvertId, true
 }
 
-// HasAdvertId returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpcResponse2) HasAdvertId() bool {
-	if o != nil && !IsNil(o.AdvertId) {
-		return true
-	}
-
-	return false
-}
-
-// SetAdvertId gets a reference to the given int64 and assigns it to the AdvertId field.
+// SetAdvertId sets field value
 func (o *V0BidsRecommendationsCpcResponse2) SetAdvertId(v int64) {
-	o.AdvertId = &v
+	o.AdvertId = v
 }
 
-// GetLevels returns the Levels field value if set, zero value otherwise.
+// GetLevels returns the Levels field value
 func (o *V0BidsRecommendationsCpcResponse2) GetLevels() []V0BidRecommendationCPCLevels {
-	if o == nil || IsNil(o.Levels) {
+	if o == nil {
 		var ret []V0BidRecommendationCPCLevels
 		return ret
 	}
+
 	return o.Levels
 }
 
-// GetLevelsOk returns a tuple with the Levels field value if set, nil otherwise
+// GetLevelsOk returns a tuple with the Levels field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpcResponse2) GetLevelsOk() ([]V0BidRecommendationCPCLevels, bool) {
-	if o == nil || IsNil(o.Levels) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Levels, true
 }
 
-// HasLevels returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpcResponse2) HasLevels() bool {
-	if o != nil && !IsNil(o.Levels) {
-		return true
-	}
-
-	return false
-}
-
-// SetLevels gets a reference to the given []V0BidRecommendationCPCLevels and assigns it to the Levels field.
+// SetLevels sets field value
 func (o *V0BidsRecommendationsCpcResponse2) SetLevels(v []V0BidRecommendationCPCLevels) {
 	o.Levels = v
 }
 
-// GetNmId returns the NmId field value if set, zero value otherwise.
+// GetNmId returns the NmId field value
 func (o *V0BidsRecommendationsCpcResponse2) GetNmId() int64 {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.NmId
+
+	return o.NmId
 }
 
-// GetNmIdOk returns a tuple with the NmId field value if set, nil otherwise
+// GetNmIdOk returns a tuple with the NmId field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpcResponse2) GetNmIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmId, true
+	return &o.NmId, true
 }
 
-// HasNmId returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpcResponse2) HasNmId() bool {
-	if o != nil && !IsNil(o.NmId) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmId gets a reference to the given int64 and assigns it to the NmId field.
+// SetNmId sets field value
 func (o *V0BidsRecommendationsCpcResponse2) SetNmId(v int64) {
-	o.NmId = &v
+	o.NmId = v
 }
 
-// GetPaymentType returns the PaymentType field value if set, zero value otherwise.
+// GetPaymentType returns the PaymentType field value
 func (o *V0BidsRecommendationsCpcResponse2) GetPaymentType() string {
-	if o == nil || IsNil(o.PaymentType) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PaymentType
+
+	return o.PaymentType
 }
 
-// GetPaymentTypeOk returns a tuple with the PaymentType field value if set, nil otherwise
+// GetPaymentTypeOk returns a tuple with the PaymentType field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpcResponse2) GetPaymentTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.PaymentType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PaymentType, true
+	return &o.PaymentType, true
 }
 
-// HasPaymentType returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpcResponse2) HasPaymentType() bool {
-	if o != nil && !IsNil(o.PaymentType) {
-		return true
-	}
-
-	return false
-}
-
-// SetPaymentType gets a reference to the given string and assigns it to the PaymentType field.
+// SetPaymentType sets field value
 func (o *V0BidsRecommendationsCpcResponse2) SetPaymentType(v string) {
-	o.PaymentType = &v
+	o.PaymentType = v
 }
 
 func (o V0BidsRecommendationsCpcResponse2) MarshalJSON() ([]byte, error) {
@@ -184,19 +160,51 @@ func (o V0BidsRecommendationsCpcResponse2) MarshalJSON() ([]byte, error) {
 
 func (o V0BidsRecommendationsCpcResponse2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AdvertId) {
-		toSerialize["advertId"] = o.AdvertId
-	}
-	if !IsNil(o.Levels) {
-		toSerialize["levels"] = o.Levels
-	}
-	if !IsNil(o.NmId) {
-		toSerialize["nmId"] = o.NmId
-	}
-	if !IsNil(o.PaymentType) {
-		toSerialize["paymentType"] = o.PaymentType
-	}
+	toSerialize["advertId"] = o.AdvertId
+	toSerialize["levels"] = o.Levels
+	toSerialize["nmId"] = o.NmId
+	toSerialize["paymentType"] = o.PaymentType
 	return toSerialize, nil
+}
+
+func (o *V0BidsRecommendationsCpcResponse2) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"advertId",
+		"levels",
+		"nmId",
+		"paymentType",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV0BidsRecommendationsCpcResponse2 := _V0BidsRecommendationsCpcResponse2{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV0BidsRecommendationsCpcResponse2)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V0BidsRecommendationsCpcResponse2(varV0BidsRecommendationsCpcResponse2)
+
+	return err
 }
 
 type NullableV0BidsRecommendationsCpcResponse2 struct {

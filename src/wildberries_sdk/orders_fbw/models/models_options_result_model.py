@@ -28,7 +28,7 @@ class ModelsOptionsResultModel(BaseModel):
     """
     ModelsOptionsResultModel
     """ # noqa: E501
-    result: Optional[List[ModelsOptionsResultModelResultInner]] = None
+    result: List[ModelsOptionsResultModelResultInner]
     request_id: Optional[StrictStr] = Field(default=None, description="ID запроса при наличии ошибок", alias="requestId")
     __properties: ClassVar[List[str]] = ["result", "requestId"]
 

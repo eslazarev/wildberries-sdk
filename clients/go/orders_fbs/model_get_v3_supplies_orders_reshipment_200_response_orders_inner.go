@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the GetV3SuppliesOrdersReshipment200ResponseOrdersInner type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &GetV3SuppliesOrdersReshipment200ResponseOrdersInner{}
 // GetV3SuppliesOrdersReshipment200ResponseOrdersInner struct for GetV3SuppliesOrdersReshipment200ResponseOrdersInner
 type GetV3SuppliesOrdersReshipment200ResponseOrdersInner struct {
 	// ID поставки
-	SupplyID interface{} `json:"supplyID,omitempty"`
+	SupplyID interface{} `json:"supplyID"`
 	// ID сборочного задания
-	OrderID interface{} `json:"orderID,omitempty"`
+	OrderID interface{} `json:"orderID"`
 }
+
+type _GetV3SuppliesOrdersReshipment200ResponseOrdersInner GetV3SuppliesOrdersReshipment200ResponseOrdersInner
 
 // NewGetV3SuppliesOrdersReshipment200ResponseOrdersInner instantiates a new GetV3SuppliesOrdersReshipment200ResponseOrdersInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV3SuppliesOrdersReshipment200ResponseOrdersInner() *GetV3SuppliesOrdersReshipment200ResponseOrdersInner {
+func NewGetV3SuppliesOrdersReshipment200ResponseOrdersInner(supplyID interface{}, orderID interface{}) *GetV3SuppliesOrdersReshipment200ResponseOrdersInner {
 	this := GetV3SuppliesOrdersReshipment200ResponseOrdersInner{}
+	this.SupplyID = supplyID
+	this.OrderID = orderID
 	return &this
 }
 
@@ -42,16 +48,18 @@ func NewGetV3SuppliesOrdersReshipment200ResponseOrdersInnerWithDefaults() *GetV3
 	return &this
 }
 
-// GetSupplyID returns the SupplyID field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSupplyID returns the SupplyID field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetSupplyID() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.SupplyID
 }
 
-// GetSupplyIDOk returns a tuple with the SupplyID field value if set, nil otherwise
+// GetSupplyIDOk returns a tuple with the SupplyID field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetSupplyIDOk() (*interface{}, bool) {
@@ -61,30 +69,23 @@ func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetSupplyIDOk() (*
 	return &o.SupplyID, true
 }
 
-// HasSupplyID returns a boolean if a field has been set.
-func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) HasSupplyID() bool {
-	if o != nil && !IsNil(o.SupplyID) {
-		return true
-	}
-
-	return false
-}
-
-// SetSupplyID gets a reference to the given interface{} and assigns it to the SupplyID field.
+// SetSupplyID sets field value
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) SetSupplyID(v interface{}) {
 	o.SupplyID = v
 }
 
-// GetOrderID returns the OrderID field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOrderID returns the OrderID field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetOrderID() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.OrderID
 }
 
-// GetOrderIDOk returns a tuple with the OrderID field value if set, nil otherwise
+// GetOrderIDOk returns a tuple with the OrderID field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetOrderIDOk() (*interface{}, bool) {
@@ -94,16 +95,7 @@ func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) GetOrderIDOk() (*i
 	return &o.OrderID, true
 }
 
-// HasOrderID returns a boolean if a field has been set.
-func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) HasOrderID() bool {
-	if o != nil && !IsNil(o.OrderID) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderID gets a reference to the given interface{} and assigns it to the OrderID field.
+// SetOrderID sets field value
 func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) SetOrderID(v interface{}) {
 	o.OrderID = v
 }
@@ -125,6 +117,44 @@ func (o GetV3SuppliesOrdersReshipment200ResponseOrdersInner) ToMap() (map[string
 		toSerialize["orderID"] = o.OrderID
 	}
 	return toSerialize, nil
+}
+
+func (o *GetV3SuppliesOrdersReshipment200ResponseOrdersInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"supplyID",
+		"orderID",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varGetV3SuppliesOrdersReshipment200ResponseOrdersInner := _GetV3SuppliesOrdersReshipment200ResponseOrdersInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varGetV3SuppliesOrdersReshipment200ResponseOrdersInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetV3SuppliesOrdersReshipment200ResponseOrdersInner(varGetV3SuppliesOrdersReshipment200ResponseOrdersInner)
+
+	return err
 }
 
 type NullableGetV3SuppliesOrdersReshipment200ResponseOrdersInner struct {

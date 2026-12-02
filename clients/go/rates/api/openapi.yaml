@@ -7,11 +7,11 @@ info:
 
     <div class="api-block">
 
-    В разделе описаны методы получения:
-      1. [Комиссий](/openapi/rates#tag/fees)
-      2. [Тарифов на поставку](/openapi/rates#tag/supplyRates)
-      3. [Тарифов на остаток](/openapi/rates#tag/stockRates)
-      4. [Тарифов на возврат товаров продавцу](/openapi/rates#tag/returnCostToSeller)
+    С помощью методов этого раздела вы можете получить:
+      - [комиссии](/openapi/rates#tag/fees)
+      - [тарифы на поставку](/openapi/rates#tag/supplyRates)
+      - [тарифы на остаток](/openapi/rates#tag/stockRates)
+      - [тарифы на возврат товаров продавцу](/openapi/rates#tag/returnCostToSeller)
 
     </div>
   title: Тарифы
@@ -34,8 +34,6 @@ tags:
     <div class="description_important">
       Узнать больше о комиссиях можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/wildberries-reward-ratio">справочном центре</a>
     </div>
-
-    Метод получения [комиссии по категориям товаров](./rates#tag/fees/operation/getV1TariffsCommission).
 - description: ""
   name: Тарифы на поставку
   x-displayName: Тарифы на поставку
@@ -44,8 +42,6 @@ tags:
     <div class="description_auth">
       Тарифы на поставку можно получить с токеном любой <a href="./api-information#tag/authorization/Kategorii-tokenov">категории</a>
     </div>
-
-    Данные о фиксированных коэффициентах [тарифов на поставку](./rates#tag/supplyRates/operation/getV1AcceptanceCoefficients)
 - description: ""
   name: Тарифы на остаток
   x-displayName: Тарифы на остаток
@@ -55,11 +51,11 @@ tags:
       Тарифы на остаток можно получить с токеном любой <a href="./api-information#tag/authorization/Kategorii-tokenov">категории</a>
     </div>
 
-    Данные по текущим и архивным тарифам для:
-      - [коробов](./rates#tag/stockRates/operation/getV1TariffsBox)
-      - [монопаллет](./rates#tag/stockRates/operation/getV1TariffsPallet)
+    С помощью методов этого подраздела вы можете получить данные по текущим и архивным тарифам:
+      - для [коробов](./rates#tag/stockRates/operation/getV1TariffsBox)
+      - для [монопаллет](./rates#tag/stockRates/operation/getV1TariffsPallet)
 
-    Методы возвращают коэффициенты тарифов без фиксации на поставку
+    Методы возвращают коэффициенты тарифов без фиксации на поставку.
 - description: ""
   name: Стоимость возврата продавцу
   x-displayName: Стоимость возврата продавцу
@@ -72,8 +68,6 @@ tags:
     <div class="description_important">
       Узнать больше о возвратах продавцу можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/item-returns-to-seller-from-wb-warehouse">справочном центре</a>
     </div>
-
-    Метод получения [тарифов на возврат](./rates#tag/returnCostToSeller/operation/getV1TariffsReturn).
 paths:
   /api/v1/tariffs/commission:
     get:

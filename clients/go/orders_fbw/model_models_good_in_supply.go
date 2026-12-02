@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsGoodInSupply type satisfies the MappedNullable interface at compile time
@@ -20,39 +22,50 @@ var _ MappedNullable = &ModelsGoodInSupply{}
 // ModelsGoodInSupply struct for ModelsGoodInSupply
 type ModelsGoodInSupply struct {
 	// Баркод товара
-	Barcode *string `json:"barcode,omitempty"`
+	Barcode string `json:"barcode"`
 	// Артикул продавца
-	VendorCode *string `json:"vendorCode,omitempty"`
+	VendorCode string `json:"vendorCode"`
 	// Артикул WB
-	NmID *int32 `json:"nmID,omitempty"`
+	NmID int32 `json:"nmID"`
 	// Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен 
-	NeedKiz *bool `json:"needKiz,omitempty"`
+	NeedKiz bool `json:"needKiz"`
 	// Код ТНВЭД. <br> Если `\"needKiz\":true`, а `\"tnved\":null`, нужно заполнить характеристику товара **ТН ВЭД** в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate) 
 	Tnved NullableString `json:"tnved,omitempty"`
 	// Размер товара, указанный продавцом
-	TechSize *string `json:"techSize,omitempty"`
+	TechSize string `json:"techSize"`
 	// Цвет товара
 	Color NullableString `json:"color,omitempty"`
 	// Указано в упаковке, шт
 	SupplierBoxAmount NullableInt32 `json:"supplierBoxAmount,omitempty"`
 	// Указано в поставке/заказе, шт
-	Quantity *int32 `json:"quantity,omitempty"`
+	Quantity int32 `json:"quantity"`
 	// Поступило в продажу, шт
-	ReadyForSaleQuantity NullableInt32 `json:"readyForSaleQuantity,omitempty"`
+	ReadyForSaleQuantity NullableInt32 `json:"readyForSaleQuantity"`
 	// Принято, шт
-	AcceptedQuantity NullableInt32 `json:"acceptedQuantity,omitempty"`
+	AcceptedQuantity NullableInt32 `json:"acceptedQuantity"`
 	// Количество товара на раскладке, шт
-	UnloadingQuantity NullableInt32 `json:"unloadingQuantity,omitempty"`
+	UnloadingQuantity NullableInt32 `json:"unloadingQuantity"`
 	// Количество товара по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если по товару есть расхождения, зафиксированные при приёмке 
 	CorrectedQuantity *int32 `json:"correctedQuantity,omitempty"`
 }
+
+type _ModelsGoodInSupply ModelsGoodInSupply
 
 // NewModelsGoodInSupply instantiates a new ModelsGoodInSupply object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsGoodInSupply() *ModelsGoodInSupply {
+func NewModelsGoodInSupply(barcode string, vendorCode string, nmID int32, needKiz bool, techSize string, quantity int32, readyForSaleQuantity NullableInt32, acceptedQuantity NullableInt32, unloadingQuantity NullableInt32) *ModelsGoodInSupply {
 	this := ModelsGoodInSupply{}
+	this.Barcode = barcode
+	this.VendorCode = vendorCode
+	this.NmID = nmID
+	this.NeedKiz = needKiz
+	this.TechSize = techSize
+	this.Quantity = quantity
+	this.ReadyForSaleQuantity = readyForSaleQuantity
+	this.AcceptedQuantity = acceptedQuantity
+	this.UnloadingQuantity = unloadingQuantity
 	return &this
 }
 
@@ -64,132 +77,100 @@ func NewModelsGoodInSupplyWithDefaults() *ModelsGoodInSupply {
 	return &this
 }
 
-// GetBarcode returns the Barcode field value if set, zero value otherwise.
+// GetBarcode returns the Barcode field value
 func (o *ModelsGoodInSupply) GetBarcode() string {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Barcode
+
+	return o.Barcode
 }
 
-// GetBarcodeOk returns a tuple with the Barcode field value if set, nil otherwise
+// GetBarcodeOk returns a tuple with the Barcode field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetBarcodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Barcode, true
+	return &o.Barcode, true
 }
 
-// HasBarcode returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasBarcode() bool {
-	if o != nil && !IsNil(o.Barcode) {
-		return true
-	}
-
-	return false
-}
-
-// SetBarcode gets a reference to the given string and assigns it to the Barcode field.
+// SetBarcode sets field value
 func (o *ModelsGoodInSupply) SetBarcode(v string) {
-	o.Barcode = &v
+	o.Barcode = v
 }
 
-// GetVendorCode returns the VendorCode field value if set, zero value otherwise.
+// GetVendorCode returns the VendorCode field value
 func (o *ModelsGoodInSupply) GetVendorCode() string {
-	if o == nil || IsNil(o.VendorCode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.VendorCode
+
+	return o.VendorCode
 }
 
-// GetVendorCodeOk returns a tuple with the VendorCode field value if set, nil otherwise
+// GetVendorCodeOk returns a tuple with the VendorCode field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetVendorCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.VendorCode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.VendorCode, true
+	return &o.VendorCode, true
 }
 
-// HasVendorCode returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasVendorCode() bool {
-	if o != nil && !IsNil(o.VendorCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetVendorCode gets a reference to the given string and assigns it to the VendorCode field.
+// SetVendorCode sets field value
 func (o *ModelsGoodInSupply) SetVendorCode(v string) {
-	o.VendorCode = &v
+	o.VendorCode = v
 }
 
-// GetNmID returns the NmID field value if set, zero value otherwise.
+// GetNmID returns the NmID field value
 func (o *ModelsGoodInSupply) GetNmID() int32 {
-	if o == nil || IsNil(o.NmID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.NmID
+
+	return o.NmID
 }
 
-// GetNmIDOk returns a tuple with the NmID field value if set, nil otherwise
+// GetNmIDOk returns a tuple with the NmID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetNmIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.NmID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmID, true
+	return &o.NmID, true
 }
 
-// HasNmID returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasNmID() bool {
-	if o != nil && !IsNil(o.NmID) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmID gets a reference to the given int32 and assigns it to the NmID field.
+// SetNmID sets field value
 func (o *ModelsGoodInSupply) SetNmID(v int32) {
-	o.NmID = &v
+	o.NmID = v
 }
 
-// GetNeedKiz returns the NeedKiz field value if set, zero value otherwise.
+// GetNeedKiz returns the NeedKiz field value
 func (o *ModelsGoodInSupply) GetNeedKiz() bool {
-	if o == nil || IsNil(o.NeedKiz) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.NeedKiz
+
+	return o.NeedKiz
 }
 
-// GetNeedKizOk returns a tuple with the NeedKiz field value if set, nil otherwise
+// GetNeedKizOk returns a tuple with the NeedKiz field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetNeedKizOk() (*bool, bool) {
-	if o == nil || IsNil(o.NeedKiz) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NeedKiz, true
+	return &o.NeedKiz, true
 }
 
-// HasNeedKiz returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasNeedKiz() bool {
-	if o != nil && !IsNil(o.NeedKiz) {
-		return true
-	}
-
-	return false
-}
-
-// SetNeedKiz gets a reference to the given bool and assigns it to the NeedKiz field.
+// SetNeedKiz sets field value
 func (o *ModelsGoodInSupply) SetNeedKiz(v bool) {
-	o.NeedKiz = &v
+	o.NeedKiz = v
 }
 
 // GetTnved returns the Tnved field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -234,36 +215,28 @@ func (o *ModelsGoodInSupply) UnsetTnved() {
 	o.Tnved.Unset()
 }
 
-// GetTechSize returns the TechSize field value if set, zero value otherwise.
+// GetTechSize returns the TechSize field value
 func (o *ModelsGoodInSupply) GetTechSize() string {
-	if o == nil || IsNil(o.TechSize) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.TechSize
+
+	return o.TechSize
 }
 
-// GetTechSizeOk returns a tuple with the TechSize field value if set, nil otherwise
+// GetTechSizeOk returns a tuple with the TechSize field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetTechSizeOk() (*string, bool) {
-	if o == nil || IsNil(o.TechSize) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TechSize, true
+	return &o.TechSize, true
 }
 
-// HasTechSize returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasTechSize() bool {
-	if o != nil && !IsNil(o.TechSize) {
-		return true
-	}
-
-	return false
-}
-
-// SetTechSize gets a reference to the given string and assigns it to the TechSize field.
+// SetTechSize sets field value
 func (o *ModelsGoodInSupply) SetTechSize(v string) {
-	o.TechSize = &v
+	o.TechSize = v
 }
 
 // GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -350,48 +323,42 @@ func (o *ModelsGoodInSupply) UnsetSupplierBoxAmount() {
 	o.SupplierBoxAmount.Unset()
 }
 
-// GetQuantity returns the Quantity field value if set, zero value otherwise.
+// GetQuantity returns the Quantity field value
 func (o *ModelsGoodInSupply) GetQuantity() int32 {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Quantity
+
+	return o.Quantity
 }
 
-// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// GetQuantityOk returns a tuple with the Quantity field value
 // and a boolean to check if the value has been set.
 func (o *ModelsGoodInSupply) GetQuantityOk() (*int32, bool) {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Quantity, true
+	return &o.Quantity, true
 }
 
-// HasQuantity returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasQuantity() bool {
-	if o != nil && !IsNil(o.Quantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetQuantity gets a reference to the given int32 and assigns it to the Quantity field.
+// SetQuantity sets field value
 func (o *ModelsGoodInSupply) SetQuantity(v int32) {
-	o.Quantity = &v
+	o.Quantity = v
 }
 
-// GetReadyForSaleQuantity returns the ReadyForSaleQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetReadyForSaleQuantity returns the ReadyForSaleQuantity field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ModelsGoodInSupply) GetReadyForSaleQuantity() int32 {
-	if o == nil || IsNil(o.ReadyForSaleQuantity.Get()) {
+	if o == nil || o.ReadyForSaleQuantity.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.ReadyForSaleQuantity.Get()
 }
 
-// GetReadyForSaleQuantityOk returns a tuple with the ReadyForSaleQuantity field value if set, nil otherwise
+// GetReadyForSaleQuantityOk returns a tuple with the ReadyForSaleQuantity field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsGoodInSupply) GetReadyForSaleQuantityOk() (*int32, bool) {
@@ -401,39 +368,23 @@ func (o *ModelsGoodInSupply) GetReadyForSaleQuantityOk() (*int32, bool) {
 	return o.ReadyForSaleQuantity.Get(), o.ReadyForSaleQuantity.IsSet()
 }
 
-// HasReadyForSaleQuantity returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasReadyForSaleQuantity() bool {
-	if o != nil && o.ReadyForSaleQuantity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetReadyForSaleQuantity gets a reference to the given NullableInt32 and assigns it to the ReadyForSaleQuantity field.
+// SetReadyForSaleQuantity sets field value
 func (o *ModelsGoodInSupply) SetReadyForSaleQuantity(v int32) {
 	o.ReadyForSaleQuantity.Set(&v)
 }
-// SetReadyForSaleQuantityNil sets the value for ReadyForSaleQuantity to be an explicit nil
-func (o *ModelsGoodInSupply) SetReadyForSaleQuantityNil() {
-	o.ReadyForSaleQuantity.Set(nil)
-}
 
-// UnsetReadyForSaleQuantity ensures that no value is present for ReadyForSaleQuantity, not even an explicit nil
-func (o *ModelsGoodInSupply) UnsetReadyForSaleQuantity() {
-	o.ReadyForSaleQuantity.Unset()
-}
-
-// GetAcceptedQuantity returns the AcceptedQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAcceptedQuantity returns the AcceptedQuantity field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ModelsGoodInSupply) GetAcceptedQuantity() int32 {
-	if o == nil || IsNil(o.AcceptedQuantity.Get()) {
+	if o == nil || o.AcceptedQuantity.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.AcceptedQuantity.Get()
 }
 
-// GetAcceptedQuantityOk returns a tuple with the AcceptedQuantity field value if set, nil otherwise
+// GetAcceptedQuantityOk returns a tuple with the AcceptedQuantity field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsGoodInSupply) GetAcceptedQuantityOk() (*int32, bool) {
@@ -443,39 +394,23 @@ func (o *ModelsGoodInSupply) GetAcceptedQuantityOk() (*int32, bool) {
 	return o.AcceptedQuantity.Get(), o.AcceptedQuantity.IsSet()
 }
 
-// HasAcceptedQuantity returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasAcceptedQuantity() bool {
-	if o != nil && o.AcceptedQuantity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAcceptedQuantity gets a reference to the given NullableInt32 and assigns it to the AcceptedQuantity field.
+// SetAcceptedQuantity sets field value
 func (o *ModelsGoodInSupply) SetAcceptedQuantity(v int32) {
 	o.AcceptedQuantity.Set(&v)
 }
-// SetAcceptedQuantityNil sets the value for AcceptedQuantity to be an explicit nil
-func (o *ModelsGoodInSupply) SetAcceptedQuantityNil() {
-	o.AcceptedQuantity.Set(nil)
-}
 
-// UnsetAcceptedQuantity ensures that no value is present for AcceptedQuantity, not even an explicit nil
-func (o *ModelsGoodInSupply) UnsetAcceptedQuantity() {
-	o.AcceptedQuantity.Unset()
-}
-
-// GetUnloadingQuantity returns the UnloadingQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUnloadingQuantity returns the UnloadingQuantity field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ModelsGoodInSupply) GetUnloadingQuantity() int32 {
-	if o == nil || IsNil(o.UnloadingQuantity.Get()) {
+	if o == nil || o.UnloadingQuantity.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.UnloadingQuantity.Get()
 }
 
-// GetUnloadingQuantityOk returns a tuple with the UnloadingQuantity field value if set, nil otherwise
+// GetUnloadingQuantityOk returns a tuple with the UnloadingQuantity field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsGoodInSupply) GetUnloadingQuantityOk() (*int32, bool) {
@@ -485,27 +420,9 @@ func (o *ModelsGoodInSupply) GetUnloadingQuantityOk() (*int32, bool) {
 	return o.UnloadingQuantity.Get(), o.UnloadingQuantity.IsSet()
 }
 
-// HasUnloadingQuantity returns a boolean if a field has been set.
-func (o *ModelsGoodInSupply) HasUnloadingQuantity() bool {
-	if o != nil && o.UnloadingQuantity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetUnloadingQuantity gets a reference to the given NullableInt32 and assigns it to the UnloadingQuantity field.
+// SetUnloadingQuantity sets field value
 func (o *ModelsGoodInSupply) SetUnloadingQuantity(v int32) {
 	o.UnloadingQuantity.Set(&v)
-}
-// SetUnloadingQuantityNil sets the value for UnloadingQuantity to be an explicit nil
-func (o *ModelsGoodInSupply) SetUnloadingQuantityNil() {
-	o.UnloadingQuantity.Set(nil)
-}
-
-// UnsetUnloadingQuantity ensures that no value is present for UnloadingQuantity, not even an explicit nil
-func (o *ModelsGoodInSupply) UnsetUnloadingQuantity() {
-	o.UnloadingQuantity.Unset()
 }
 
 // GetCorrectedQuantity returns the CorrectedQuantity field value if set, zero value otherwise.
@@ -550,46 +467,73 @@ func (o ModelsGoodInSupply) MarshalJSON() ([]byte, error) {
 
 func (o ModelsGoodInSupply) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Barcode) {
-		toSerialize["barcode"] = o.Barcode
-	}
-	if !IsNil(o.VendorCode) {
-		toSerialize["vendorCode"] = o.VendorCode
-	}
-	if !IsNil(o.NmID) {
-		toSerialize["nmID"] = o.NmID
-	}
-	if !IsNil(o.NeedKiz) {
-		toSerialize["needKiz"] = o.NeedKiz
-	}
+	toSerialize["barcode"] = o.Barcode
+	toSerialize["vendorCode"] = o.VendorCode
+	toSerialize["nmID"] = o.NmID
+	toSerialize["needKiz"] = o.NeedKiz
 	if o.Tnved.IsSet() {
 		toSerialize["tnved"] = o.Tnved.Get()
 	}
-	if !IsNil(o.TechSize) {
-		toSerialize["techSize"] = o.TechSize
-	}
+	toSerialize["techSize"] = o.TechSize
 	if o.Color.IsSet() {
 		toSerialize["color"] = o.Color.Get()
 	}
 	if o.SupplierBoxAmount.IsSet() {
 		toSerialize["supplierBoxAmount"] = o.SupplierBoxAmount.Get()
 	}
-	if !IsNil(o.Quantity) {
-		toSerialize["quantity"] = o.Quantity
-	}
-	if o.ReadyForSaleQuantity.IsSet() {
-		toSerialize["readyForSaleQuantity"] = o.ReadyForSaleQuantity.Get()
-	}
-	if o.AcceptedQuantity.IsSet() {
-		toSerialize["acceptedQuantity"] = o.AcceptedQuantity.Get()
-	}
-	if o.UnloadingQuantity.IsSet() {
-		toSerialize["unloadingQuantity"] = o.UnloadingQuantity.Get()
-	}
+	toSerialize["quantity"] = o.Quantity
+	toSerialize["readyForSaleQuantity"] = o.ReadyForSaleQuantity.Get()
+	toSerialize["acceptedQuantity"] = o.AcceptedQuantity.Get()
+	toSerialize["unloadingQuantity"] = o.UnloadingQuantity.Get()
 	if !IsNil(o.CorrectedQuantity) {
 		toSerialize["correctedQuantity"] = o.CorrectedQuantity
 	}
 	return toSerialize, nil
+}
+
+func (o *ModelsGoodInSupply) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"barcode",
+		"vendorCode",
+		"nmID",
+		"needKiz",
+		"techSize",
+		"quantity",
+		"readyForSaleQuantity",
+		"acceptedQuantity",
+		"unloadingQuantity",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsGoodInSupply := _ModelsGoodInSupply{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsGoodInSupply)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsGoodInSupply(varModelsGoodInSupply)
+
+	return err
 }
 
 type NullableModelsGoodInSupply struct {

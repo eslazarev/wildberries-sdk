@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsSupplyDetails type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,15 @@ var _ MappedNullable = &ModelsSupplyDetails{}
 // ModelsSupplyDetails struct for ModelsSupplyDetails
 type ModelsSupplyDetails struct {
 	// Телефон пользователя, создавшего поставку
-	Phone *string `json:"phone,omitempty"`
+	Phone string `json:"phone"`
 	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-	StatusID *int32 `json:"statusID,omitempty"`
+	StatusID int32 `json:"statusID"`
 	// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка 
 	VirtualTypeID *int32 `json:"virtualTypeID,omitempty"`
 	// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-	BoxTypeID *int32 `json:"boxTypeID,omitempty"`
+	BoxTypeID int32 `json:"boxTypeID"`
 	// Дата и время создания поставки
-	CreateDate *string `json:"createDate,omitempty"`
+	CreateDate string `json:"createDate"`
 	// Плановая дата отгрузки поставки
 	SupplyDate NullableString `json:"supplyDate,omitempty"`
 	// Дата фактической отгрузки поставки
@@ -36,17 +38,17 @@ type ModelsSupplyDetails struct {
 	// Дата изменения поставки
 	UpdatedDate NullableString `json:"updatedDate,omitempty"`
 	// ID склада, на который планируется поставка
-	WarehouseID *int32 `json:"warehouseID,omitempty"`
+	WarehouseID int32 `json:"warehouseID"`
 	// Название склада, на который планируется поставка
-	WarehouseName *string `json:"warehouseName,omitempty"`
+	WarehouseName string `json:"warehouseName"`
 	// ID склада, на который поставка была привезена
 	ActualWarehouseID NullableInt32 `json:"actualWarehouseID,omitempty"`
 	// Название склада, на который поставка привезена
-	ActualWarehouseName *string `json:"actualWarehouseName,omitempty"`
+	ActualWarehouseName string `json:"actualWarehouseName"`
 	// ID транзитного склада
 	TransitWarehouseID NullableInt32 `json:"transitWarehouseID,omitempty"`
 	// Название транзитного склада
-	TransitWarehouseName *string `json:"transitWarehouseName,omitempty"`
+	TransitWarehouseName string `json:"transitWarehouseName"`
 	// Предварительная стоимость приёмки, ₽
 	AcceptanceCost NullableFloat32 `json:"acceptanceCost,omitempty"`
 	// Коэффициент приёмки
@@ -60,15 +62,15 @@ type ModelsSupplyDetails struct {
 	// Коэффициент логистики
 	DeliveryCoef NullableString `json:"deliveryCoef,omitempty"`
 	// Добавлено в поставку/заказ, шт
-	Quantity *int32 `json:"quantity,omitempty"`
+	Quantity int32 `json:"quantity"`
 	// Поступило в продажу, шт
-	ReadyForSaleQuantity *int32 `json:"readyForSaleQuantity,omitempty"`
+	ReadyForSaleQuantity int32 `json:"readyForSaleQuantity"`
 	// Принято, шт
-	AcceptedQuantity *int32 `json:"acceptedQuantity,omitempty"`
+	AcceptedQuantity int32 `json:"acceptedQuantity"`
 	// Количество товара, находящегося на раскладке, шт
-	UnloadingQuantity *int32 `json:"unloadingQuantity,omitempty"`
+	UnloadingQuantity int32 `json:"unloadingQuantity"`
 	// Количество обезличенного товара, шт
-	DepersonalizedQuantity NullableInt32 `json:"depersonalizedQuantity,omitempty"`
+	DepersonalizedQuantity NullableInt32 `json:"depersonalizedQuantity"`
 	// Расхождения между заявленным и фактическим количеством товара в поставке. <br> Только при `\"statusID\":5` 
 	Discrepancies *int32 `json:"discrepancies,omitempty"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
@@ -77,12 +79,27 @@ type ModelsSupplyDetails struct {
 	CorrectedQuantity *int32 `json:"correctedQuantity,omitempty"`
 }
 
+type _ModelsSupplyDetails ModelsSupplyDetails
+
 // NewModelsSupplyDetails instantiates a new ModelsSupplyDetails object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsSupplyDetails() *ModelsSupplyDetails {
+func NewModelsSupplyDetails(phone string, statusID int32, boxTypeID int32, createDate string, warehouseID int32, warehouseName string, actualWarehouseName string, transitWarehouseName string, quantity int32, readyForSaleQuantity int32, acceptedQuantity int32, unloadingQuantity int32, depersonalizedQuantity NullableInt32) *ModelsSupplyDetails {
 	this := ModelsSupplyDetails{}
+	this.Phone = phone
+	this.StatusID = statusID
+	this.BoxTypeID = boxTypeID
+	this.CreateDate = createDate
+	this.WarehouseID = warehouseID
+	this.WarehouseName = warehouseName
+	this.ActualWarehouseName = actualWarehouseName
+	this.TransitWarehouseName = transitWarehouseName
+	this.Quantity = quantity
+	this.ReadyForSaleQuantity = readyForSaleQuantity
+	this.AcceptedQuantity = acceptedQuantity
+	this.UnloadingQuantity = unloadingQuantity
+	this.DepersonalizedQuantity = depersonalizedQuantity
 	return &this
 }
 
@@ -94,68 +111,52 @@ func NewModelsSupplyDetailsWithDefaults() *ModelsSupplyDetails {
 	return &this
 }
 
-// GetPhone returns the Phone field value if set, zero value otherwise.
+// GetPhone returns the Phone field value
 func (o *ModelsSupplyDetails) GetPhone() string {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Phone
+
+	return o.Phone
 }
 
-// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// GetPhoneOk returns a tuple with the Phone field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Phone, true
+	return &o.Phone, true
 }
 
-// HasPhone returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasPhone() bool {
-	if o != nil && !IsNil(o.Phone) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhone gets a reference to the given string and assigns it to the Phone field.
+// SetPhone sets field value
 func (o *ModelsSupplyDetails) SetPhone(v string) {
-	o.Phone = &v
+	o.Phone = v
 }
 
-// GetStatusID returns the StatusID field value if set, zero value otherwise.
+// GetStatusID returns the StatusID field value
 func (o *ModelsSupplyDetails) GetStatusID() int32 {
-	if o == nil || IsNil(o.StatusID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.StatusID
+
+	return o.StatusID
 }
 
-// GetStatusIDOk returns a tuple with the StatusID field value if set, nil otherwise
+// GetStatusIDOk returns a tuple with the StatusID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetStatusIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.StatusID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.StatusID, true
+	return &o.StatusID, true
 }
 
-// HasStatusID returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasStatusID() bool {
-	if o != nil && !IsNil(o.StatusID) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatusID gets a reference to the given int32 and assigns it to the StatusID field.
+// SetStatusID sets field value
 func (o *ModelsSupplyDetails) SetStatusID(v int32) {
-	o.StatusID = &v
+	o.StatusID = v
 }
 
 // GetVirtualTypeID returns the VirtualTypeID field value if set, zero value otherwise.
@@ -190,68 +191,52 @@ func (o *ModelsSupplyDetails) SetVirtualTypeID(v int32) {
 	o.VirtualTypeID = &v
 }
 
-// GetBoxTypeID returns the BoxTypeID field value if set, zero value otherwise.
+// GetBoxTypeID returns the BoxTypeID field value
 func (o *ModelsSupplyDetails) GetBoxTypeID() int32 {
-	if o == nil || IsNil(o.BoxTypeID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.BoxTypeID
+
+	return o.BoxTypeID
 }
 
-// GetBoxTypeIDOk returns a tuple with the BoxTypeID field value if set, nil otherwise
+// GetBoxTypeIDOk returns a tuple with the BoxTypeID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetBoxTypeIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.BoxTypeID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.BoxTypeID, true
+	return &o.BoxTypeID, true
 }
 
-// HasBoxTypeID returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasBoxTypeID() bool {
-	if o != nil && !IsNil(o.BoxTypeID) {
-		return true
-	}
-
-	return false
-}
-
-// SetBoxTypeID gets a reference to the given int32 and assigns it to the BoxTypeID field.
+// SetBoxTypeID sets field value
 func (o *ModelsSupplyDetails) SetBoxTypeID(v int32) {
-	o.BoxTypeID = &v
+	o.BoxTypeID = v
 }
 
-// GetCreateDate returns the CreateDate field value if set, zero value otherwise.
+// GetCreateDate returns the CreateDate field value
 func (o *ModelsSupplyDetails) GetCreateDate() string {
-	if o == nil || IsNil(o.CreateDate) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.CreateDate
+
+	return o.CreateDate
 }
 
-// GetCreateDateOk returns a tuple with the CreateDate field value if set, nil otherwise
+// GetCreateDateOk returns a tuple with the CreateDate field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetCreateDateOk() (*string, bool) {
-	if o == nil || IsNil(o.CreateDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreateDate, true
+	return &o.CreateDate, true
 }
 
-// HasCreateDate returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasCreateDate() bool {
-	if o != nil && !IsNil(o.CreateDate) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreateDate gets a reference to the given string and assigns it to the CreateDate field.
+// SetCreateDate sets field value
 func (o *ModelsSupplyDetails) SetCreateDate(v string) {
-	o.CreateDate = &v
+	o.CreateDate = v
 }
 
 // GetSupplyDate returns the SupplyDate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -380,68 +365,52 @@ func (o *ModelsSupplyDetails) UnsetUpdatedDate() {
 	o.UpdatedDate.Unset()
 }
 
-// GetWarehouseID returns the WarehouseID field value if set, zero value otherwise.
+// GetWarehouseID returns the WarehouseID field value
 func (o *ModelsSupplyDetails) GetWarehouseID() int32 {
-	if o == nil || IsNil(o.WarehouseID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.WarehouseID
+
+	return o.WarehouseID
 }
 
-// GetWarehouseIDOk returns a tuple with the WarehouseID field value if set, nil otherwise
+// GetWarehouseIDOk returns a tuple with the WarehouseID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetWarehouseIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.WarehouseID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WarehouseID, true
+	return &o.WarehouseID, true
 }
 
-// HasWarehouseID returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasWarehouseID() bool {
-	if o != nil && !IsNil(o.WarehouseID) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouseID gets a reference to the given int32 and assigns it to the WarehouseID field.
+// SetWarehouseID sets field value
 func (o *ModelsSupplyDetails) SetWarehouseID(v int32) {
-	o.WarehouseID = &v
+	o.WarehouseID = v
 }
 
-// GetWarehouseName returns the WarehouseName field value if set, zero value otherwise.
+// GetWarehouseName returns the WarehouseName field value
 func (o *ModelsSupplyDetails) GetWarehouseName() string {
-	if o == nil || IsNil(o.WarehouseName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.WarehouseName
+
+	return o.WarehouseName
 }
 
-// GetWarehouseNameOk returns a tuple with the WarehouseName field value if set, nil otherwise
+// GetWarehouseNameOk returns a tuple with the WarehouseName field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetWarehouseNameOk() (*string, bool) {
-	if o == nil || IsNil(o.WarehouseName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WarehouseName, true
+	return &o.WarehouseName, true
 }
 
-// HasWarehouseName returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasWarehouseName() bool {
-	if o != nil && !IsNil(o.WarehouseName) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouseName gets a reference to the given string and assigns it to the WarehouseName field.
+// SetWarehouseName sets field value
 func (o *ModelsSupplyDetails) SetWarehouseName(v string) {
-	o.WarehouseName = &v
+	o.WarehouseName = v
 }
 
 // GetActualWarehouseID returns the ActualWarehouseID field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -486,36 +455,28 @@ func (o *ModelsSupplyDetails) UnsetActualWarehouseID() {
 	o.ActualWarehouseID.Unset()
 }
 
-// GetActualWarehouseName returns the ActualWarehouseName field value if set, zero value otherwise.
+// GetActualWarehouseName returns the ActualWarehouseName field value
 func (o *ModelsSupplyDetails) GetActualWarehouseName() string {
-	if o == nil || IsNil(o.ActualWarehouseName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ActualWarehouseName
+
+	return o.ActualWarehouseName
 }
 
-// GetActualWarehouseNameOk returns a tuple with the ActualWarehouseName field value if set, nil otherwise
+// GetActualWarehouseNameOk returns a tuple with the ActualWarehouseName field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetActualWarehouseNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ActualWarehouseName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ActualWarehouseName, true
+	return &o.ActualWarehouseName, true
 }
 
-// HasActualWarehouseName returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasActualWarehouseName() bool {
-	if o != nil && !IsNil(o.ActualWarehouseName) {
-		return true
-	}
-
-	return false
-}
-
-// SetActualWarehouseName gets a reference to the given string and assigns it to the ActualWarehouseName field.
+// SetActualWarehouseName sets field value
 func (o *ModelsSupplyDetails) SetActualWarehouseName(v string) {
-	o.ActualWarehouseName = &v
+	o.ActualWarehouseName = v
 }
 
 // GetTransitWarehouseID returns the TransitWarehouseID field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -560,36 +521,28 @@ func (o *ModelsSupplyDetails) UnsetTransitWarehouseID() {
 	o.TransitWarehouseID.Unset()
 }
 
-// GetTransitWarehouseName returns the TransitWarehouseName field value if set, zero value otherwise.
+// GetTransitWarehouseName returns the TransitWarehouseName field value
 func (o *ModelsSupplyDetails) GetTransitWarehouseName() string {
-	if o == nil || IsNil(o.TransitWarehouseName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.TransitWarehouseName
+
+	return o.TransitWarehouseName
 }
 
-// GetTransitWarehouseNameOk returns a tuple with the TransitWarehouseName field value if set, nil otherwise
+// GetTransitWarehouseNameOk returns a tuple with the TransitWarehouseName field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetTransitWarehouseNameOk() (*string, bool) {
-	if o == nil || IsNil(o.TransitWarehouseName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TransitWarehouseName, true
+	return &o.TransitWarehouseName, true
 }
 
-// HasTransitWarehouseName returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasTransitWarehouseName() bool {
-	if o != nil && !IsNil(o.TransitWarehouseName) {
-		return true
-	}
-
-	return false
-}
-
-// SetTransitWarehouseName gets a reference to the given string and assigns it to the TransitWarehouseName field.
+// SetTransitWarehouseName sets field value
 func (o *ModelsSupplyDetails) SetTransitWarehouseName(v string) {
-	o.TransitWarehouseName = &v
+	o.TransitWarehouseName = v
 }
 
 // GetAcceptanceCost returns the AcceptanceCost field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -844,144 +797,114 @@ func (o *ModelsSupplyDetails) UnsetDeliveryCoef() {
 	o.DeliveryCoef.Unset()
 }
 
-// GetQuantity returns the Quantity field value if set, zero value otherwise.
+// GetQuantity returns the Quantity field value
 func (o *ModelsSupplyDetails) GetQuantity() int32 {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Quantity
+
+	return o.Quantity
 }
 
-// GetQuantityOk returns a tuple with the Quantity field value if set, nil otherwise
+// GetQuantityOk returns a tuple with the Quantity field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetQuantityOk() (*int32, bool) {
-	if o == nil || IsNil(o.Quantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Quantity, true
+	return &o.Quantity, true
 }
 
-// HasQuantity returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasQuantity() bool {
-	if o != nil && !IsNil(o.Quantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetQuantity gets a reference to the given int32 and assigns it to the Quantity field.
+// SetQuantity sets field value
 func (o *ModelsSupplyDetails) SetQuantity(v int32) {
-	o.Quantity = &v
+	o.Quantity = v
 }
 
-// GetReadyForSaleQuantity returns the ReadyForSaleQuantity field value if set, zero value otherwise.
+// GetReadyForSaleQuantity returns the ReadyForSaleQuantity field value
 func (o *ModelsSupplyDetails) GetReadyForSaleQuantity() int32 {
-	if o == nil || IsNil(o.ReadyForSaleQuantity) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ReadyForSaleQuantity
+
+	return o.ReadyForSaleQuantity
 }
 
-// GetReadyForSaleQuantityOk returns a tuple with the ReadyForSaleQuantity field value if set, nil otherwise
+// GetReadyForSaleQuantityOk returns a tuple with the ReadyForSaleQuantity field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetReadyForSaleQuantityOk() (*int32, bool) {
-	if o == nil || IsNil(o.ReadyForSaleQuantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReadyForSaleQuantity, true
+	return &o.ReadyForSaleQuantity, true
 }
 
-// HasReadyForSaleQuantity returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasReadyForSaleQuantity() bool {
-	if o != nil && !IsNil(o.ReadyForSaleQuantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetReadyForSaleQuantity gets a reference to the given int32 and assigns it to the ReadyForSaleQuantity field.
+// SetReadyForSaleQuantity sets field value
 func (o *ModelsSupplyDetails) SetReadyForSaleQuantity(v int32) {
-	o.ReadyForSaleQuantity = &v
+	o.ReadyForSaleQuantity = v
 }
 
-// GetAcceptedQuantity returns the AcceptedQuantity field value if set, zero value otherwise.
+// GetAcceptedQuantity returns the AcceptedQuantity field value
 func (o *ModelsSupplyDetails) GetAcceptedQuantity() int32 {
-	if o == nil || IsNil(o.AcceptedQuantity) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.AcceptedQuantity
+
+	return o.AcceptedQuantity
 }
 
-// GetAcceptedQuantityOk returns a tuple with the AcceptedQuantity field value if set, nil otherwise
+// GetAcceptedQuantityOk returns a tuple with the AcceptedQuantity field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetAcceptedQuantityOk() (*int32, bool) {
-	if o == nil || IsNil(o.AcceptedQuantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AcceptedQuantity, true
+	return &o.AcceptedQuantity, true
 }
 
-// HasAcceptedQuantity returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasAcceptedQuantity() bool {
-	if o != nil && !IsNil(o.AcceptedQuantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetAcceptedQuantity gets a reference to the given int32 and assigns it to the AcceptedQuantity field.
+// SetAcceptedQuantity sets field value
 func (o *ModelsSupplyDetails) SetAcceptedQuantity(v int32) {
-	o.AcceptedQuantity = &v
+	o.AcceptedQuantity = v
 }
 
-// GetUnloadingQuantity returns the UnloadingQuantity field value if set, zero value otherwise.
+// GetUnloadingQuantity returns the UnloadingQuantity field value
 func (o *ModelsSupplyDetails) GetUnloadingQuantity() int32 {
-	if o == nil || IsNil(o.UnloadingQuantity) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.UnloadingQuantity
+
+	return o.UnloadingQuantity
 }
 
-// GetUnloadingQuantityOk returns a tuple with the UnloadingQuantity field value if set, nil otherwise
+// GetUnloadingQuantityOk returns a tuple with the UnloadingQuantity field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupplyDetails) GetUnloadingQuantityOk() (*int32, bool) {
-	if o == nil || IsNil(o.UnloadingQuantity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.UnloadingQuantity, true
+	return &o.UnloadingQuantity, true
 }
 
-// HasUnloadingQuantity returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasUnloadingQuantity() bool {
-	if o != nil && !IsNil(o.UnloadingQuantity) {
-		return true
-	}
-
-	return false
-}
-
-// SetUnloadingQuantity gets a reference to the given int32 and assigns it to the UnloadingQuantity field.
+// SetUnloadingQuantity sets field value
 func (o *ModelsSupplyDetails) SetUnloadingQuantity(v int32) {
-	o.UnloadingQuantity = &v
+	o.UnloadingQuantity = v
 }
 
-// GetDepersonalizedQuantity returns the DepersonalizedQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDepersonalizedQuantity returns the DepersonalizedQuantity field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *ModelsSupplyDetails) GetDepersonalizedQuantity() int32 {
-	if o == nil || IsNil(o.DepersonalizedQuantity.Get()) {
+	if o == nil || o.DepersonalizedQuantity.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.DepersonalizedQuantity.Get()
 }
 
-// GetDepersonalizedQuantityOk returns a tuple with the DepersonalizedQuantity field value if set, nil otherwise
+// GetDepersonalizedQuantityOk returns a tuple with the DepersonalizedQuantity field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsSupplyDetails) GetDepersonalizedQuantityOk() (*int32, bool) {
@@ -991,27 +914,9 @@ func (o *ModelsSupplyDetails) GetDepersonalizedQuantityOk() (*int32, bool) {
 	return o.DepersonalizedQuantity.Get(), o.DepersonalizedQuantity.IsSet()
 }
 
-// HasDepersonalizedQuantity returns a boolean if a field has been set.
-func (o *ModelsSupplyDetails) HasDepersonalizedQuantity() bool {
-	if o != nil && o.DepersonalizedQuantity.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDepersonalizedQuantity gets a reference to the given NullableInt32 and assigns it to the DepersonalizedQuantity field.
+// SetDepersonalizedQuantity sets field value
 func (o *ModelsSupplyDetails) SetDepersonalizedQuantity(v int32) {
 	o.DepersonalizedQuantity.Set(&v)
-}
-// SetDepersonalizedQuantityNil sets the value for DepersonalizedQuantity to be an explicit nil
-func (o *ModelsSupplyDetails) SetDepersonalizedQuantityNil() {
-	o.DepersonalizedQuantity.Set(nil)
-}
-
-// UnsetDepersonalizedQuantity ensures that no value is present for DepersonalizedQuantity, not even an explicit nil
-func (o *ModelsSupplyDetails) UnsetDepersonalizedQuantity() {
-	o.DepersonalizedQuantity.Unset()
 }
 
 // GetDiscrepancies returns the Discrepancies field value if set, zero value otherwise.
@@ -1120,21 +1025,13 @@ func (o ModelsSupplyDetails) MarshalJSON() ([]byte, error) {
 
 func (o ModelsSupplyDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Phone) {
-		toSerialize["phone"] = o.Phone
-	}
-	if !IsNil(o.StatusID) {
-		toSerialize["statusID"] = o.StatusID
-	}
+	toSerialize["phone"] = o.Phone
+	toSerialize["statusID"] = o.StatusID
 	if !IsNil(o.VirtualTypeID) {
 		toSerialize["virtualTypeID"] = o.VirtualTypeID
 	}
-	if !IsNil(o.BoxTypeID) {
-		toSerialize["boxTypeID"] = o.BoxTypeID
-	}
-	if !IsNil(o.CreateDate) {
-		toSerialize["createDate"] = o.CreateDate
-	}
+	toSerialize["boxTypeID"] = o.BoxTypeID
+	toSerialize["createDate"] = o.CreateDate
 	if o.SupplyDate.IsSet() {
 		toSerialize["supplyDate"] = o.SupplyDate.Get()
 	}
@@ -1144,24 +1041,16 @@ func (o ModelsSupplyDetails) ToMap() (map[string]interface{}, error) {
 	if o.UpdatedDate.IsSet() {
 		toSerialize["updatedDate"] = o.UpdatedDate.Get()
 	}
-	if !IsNil(o.WarehouseID) {
-		toSerialize["warehouseID"] = o.WarehouseID
-	}
-	if !IsNil(o.WarehouseName) {
-		toSerialize["warehouseName"] = o.WarehouseName
-	}
+	toSerialize["warehouseID"] = o.WarehouseID
+	toSerialize["warehouseName"] = o.WarehouseName
 	if o.ActualWarehouseID.IsSet() {
 		toSerialize["actualWarehouseID"] = o.ActualWarehouseID.Get()
 	}
-	if !IsNil(o.ActualWarehouseName) {
-		toSerialize["actualWarehouseName"] = o.ActualWarehouseName
-	}
+	toSerialize["actualWarehouseName"] = o.ActualWarehouseName
 	if o.TransitWarehouseID.IsSet() {
 		toSerialize["transitWarehouseID"] = o.TransitWarehouseID.Get()
 	}
-	if !IsNil(o.TransitWarehouseName) {
-		toSerialize["transitWarehouseName"] = o.TransitWarehouseName
-	}
+	toSerialize["transitWarehouseName"] = o.TransitWarehouseName
 	if o.AcceptanceCost.IsSet() {
 		toSerialize["acceptanceCost"] = o.AcceptanceCost.Get()
 	}
@@ -1180,21 +1069,11 @@ func (o ModelsSupplyDetails) ToMap() (map[string]interface{}, error) {
 	if o.DeliveryCoef.IsSet() {
 		toSerialize["deliveryCoef"] = o.DeliveryCoef.Get()
 	}
-	if !IsNil(o.Quantity) {
-		toSerialize["quantity"] = o.Quantity
-	}
-	if !IsNil(o.ReadyForSaleQuantity) {
-		toSerialize["readyForSaleQuantity"] = o.ReadyForSaleQuantity
-	}
-	if !IsNil(o.AcceptedQuantity) {
-		toSerialize["acceptedQuantity"] = o.AcceptedQuantity
-	}
-	if !IsNil(o.UnloadingQuantity) {
-		toSerialize["unloadingQuantity"] = o.UnloadingQuantity
-	}
-	if o.DepersonalizedQuantity.IsSet() {
-		toSerialize["depersonalizedQuantity"] = o.DepersonalizedQuantity.Get()
-	}
+	toSerialize["quantity"] = o.Quantity
+	toSerialize["readyForSaleQuantity"] = o.ReadyForSaleQuantity
+	toSerialize["acceptedQuantity"] = o.AcceptedQuantity
+	toSerialize["unloadingQuantity"] = o.UnloadingQuantity
+	toSerialize["depersonalizedQuantity"] = o.DepersonalizedQuantity.Get()
 	if !IsNil(o.Discrepancies) {
 		toSerialize["discrepancies"] = o.Discrepancies
 	}
@@ -1205,6 +1084,55 @@ func (o ModelsSupplyDetails) ToMap() (map[string]interface{}, error) {
 		toSerialize["correctedQuantity"] = o.CorrectedQuantity
 	}
 	return toSerialize, nil
+}
+
+func (o *ModelsSupplyDetails) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"phone",
+		"statusID",
+		"boxTypeID",
+		"createDate",
+		"warehouseID",
+		"warehouseName",
+		"actualWarehouseName",
+		"transitWarehouseName",
+		"quantity",
+		"readyForSaleQuantity",
+		"acceptedQuantity",
+		"unloadingQuantity",
+		"depersonalizedQuantity",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsSupplyDetails := _ModelsSupplyDetails{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsSupplyDetails)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsSupplyDetails(varModelsSupplyDetails)
+
+	return err
 }
 
 type NullableModelsSupplyDetails struct {

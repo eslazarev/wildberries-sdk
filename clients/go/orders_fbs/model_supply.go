@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -23,37 +23,37 @@ var _ MappedNullable = &Supply{}
 // Supply struct for Supply
 type Supply struct {
 	// ID поставки
-	Id *string `json:"id,omitempty"`
+	Id string `json:"id"`
 	// Признак B2B-продажи:   - `true` — B2B-продажа   - `false` — не B2B-продажа   - `null` — признак отсутствует, сборочные задания не добавлены к поставке 
-	IsB2b NullableBool `json:"isB2b,omitempty"`
+	IsB2b NullableBool `json:"isB2b"`
 	// Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да 
-	IsPickupPointDispatchAllowed *bool `json:"isPickupPointDispatchAllowed,omitempty"`
+	IsPickupPointShipmentAllowed bool `json:"isPickupPointShipmentAllowed"`
 	// Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта 
-	Done *bool `json:"done,omitempty"`
+	Done bool `json:"done"`
 	// Дата создания поставки (RFC3339)
-	CreatedAt *time.Time `json:"createdAt,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
 	// Дата закрытия поставки (RFC3339)
-	ClosedAt NullableTime `json:"closedAt,omitempty"`
+	ClosedAt NullableTime `json:"closedAt"`
 	// Дата сканирования поставки (RFC3339).<br>Если `\"scanDt\":null`, поставка не сканировалась
-	ScanDt NullableTime `json:"scanDt,omitempty"`
+	ScanDt NullableTime `json:"scanDt"`
 	// Наименование поставки
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 	// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
-	CargoType *int32 `json:"cargoType,omitempty"`
+	CargoType int32 `json:"cargoType"`
 	// Тип поставки:   - `0` — внутренняя поставка   - `1` — трансграничная поставка   - `null` — значение отсутствует 
-	CrossBorderType NullableInt32 `json:"crossBorderType,omitempty"`
+	CrossBorderType NullableInt32 `json:"crossBorderType"`
 	// ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
-	DestinationOfficeId NullableInt64 `json:"destinationOfficeId,omitempty"`
+	DestinationOfficeId NullableInt64 `json:"destinationOfficeId"`
 	// ID рекомендуемого склада для приёмки поставки для Москвы и МО. <br> Рекомендуется ближайший к покупателям склад, который определяется автоматически при передаче поставки в доставку с учётом параметров всех сборочных заданий в поставке.<br> Если `0`, рекомендуемый склад не определён 
-	RecommendedWhId *int64 `json:"recommendedWhId,omitempty"`
+	RecommendedWhId int64 `json:"recommendedWhId"`
 	// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
-	ShippingDt NullableString `json:"shippingDt,omitempty"`
+	ShippingDt NullableString `json:"shippingDt"`
 	// ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
-	ShippingPointId NullableInt32 `json:"shippingPointId,omitempty"`
+	ShippingPointId NullableInt32 `json:"shippingPointId"`
 	// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию 
-	ShippingType NullableString `json:"shippingType,omitempty"`
+	ShippingType NullableString `json:"shippingType"`
 	// ID ЭТрН — электронной транспортной накладной
-	WaybillUuid NullableString `json:"waybillUuid,omitempty"`
+	WaybillUuid NullableString `json:"waybillUuid"`
 	// Доступен ли СПОТ для этой поставки:   - `true` — да   - `false` — нет 
 	SpotAvailable bool `json:"spotAvailable"`
 }
@@ -64,8 +64,24 @@ type _Supply Supply
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSupply(spotAvailable bool) *Supply {
+func NewSupply(id string, isB2b NullableBool, isPickupPointShipmentAllowed bool, done bool, createdAt time.Time, closedAt NullableTime, scanDt NullableTime, name string, cargoType int32, crossBorderType NullableInt32, destinationOfficeId NullableInt64, recommendedWhId int64, shippingDt NullableString, shippingPointId NullableInt32, shippingType NullableString, waybillUuid NullableString, spotAvailable bool) *Supply {
 	this := Supply{}
+	this.Id = id
+	this.IsB2b = isB2b
+	this.IsPickupPointShipmentAllowed = isPickupPointShipmentAllowed
+	this.Done = done
+	this.CreatedAt = createdAt
+	this.ClosedAt = closedAt
+	this.ScanDt = scanDt
+	this.Name = name
+	this.CargoType = cargoType
+	this.CrossBorderType = crossBorderType
+	this.DestinationOfficeId = destinationOfficeId
+	this.RecommendedWhId = recommendedWhId
+	this.ShippingDt = shippingDt
+	this.ShippingPointId = shippingPointId
+	this.ShippingType = shippingType
+	this.WaybillUuid = waybillUuid
 	this.SpotAvailable = spotAvailable
 	return &this
 }
@@ -78,48 +94,42 @@ func NewSupplyWithDefaults() *Supply {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *Supply) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *Supply) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId sets field value
 func (o *Supply) SetId(v string) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetIsB2b returns the IsB2b field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetIsB2b returns the IsB2b field value
+// If the value is explicit nil, the zero value for bool will be returned
 func (o *Supply) GetIsB2b() bool {
-	if o == nil || IsNil(o.IsB2b.Get()) {
+	if o == nil || o.IsB2b.Get() == nil {
 		var ret bool
 		return ret
 	}
+
 	return *o.IsB2b.Get()
 }
 
-// GetIsB2bOk returns a tuple with the IsB2b field value if set, nil otherwise
+// GetIsB2bOk returns a tuple with the IsB2b field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetIsB2bOk() (*bool, bool) {
@@ -129,135 +139,95 @@ func (o *Supply) GetIsB2bOk() (*bool, bool) {
 	return o.IsB2b.Get(), o.IsB2b.IsSet()
 }
 
-// HasIsB2b returns a boolean if a field has been set.
-func (o *Supply) HasIsB2b() bool {
-	if o != nil && o.IsB2b.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIsB2b gets a reference to the given NullableBool and assigns it to the IsB2b field.
+// SetIsB2b sets field value
 func (o *Supply) SetIsB2b(v bool) {
 	o.IsB2b.Set(&v)
 }
-// SetIsB2bNil sets the value for IsB2b to be an explicit nil
-func (o *Supply) SetIsB2bNil() {
-	o.IsB2b.Set(nil)
-}
 
-// UnsetIsB2b ensures that no value is present for IsB2b, not even an explicit nil
-func (o *Supply) UnsetIsB2b() {
-	o.IsB2b.Unset()
-}
-
-// GetIsPickupPointDispatchAllowed returns the IsPickupPointDispatchAllowed field value if set, zero value otherwise.
-func (o *Supply) GetIsPickupPointDispatchAllowed() bool {
-	if o == nil || IsNil(o.IsPickupPointDispatchAllowed) {
+// GetIsPickupPointShipmentAllowed returns the IsPickupPointShipmentAllowed field value
+func (o *Supply) GetIsPickupPointShipmentAllowed() bool {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsPickupPointDispatchAllowed
+
+	return o.IsPickupPointShipmentAllowed
 }
 
-// GetIsPickupPointDispatchAllowedOk returns a tuple with the IsPickupPointDispatchAllowed field value if set, nil otherwise
+// GetIsPickupPointShipmentAllowedOk returns a tuple with the IsPickupPointShipmentAllowed field value
 // and a boolean to check if the value has been set.
-func (o *Supply) GetIsPickupPointDispatchAllowedOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsPickupPointDispatchAllowed) {
+func (o *Supply) GetIsPickupPointShipmentAllowedOk() (*bool, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsPickupPointDispatchAllowed, true
+	return &o.IsPickupPointShipmentAllowed, true
 }
 
-// HasIsPickupPointDispatchAllowed returns a boolean if a field has been set.
-func (o *Supply) HasIsPickupPointDispatchAllowed() bool {
-	if o != nil && !IsNil(o.IsPickupPointDispatchAllowed) {
-		return true
-	}
-
-	return false
+// SetIsPickupPointShipmentAllowed sets field value
+func (o *Supply) SetIsPickupPointShipmentAllowed(v bool) {
+	o.IsPickupPointShipmentAllowed = v
 }
 
-// SetIsPickupPointDispatchAllowed gets a reference to the given bool and assigns it to the IsPickupPointDispatchAllowed field.
-func (o *Supply) SetIsPickupPointDispatchAllowed(v bool) {
-	o.IsPickupPointDispatchAllowed = &v
-}
-
-// GetDone returns the Done field value if set, zero value otherwise.
+// GetDone returns the Done field value
 func (o *Supply) GetDone() bool {
-	if o == nil || IsNil(o.Done) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Done
+
+	return o.Done
 }
 
-// GetDoneOk returns a tuple with the Done field value if set, nil otherwise
+// GetDoneOk returns a tuple with the Done field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetDoneOk() (*bool, bool) {
-	if o == nil || IsNil(o.Done) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Done, true
+	return &o.Done, true
 }
 
-// HasDone returns a boolean if a field has been set.
-func (o *Supply) HasDone() bool {
-	if o != nil && !IsNil(o.Done) {
-		return true
-	}
-
-	return false
-}
-
-// SetDone gets a reference to the given bool and assigns it to the Done field.
+// SetDone sets field value
 func (o *Supply) SetDone(v bool) {
-	o.Done = &v
+	o.Done = v
 }
 
-// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
+// GetCreatedAt returns the CreatedAt field value
 func (o *Supply) GetCreatedAt() time.Time {
-	if o == nil || IsNil(o.CreatedAt) {
+	if o == nil {
 		var ret time.Time
 		return ret
 	}
-	return *o.CreatedAt
+
+	return o.CreatedAt
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetCreatedAtOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.CreatedAt) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreatedAt, true
+	return &o.CreatedAt, true
 }
 
-// HasCreatedAt returns a boolean if a field has been set.
-func (o *Supply) HasCreatedAt() bool {
-	if o != nil && !IsNil(o.CreatedAt) {
-		return true
-	}
-
-	return false
-}
-
-// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
+// SetCreatedAt sets field value
 func (o *Supply) SetCreatedAt(v time.Time) {
-	o.CreatedAt = &v
+	o.CreatedAt = v
 }
 
-// GetClosedAt returns the ClosedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetClosedAt returns the ClosedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *Supply) GetClosedAt() time.Time {
-	if o == nil || IsNil(o.ClosedAt.Get()) {
+	if o == nil || o.ClosedAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
+
 	return *o.ClosedAt.Get()
 }
 
-// GetClosedAtOk returns a tuple with the ClosedAt field value if set, nil otherwise
+// GetClosedAtOk returns a tuple with the ClosedAt field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetClosedAtOk() (*time.Time, bool) {
@@ -267,39 +237,23 @@ func (o *Supply) GetClosedAtOk() (*time.Time, bool) {
 	return o.ClosedAt.Get(), o.ClosedAt.IsSet()
 }
 
-// HasClosedAt returns a boolean if a field has been set.
-func (o *Supply) HasClosedAt() bool {
-	if o != nil && o.ClosedAt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetClosedAt gets a reference to the given NullableTime and assigns it to the ClosedAt field.
+// SetClosedAt sets field value
 func (o *Supply) SetClosedAt(v time.Time) {
 	o.ClosedAt.Set(&v)
 }
-// SetClosedAtNil sets the value for ClosedAt to be an explicit nil
-func (o *Supply) SetClosedAtNil() {
-	o.ClosedAt.Set(nil)
-}
 
-// UnsetClosedAt ensures that no value is present for ClosedAt, not even an explicit nil
-func (o *Supply) UnsetClosedAt() {
-	o.ClosedAt.Unset()
-}
-
-// GetScanDt returns the ScanDt field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetScanDt returns the ScanDt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
 func (o *Supply) GetScanDt() time.Time {
-	if o == nil || IsNil(o.ScanDt.Get()) {
+	if o == nil || o.ScanDt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
+
 	return *o.ScanDt.Get()
 }
 
-// GetScanDtOk returns a tuple with the ScanDt field value if set, nil otherwise
+// GetScanDtOk returns a tuple with the ScanDt field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetScanDtOk() (*time.Time, bool) {
@@ -309,103 +263,71 @@ func (o *Supply) GetScanDtOk() (*time.Time, bool) {
 	return o.ScanDt.Get(), o.ScanDt.IsSet()
 }
 
-// HasScanDt returns a boolean if a field has been set.
-func (o *Supply) HasScanDt() bool {
-	if o != nil && o.ScanDt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetScanDt gets a reference to the given NullableTime and assigns it to the ScanDt field.
+// SetScanDt sets field value
 func (o *Supply) SetScanDt(v time.Time) {
 	o.ScanDt.Set(&v)
 }
-// SetScanDtNil sets the value for ScanDt to be an explicit nil
-func (o *Supply) SetScanDtNil() {
-	o.ScanDt.Set(nil)
-}
 
-// UnsetScanDt ensures that no value is present for ScanDt, not even an explicit nil
-func (o *Supply) UnsetScanDt() {
-	o.ScanDt.Unset()
-}
-
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *Supply) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *Supply) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *Supply) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
-// GetCargoType returns the CargoType field value if set, zero value otherwise.
+// GetCargoType returns the CargoType field value
 func (o *Supply) GetCargoType() int32 {
-	if o == nil || IsNil(o.CargoType) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.CargoType
+
+	return o.CargoType
 }
 
-// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// GetCargoTypeOk returns a tuple with the CargoType field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetCargoTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.CargoType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CargoType, true
+	return &o.CargoType, true
 }
 
-// HasCargoType returns a boolean if a field has been set.
-func (o *Supply) HasCargoType() bool {
-	if o != nil && !IsNil(o.CargoType) {
-		return true
-	}
-
-	return false
-}
-
-// SetCargoType gets a reference to the given int32 and assigns it to the CargoType field.
+// SetCargoType sets field value
 func (o *Supply) SetCargoType(v int32) {
-	o.CargoType = &v
+	o.CargoType = v
 }
 
-// GetCrossBorderType returns the CrossBorderType field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetCrossBorderType returns the CrossBorderType field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *Supply) GetCrossBorderType() int32 {
-	if o == nil || IsNil(o.CrossBorderType.Get()) {
+	if o == nil || o.CrossBorderType.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.CrossBorderType.Get()
 }
 
-// GetCrossBorderTypeOk returns a tuple with the CrossBorderType field value if set, nil otherwise
+// GetCrossBorderTypeOk returns a tuple with the CrossBorderType field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetCrossBorderTypeOk() (*int32, bool) {
@@ -415,39 +337,23 @@ func (o *Supply) GetCrossBorderTypeOk() (*int32, bool) {
 	return o.CrossBorderType.Get(), o.CrossBorderType.IsSet()
 }
 
-// HasCrossBorderType returns a boolean if a field has been set.
-func (o *Supply) HasCrossBorderType() bool {
-	if o != nil && o.CrossBorderType.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCrossBorderType gets a reference to the given NullableInt32 and assigns it to the CrossBorderType field.
+// SetCrossBorderType sets field value
 func (o *Supply) SetCrossBorderType(v int32) {
 	o.CrossBorderType.Set(&v)
 }
-// SetCrossBorderTypeNil sets the value for CrossBorderType to be an explicit nil
-func (o *Supply) SetCrossBorderTypeNil() {
-	o.CrossBorderType.Set(nil)
-}
 
-// UnsetCrossBorderType ensures that no value is present for CrossBorderType, not even an explicit nil
-func (o *Supply) UnsetCrossBorderType() {
-	o.CrossBorderType.Unset()
-}
-
-// GetDestinationOfficeId returns the DestinationOfficeId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDestinationOfficeId returns the DestinationOfficeId field value
+// If the value is explicit nil, the zero value for int64 will be returned
 func (o *Supply) GetDestinationOfficeId() int64 {
-	if o == nil || IsNil(o.DestinationOfficeId.Get()) {
+	if o == nil || o.DestinationOfficeId.Get() == nil {
 		var ret int64
 		return ret
 	}
+
 	return *o.DestinationOfficeId.Get()
 }
 
-// GetDestinationOfficeIdOk returns a tuple with the DestinationOfficeId field value if set, nil otherwise
+// GetDestinationOfficeIdOk returns a tuple with the DestinationOfficeId field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetDestinationOfficeIdOk() (*int64, bool) {
@@ -457,71 +363,47 @@ func (o *Supply) GetDestinationOfficeIdOk() (*int64, bool) {
 	return o.DestinationOfficeId.Get(), o.DestinationOfficeId.IsSet()
 }
 
-// HasDestinationOfficeId returns a boolean if a field has been set.
-func (o *Supply) HasDestinationOfficeId() bool {
-	if o != nil && o.DestinationOfficeId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDestinationOfficeId gets a reference to the given NullableInt64 and assigns it to the DestinationOfficeId field.
+// SetDestinationOfficeId sets field value
 func (o *Supply) SetDestinationOfficeId(v int64) {
 	o.DestinationOfficeId.Set(&v)
 }
-// SetDestinationOfficeIdNil sets the value for DestinationOfficeId to be an explicit nil
-func (o *Supply) SetDestinationOfficeIdNil() {
-	o.DestinationOfficeId.Set(nil)
-}
 
-// UnsetDestinationOfficeId ensures that no value is present for DestinationOfficeId, not even an explicit nil
-func (o *Supply) UnsetDestinationOfficeId() {
-	o.DestinationOfficeId.Unset()
-}
-
-// GetRecommendedWhId returns the RecommendedWhId field value if set, zero value otherwise.
+// GetRecommendedWhId returns the RecommendedWhId field value
 func (o *Supply) GetRecommendedWhId() int64 {
-	if o == nil || IsNil(o.RecommendedWhId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.RecommendedWhId
+
+	return o.RecommendedWhId
 }
 
-// GetRecommendedWhIdOk returns a tuple with the RecommendedWhId field value if set, nil otherwise
+// GetRecommendedWhIdOk returns a tuple with the RecommendedWhId field value
 // and a boolean to check if the value has been set.
 func (o *Supply) GetRecommendedWhIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.RecommendedWhId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RecommendedWhId, true
+	return &o.RecommendedWhId, true
 }
 
-// HasRecommendedWhId returns a boolean if a field has been set.
-func (o *Supply) HasRecommendedWhId() bool {
-	if o != nil && !IsNil(o.RecommendedWhId) {
-		return true
-	}
-
-	return false
-}
-
-// SetRecommendedWhId gets a reference to the given int64 and assigns it to the RecommendedWhId field.
+// SetRecommendedWhId sets field value
 func (o *Supply) SetRecommendedWhId(v int64) {
-	o.RecommendedWhId = &v
+	o.RecommendedWhId = v
 }
 
-// GetShippingDt returns the ShippingDt field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetShippingDt returns the ShippingDt field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *Supply) GetShippingDt() string {
-	if o == nil || IsNil(o.ShippingDt.Get()) {
+	if o == nil || o.ShippingDt.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.ShippingDt.Get()
 }
 
-// GetShippingDtOk returns a tuple with the ShippingDt field value if set, nil otherwise
+// GetShippingDtOk returns a tuple with the ShippingDt field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetShippingDtOk() (*string, bool) {
@@ -531,39 +413,23 @@ func (o *Supply) GetShippingDtOk() (*string, bool) {
 	return o.ShippingDt.Get(), o.ShippingDt.IsSet()
 }
 
-// HasShippingDt returns a boolean if a field has been set.
-func (o *Supply) HasShippingDt() bool {
-	if o != nil && o.ShippingDt.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShippingDt gets a reference to the given NullableString and assigns it to the ShippingDt field.
+// SetShippingDt sets field value
 func (o *Supply) SetShippingDt(v string) {
 	o.ShippingDt.Set(&v)
 }
-// SetShippingDtNil sets the value for ShippingDt to be an explicit nil
-func (o *Supply) SetShippingDtNil() {
-	o.ShippingDt.Set(nil)
-}
 
-// UnsetShippingDt ensures that no value is present for ShippingDt, not even an explicit nil
-func (o *Supply) UnsetShippingDt() {
-	o.ShippingDt.Unset()
-}
-
-// GetShippingPointId returns the ShippingPointId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetShippingPointId returns the ShippingPointId field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *Supply) GetShippingPointId() int32 {
-	if o == nil || IsNil(o.ShippingPointId.Get()) {
+	if o == nil || o.ShippingPointId.Get() == nil {
 		var ret int32
 		return ret
 	}
+
 	return *o.ShippingPointId.Get()
 }
 
-// GetShippingPointIdOk returns a tuple with the ShippingPointId field value if set, nil otherwise
+// GetShippingPointIdOk returns a tuple with the ShippingPointId field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetShippingPointIdOk() (*int32, bool) {
@@ -573,39 +439,23 @@ func (o *Supply) GetShippingPointIdOk() (*int32, bool) {
 	return o.ShippingPointId.Get(), o.ShippingPointId.IsSet()
 }
 
-// HasShippingPointId returns a boolean if a field has been set.
-func (o *Supply) HasShippingPointId() bool {
-	if o != nil && o.ShippingPointId.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShippingPointId gets a reference to the given NullableInt32 and assigns it to the ShippingPointId field.
+// SetShippingPointId sets field value
 func (o *Supply) SetShippingPointId(v int32) {
 	o.ShippingPointId.Set(&v)
 }
-// SetShippingPointIdNil sets the value for ShippingPointId to be an explicit nil
-func (o *Supply) SetShippingPointIdNil() {
-	o.ShippingPointId.Set(nil)
-}
 
-// UnsetShippingPointId ensures that no value is present for ShippingPointId, not even an explicit nil
-func (o *Supply) UnsetShippingPointId() {
-	o.ShippingPointId.Unset()
-}
-
-// GetShippingType returns the ShippingType field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetShippingType returns the ShippingType field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *Supply) GetShippingType() string {
-	if o == nil || IsNil(o.ShippingType.Get()) {
+	if o == nil || o.ShippingType.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.ShippingType.Get()
 }
 
-// GetShippingTypeOk returns a tuple with the ShippingType field value if set, nil otherwise
+// GetShippingTypeOk returns a tuple with the ShippingType field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetShippingTypeOk() (*string, bool) {
@@ -615,39 +465,23 @@ func (o *Supply) GetShippingTypeOk() (*string, bool) {
 	return o.ShippingType.Get(), o.ShippingType.IsSet()
 }
 
-// HasShippingType returns a boolean if a field has been set.
-func (o *Supply) HasShippingType() bool {
-	if o != nil && o.ShippingType.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetShippingType gets a reference to the given NullableString and assigns it to the ShippingType field.
+// SetShippingType sets field value
 func (o *Supply) SetShippingType(v string) {
 	o.ShippingType.Set(&v)
 }
-// SetShippingTypeNil sets the value for ShippingType to be an explicit nil
-func (o *Supply) SetShippingTypeNil() {
-	o.ShippingType.Set(nil)
-}
 
-// UnsetShippingType ensures that no value is present for ShippingType, not even an explicit nil
-func (o *Supply) UnsetShippingType() {
-	o.ShippingType.Unset()
-}
-
-// GetWaybillUuid returns the WaybillUuid field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWaybillUuid returns the WaybillUuid field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *Supply) GetWaybillUuid() string {
-	if o == nil || IsNil(o.WaybillUuid.Get()) {
+	if o == nil || o.WaybillUuid.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.WaybillUuid.Get()
 }
 
-// GetWaybillUuidOk returns a tuple with the WaybillUuid field value if set, nil otherwise
+// GetWaybillUuidOk returns a tuple with the WaybillUuid field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Supply) GetWaybillUuidOk() (*string, bool) {
@@ -657,27 +491,9 @@ func (o *Supply) GetWaybillUuidOk() (*string, bool) {
 	return o.WaybillUuid.Get(), o.WaybillUuid.IsSet()
 }
 
-// HasWaybillUuid returns a boolean if a field has been set.
-func (o *Supply) HasWaybillUuid() bool {
-	if o != nil && o.WaybillUuid.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetWaybillUuid gets a reference to the given NullableString and assigns it to the WaybillUuid field.
+// SetWaybillUuid sets field value
 func (o *Supply) SetWaybillUuid(v string) {
 	o.WaybillUuid.Set(&v)
-}
-// SetWaybillUuidNil sets the value for WaybillUuid to be an explicit nil
-func (o *Supply) SetWaybillUuidNil() {
-	o.WaybillUuid.Set(nil)
-}
-
-// UnsetWaybillUuid ensures that no value is present for WaybillUuid, not even an explicit nil
-func (o *Supply) UnsetWaybillUuid() {
-	o.WaybillUuid.Unset()
 }
 
 // GetSpotAvailable returns the SpotAvailable field value
@@ -714,54 +530,22 @@ func (o Supply) MarshalJSON() ([]byte, error) {
 
 func (o Supply) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	if o.IsB2b.IsSet() {
-		toSerialize["isB2b"] = o.IsB2b.Get()
-	}
-	if !IsNil(o.IsPickupPointDispatchAllowed) {
-		toSerialize["isPickupPointDispatchAllowed"] = o.IsPickupPointDispatchAllowed
-	}
-	if !IsNil(o.Done) {
-		toSerialize["done"] = o.Done
-	}
-	if !IsNil(o.CreatedAt) {
-		toSerialize["createdAt"] = o.CreatedAt
-	}
-	if o.ClosedAt.IsSet() {
-		toSerialize["closedAt"] = o.ClosedAt.Get()
-	}
-	if o.ScanDt.IsSet() {
-		toSerialize["scanDt"] = o.ScanDt.Get()
-	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
-	if !IsNil(o.CargoType) {
-		toSerialize["cargoType"] = o.CargoType
-	}
-	if o.CrossBorderType.IsSet() {
-		toSerialize["crossBorderType"] = o.CrossBorderType.Get()
-	}
-	if o.DestinationOfficeId.IsSet() {
-		toSerialize["destinationOfficeId"] = o.DestinationOfficeId.Get()
-	}
-	if !IsNil(o.RecommendedWhId) {
-		toSerialize["recommendedWhId"] = o.RecommendedWhId
-	}
-	if o.ShippingDt.IsSet() {
-		toSerialize["shippingDt"] = o.ShippingDt.Get()
-	}
-	if o.ShippingPointId.IsSet() {
-		toSerialize["shippingPointId"] = o.ShippingPointId.Get()
-	}
-	if o.ShippingType.IsSet() {
-		toSerialize["shippingType"] = o.ShippingType.Get()
-	}
-	if o.WaybillUuid.IsSet() {
-		toSerialize["waybillUuid"] = o.WaybillUuid.Get()
-	}
+	toSerialize["id"] = o.Id
+	toSerialize["isB2b"] = o.IsB2b.Get()
+	toSerialize["isPickupPointShipmentAllowed"] = o.IsPickupPointShipmentAllowed
+	toSerialize["done"] = o.Done
+	toSerialize["createdAt"] = o.CreatedAt
+	toSerialize["closedAt"] = o.ClosedAt.Get()
+	toSerialize["scanDt"] = o.ScanDt.Get()
+	toSerialize["name"] = o.Name
+	toSerialize["cargoType"] = o.CargoType
+	toSerialize["crossBorderType"] = o.CrossBorderType.Get()
+	toSerialize["destinationOfficeId"] = o.DestinationOfficeId.Get()
+	toSerialize["recommendedWhId"] = o.RecommendedWhId
+	toSerialize["shippingDt"] = o.ShippingDt.Get()
+	toSerialize["shippingPointId"] = o.ShippingPointId.Get()
+	toSerialize["shippingType"] = o.ShippingType.Get()
+	toSerialize["waybillUuid"] = o.WaybillUuid.Get()
 	toSerialize["spotAvailable"] = o.SpotAvailable
 	return toSerialize, nil
 }
@@ -771,6 +555,22 @@ func (o *Supply) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"id",
+		"isB2b",
+		"isPickupPointShipmentAllowed",
+		"done",
+		"createdAt",
+		"closedAt",
+		"scanDt",
+		"name",
+		"cargoType",
+		"crossBorderType",
+		"destinationOfficeId",
+		"recommendedWhId",
+		"shippingDt",
+		"shippingPointId",
+		"shippingType",
+		"waybillUuid",
 		"spotAvailable",
 	}
 

@@ -1,7 +1,7 @@
 /*
  * Заказы FBS
  *
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -16,77 +16,77 @@ use serde_repr::{Serialize_repr,Deserialize_repr};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Supply {
     /// ID поставки
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<String>,
+    #[serde(rename = "id")]
+    pub id: String,
     /// Признак B2B-продажи:   - `true` — B2B-продажа   - `false` — не B2B-продажа   - `null` — признак отсутствует, сборочные задания не добавлены к поставке 
-    #[serde(rename = "isB2b", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub is_b2b: Option<Option<bool>>,
+    #[serde(rename = "isB2b", deserialize_with = "Option::deserialize")]
+    pub is_b2b: Option<bool>,
     /// Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да 
-    #[serde(rename = "isPickupPointDispatchAllowed", skip_serializing_if = "Option::is_none")]
-    pub is_pickup_point_dispatch_allowed: Option<bool>,
+    #[serde(rename = "isPickupPointShipmentAllowed")]
+    pub is_pickup_point_shipment_allowed: bool,
     /// Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта 
-    #[serde(rename = "done", skip_serializing_if = "Option::is_none")]
-    pub done: Option<bool>,
+    #[serde(rename = "done")]
+    pub done: bool,
     /// Дата создания поставки (RFC3339)
-    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(rename = "createdAt")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
     /// Дата закрытия поставки (RFC3339)
-    #[serde(rename = "closedAt", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub closed_at: Option<Option<chrono::DateTime<chrono::FixedOffset>>>,
+    #[serde(rename = "closedAt", deserialize_with = "Option::deserialize")]
+    pub closed_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Дата сканирования поставки (RFC3339).<br>Если `\"scanDt\":null`, поставка не сканировалась
-    #[serde(rename = "scanDt", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub scan_dt: Option<Option<chrono::DateTime<chrono::FixedOffset>>>,
+    #[serde(rename = "scanDt", deserialize_with = "Option::deserialize")]
+    pub scan_dt: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Наименование поставки
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(rename = "name")]
+    pub name: String,
     /// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
-    #[serde(rename = "cargoType", skip_serializing_if = "Option::is_none")]
-    pub cargo_type: Option<CargoType>,
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Тип поставки:   - `0` — внутренняя поставка   - `1` — трансграничная поставка   - `null` — значение отсутствует 
-    #[serde(rename = "crossBorderType", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub cross_border_type: Option<Option<CrossBorderType>>,
+    #[serde(rename = "crossBorderType", deserialize_with = "Option::deserialize")]
+    pub cross_border_type: Option<CrossBorderType>,
     /// ID склада хранения сборочных заданий в поставке. Если `null`, склад не указан
-    #[serde(rename = "destinationOfficeId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub destination_office_id: Option<Option<i64>>,
+    #[serde(rename = "destinationOfficeId", deserialize_with = "Option::deserialize")]
+    pub destination_office_id: Option<i64>,
     /// ID рекомендуемого склада для приёмки поставки для Москвы и МО. <br> Рекомендуется ближайший к покупателям склад, который определяется автоматически при передаче поставки в доставку с учётом параметров всех сборочных заданий в поставке.<br> Если `0`, рекомендуемый склад не определён 
-    #[serde(rename = "recommendedWhId", skip_serializing_if = "Option::is_none")]
-    pub recommended_wh_id: Option<i64>,
+    #[serde(rename = "recommendedWhId")]
+    pub recommended_wh_id: i64,
     /// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
-    #[serde(rename = "shippingDt", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub shipping_dt: Option<Option<String>>,
+    #[serde(rename = "shippingDt", deserialize_with = "Option::deserialize")]
+    pub shipping_dt: Option<String>,
     /// ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
-    #[serde(rename = "shippingPointId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub shipping_point_id: Option<Option<i32>>,
+    #[serde(rename = "shippingPointId", deserialize_with = "Option::deserialize")]
+    pub shipping_point_id: Option<i32>,
     /// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию 
-    #[serde(rename = "shippingType", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub shipping_type: Option<Option<ShippingType>>,
+    #[serde(rename = "shippingType", deserialize_with = "Option::deserialize")]
+    pub shipping_type: Option<ShippingType>,
     /// ID ЭТрН — электронной транспортной накладной
-    #[serde(rename = "waybillUuid", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub waybill_uuid: Option<Option<String>>,
+    #[serde(rename = "waybillUuid", deserialize_with = "Option::deserialize")]
+    pub waybill_uuid: Option<String>,
     /// Доступен ли СПОТ для этой поставки:   - `true` — да   - `false` — нет 
     #[serde(rename = "spotAvailable")]
     pub spot_available: bool,
 }
 
 impl Supply {
-    pub fn new(spot_available: bool) -> Supply {
+    pub fn new(id: String, is_b2b: Option<bool>, is_pickup_point_shipment_allowed: bool, done: bool, created_at: chrono::DateTime<chrono::FixedOffset>, closed_at: Option<chrono::DateTime<chrono::FixedOffset>>, scan_dt: Option<chrono::DateTime<chrono::FixedOffset>>, name: String, cargo_type: CargoType, cross_border_type: Option<CrossBorderType>, destination_office_id: Option<i64>, recommended_wh_id: i64, shipping_dt: Option<String>, shipping_point_id: Option<i32>, shipping_type: Option<ShippingType>, waybill_uuid: Option<String>, spot_available: bool) -> Supply {
         Supply {
-            id: None,
-            is_b2b: None,
-            is_pickup_point_dispatch_allowed: None,
-            done: None,
-            created_at: None,
-            closed_at: None,
-            scan_dt: None,
-            name: None,
-            cargo_type: None,
-            cross_border_type: None,
-            destination_office_id: None,
-            recommended_wh_id: None,
-            shipping_dt: None,
-            shipping_point_id: None,
-            shipping_type: None,
-            waybill_uuid: None,
+            id,
+            is_b2b,
+            is_pickup_point_shipment_allowed,
+            done,
+            created_at,
+            closed_at,
+            scan_dt,
+            name,
+            cargo_type,
+            cross_border_type,
+            destination_office_id,
+            recommended_wh_id,
+            shipping_dt,
+            shipping_point_id,
+            shipping_type,
+            waybill_uuid,
             spot_available,
         }
     }

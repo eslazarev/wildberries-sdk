@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStatus200ResponseOrdersInner type satisfies the MappedNullable interface at compile time
@@ -20,23 +22,30 @@ var _ MappedNullable = &PostV3OrdersStatus200ResponseOrdersInner{}
 // PostV3OrdersStatus200ResponseOrdersInner struct for PostV3OrdersStatus200ResponseOrdersInner
 type PostV3OrdersStatus200ResponseOrdersInner struct {
 	// ID сборочного задания
-	Id *int64 `json:"id,omitempty"`
+	Id int64 `json:"id"`
 	// Доступна ли [отмена](./orders-fbs#tag/fbsAssemblyOrders/operation/patchV3OrdersOrderIdCancel) сборочного задания: - `false` — недоступна - `true` — доступна 
-	IsCancellable *bool `json:"isCancellable,omitempty"`
+	IsCancellable bool `json:"isCancellable"`
 	// Можно ли [перевести сборочное задание](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer) из доставки на сборку: - `false` — нет - `true` — да  Сборочное задание можно перенести из доставки на сборку, если выполняются все условия:   - сборочное задание находится в статусе `complete` — в доставке   - поставка, в которую нужно перенести сборочное задание, не [передана в доставку](./orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver)   - сборочное задание ранее не переносили 
-	IsTransferable *bool `json:"isTransferable,omitempty"`
+	IsTransferable bool `json:"isTransferable"`
 	// Статус сборочного задания, установленный продавцом
-	SupplierStatus *string `json:"supplierStatus,omitempty"`
+	SupplierStatus string `json:"supplierStatus"`
 	// Статус сборочного задания в системе Wildberries
-	WbStatus *string `json:"wbStatus,omitempty"`
+	WbStatus string `json:"wbStatus"`
 }
+
+type _PostV3OrdersStatus200ResponseOrdersInner PostV3OrdersStatus200ResponseOrdersInner
 
 // NewPostV3OrdersStatus200ResponseOrdersInner instantiates a new PostV3OrdersStatus200ResponseOrdersInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStatus200ResponseOrdersInner() *PostV3OrdersStatus200ResponseOrdersInner {
+func NewPostV3OrdersStatus200ResponseOrdersInner(id int64, isCancellable bool, isTransferable bool, supplierStatus string, wbStatus string) *PostV3OrdersStatus200ResponseOrdersInner {
 	this := PostV3OrdersStatus200ResponseOrdersInner{}
+	this.Id = id
+	this.IsCancellable = isCancellable
+	this.IsTransferable = isTransferable
+	this.SupplierStatus = supplierStatus
+	this.WbStatus = wbStatus
 	return &this
 }
 
@@ -48,164 +57,124 @@ func NewPostV3OrdersStatus200ResponseOrdersInnerWithDefaults() *PostV3OrdersStat
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetId() int64 {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *PostV3OrdersStatus200ResponseOrdersInner) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given int64 and assigns it to the Id field.
+// SetId sets field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) SetId(v int64) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetIsCancellable returns the IsCancellable field value if set, zero value otherwise.
+// GetIsCancellable returns the IsCancellable field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetIsCancellable() bool {
-	if o == nil || IsNil(o.IsCancellable) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsCancellable
+
+	return o.IsCancellable
 }
 
-// GetIsCancellableOk returns a tuple with the IsCancellable field value if set, nil otherwise
+// GetIsCancellableOk returns a tuple with the IsCancellable field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetIsCancellableOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsCancellable) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsCancellable, true
+	return &o.IsCancellable, true
 }
 
-// HasIsCancellable returns a boolean if a field has been set.
-func (o *PostV3OrdersStatus200ResponseOrdersInner) HasIsCancellable() bool {
-	if o != nil && !IsNil(o.IsCancellable) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsCancellable gets a reference to the given bool and assigns it to the IsCancellable field.
+// SetIsCancellable sets field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) SetIsCancellable(v bool) {
-	o.IsCancellable = &v
+	o.IsCancellable = v
 }
 
-// GetIsTransferable returns the IsTransferable field value if set, zero value otherwise.
+// GetIsTransferable returns the IsTransferable field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetIsTransferable() bool {
-	if o == nil || IsNil(o.IsTransferable) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsTransferable
+
+	return o.IsTransferable
 }
 
-// GetIsTransferableOk returns a tuple with the IsTransferable field value if set, nil otherwise
+// GetIsTransferableOk returns a tuple with the IsTransferable field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetIsTransferableOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsTransferable) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsTransferable, true
+	return &o.IsTransferable, true
 }
 
-// HasIsTransferable returns a boolean if a field has been set.
-func (o *PostV3OrdersStatus200ResponseOrdersInner) HasIsTransferable() bool {
-	if o != nil && !IsNil(o.IsTransferable) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsTransferable gets a reference to the given bool and assigns it to the IsTransferable field.
+// SetIsTransferable sets field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) SetIsTransferable(v bool) {
-	o.IsTransferable = &v
+	o.IsTransferable = v
 }
 
-// GetSupplierStatus returns the SupplierStatus field value if set, zero value otherwise.
+// GetSupplierStatus returns the SupplierStatus field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetSupplierStatus() string {
-	if o == nil || IsNil(o.SupplierStatus) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.SupplierStatus
+
+	return o.SupplierStatus
 }
 
-// GetSupplierStatusOk returns a tuple with the SupplierStatus field value if set, nil otherwise
+// GetSupplierStatusOk returns a tuple with the SupplierStatus field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetSupplierStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.SupplierStatus) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SupplierStatus, true
+	return &o.SupplierStatus, true
 }
 
-// HasSupplierStatus returns a boolean if a field has been set.
-func (o *PostV3OrdersStatus200ResponseOrdersInner) HasSupplierStatus() bool {
-	if o != nil && !IsNil(o.SupplierStatus) {
-		return true
-	}
-
-	return false
-}
-
-// SetSupplierStatus gets a reference to the given string and assigns it to the SupplierStatus field.
+// SetSupplierStatus sets field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) SetSupplierStatus(v string) {
-	o.SupplierStatus = &v
+	o.SupplierStatus = v
 }
 
-// GetWbStatus returns the WbStatus field value if set, zero value otherwise.
+// GetWbStatus returns the WbStatus field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetWbStatus() string {
-	if o == nil || IsNil(o.WbStatus) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.WbStatus
+
+	return o.WbStatus
 }
 
-// GetWbStatusOk returns a tuple with the WbStatus field value if set, nil otherwise
+// GetWbStatusOk returns a tuple with the WbStatus field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatus200ResponseOrdersInner) GetWbStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.WbStatus) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WbStatus, true
+	return &o.WbStatus, true
 }
 
-// HasWbStatus returns a boolean if a field has been set.
-func (o *PostV3OrdersStatus200ResponseOrdersInner) HasWbStatus() bool {
-	if o != nil && !IsNil(o.WbStatus) {
-		return true
-	}
-
-	return false
-}
-
-// SetWbStatus gets a reference to the given string and assigns it to the WbStatus field.
+// SetWbStatus sets field value
 func (o *PostV3OrdersStatus200ResponseOrdersInner) SetWbStatus(v string) {
-	o.WbStatus = &v
+	o.WbStatus = v
 }
 
 func (o PostV3OrdersStatus200ResponseOrdersInner) MarshalJSON() ([]byte, error) {
@@ -218,22 +187,53 @@ func (o PostV3OrdersStatus200ResponseOrdersInner) MarshalJSON() ([]byte, error) 
 
 func (o PostV3OrdersStatus200ResponseOrdersInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	if !IsNil(o.IsCancellable) {
-		toSerialize["isCancellable"] = o.IsCancellable
-	}
-	if !IsNil(o.IsTransferable) {
-		toSerialize["isTransferable"] = o.IsTransferable
-	}
-	if !IsNil(o.SupplierStatus) {
-		toSerialize["supplierStatus"] = o.SupplierStatus
-	}
-	if !IsNil(o.WbStatus) {
-		toSerialize["wbStatus"] = o.WbStatus
-	}
+	toSerialize["id"] = o.Id
+	toSerialize["isCancellable"] = o.IsCancellable
+	toSerialize["isTransferable"] = o.IsTransferable
+	toSerialize["supplierStatus"] = o.SupplierStatus
+	toSerialize["wbStatus"] = o.WbStatus
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStatus200ResponseOrdersInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"isCancellable",
+		"isTransferable",
+		"supplierStatus",
+		"wbStatus",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStatus200ResponseOrdersInner := _PostV3OrdersStatus200ResponseOrdersInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStatus200ResponseOrdersInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStatus200ResponseOrdersInner(varPostV3OrdersStatus200ResponseOrdersInner)
+
+	return err
 }
 
 type NullablePostV3OrdersStatus200ResponseOrdersInner struct {

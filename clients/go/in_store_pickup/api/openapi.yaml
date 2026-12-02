@@ -3,7 +3,9 @@ info:
   description: |
     <div class="api-block">
 
-    Управление [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) и [идентификаторами маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers) Самовывоза.<br><br>
+    С помощью методов раздела Самовывоз вы можете:
+      - управлять [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders)
+      - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers)
 
     Протестировать методы Самовывоза вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя
 
@@ -22,7 +24,7 @@ tags:
   x-tagKey: inStorePickupAssemblyOrders
   x-description: |
     <div class="description_auth">
-      Для доступа к методам используйте <a href="/openapi/api-information#tag/authorization">токен</a> для категории <strong>Маркетплейс</strong>
+      Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
     </div>
 
 
@@ -31,20 +33,20 @@ tags:
     </div>
 
 
-    Порядок работы:
-    1. [Получите новое сборочное задание](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew)
-    2. [Переведите его на сборку](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusConfirm)
-    3. После этого для задания становится доступной [информация по покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClient) (имя, телефон)
-    4. После сборки [сообщите, что сборочное задание готово к выдаче](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusPrepare)
-    5. После того как сборочное задание получит статус `Готово к выдаче`, вы можете проверить, [принадлежит ли это сборочное задание покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClientIdentity).
-    6. После доставки задания покупателю вам необходимо сообщить на наш сервер, что [заказ принят покупателем](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReceive) или что [покупатель отказался от заказа](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReject)
+    Порядок работы со сборочными заданиями Самовывоз:
+    1. Получите [новое](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew) сборочное задание.
+    1. Переведите его [на сборку](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusConfirm).
+    1. Получите [информацию о покупателе](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClient).
+    1. Сообщите, что сборочное задание [готово к выдаче](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusPrepare).
+    1. После того как сборочное задание получит статус `Готово к выдаче`, вы можете проверить, [принадлежит ли это сборочное задание покупателю](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersClientIdentity).
+    1. Сообщите, что покупатель [принял](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReceive) заказ или [отказался](./in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersStatusReject) от него.
 - description: ""
   name: Идентификаторы маркировки Самовывоз
   x-displayName: Идентификаторы маркировки Самовывоз
   x-tagKey: inStorePickupLabelIdentifiers
   x-description: |
     <div class="description_auth">
-      Для доступа к методам используйте <a href="/openapi/api-information#tag/authorization">токен</a> для категории <strong>Маркетплейс</strong>
+      Для доступа к методам используйте <a href="./api-information#tag/authorization/Kak-sozdat-personalnyj-bazovyj-ili-testovyj-token">токен</a> для категории <strong>Маркетплейс</strong>
     </div>
 
 
@@ -53,7 +55,7 @@ tags:
     </div>
 
 
-    С помощью этих методов вы можете [получать](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDetails), [удалять](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDelete) и редактировать идентификаторы маркировки сборочных заданий:
+    С помощью методов этого подраздела вы можете [получать](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDetails), [удалять](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaDelete) и редактировать идентификаторы маркировки сборочных заданий:
       - [Код маркировки Честного знака](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaSgtin)
       - [УИН](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaUin)
       - [IMEI](./in-store-pickup#tag/inStorePickupLabelIdentifiers/operation/postV3ClickCollectOrdersMetaImei)

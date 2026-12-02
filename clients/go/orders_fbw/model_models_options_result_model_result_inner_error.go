@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsOptionsResultModelResultInnerError type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &ModelsOptionsResultModelResultInnerError{}
 // ModelsOptionsResultModelResultInnerError Данные ошибки. При наличии
 type ModelsOptionsResultModelResultInnerError struct {
 	// ID ошибки
-	Title *string `json:"title,omitempty"`
+	Title string `json:"title"`
 	// Описание ошибки
-	Detail *string `json:"detail,omitempty"`
+	Detail string `json:"detail"`
 }
+
+type _ModelsOptionsResultModelResultInnerError ModelsOptionsResultModelResultInnerError
 
 // NewModelsOptionsResultModelResultInnerError instantiates a new ModelsOptionsResultModelResultInnerError object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsOptionsResultModelResultInnerError() *ModelsOptionsResultModelResultInnerError {
+func NewModelsOptionsResultModelResultInnerError(title string, detail string) *ModelsOptionsResultModelResultInnerError {
 	this := ModelsOptionsResultModelResultInnerError{}
+	this.Title = title
+	this.Detail = detail
 	return &this
 }
 
@@ -42,68 +48,52 @@ func NewModelsOptionsResultModelResultInnerErrorWithDefaults() *ModelsOptionsRes
 	return &this
 }
 
-// GetTitle returns the Title field value if set, zero value otherwise.
+// GetTitle returns the Title field value
 func (o *ModelsOptionsResultModelResultInnerError) GetTitle() string {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Title
+
+	return o.Title
 }
 
-// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// GetTitleOk returns a tuple with the Title field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerError) GetTitleOk() (*string, bool) {
-	if o == nil || IsNil(o.Title) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Title, true
+	return &o.Title, true
 }
 
-// HasTitle returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerError) HasTitle() bool {
-	if o != nil && !IsNil(o.Title) {
-		return true
-	}
-
-	return false
-}
-
-// SetTitle gets a reference to the given string and assigns it to the Title field.
+// SetTitle sets field value
 func (o *ModelsOptionsResultModelResultInnerError) SetTitle(v string) {
-	o.Title = &v
+	o.Title = v
 }
 
-// GetDetail returns the Detail field value if set, zero value otherwise.
+// GetDetail returns the Detail field value
 func (o *ModelsOptionsResultModelResultInnerError) GetDetail() string {
-	if o == nil || IsNil(o.Detail) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Detail
+
+	return o.Detail
 }
 
-// GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
+// GetDetailOk returns a tuple with the Detail field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerError) GetDetailOk() (*string, bool) {
-	if o == nil || IsNil(o.Detail) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Detail, true
+	return &o.Detail, true
 }
 
-// HasDetail returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerError) HasDetail() bool {
-	if o != nil && !IsNil(o.Detail) {
-		return true
-	}
-
-	return false
-}
-
-// SetDetail gets a reference to the given string and assigns it to the Detail field.
+// SetDetail sets field value
 func (o *ModelsOptionsResultModelResultInnerError) SetDetail(v string) {
-	o.Detail = &v
+	o.Detail = v
 }
 
 func (o ModelsOptionsResultModelResultInnerError) MarshalJSON() ([]byte, error) {
@@ -116,13 +106,47 @@ func (o ModelsOptionsResultModelResultInnerError) MarshalJSON() ([]byte, error) 
 
 func (o ModelsOptionsResultModelResultInnerError) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Title) {
-		toSerialize["title"] = o.Title
-	}
-	if !IsNil(o.Detail) {
-		toSerialize["detail"] = o.Detail
-	}
+	toSerialize["title"] = o.Title
+	toSerialize["detail"] = o.Detail
 	return toSerialize, nil
+}
+
+func (o *ModelsOptionsResultModelResultInnerError) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"title",
+		"detail",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsOptionsResultModelResultInnerError := _ModelsOptionsResultModelResultInnerError{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsOptionsResultModelResultInnerError)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsOptionsResultModelResultInnerError(varModelsOptionsResultModelResultInnerError)
+
+	return err
 }
 
 type NullableModelsOptionsResultModelResultInnerError struct {

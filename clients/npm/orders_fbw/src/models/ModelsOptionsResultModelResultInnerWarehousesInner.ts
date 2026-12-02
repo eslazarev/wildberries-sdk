@@ -22,41 +22,46 @@ export interface ModelsOptionsResultModelResultInnerWarehousesInner {
     /**
      * ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
      */
-    warehouseID?: number;
+    warehouseID: number;
     /**
      * Тип упаковки **Короб**:
      *   - `true` — доступен
      *   - `false` — недоступен
      * 
      */
-    canBox?: boolean;
+    canBox: boolean;
     /**
      * Тип упаковки **Монопаллета**:
      *   - `true` — доступен
      *   - `false` — недоступен
      * 
      */
-    canMonopallet?: boolean;
+    canMonopallet: boolean;
     /**
      * Тип упаковки **Суперсейф**:
      *   - `true` — доступен
      *   - `false` — недоступен
      * 
      */
-    canSupersafe?: boolean;
+    canSupersafe: boolean;
     /**
      * Тип поставки **Поштучная палета**:
      *   - `true` — доступен
      *   - `false` — недоступен
      * 
      */
-    isBoxOnPallet?: boolean;
+    isBoxOnPallet: boolean;
 }
 
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInnerWarehousesInner interface.
  */
 export function instanceOfModelsOptionsResultModelResultInnerWarehousesInner(value: object): value is ModelsOptionsResultModelResultInnerWarehousesInner {
+    if (!('warehouseID' in value) || value['warehouseID'] === undefined) return false;
+    if (!('canBox' in value) || value['canBox'] === undefined) return false;
+    if (!('canMonopallet' in value) || value['canMonopallet'] === undefined) return false;
+    if (!('canSupersafe' in value) || value['canSupersafe'] === undefined) return false;
+    if (!('isBoxOnPallet' in value) || value['isBoxOnPallet'] === undefined) return false;
     return true;
 }
 
@@ -70,11 +75,11 @@ export function ModelsOptionsResultModelResultInnerWarehousesInnerFromJSONTyped(
     }
     return {
         
-        'warehouseID': json['warehouseID'] == null ? undefined : json['warehouseID'],
-        'canBox': json['canBox'] == null ? undefined : json['canBox'],
-        'canMonopallet': json['canMonopallet'] == null ? undefined : json['canMonopallet'],
-        'canSupersafe': json['canSupersafe'] == null ? undefined : json['canSupersafe'],
-        'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
+        'warehouseID': json['warehouseID'],
+        'canBox': json['canBox'],
+        'canMonopallet': json['canMonopallet'],
+        'canSupersafe': json['canSupersafe'],
+        'isBoxOnPallet': json['isBoxOnPallet'],
     };
 }
 

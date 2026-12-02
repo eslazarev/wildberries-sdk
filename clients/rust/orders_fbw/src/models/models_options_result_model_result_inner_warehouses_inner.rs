@@ -14,30 +14,30 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsOptionsResultModelResultInnerWarehousesInner {
     /// ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
-    #[serde(rename = "warehouseID", skip_serializing_if = "Option::is_none")]
-    pub warehouse_id: Option<i32>,
+    #[serde(rename = "warehouseID")]
+    pub warehouse_id: i32,
     /// Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен 
-    #[serde(rename = "canBox", skip_serializing_if = "Option::is_none")]
-    pub can_box: Option<bool>,
+    #[serde(rename = "canBox")]
+    pub can_box: bool,
     /// Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен 
-    #[serde(rename = "canMonopallet", skip_serializing_if = "Option::is_none")]
-    pub can_monopallet: Option<bool>,
+    #[serde(rename = "canMonopallet")]
+    pub can_monopallet: bool,
     /// Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен 
-    #[serde(rename = "canSupersafe", skip_serializing_if = "Option::is_none")]
-    pub can_supersafe: Option<bool>,
+    #[serde(rename = "canSupersafe")]
+    pub can_supersafe: bool,
     /// Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен 
-    #[serde(rename = "isBoxOnPallet", skip_serializing_if = "Option::is_none")]
-    pub is_box_on_pallet: Option<bool>,
+    #[serde(rename = "isBoxOnPallet")]
+    pub is_box_on_pallet: bool,
 }
 
 impl ModelsOptionsResultModelResultInnerWarehousesInner {
-    pub fn new() -> ModelsOptionsResultModelResultInnerWarehousesInner {
+    pub fn new(warehouse_id: i32, can_box: bool, can_monopallet: bool, can_supersafe: bool, is_box_on_pallet: bool) -> ModelsOptionsResultModelResultInnerWarehousesInner {
         ModelsOptionsResultModelResultInnerWarehousesInner {
-            warehouse_id: None,
-            can_box: None,
-            can_monopallet: None,
-            can_supersafe: None,
-            is_box_on_pallet: None,
+            warehouse_id,
+            can_box,
+            can_monopallet,
+            can_supersafe,
+            is_box_on_pallet,
         }
     }
 }

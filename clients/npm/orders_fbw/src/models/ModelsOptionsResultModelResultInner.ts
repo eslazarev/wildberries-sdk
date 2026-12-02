@@ -37,7 +37,7 @@ export interface ModelsOptionsResultModelResultInner {
     /**
      * Баркод из карточки товара
      */
-    barcode?: string;
+    barcode: string;
     /**
      * 
      */
@@ -52,13 +52,15 @@ export interface ModelsOptionsResultModelResultInner {
     /**
      * Список складов. При наличии ошибки будет `null`
      */
-    warehouses?: Array<ModelsOptionsResultModelResultInnerWarehousesInner> | null;
+    warehouses: Array<ModelsOptionsResultModelResultInnerWarehousesInner> | null;
 }
 
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInner interface.
  */
 export function instanceOfModelsOptionsResultModelResultInner(value: object): value is ModelsOptionsResultModelResultInner {
+    if (!('barcode' in value) || value['barcode'] === undefined) return false;
+    if (!('warehouses' in value) || value['warehouses'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +74,10 @@ export function ModelsOptionsResultModelResultInnerFromJSONTyped(json: any, igno
     }
     return {
         
-        'barcode': json['barcode'] == null ? undefined : json['barcode'],
+        'barcode': json['barcode'],
         'error': json['error'] == null ? undefined : ModelsOptionsResultModelResultInnerErrorFromJSON(json['error']),
         'isError': json['isError'] == null ? undefined : json['isError'],
-        'warehouses': json['warehouses'] === undefined ? undefined : json['warehouses'] === null ? null : ((json['warehouses'] as Array<any>).map(ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
+        'warehouses': (json['warehouses'] == null ? null : (json['warehouses'] as Array<any>).map(ModelsOptionsResultModelResultInnerWarehousesInnerFromJSON)),
     };
 }
 
@@ -93,7 +95,7 @@ export function ModelsOptionsResultModelResultInnerToJSONTyped(value?: ModelsOpt
         'barcode': value['barcode'],
         'error': ModelsOptionsResultModelResultInnerErrorToJSON(value['error']),
         'isError': value['isError'],
-        'warehouses': value['warehouses'] == null ? undefined : ((value['warehouses'] as Array<any>).map(ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
+        'warehouses': (value['warehouses'] == null ? null : (value['warehouses'] as Array<any>).map(ModelsOptionsResultModelResultInnerWarehousesInnerToJSON)),
     };
 }
 

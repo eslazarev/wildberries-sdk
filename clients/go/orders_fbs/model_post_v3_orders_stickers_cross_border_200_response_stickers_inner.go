@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStickersCrossBorder200ResponseStickersInner type satisfies the MappedNullable interface at compile time
@@ -20,9 +22,9 @@ var _ MappedNullable = &PostV3OrdersStickersCrossBorder200ResponseStickersInner{
 // PostV3OrdersStickersCrossBorder200ResponseStickersInner struct for PostV3OrdersStickersCrossBorder200ResponseStickersInner
 type PostV3OrdersStickersCrossBorder200ResponseStickersInner struct {
 	// ID сборочного задания
-	OrderId *int32 `json:"orderId,omitempty"`
+	OrderId int32 `json:"orderId"`
 	// Статус генерации стикера:   - `awaitingTrackNumber` — стикер не готов. Ожидается трек-номер от перевозчика.   - `ready` — стикер готов 
-	Status *string `json:"status,omitempty"`
+	Status string `json:"status"`
 	// Трек-номер в стикере для отслеживания сборочного задания
 	ParcelId *string `json:"parcelId,omitempty"`
 	// Стикер в формате PDF, кодировка base64
@@ -35,12 +37,16 @@ type PostV3OrdersStickersCrossBorder200ResponseStickersInner struct {
 	Barcode *string `json:"barcode,omitempty"`
 }
 
+type _PostV3OrdersStickersCrossBorder200ResponseStickersInner PostV3OrdersStickersCrossBorder200ResponseStickersInner
+
 // NewPostV3OrdersStickersCrossBorder200ResponseStickersInner instantiates a new PostV3OrdersStickersCrossBorder200ResponseStickersInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStickersCrossBorder200ResponseStickersInner() *PostV3OrdersStickersCrossBorder200ResponseStickersInner {
+func NewPostV3OrdersStickersCrossBorder200ResponseStickersInner(orderId int32, status string) *PostV3OrdersStickersCrossBorder200ResponseStickersInner {
 	this := PostV3OrdersStickersCrossBorder200ResponseStickersInner{}
+	this.OrderId = orderId
+	this.Status = status
 	return &this
 }
 
@@ -52,68 +58,52 @@ func NewPostV3OrdersStickersCrossBorder200ResponseStickersInnerWithDefaults() *P
 	return &this
 }
 
-// GetOrderId returns the OrderId field value if set, zero value otherwise.
+// GetOrderId returns the OrderId field value
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) GetOrderId() int32 {
-	if o == nil || IsNil(o.OrderId) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.OrderId
+
+	return o.OrderId
 }
 
-// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// GetOrderIdOk returns a tuple with the OrderId field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) GetOrderIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.OrderId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderId, true
+	return &o.OrderId, true
 }
 
-// HasOrderId returns a boolean if a field has been set.
-func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) HasOrderId() bool {
-	if o != nil && !IsNil(o.OrderId) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderId gets a reference to the given int32 and assigns it to the OrderId field.
+// SetOrderId sets field value
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) SetOrderId(v int32) {
-	o.OrderId = &v
+	o.OrderId = v
 }
 
-// GetStatus returns the Status field value if set, zero value otherwise.
+// GetStatus returns the Status field value
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Status
+
+	return o.Status
 }
 
-// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Status, true
+	return &o.Status, true
 }
 
-// HasStatus returns a boolean if a field has been set.
-func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatus gets a reference to the given string and assigns it to the Status field.
+// SetStatus sets field value
 func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) SetStatus(v string) {
-	o.Status = &v
+	o.Status = v
 }
 
 // GetParcelId returns the ParcelId field value if set, zero value otherwise.
@@ -286,12 +276,8 @@ func (o PostV3OrdersStickersCrossBorder200ResponseStickersInner) MarshalJSON() (
 
 func (o PostV3OrdersStickersCrossBorder200ResponseStickersInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.OrderId) {
-		toSerialize["orderId"] = o.OrderId
-	}
-	if !IsNil(o.Status) {
-		toSerialize["status"] = o.Status
-	}
+	toSerialize["orderId"] = o.OrderId
+	toSerialize["status"] = o.Status
 	if !IsNil(o.ParcelId) {
 		toSerialize["parcelId"] = o.ParcelId
 	}
@@ -308,6 +294,44 @@ func (o PostV3OrdersStickersCrossBorder200ResponseStickersInner) ToMap() (map[st
 		toSerialize["barcode"] = o.Barcode
 	}
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStickersCrossBorder200ResponseStickersInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"orderId",
+		"status",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStickersCrossBorder200ResponseStickersInner := _PostV3OrdersStickersCrossBorder200ResponseStickersInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStickersCrossBorder200ResponseStickersInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStickersCrossBorder200ResponseStickersInner(varPostV3OrdersStickersCrossBorder200ResponseStickersInner)
+
+	return err
 }
 
 type NullablePostV3OrdersStickersCrossBorder200ResponseStickersInner struct {

@@ -360,6 +360,15 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['phone'] === null) {
+            $invalidProperties[] = "'phone' can't be null";
+        }
+        if ($this->container['preorder_id'] === null) {
+            $invalidProperties[] = "'preorder_id' can't be null";
+        }
+        if ($this->container['status_id'] === null) {
+            $invalidProperties[] = "'status_id' can't be null";
+        }
         $allowedValues = $this->getStatusIdAllowableValues();
         if (!is_null($this->container['status_id']) && !in_array($this->container['status_id'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -369,6 +378,9 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
+        if ($this->container['box_type_id'] === null && !$this->isNullableSetToNull('box_type_id')) {
+            $invalidProperties[] = "'box_type_id' is required";
+        }
         return $invalidProperties;
     }
 
@@ -387,7 +399,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets phone
      *
-     * @return string|null
+     * @return string
      */
     public function getPhone()
     {
@@ -397,7 +409,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets phone
      *
-     * @param string|null $phone Телефон пользователя, создавшего поставку
+     * @param string $phone Телефон пользователя, создавшего поставку
      *
      * @return self
      */
@@ -448,7 +460,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets preorder_id
      *
-     * @return int|null
+     * @return int
      */
     public function getPreorderId()
     {
@@ -458,7 +470,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets preorder_id
      *
-     * @param int|null $preorder_id ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
+     * @param int $preorder_id ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
      *
      * @return self
      */
@@ -604,7 +616,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets status_id
      *
-     * @return int|null
+     * @return int
      */
     public function getStatusId()
     {
@@ -614,7 +626,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status_id
      *
-     * @param int|null $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+     * @param int $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
      *
      * @return self
      */

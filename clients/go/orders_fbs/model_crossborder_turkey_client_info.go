@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the CrossborderTurkeyClientInfo type satisfies the MappedNullable interface at compile time
@@ -20,27 +22,30 @@ var _ MappedNullable = &CrossborderTurkeyClientInfo{}
 // CrossborderTurkeyClientInfo struct for CrossborderTurkeyClientInfo
 type CrossborderTurkeyClientInfo struct {
 	// Имя клиента
-	FirstName *string `json:"firstName,omitempty"`
+	FirstName string `json:"firstName"`
 	// Фамилия, Имя, Отчество
-	FullName *string `json:"fullName,omitempty"`
+	FullName string `json:"fullName"`
 	// Фамилия клиента
-	LastName *string `json:"lastName,omitempty"`
+	LastName string `json:"lastName"`
 	// Отчество клиента
-	MiddleName *string `json:"middleName,omitempty"`
+	MiddleName string `json:"middleName"`
 	// Номер заказа
-	OrderID *int32 `json:"orderID,omitempty"`
-	// Телефон для связи с клиентом
-	Phone *string `json:"phone,omitempty"`
-	// Не используется
-	PhoneCode *string `json:"phoneCode,omitempty"`
+	OrderID int32 `json:"orderID"`
 }
+
+type _CrossborderTurkeyClientInfo CrossborderTurkeyClientInfo
 
 // NewCrossborderTurkeyClientInfo instantiates a new CrossborderTurkeyClientInfo object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCrossborderTurkeyClientInfo() *CrossborderTurkeyClientInfo {
+func NewCrossborderTurkeyClientInfo(firstName string, fullName string, lastName string, middleName string, orderID int32) *CrossborderTurkeyClientInfo {
 	this := CrossborderTurkeyClientInfo{}
+	this.FirstName = firstName
+	this.FullName = fullName
+	this.LastName = lastName
+	this.MiddleName = middleName
+	this.OrderID = orderID
 	return &this
 }
 
@@ -52,228 +57,124 @@ func NewCrossborderTurkeyClientInfoWithDefaults() *CrossborderTurkeyClientInfo {
 	return &this
 }
 
-// GetFirstName returns the FirstName field value if set, zero value otherwise.
+// GetFirstName returns the FirstName field value
 func (o *CrossborderTurkeyClientInfo) GetFirstName() string {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FirstName
+
+	return o.FirstName
 }
 
-// GetFirstNameOk returns a tuple with the FirstName field value if set, nil otherwise
+// GetFirstNameOk returns a tuple with the FirstName field value
 // and a boolean to check if the value has been set.
 func (o *CrossborderTurkeyClientInfo) GetFirstNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FirstName, true
+	return &o.FirstName, true
 }
 
-// HasFirstName returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasFirstName() bool {
-	if o != nil && !IsNil(o.FirstName) {
-		return true
-	}
-
-	return false
-}
-
-// SetFirstName gets a reference to the given string and assigns it to the FirstName field.
+// SetFirstName sets field value
 func (o *CrossborderTurkeyClientInfo) SetFirstName(v string) {
-	o.FirstName = &v
+	o.FirstName = v
 }
 
-// GetFullName returns the FullName field value if set, zero value otherwise.
+// GetFullName returns the FullName field value
 func (o *CrossborderTurkeyClientInfo) GetFullName() string {
-	if o == nil || IsNil(o.FullName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FullName
+
+	return o.FullName
 }
 
-// GetFullNameOk returns a tuple with the FullName field value if set, nil otherwise
+// GetFullNameOk returns a tuple with the FullName field value
 // and a boolean to check if the value has been set.
 func (o *CrossborderTurkeyClientInfo) GetFullNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FullName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FullName, true
+	return &o.FullName, true
 }
 
-// HasFullName returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasFullName() bool {
-	if o != nil && !IsNil(o.FullName) {
-		return true
-	}
-
-	return false
-}
-
-// SetFullName gets a reference to the given string and assigns it to the FullName field.
+// SetFullName sets field value
 func (o *CrossborderTurkeyClientInfo) SetFullName(v string) {
-	o.FullName = &v
+	o.FullName = v
 }
 
-// GetLastName returns the LastName field value if set, zero value otherwise.
+// GetLastName returns the LastName field value
 func (o *CrossborderTurkeyClientInfo) GetLastName() string {
-	if o == nil || IsNil(o.LastName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.LastName
+
+	return o.LastName
 }
 
-// GetLastNameOk returns a tuple with the LastName field value if set, nil otherwise
+// GetLastNameOk returns a tuple with the LastName field value
 // and a boolean to check if the value has been set.
 func (o *CrossborderTurkeyClientInfo) GetLastNameOk() (*string, bool) {
-	if o == nil || IsNil(o.LastName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LastName, true
+	return &o.LastName, true
 }
 
-// HasLastName returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasLastName() bool {
-	if o != nil && !IsNil(o.LastName) {
-		return true
-	}
-
-	return false
-}
-
-// SetLastName gets a reference to the given string and assigns it to the LastName field.
+// SetLastName sets field value
 func (o *CrossborderTurkeyClientInfo) SetLastName(v string) {
-	o.LastName = &v
+	o.LastName = v
 }
 
-// GetMiddleName returns the MiddleName field value if set, zero value otherwise.
+// GetMiddleName returns the MiddleName field value
 func (o *CrossborderTurkeyClientInfo) GetMiddleName() string {
-	if o == nil || IsNil(o.MiddleName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.MiddleName
+
+	return o.MiddleName
 }
 
-// GetMiddleNameOk returns a tuple with the MiddleName field value if set, nil otherwise
+// GetMiddleNameOk returns a tuple with the MiddleName field value
 // and a boolean to check if the value has been set.
 func (o *CrossborderTurkeyClientInfo) GetMiddleNameOk() (*string, bool) {
-	if o == nil || IsNil(o.MiddleName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MiddleName, true
+	return &o.MiddleName, true
 }
 
-// HasMiddleName returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasMiddleName() bool {
-	if o != nil && !IsNil(o.MiddleName) {
-		return true
-	}
-
-	return false
-}
-
-// SetMiddleName gets a reference to the given string and assigns it to the MiddleName field.
+// SetMiddleName sets field value
 func (o *CrossborderTurkeyClientInfo) SetMiddleName(v string) {
-	o.MiddleName = &v
+	o.MiddleName = v
 }
 
-// GetOrderID returns the OrderID field value if set, zero value otherwise.
+// GetOrderID returns the OrderID field value
 func (o *CrossborderTurkeyClientInfo) GetOrderID() int32 {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.OrderID
+
+	return o.OrderID
 }
 
-// GetOrderIDOk returns a tuple with the OrderID field value if set, nil otherwise
+// GetOrderIDOk returns a tuple with the OrderID field value
 // and a boolean to check if the value has been set.
 func (o *CrossborderTurkeyClientInfo) GetOrderIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderID, true
+	return &o.OrderID, true
 }
 
-// HasOrderID returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasOrderID() bool {
-	if o != nil && !IsNil(o.OrderID) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderID gets a reference to the given int32 and assigns it to the OrderID field.
+// SetOrderID sets field value
 func (o *CrossborderTurkeyClientInfo) SetOrderID(v int32) {
-	o.OrderID = &v
-}
-
-// GetPhone returns the Phone field value if set, zero value otherwise.
-func (o *CrossborderTurkeyClientInfo) GetPhone() string {
-	if o == nil || IsNil(o.Phone) {
-		var ret string
-		return ret
-	}
-	return *o.Phone
-}
-
-// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrossborderTurkeyClientInfo) GetPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.Phone) {
-		return nil, false
-	}
-	return o.Phone, true
-}
-
-// HasPhone returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasPhone() bool {
-	if o != nil && !IsNil(o.Phone) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhone gets a reference to the given string and assigns it to the Phone field.
-func (o *CrossborderTurkeyClientInfo) SetPhone(v string) {
-	o.Phone = &v
-}
-
-// GetPhoneCode returns the PhoneCode field value if set, zero value otherwise.
-func (o *CrossborderTurkeyClientInfo) GetPhoneCode() string {
-	if o == nil || IsNil(o.PhoneCode) {
-		var ret string
-		return ret
-	}
-	return *o.PhoneCode
-}
-
-// GetPhoneCodeOk returns a tuple with the PhoneCode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrossborderTurkeyClientInfo) GetPhoneCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.PhoneCode) {
-		return nil, false
-	}
-	return o.PhoneCode, true
-}
-
-// HasPhoneCode returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasPhoneCode() bool {
-	if o != nil && !IsNil(o.PhoneCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhoneCode gets a reference to the given string and assigns it to the PhoneCode field.
-func (o *CrossborderTurkeyClientInfo) SetPhoneCode(v string) {
-	o.PhoneCode = &v
+	o.OrderID = v
 }
 
 func (o CrossborderTurkeyClientInfo) MarshalJSON() ([]byte, error) {
@@ -286,28 +187,53 @@ func (o CrossborderTurkeyClientInfo) MarshalJSON() ([]byte, error) {
 
 func (o CrossborderTurkeyClientInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.FirstName) {
-		toSerialize["firstName"] = o.FirstName
-	}
-	if !IsNil(o.FullName) {
-		toSerialize["fullName"] = o.FullName
-	}
-	if !IsNil(o.LastName) {
-		toSerialize["lastName"] = o.LastName
-	}
-	if !IsNil(o.MiddleName) {
-		toSerialize["middleName"] = o.MiddleName
-	}
-	if !IsNil(o.OrderID) {
-		toSerialize["orderID"] = o.OrderID
-	}
-	if !IsNil(o.Phone) {
-		toSerialize["phone"] = o.Phone
-	}
-	if !IsNil(o.PhoneCode) {
-		toSerialize["phoneCode"] = o.PhoneCode
-	}
+	toSerialize["firstName"] = o.FirstName
+	toSerialize["fullName"] = o.FullName
+	toSerialize["lastName"] = o.LastName
+	toSerialize["middleName"] = o.MiddleName
+	toSerialize["orderID"] = o.OrderID
 	return toSerialize, nil
+}
+
+func (o *CrossborderTurkeyClientInfo) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"firstName",
+		"fullName",
+		"lastName",
+		"middleName",
+		"orderID",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCrossborderTurkeyClientInfo := _CrossborderTurkeyClientInfo{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCrossborderTurkeyClientInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CrossborderTurkeyClientInfo(varCrossborderTurkeyClientInfo)
+
+	return err
 }
 
 type NullableCrossborderTurkeyClientInfo struct {

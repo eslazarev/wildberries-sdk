@@ -14,23 +14,23 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsGoodInSupply {
     /// Баркод товара
-    #[serde(rename = "barcode", skip_serializing_if = "Option::is_none")]
-    pub barcode: Option<String>,
+    #[serde(rename = "barcode")]
+    pub barcode: String,
     /// Артикул продавца
-    #[serde(rename = "vendorCode", skip_serializing_if = "Option::is_none")]
-    pub vendor_code: Option<String>,
+    #[serde(rename = "vendorCode")]
+    pub vendor_code: String,
     /// Артикул WB
-    #[serde(rename = "nmID", skip_serializing_if = "Option::is_none")]
-    pub nm_id: Option<i32>,
+    #[serde(rename = "nmID")]
+    pub nm_id: i32,
     /// Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен 
-    #[serde(rename = "needKiz", skip_serializing_if = "Option::is_none")]
-    pub need_kiz: Option<bool>,
+    #[serde(rename = "needKiz")]
+    pub need_kiz: bool,
     /// Код ТНВЭД. <br> Если `\"needKiz\":true`, а `\"tnved\":null`, нужно заполнить характеристику товара **ТН ВЭД** в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate) 
     #[serde(rename = "tnved", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub tnved: Option<Option<String>>,
     /// Размер товара, указанный продавцом
-    #[serde(rename = "techSize", skip_serializing_if = "Option::is_none")]
-    pub tech_size: Option<String>,
+    #[serde(rename = "techSize")]
+    pub tech_size: String,
     /// Цвет товара
     #[serde(rename = "color", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub color: Option<Option<String>>,
@@ -38,37 +38,37 @@ pub struct ModelsGoodInSupply {
     #[serde(rename = "supplierBoxAmount", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub supplier_box_amount: Option<Option<i32>>,
     /// Указано в поставке/заказе, шт
-    #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
-    pub quantity: Option<i32>,
+    #[serde(rename = "quantity")]
+    pub quantity: i32,
     /// Поступило в продажу, шт
-    #[serde(rename = "readyForSaleQuantity", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub ready_for_sale_quantity: Option<Option<i32>>,
+    #[serde(rename = "readyForSaleQuantity", deserialize_with = "Option::deserialize")]
+    pub ready_for_sale_quantity: Option<i32>,
     /// Принято, шт
-    #[serde(rename = "acceptedQuantity", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub accepted_quantity: Option<Option<i32>>,
+    #[serde(rename = "acceptedQuantity", deserialize_with = "Option::deserialize")]
+    pub accepted_quantity: Option<i32>,
     /// Количество товара на раскладке, шт
-    #[serde(rename = "unloadingQuantity", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub unloading_quantity: Option<Option<i32>>,
+    #[serde(rename = "unloadingQuantity", deserialize_with = "Option::deserialize")]
+    pub unloading_quantity: Option<i32>,
     /// Количество товара по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если по товару есть расхождения, зафиксированные при приёмке 
     #[serde(rename = "correctedQuantity", skip_serializing_if = "Option::is_none")]
     pub corrected_quantity: Option<i32>,
 }
 
 impl ModelsGoodInSupply {
-    pub fn new() -> ModelsGoodInSupply {
+    pub fn new(barcode: String, vendor_code: String, nm_id: i32, need_kiz: bool, tech_size: String, quantity: i32, ready_for_sale_quantity: Option<i32>, accepted_quantity: Option<i32>, unloading_quantity: Option<i32>) -> ModelsGoodInSupply {
         ModelsGoodInSupply {
-            barcode: None,
-            vendor_code: None,
-            nm_id: None,
-            need_kiz: None,
+            barcode,
+            vendor_code,
+            nm_id,
+            need_kiz,
             tnved: None,
-            tech_size: None,
+            tech_size,
             color: None,
             supplier_box_amount: None,
-            quantity: None,
-            ready_for_sale_quantity: None,
-            accepted_quantity: None,
-            unloading_quantity: None,
+            quantity,
+            ready_for_sale_quantity,
+            accepted_quantity,
+            unloading_quantity,
             corrected_quantity: None,
         }
     }

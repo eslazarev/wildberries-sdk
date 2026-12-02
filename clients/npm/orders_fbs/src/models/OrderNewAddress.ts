@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -24,21 +24,24 @@ export interface OrderNewAddress {
     /**
      * Адрес доставки
      */
-    fullAddress?: string;
+    fullAddress: string;
     /**
      * Долгота
      */
-    longitude?: number;
+    longitude: number;
     /**
      * Широта
      */
-    latitude?: number;
+    latitude: number;
 }
 
 /**
  * Check if a given object implements the OrderNewAddress interface.
  */
 export function instanceOfOrderNewAddress(value: object): value is OrderNewAddress {
+    if (!('fullAddress' in value) || value['fullAddress'] === undefined) return false;
+    if (!('longitude' in value) || value['longitude'] === undefined) return false;
+    if (!('latitude' in value) || value['latitude'] === undefined) return false;
     return true;
 }
 
@@ -52,9 +55,9 @@ export function OrderNewAddressFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'fullAddress': json['fullAddress'] == null ? undefined : json['fullAddress'],
-        'longitude': json['longitude'] == null ? undefined : json['longitude'],
-        'latitude': json['latitude'] == null ? undefined : json['latitude'],
+        'fullAddress': json['fullAddress'],
+        'longitude': json['longitude'],
+        'latitude': json['latitude'],
     };
 }
 

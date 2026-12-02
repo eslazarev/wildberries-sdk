@@ -16,14 +16,14 @@ use serde_repr::{Serialize_repr,Deserialize_repr};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsSupply {
     /// Телефон пользователя, создавшего поставку
-    #[serde(rename = "phone", skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
+    #[serde(rename = "phone")]
+    pub phone: String,
     /// ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`
     #[serde(rename = "supplyID", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub supply_id: Option<Option<i32>>,
     /// ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
-    #[serde(rename = "preorderID", skip_serializing_if = "Option::is_none")]
-    pub preorder_id: Option<i32>,
+    #[serde(rename = "preorderID")]
+    pub preorder_id: i32,
     /// Дата и время создания поставки
     #[serde(rename = "createDate", skip_serializing_if = "Option::is_none")]
     pub create_date: Option<String>,
@@ -37,28 +37,28 @@ pub struct ModelsSupply {
     #[serde(rename = "updatedDate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub updated_date: Option<Option<String>>,
     /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-    #[serde(rename = "statusID", skip_serializing_if = "Option::is_none")]
-    pub status_id: Option<StatusId>,
+    #[serde(rename = "statusID")]
+    pub status_id: StatusId,
     /// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-    #[serde(rename = "boxTypeID", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub box_type_id: Option<Option<serde_json::Value>>,
+    #[serde(rename = "boxTypeID", deserialize_with = "Option::deserialize")]
+    pub box_type_id: Option<serde_json::Value>,
     /// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
     #[serde(rename = "isBoxOnPallet", skip_serializing_if = "Option::is_none")]
     pub is_box_on_pallet: Option<bool>,
 }
 
 impl ModelsSupply {
-    pub fn new() -> ModelsSupply {
+    pub fn new(phone: String, preorder_id: i32, status_id: StatusId, box_type_id: Option<serde_json::Value>) -> ModelsSupply {
         ModelsSupply {
-            phone: None,
+            phone,
             supply_id: None,
-            preorder_id: None,
+            preorder_id,
             create_date: None,
             supply_date: None,
             fact_date: None,
             updated_date: None,
-            status_id: None,
-            box_type_id: None,
+            status_id,
+            box_type_id,
             is_box_on_pallet: None,
         }
     }

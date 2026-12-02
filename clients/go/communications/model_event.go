@@ -1,7 +1,7 @@
 /*
 Общение с покупателями
 
-<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
 
 API version: communication
 */
@@ -12,6 +12,8 @@ package communications
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Event type satisfies the MappedNullable interface at compile time
@@ -20,10 +22,10 @@ var _ MappedNullable = &Event{}
 // Event struct for Event
 type Event struct {
 	// ID чата
-	ChatID *string `json:"chatID,omitempty"`
+	ChatID string `json:"chatID"`
 	// ID события
-	EventID *string `json:"eventID,omitempty"`
-	EventType *EventType `json:"eventType,omitempty"`
+	EventID string `json:"eventID"`
+	EventType EventType `json:"eventType"`
 	// Признак нового чата: - `false` — чат не новый - `true` — чат новый 
 	IsNewChat *bool `json:"isNewChat,omitempty"`
 	Message *EventMessage `json:"message,omitempty"`
@@ -40,12 +42,17 @@ type Event struct {
 	ClientName *string `json:"clientName,omitempty"`
 }
 
+type _Event Event
+
 // NewEvent instantiates a new Event object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEvent() *Event {
+func NewEvent(chatID string, eventID string, eventType EventType) *Event {
 	this := Event{}
+	this.ChatID = chatID
+	this.EventID = eventID
+	this.EventType = eventType
 	return &this
 }
 
@@ -57,100 +64,76 @@ func NewEventWithDefaults() *Event {
 	return &this
 }
 
-// GetChatID returns the ChatID field value if set, zero value otherwise.
+// GetChatID returns the ChatID field value
 func (o *Event) GetChatID() string {
-	if o == nil || IsNil(o.ChatID) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ChatID
+
+	return o.ChatID
 }
 
-// GetChatIDOk returns a tuple with the ChatID field value if set, nil otherwise
+// GetChatIDOk returns a tuple with the ChatID field value
 // and a boolean to check if the value has been set.
 func (o *Event) GetChatIDOk() (*string, bool) {
-	if o == nil || IsNil(o.ChatID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ChatID, true
+	return &o.ChatID, true
 }
 
-// HasChatID returns a boolean if a field has been set.
-func (o *Event) HasChatID() bool {
-	if o != nil && !IsNil(o.ChatID) {
-		return true
-	}
-
-	return false
-}
-
-// SetChatID gets a reference to the given string and assigns it to the ChatID field.
+// SetChatID sets field value
 func (o *Event) SetChatID(v string) {
-	o.ChatID = &v
+	o.ChatID = v
 }
 
-// GetEventID returns the EventID field value if set, zero value otherwise.
+// GetEventID returns the EventID field value
 func (o *Event) GetEventID() string {
-	if o == nil || IsNil(o.EventID) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.EventID
+
+	return o.EventID
 }
 
-// GetEventIDOk returns a tuple with the EventID field value if set, nil otherwise
+// GetEventIDOk returns a tuple with the EventID field value
 // and a boolean to check if the value has been set.
 func (o *Event) GetEventIDOk() (*string, bool) {
-	if o == nil || IsNil(o.EventID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EventID, true
+	return &o.EventID, true
 }
 
-// HasEventID returns a boolean if a field has been set.
-func (o *Event) HasEventID() bool {
-	if o != nil && !IsNil(o.EventID) {
-		return true
-	}
-
-	return false
-}
-
-// SetEventID gets a reference to the given string and assigns it to the EventID field.
+// SetEventID sets field value
 func (o *Event) SetEventID(v string) {
-	o.EventID = &v
+	o.EventID = v
 }
 
-// GetEventType returns the EventType field value if set, zero value otherwise.
+// GetEventType returns the EventType field value
 func (o *Event) GetEventType() EventType {
-	if o == nil || IsNil(o.EventType) {
+	if o == nil {
 		var ret EventType
 		return ret
 	}
-	return *o.EventType
+
+	return o.EventType
 }
 
-// GetEventTypeOk returns a tuple with the EventType field value if set, nil otherwise
+// GetEventTypeOk returns a tuple with the EventType field value
 // and a boolean to check if the value has been set.
 func (o *Event) GetEventTypeOk() (*EventType, bool) {
-	if o == nil || IsNil(o.EventType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EventType, true
+	return &o.EventType, true
 }
 
-// HasEventType returns a boolean if a field has been set.
-func (o *Event) HasEventType() bool {
-	if o != nil && !IsNil(o.EventType) {
-		return true
-	}
-
-	return false
-}
-
-// SetEventType gets a reference to the given EventType and assigns it to the EventType field.
+// SetEventType sets field value
 func (o *Event) SetEventType(v EventType) {
-	o.EventType = &v
+	o.EventType = v
 }
 
 // GetIsNewChat returns the IsNewChat field value if set, zero value otherwise.
@@ -419,15 +402,9 @@ func (o Event) MarshalJSON() ([]byte, error) {
 
 func (o Event) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ChatID) {
-		toSerialize["chatID"] = o.ChatID
-	}
-	if !IsNil(o.EventID) {
-		toSerialize["eventID"] = o.EventID
-	}
-	if !IsNil(o.EventType) {
-		toSerialize["eventType"] = o.EventType
-	}
+	toSerialize["chatID"] = o.ChatID
+	toSerialize["eventID"] = o.EventID
+	toSerialize["eventType"] = o.EventType
 	if !IsNil(o.IsNewChat) {
 		toSerialize["isNewChat"] = o.IsNewChat
 	}
@@ -453,6 +430,45 @@ func (o Event) ToMap() (map[string]interface{}, error) {
 		toSerialize["clientName"] = o.ClientName
 	}
 	return toSerialize, nil
+}
+
+func (o *Event) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"chatID",
+		"eventID",
+		"eventType",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varEvent := _Event{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varEvent)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Event(varEvent)
+
+	return err
 }
 
 type NullableEvent struct {

@@ -22,11 +22,11 @@ export interface ModelsWarehousesResultItems {
     /**
      * ID склада
      */
-    iD?: number;
+    iD: number;
     /**
      * Название склада
      */
-    name?: string;
+    name: string;
     /**
      * Адрес склада
      */
@@ -41,20 +41,24 @@ export interface ModelsWarehousesResultItems {
      * - `false` — нет
      * 
      */
-    isActive?: boolean;
+    isActive: boolean;
     /**
      * Доступен ли в качестве транзитного склада:
      * - `true` — да
      * - `false` — нет
      * 
      */
-    isTransitActive?: boolean;
+    isTransitActive: boolean;
 }
 
 /**
  * Check if a given object implements the ModelsWarehousesResultItems interface.
  */
 export function instanceOfModelsWarehousesResultItems(value: object): value is ModelsWarehousesResultItems {
+    if ((!('iD' in (value as Record<string, any>)) && !('ID' in (value as Record<string, any>))) || ((value as Record<string, any>)['iD'] === undefined && (value as Record<string, any>)['ID'] === undefined)) return false;
+    if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('isActive' in value) || value['isActive'] === undefined) return false;
+    if (!('isTransitActive' in value) || value['isTransitActive'] === undefined) return false;
     return true;
 }
 
@@ -68,12 +72,12 @@ export function ModelsWarehousesResultItemsFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'iD': json['ID'] == null ? undefined : json['ID'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'iD': json['ID'],
+        'name': json['name'],
         'address': json['address'] == null ? undefined : json['address'],
         'workTime': json['workTime'] == null ? undefined : json['workTime'],
-        'isActive': json['isActive'] == null ? undefined : json['isActive'],
-        'isTransitActive': json['isTransitActive'] == null ? undefined : json['isTransitActive'],
+        'isActive': json['isActive'],
+        'isTransitActive': json['isTransitActive'],
     };
 }
 

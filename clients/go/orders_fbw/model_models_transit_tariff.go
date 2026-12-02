@@ -13,6 +13,8 @@ package orders_fbw
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsTransitTariff type satisfies the MappedNullable interface at compile time
@@ -21,23 +23,29 @@ var _ MappedNullable = &ModelsTransitTariff{}
 // ModelsTransitTariff struct for ModelsTransitTariff
 type ModelsTransitTariff struct {
 	// Транзитный склад
-	TransitWarehouseName *string `json:"transitWarehouseName,omitempty"`
+	TransitWarehouseName string `json:"transitWarehouseName"`
 	// Склад назначения
-	DestinationWarehouseName *string `json:"destinationWarehouseName,omitempty"`
+	DestinationWarehouseName string `json:"destinationWarehouseName"`
 	// С какого числа доступно транзитное направление
 	ActiveFrom *time.Time `json:"activeFrom,omitempty"`
 	// Тариф за транзит коробов. Если `null`, транзит для коробов недоступен
-	BoxTariff []ModelsVolumeTariff `json:"boxTariff,omitempty"`
+	BoxTariff []ModelsVolumeTariff `json:"boxTariff"`
 	// Тариф за паллету, ₽
-	PalletTariff *int32 `json:"palletTariff,omitempty"`
+	PalletTariff int32 `json:"palletTariff"`
 }
+
+type _ModelsTransitTariff ModelsTransitTariff
 
 // NewModelsTransitTariff instantiates a new ModelsTransitTariff object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsTransitTariff() *ModelsTransitTariff {
+func NewModelsTransitTariff(transitWarehouseName string, destinationWarehouseName string, boxTariff []ModelsVolumeTariff, palletTariff int32) *ModelsTransitTariff {
 	this := ModelsTransitTariff{}
+	this.TransitWarehouseName = transitWarehouseName
+	this.DestinationWarehouseName = destinationWarehouseName
+	this.BoxTariff = boxTariff
+	this.PalletTariff = palletTariff
 	return &this
 }
 
@@ -49,68 +57,52 @@ func NewModelsTransitTariffWithDefaults() *ModelsTransitTariff {
 	return &this
 }
 
-// GetTransitWarehouseName returns the TransitWarehouseName field value if set, zero value otherwise.
+// GetTransitWarehouseName returns the TransitWarehouseName field value
 func (o *ModelsTransitTariff) GetTransitWarehouseName() string {
-	if o == nil || IsNil(o.TransitWarehouseName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.TransitWarehouseName
+
+	return o.TransitWarehouseName
 }
 
-// GetTransitWarehouseNameOk returns a tuple with the TransitWarehouseName field value if set, nil otherwise
+// GetTransitWarehouseNameOk returns a tuple with the TransitWarehouseName field value
 // and a boolean to check if the value has been set.
 func (o *ModelsTransitTariff) GetTransitWarehouseNameOk() (*string, bool) {
-	if o == nil || IsNil(o.TransitWarehouseName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TransitWarehouseName, true
+	return &o.TransitWarehouseName, true
 }
 
-// HasTransitWarehouseName returns a boolean if a field has been set.
-func (o *ModelsTransitTariff) HasTransitWarehouseName() bool {
-	if o != nil && !IsNil(o.TransitWarehouseName) {
-		return true
-	}
-
-	return false
-}
-
-// SetTransitWarehouseName gets a reference to the given string and assigns it to the TransitWarehouseName field.
+// SetTransitWarehouseName sets field value
 func (o *ModelsTransitTariff) SetTransitWarehouseName(v string) {
-	o.TransitWarehouseName = &v
+	o.TransitWarehouseName = v
 }
 
-// GetDestinationWarehouseName returns the DestinationWarehouseName field value if set, zero value otherwise.
+// GetDestinationWarehouseName returns the DestinationWarehouseName field value
 func (o *ModelsTransitTariff) GetDestinationWarehouseName() string {
-	if o == nil || IsNil(o.DestinationWarehouseName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.DestinationWarehouseName
+
+	return o.DestinationWarehouseName
 }
 
-// GetDestinationWarehouseNameOk returns a tuple with the DestinationWarehouseName field value if set, nil otherwise
+// GetDestinationWarehouseNameOk returns a tuple with the DestinationWarehouseName field value
 // and a boolean to check if the value has been set.
 func (o *ModelsTransitTariff) GetDestinationWarehouseNameOk() (*string, bool) {
-	if o == nil || IsNil(o.DestinationWarehouseName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DestinationWarehouseName, true
+	return &o.DestinationWarehouseName, true
 }
 
-// HasDestinationWarehouseName returns a boolean if a field has been set.
-func (o *ModelsTransitTariff) HasDestinationWarehouseName() bool {
-	if o != nil && !IsNil(o.DestinationWarehouseName) {
-		return true
-	}
-
-	return false
-}
-
-// SetDestinationWarehouseName gets a reference to the given string and assigns it to the DestinationWarehouseName field.
+// SetDestinationWarehouseName sets field value
 func (o *ModelsTransitTariff) SetDestinationWarehouseName(v string) {
-	o.DestinationWarehouseName = &v
+	o.DestinationWarehouseName = v
 }
 
 // GetActiveFrom returns the ActiveFrom field value if set, zero value otherwise.
@@ -145,16 +137,18 @@ func (o *ModelsTransitTariff) SetActiveFrom(v time.Time) {
 	o.ActiveFrom = &v
 }
 
-// GetBoxTariff returns the BoxTariff field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetBoxTariff returns the BoxTariff field value
+// If the value is explicit nil, the zero value for []ModelsVolumeTariff will be returned
 func (o *ModelsTransitTariff) GetBoxTariff() []ModelsVolumeTariff {
 	if o == nil {
 		var ret []ModelsVolumeTariff
 		return ret
 	}
+
 	return o.BoxTariff
 }
 
-// GetBoxTariffOk returns a tuple with the BoxTariff field value if set, nil otherwise
+// GetBoxTariffOk returns a tuple with the BoxTariff field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsTransitTariff) GetBoxTariffOk() ([]ModelsVolumeTariff, bool) {
@@ -164,50 +158,33 @@ func (o *ModelsTransitTariff) GetBoxTariffOk() ([]ModelsVolumeTariff, bool) {
 	return o.BoxTariff, true
 }
 
-// HasBoxTariff returns a boolean if a field has been set.
-func (o *ModelsTransitTariff) HasBoxTariff() bool {
-	if o != nil && !IsNil(o.BoxTariff) {
-		return true
-	}
-
-	return false
-}
-
-// SetBoxTariff gets a reference to the given []ModelsVolumeTariff and assigns it to the BoxTariff field.
+// SetBoxTariff sets field value
 func (o *ModelsTransitTariff) SetBoxTariff(v []ModelsVolumeTariff) {
 	o.BoxTariff = v
 }
 
-// GetPalletTariff returns the PalletTariff field value if set, zero value otherwise.
+// GetPalletTariff returns the PalletTariff field value
 func (o *ModelsTransitTariff) GetPalletTariff() int32 {
-	if o == nil || IsNil(o.PalletTariff) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.PalletTariff
+
+	return o.PalletTariff
 }
 
-// GetPalletTariffOk returns a tuple with the PalletTariff field value if set, nil otherwise
+// GetPalletTariffOk returns a tuple with the PalletTariff field value
 // and a boolean to check if the value has been set.
 func (o *ModelsTransitTariff) GetPalletTariffOk() (*int32, bool) {
-	if o == nil || IsNil(o.PalletTariff) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PalletTariff, true
+	return &o.PalletTariff, true
 }
 
-// HasPalletTariff returns a boolean if a field has been set.
-func (o *ModelsTransitTariff) HasPalletTariff() bool {
-	if o != nil && !IsNil(o.PalletTariff) {
-		return true
-	}
-
-	return false
-}
-
-// SetPalletTariff gets a reference to the given int32 and assigns it to the PalletTariff field.
+// SetPalletTariff sets field value
 func (o *ModelsTransitTariff) SetPalletTariff(v int32) {
-	o.PalletTariff = &v
+	o.PalletTariff = v
 }
 
 func (o ModelsTransitTariff) MarshalJSON() ([]byte, error) {
@@ -220,22 +197,56 @@ func (o ModelsTransitTariff) MarshalJSON() ([]byte, error) {
 
 func (o ModelsTransitTariff) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TransitWarehouseName) {
-		toSerialize["transitWarehouseName"] = o.TransitWarehouseName
-	}
-	if !IsNil(o.DestinationWarehouseName) {
-		toSerialize["destinationWarehouseName"] = o.DestinationWarehouseName
-	}
+	toSerialize["transitWarehouseName"] = o.TransitWarehouseName
+	toSerialize["destinationWarehouseName"] = o.DestinationWarehouseName
 	if !IsNil(o.ActiveFrom) {
 		toSerialize["activeFrom"] = o.ActiveFrom
 	}
 	if o.BoxTariff != nil {
 		toSerialize["boxTariff"] = o.BoxTariff
 	}
-	if !IsNil(o.PalletTariff) {
-		toSerialize["palletTariff"] = o.PalletTariff
-	}
+	toSerialize["palletTariff"] = o.PalletTariff
 	return toSerialize, nil
+}
+
+func (o *ModelsTransitTariff) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"transitWarehouseName",
+		"destinationWarehouseName",
+		"boxTariff",
+		"palletTariff",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsTransitTariff := _ModelsTransitTariff{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsTransitTariff)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsTransitTariff(varModelsTransitTariff)
+
+	return err
 }
 
 type NullableModelsTransitTariff struct {

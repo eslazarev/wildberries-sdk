@@ -1,7 +1,7 @@
 /*
  * Заказы FBS
  *
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -15,113 +15,113 @@ use serde_repr::{Serialize_repr,Deserialize_repr};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Order {
-    #[serde(rename = "address", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub address: Option<Option<Box<models::OrderAddress>>>,
+    #[serde(rename = "address", deserialize_with = "Option::deserialize")]
+    pub address: Option<Box<models::OrderAddress>>,
     /// Цена приёмки в копейках. Отображается после фактической приёмки заказа
-    #[serde(rename = "scanPrice", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub scan_price: Option<Option<f64>>,
+    #[serde(rename = "scanPrice", deserialize_with = "Option::deserialize")]
+    pub scan_price: Option<f64>,
     /// Тип доставки: - `fbs` — доставка на склад Wildberries (FBS) 
-    #[serde(rename = "deliveryType", skip_serializing_if = "Option::is_none")]
-    pub delivery_type: Option<DeliveryType>,
+    #[serde(rename = "deliveryType")]
+    pub delivery_type: DeliveryType,
     /// ID поставки. Возвращается, если заказ закреплён за поставкой
-    #[serde(rename = "supplyId", skip_serializing_if = "Option::is_none")]
-    pub supply_id: Option<String>,
+    #[serde(rename = "supplyId")]
+    pub supply_id: String,
     /// ID транзакции для группировки сборочных заданий. Сборочные задания в одной корзине покупателя будут иметь одинаковый `orderUid`
-    #[serde(rename = "orderUid", skip_serializing_if = "Option::is_none")]
-    pub order_uid: Option<String>,
+    #[serde(rename = "orderUid")]
+    pub order_uid: String,
     /// Артикул продавца
-    #[serde(rename = "article", skip_serializing_if = "Option::is_none")]
-    pub article: Option<String>,
+    #[serde(rename = "article")]
+    pub article: String,
     /// Код цвета (только для колеруемых товаров)
-    #[serde(rename = "colorCode", skip_serializing_if = "Option::is_none")]
-    pub color_code: Option<String>,
+    #[serde(rename = "colorCode")]
+    pub color_code: String,
     /// Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчет о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed) 
-    #[serde(rename = "rid", skip_serializing_if = "Option::is_none")]
-    pub rid: Option<String>,
+    #[serde(rename = "rid")]
+    pub rid: String,
     /// Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
-    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(rename = "createdAt")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
     /// Список офисов, куда следует привезти товар
-    #[serde(rename = "offices", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub offices: Option<Option<Vec<String>>>,
+    #[serde(rename = "offices", deserialize_with = "Option::deserialize")]
+    pub offices: Option<Vec<String>>,
     /// Список баркодов
-    #[serde(rename = "skus", skip_serializing_if = "Option::is_none")]
-    pub skus: Option<Vec<String>>,
+    #[serde(rename = "skus")]
+    pub skus: Vec<String>,
     /// ID сборочного задания
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<i64>,
+    #[serde(rename = "id")]
+    pub id: i64,
     /// ID склада продавца, на который поступило сборочное задание
-    #[serde(rename = "warehouseId", skip_serializing_if = "Option::is_none")]
-    pub warehouse_id: Option<i32>,
+    #[serde(rename = "warehouseId")]
+    pub warehouse_id: i32,
     /// ID склада WB, к которому привязан склад продавца
-    #[serde(rename = "officeId", skip_serializing_if = "Option::is_none")]
-    pub office_id: Option<i64>,
+    #[serde(rename = "officeId")]
+    pub office_id: i64,
     /// Артикул WB
-    #[serde(rename = "nmId", skip_serializing_if = "Option::is_none")]
-    pub nm_id: Option<i32>,
+    #[serde(rename = "nmId")]
+    pub nm_id: i32,
     /// ID размера товара в системе WB
-    #[serde(rename = "chrtId", skip_serializing_if = "Option::is_none")]
-    pub chrt_id: Option<u64>,
+    #[serde(rename = "chrtId")]
+    pub chrt_id: u64,
     /// Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях 
-    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
-    pub price: Option<i32>,
+    #[serde(rename = "price")]
+    pub price: i32,
     /// Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях
-    #[serde(rename = "convertedPrice", skip_serializing_if = "Option::is_none")]
-    pub converted_price: Option<i32>,
+    #[serde(rename = "convertedPrice")]
+    pub converted_price: i32,
     /// Код валюты продажи
-    #[serde(rename = "currencyCode", skip_serializing_if = "Option::is_none")]
-    pub currency_code: Option<i32>,
+    #[serde(rename = "currencyCode")]
+    pub currency_code: i32,
     /// Код валюты страны продавца
-    #[serde(rename = "convertedCurrencyCode", skip_serializing_if = "Option::is_none")]
-    pub converted_currency_code: Option<i32>,
+    #[serde(rename = "convertedCurrencyCode")]
+    pub converted_currency_code: i32,
     /// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
-    #[serde(rename = "cargoType", skip_serializing_if = "Option::is_none")]
-    pub cargo_type: Option<CargoType>,
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Тип сборочного задания:   - `0` — внутренняя поставка   - `1` — трансграничная поставка 
-    #[serde(rename = "crossBorderType", skip_serializing_if = "Option::is_none")]
-    pub cross_border_type: Option<CrossBorderType>,
+    #[serde(rename = "crossBorderType")]
+    pub cross_border_type: CrossBorderType,
     /// Комментарий покупателя
-    #[serde(rename = "comment", skip_serializing_if = "Option::is_none")]
-    pub comment: Option<String>,
+    #[serde(rename = "comment")]
+    pub comment: String,
     /// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену 
-    #[serde(rename = "isZeroOrder", skip_serializing_if = "Option::is_none")]
-    pub is_zero_order: Option<bool>,
+    #[serde(rename = "isZeroOrder")]
+    pub is_zero_order: bool,
     /// Трек-номер для трансграничной поставки 
-    #[serde(rename = "trackNumber", skip_serializing_if = "Option::is_none")]
-    pub track_number: Option<String>,
-    #[serde(rename = "options", skip_serializing_if = "Option::is_none")]
-    pub options: Option<Box<models::OrderOptions>>,
+    #[serde(rename = "trackNumber")]
+    pub track_number: String,
+    #[serde(rename = "options")]
+    pub options: Box<models::OrderOptions>,
 }
 
 impl Order {
-    pub fn new() -> Order {
+    pub fn new(address: Option<models::OrderAddress>, scan_price: Option<f64>, delivery_type: DeliveryType, supply_id: String, order_uid: String, article: String, color_code: String, rid: String, created_at: chrono::DateTime<chrono::FixedOffset>, offices: Option<Vec<String>>, skus: Vec<String>, id: i64, warehouse_id: i32, office_id: i64, nm_id: i32, chrt_id: u64, price: i32, converted_price: i32, currency_code: i32, converted_currency_code: i32, cargo_type: CargoType, cross_border_type: CrossBorderType, comment: String, is_zero_order: bool, track_number: String, options: models::OrderOptions) -> Order {
         Order {
-            address: None,
-            scan_price: None,
-            delivery_type: None,
-            supply_id: None,
-            order_uid: None,
-            article: None,
-            color_code: None,
-            rid: None,
-            created_at: None,
-            offices: None,
-            skus: None,
-            id: None,
-            warehouse_id: None,
-            office_id: None,
-            nm_id: None,
-            chrt_id: None,
-            price: None,
-            converted_price: None,
-            currency_code: None,
-            converted_currency_code: None,
-            cargo_type: None,
-            cross_border_type: None,
-            comment: None,
-            is_zero_order: None,
-            track_number: None,
-            options: None,
+            address: if let Some(x) = address {Some(Box::new(x))} else {None},
+            scan_price,
+            delivery_type,
+            supply_id,
+            order_uid,
+            article,
+            color_code,
+            rid,
+            created_at,
+            offices,
+            skus,
+            id,
+            warehouse_id,
+            office_id,
+            nm_id,
+            chrt_id,
+            price,
+            converted_price,
+            currency_code,
+            converted_currency_code,
+            cargo_type,
+            cross_border_type,
+            comment,
+            is_zero_order,
+            track_number,
+            options: Box::new(options),
         }
     }
 }

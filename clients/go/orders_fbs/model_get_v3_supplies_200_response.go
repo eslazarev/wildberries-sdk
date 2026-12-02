@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the GetV3Supplies200Response type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &GetV3Supplies200Response{}
 // GetV3Supplies200Response struct for GetV3Supplies200Response
 type GetV3Supplies200Response struct {
 	// Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных
-	Next *int64 `json:"next,omitempty"`
+	Next int64 `json:"next"`
 	// Список поставок
-	Supplies []Supply `json:"supplies,omitempty"`
+	Supplies []Supply `json:"supplies"`
 }
+
+type _GetV3Supplies200Response GetV3Supplies200Response
 
 // NewGetV3Supplies200Response instantiates a new GetV3Supplies200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV3Supplies200Response() *GetV3Supplies200Response {
+func NewGetV3Supplies200Response(next int64, supplies []Supply) *GetV3Supplies200Response {
 	this := GetV3Supplies200Response{}
+	this.Next = next
+	this.Supplies = supplies
 	return &this
 }
 
@@ -42,66 +48,50 @@ func NewGetV3Supplies200ResponseWithDefaults() *GetV3Supplies200Response {
 	return &this
 }
 
-// GetNext returns the Next field value if set, zero value otherwise.
+// GetNext returns the Next field value
 func (o *GetV3Supplies200Response) GetNext() int64 {
-	if o == nil || IsNil(o.Next) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.Next
+
+	return o.Next
 }
 
-// GetNextOk returns a tuple with the Next field value if set, nil otherwise
+// GetNextOk returns a tuple with the Next field value
 // and a boolean to check if the value has been set.
 func (o *GetV3Supplies200Response) GetNextOk() (*int64, bool) {
-	if o == nil || IsNil(o.Next) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Next, true
+	return &o.Next, true
 }
 
-// HasNext returns a boolean if a field has been set.
-func (o *GetV3Supplies200Response) HasNext() bool {
-	if o != nil && !IsNil(o.Next) {
-		return true
-	}
-
-	return false
-}
-
-// SetNext gets a reference to the given int64 and assigns it to the Next field.
+// SetNext sets field value
 func (o *GetV3Supplies200Response) SetNext(v int64) {
-	o.Next = &v
+	o.Next = v
 }
 
-// GetSupplies returns the Supplies field value if set, zero value otherwise.
+// GetSupplies returns the Supplies field value
 func (o *GetV3Supplies200Response) GetSupplies() []Supply {
-	if o == nil || IsNil(o.Supplies) {
+	if o == nil {
 		var ret []Supply
 		return ret
 	}
+
 	return o.Supplies
 }
 
-// GetSuppliesOk returns a tuple with the Supplies field value if set, nil otherwise
+// GetSuppliesOk returns a tuple with the Supplies field value
 // and a boolean to check if the value has been set.
 func (o *GetV3Supplies200Response) GetSuppliesOk() ([]Supply, bool) {
-	if o == nil || IsNil(o.Supplies) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Supplies, true
 }
 
-// HasSupplies returns a boolean if a field has been set.
-func (o *GetV3Supplies200Response) HasSupplies() bool {
-	if o != nil && !IsNil(o.Supplies) {
-		return true
-	}
-
-	return false
-}
-
-// SetSupplies gets a reference to the given []Supply and assigns it to the Supplies field.
+// SetSupplies sets field value
 func (o *GetV3Supplies200Response) SetSupplies(v []Supply) {
 	o.Supplies = v
 }
@@ -116,13 +106,47 @@ func (o GetV3Supplies200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetV3Supplies200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Next) {
-		toSerialize["next"] = o.Next
-	}
-	if !IsNil(o.Supplies) {
-		toSerialize["supplies"] = o.Supplies
-	}
+	toSerialize["next"] = o.Next
+	toSerialize["supplies"] = o.Supplies
 	return toSerialize, nil
+}
+
+func (o *GetV3Supplies200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"next",
+		"supplies",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varGetV3Supplies200Response := _GetV3Supplies200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varGetV3Supplies200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetV3Supplies200Response(varGetV3Supplies200Response)
+
+	return err
 }
 
 type NullableGetV3Supplies200Response struct {

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -30,17 +30,19 @@ export interface GetV3Supplies200Response {
     /**
      * Параметр пагинации. Содержит значение, которое необходимо указать в запросе для получения следующего пакета данных
      */
-    next?: number;
+    next: number;
     /**
      * Список поставок
      */
-    supplies?: Array<Supply>;
+    supplies: Array<Supply>;
 }
 
 /**
  * Check if a given object implements the GetV3Supplies200Response interface.
  */
 export function instanceOfGetV3Supplies200Response(value: object): value is GetV3Supplies200Response {
+    if (!('next' in value) || value['next'] === undefined) return false;
+    if (!('supplies' in value) || value['supplies'] === undefined) return false;
     return true;
 }
 
@@ -54,8 +56,8 @@ export function GetV3Supplies200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'next': json['next'] == null ? undefined : json['next'],
-        'supplies': json['supplies'] == null ? undefined : ((json['supplies'] as Array<any>).map(SupplyFromJSON)),
+        'next': json['next'],
+        'supplies': ((json['supplies'] as Array<any>).map(SupplyFromJSON)),
     };
 }
 
@@ -71,7 +73,7 @@ export function GetV3Supplies200ResponseToJSONTyped(value?: GetV3Supplies200Resp
     return {
         
         'next': value['next'],
-        'supplies': value['supplies'] == null ? undefined : ((value['supplies'] as Array<any>).map(SupplyToJSON)),
+        'supplies': ((value['supplies'] as Array<any>).map(SupplyToJSON)),
     };
 }
 

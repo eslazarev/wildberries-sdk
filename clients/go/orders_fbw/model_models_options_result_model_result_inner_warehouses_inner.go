@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsOptionsResultModelResultInnerWarehousesInner type satisfies the MappedNullable interface at compile time
@@ -20,23 +22,30 @@ var _ MappedNullable = &ModelsOptionsResultModelResultInnerWarehousesInner{}
 // ModelsOptionsResultModelResultInnerWarehousesInner struct for ModelsOptionsResultModelResultInnerWarehousesInner
 type ModelsOptionsResultModelResultInnerWarehousesInner struct {
 	// ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
-	WarehouseID *int32 `json:"warehouseID,omitempty"`
+	WarehouseID int32 `json:"warehouseID"`
 	// Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен 
-	CanBox *bool `json:"canBox,omitempty"`
+	CanBox bool `json:"canBox"`
 	// Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен 
-	CanMonopallet *bool `json:"canMonopallet,omitempty"`
+	CanMonopallet bool `json:"canMonopallet"`
 	// Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен 
-	CanSupersafe *bool `json:"canSupersafe,omitempty"`
+	CanSupersafe bool `json:"canSupersafe"`
 	// Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен 
-	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
+	IsBoxOnPallet bool `json:"isBoxOnPallet"`
 }
+
+type _ModelsOptionsResultModelResultInnerWarehousesInner ModelsOptionsResultModelResultInnerWarehousesInner
 
 // NewModelsOptionsResultModelResultInnerWarehousesInner instantiates a new ModelsOptionsResultModelResultInnerWarehousesInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsOptionsResultModelResultInnerWarehousesInner() *ModelsOptionsResultModelResultInnerWarehousesInner {
+func NewModelsOptionsResultModelResultInnerWarehousesInner(warehouseID int32, canBox bool, canMonopallet bool, canSupersafe bool, isBoxOnPallet bool) *ModelsOptionsResultModelResultInnerWarehousesInner {
 	this := ModelsOptionsResultModelResultInnerWarehousesInner{}
+	this.WarehouseID = warehouseID
+	this.CanBox = canBox
+	this.CanMonopallet = canMonopallet
+	this.CanSupersafe = canSupersafe
+	this.IsBoxOnPallet = isBoxOnPallet
 	return &this
 }
 
@@ -48,164 +57,124 @@ func NewModelsOptionsResultModelResultInnerWarehousesInnerWithDefaults() *Models
 	return &this
 }
 
-// GetWarehouseID returns the WarehouseID field value if set, zero value otherwise.
+// GetWarehouseID returns the WarehouseID field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetWarehouseID() int32 {
-	if o == nil || IsNil(o.WarehouseID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.WarehouseID
+
+	return o.WarehouseID
 }
 
-// GetWarehouseIDOk returns a tuple with the WarehouseID field value if set, nil otherwise
+// GetWarehouseIDOk returns a tuple with the WarehouseID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetWarehouseIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.WarehouseID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WarehouseID, true
+	return &o.WarehouseID, true
 }
 
-// HasWarehouseID returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerWarehousesInner) HasWarehouseID() bool {
-	if o != nil && !IsNil(o.WarehouseID) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouseID gets a reference to the given int32 and assigns it to the WarehouseID field.
+// SetWarehouseID sets field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) SetWarehouseID(v int32) {
-	o.WarehouseID = &v
+	o.WarehouseID = v
 }
 
-// GetCanBox returns the CanBox field value if set, zero value otherwise.
+// GetCanBox returns the CanBox field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanBox() bool {
-	if o == nil || IsNil(o.CanBox) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.CanBox
+
+	return o.CanBox
 }
 
-// GetCanBoxOk returns a tuple with the CanBox field value if set, nil otherwise
+// GetCanBoxOk returns a tuple with the CanBox field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanBoxOk() (*bool, bool) {
-	if o == nil || IsNil(o.CanBox) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CanBox, true
+	return &o.CanBox, true
 }
 
-// HasCanBox returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerWarehousesInner) HasCanBox() bool {
-	if o != nil && !IsNil(o.CanBox) {
-		return true
-	}
-
-	return false
-}
-
-// SetCanBox gets a reference to the given bool and assigns it to the CanBox field.
+// SetCanBox sets field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) SetCanBox(v bool) {
-	o.CanBox = &v
+	o.CanBox = v
 }
 
-// GetCanMonopallet returns the CanMonopallet field value if set, zero value otherwise.
+// GetCanMonopallet returns the CanMonopallet field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanMonopallet() bool {
-	if o == nil || IsNil(o.CanMonopallet) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.CanMonopallet
+
+	return o.CanMonopallet
 }
 
-// GetCanMonopalletOk returns a tuple with the CanMonopallet field value if set, nil otherwise
+// GetCanMonopalletOk returns a tuple with the CanMonopallet field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanMonopalletOk() (*bool, bool) {
-	if o == nil || IsNil(o.CanMonopallet) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CanMonopallet, true
+	return &o.CanMonopallet, true
 }
 
-// HasCanMonopallet returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerWarehousesInner) HasCanMonopallet() bool {
-	if o != nil && !IsNil(o.CanMonopallet) {
-		return true
-	}
-
-	return false
-}
-
-// SetCanMonopallet gets a reference to the given bool and assigns it to the CanMonopallet field.
+// SetCanMonopallet sets field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) SetCanMonopallet(v bool) {
-	o.CanMonopallet = &v
+	o.CanMonopallet = v
 }
 
-// GetCanSupersafe returns the CanSupersafe field value if set, zero value otherwise.
+// GetCanSupersafe returns the CanSupersafe field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanSupersafe() bool {
-	if o == nil || IsNil(o.CanSupersafe) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.CanSupersafe
+
+	return o.CanSupersafe
 }
 
-// GetCanSupersafeOk returns a tuple with the CanSupersafe field value if set, nil otherwise
+// GetCanSupersafeOk returns a tuple with the CanSupersafe field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetCanSupersafeOk() (*bool, bool) {
-	if o == nil || IsNil(o.CanSupersafe) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CanSupersafe, true
+	return &o.CanSupersafe, true
 }
 
-// HasCanSupersafe returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerWarehousesInner) HasCanSupersafe() bool {
-	if o != nil && !IsNil(o.CanSupersafe) {
-		return true
-	}
-
-	return false
-}
-
-// SetCanSupersafe gets a reference to the given bool and assigns it to the CanSupersafe field.
+// SetCanSupersafe sets field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) SetCanSupersafe(v bool) {
-	o.CanSupersafe = &v
+	o.CanSupersafe = v
 }
 
-// GetIsBoxOnPallet returns the IsBoxOnPallet field value if set, zero value otherwise.
+// GetIsBoxOnPallet returns the IsBoxOnPallet field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetIsBoxOnPallet() bool {
-	if o == nil || IsNil(o.IsBoxOnPallet) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsBoxOnPallet
+
+	return o.IsBoxOnPallet
 }
 
-// GetIsBoxOnPalletOk returns a tuple with the IsBoxOnPallet field value if set, nil otherwise
+// GetIsBoxOnPalletOk returns a tuple with the IsBoxOnPallet field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) GetIsBoxOnPalletOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsBoxOnPallet) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsBoxOnPallet, true
+	return &o.IsBoxOnPallet, true
 }
 
-// HasIsBoxOnPallet returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInnerWarehousesInner) HasIsBoxOnPallet() bool {
-	if o != nil && !IsNil(o.IsBoxOnPallet) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsBoxOnPallet gets a reference to the given bool and assigns it to the IsBoxOnPallet field.
+// SetIsBoxOnPallet sets field value
 func (o *ModelsOptionsResultModelResultInnerWarehousesInner) SetIsBoxOnPallet(v bool) {
-	o.IsBoxOnPallet = &v
+	o.IsBoxOnPallet = v
 }
 
 func (o ModelsOptionsResultModelResultInnerWarehousesInner) MarshalJSON() ([]byte, error) {
@@ -218,22 +187,53 @@ func (o ModelsOptionsResultModelResultInnerWarehousesInner) MarshalJSON() ([]byt
 
 func (o ModelsOptionsResultModelResultInnerWarehousesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.WarehouseID) {
-		toSerialize["warehouseID"] = o.WarehouseID
-	}
-	if !IsNil(o.CanBox) {
-		toSerialize["canBox"] = o.CanBox
-	}
-	if !IsNil(o.CanMonopallet) {
-		toSerialize["canMonopallet"] = o.CanMonopallet
-	}
-	if !IsNil(o.CanSupersafe) {
-		toSerialize["canSupersafe"] = o.CanSupersafe
-	}
-	if !IsNil(o.IsBoxOnPallet) {
-		toSerialize["isBoxOnPallet"] = o.IsBoxOnPallet
-	}
+	toSerialize["warehouseID"] = o.WarehouseID
+	toSerialize["canBox"] = o.CanBox
+	toSerialize["canMonopallet"] = o.CanMonopallet
+	toSerialize["canSupersafe"] = o.CanSupersafe
+	toSerialize["isBoxOnPallet"] = o.IsBoxOnPallet
 	return toSerialize, nil
+}
+
+func (o *ModelsOptionsResultModelResultInnerWarehousesInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"warehouseID",
+		"canBox",
+		"canMonopallet",
+		"canSupersafe",
+		"isBoxOnPallet",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsOptionsResultModelResultInnerWarehousesInner := _ModelsOptionsResultModelResultInnerWarehousesInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsOptionsResultModelResultInnerWarehousesInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsOptionsResultModelResultInnerWarehousesInner(varModelsOptionsResultModelResultInnerWarehousesInner)
+
+	return err
 }
 
 type NullableModelsOptionsResultModelResultInnerWarehousesInner struct {

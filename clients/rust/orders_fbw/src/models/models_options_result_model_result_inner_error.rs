@@ -15,19 +15,19 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsOptionsResultModelResultInnerError {
     /// ID ошибки
-    #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
-    pub title: Option<String>,
+    #[serde(rename = "title")]
+    pub title: String,
     /// Описание ошибки
-    #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
-    pub detail: Option<String>,
+    #[serde(rename = "detail")]
+    pub detail: String,
 }
 
 impl ModelsOptionsResultModelResultInnerError {
     /// Данные ошибки. При наличии
-    pub fn new() -> ModelsOptionsResultModelResultInnerError {
+    pub fn new(title: String, detail: String) -> ModelsOptionsResultModelResultInnerError {
         ModelsOptionsResultModelResultInnerError {
-            title: None,
-            detail: None,
+            title,
+            detail,
         }
     }
 }

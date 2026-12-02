@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsWarehousesResultItems type satisfies the MappedNullable interface at compile time
@@ -20,25 +22,31 @@ var _ MappedNullable = &ModelsWarehousesResultItems{}
 // ModelsWarehousesResultItems struct for ModelsWarehousesResultItems
 type ModelsWarehousesResultItems struct {
 	// ID склада
-	ID *int32 `json:"ID,omitempty"`
+	ID int32 `json:"ID"`
 	// Название склада
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 	// Адрес склада
 	Address *string `json:"address,omitempty"`
 	// Режим работы склада
 	WorkTime *string `json:"workTime,omitempty"`
 	// Доступен ли в качестве склада назначения: - `true` — да - `false` — нет 
-	IsActive *bool `json:"isActive,omitempty"`
+	IsActive bool `json:"isActive"`
 	// Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет 
-	IsTransitActive *bool `json:"isTransitActive,omitempty"`
+	IsTransitActive bool `json:"isTransitActive"`
 }
+
+type _ModelsWarehousesResultItems ModelsWarehousesResultItems
 
 // NewModelsWarehousesResultItems instantiates a new ModelsWarehousesResultItems object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsWarehousesResultItems() *ModelsWarehousesResultItems {
+func NewModelsWarehousesResultItems(iD int32, name string, isActive bool, isTransitActive bool) *ModelsWarehousesResultItems {
 	this := ModelsWarehousesResultItems{}
+	this.ID = iD
+	this.Name = name
+	this.IsActive = isActive
+	this.IsTransitActive = isTransitActive
 	return &this
 }
 
@@ -50,68 +58,52 @@ func NewModelsWarehousesResultItemsWithDefaults() *ModelsWarehousesResultItems {
 	return &this
 }
 
-// GetID returns the ID field value if set, zero value otherwise.
+// GetID returns the ID field value
 func (o *ModelsWarehousesResultItems) GetID() int32 {
-	if o == nil || IsNil(o.ID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.ID
+
+	return o.ID
 }
 
-// GetIDOk returns a tuple with the ID field value if set, nil otherwise
+// GetIDOk returns a tuple with the ID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsWarehousesResultItems) GetIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.ID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ID, true
+	return &o.ID, true
 }
 
-// HasID returns a boolean if a field has been set.
-func (o *ModelsWarehousesResultItems) HasID() bool {
-	if o != nil && !IsNil(o.ID) {
-		return true
-	}
-
-	return false
-}
-
-// SetID gets a reference to the given int32 and assigns it to the ID field.
+// SetID sets field value
 func (o *ModelsWarehousesResultItems) SetID(v int32) {
-	o.ID = &v
+	o.ID = v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *ModelsWarehousesResultItems) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *ModelsWarehousesResultItems) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *ModelsWarehousesResultItems) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *ModelsWarehousesResultItems) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
 // GetAddress returns the Address field value if set, zero value otherwise.
@@ -178,68 +170,52 @@ func (o *ModelsWarehousesResultItems) SetWorkTime(v string) {
 	o.WorkTime = &v
 }
 
-// GetIsActive returns the IsActive field value if set, zero value otherwise.
+// GetIsActive returns the IsActive field value
 func (o *ModelsWarehousesResultItems) GetIsActive() bool {
-	if o == nil || IsNil(o.IsActive) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsActive
+
+	return o.IsActive
 }
 
-// GetIsActiveOk returns a tuple with the IsActive field value if set, nil otherwise
+// GetIsActiveOk returns a tuple with the IsActive field value
 // and a boolean to check if the value has been set.
 func (o *ModelsWarehousesResultItems) GetIsActiveOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsActive) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsActive, true
+	return &o.IsActive, true
 }
 
-// HasIsActive returns a boolean if a field has been set.
-func (o *ModelsWarehousesResultItems) HasIsActive() bool {
-	if o != nil && !IsNil(o.IsActive) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsActive gets a reference to the given bool and assigns it to the IsActive field.
+// SetIsActive sets field value
 func (o *ModelsWarehousesResultItems) SetIsActive(v bool) {
-	o.IsActive = &v
+	o.IsActive = v
 }
 
-// GetIsTransitActive returns the IsTransitActive field value if set, zero value otherwise.
+// GetIsTransitActive returns the IsTransitActive field value
 func (o *ModelsWarehousesResultItems) GetIsTransitActive() bool {
-	if o == nil || IsNil(o.IsTransitActive) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsTransitActive
+
+	return o.IsTransitActive
 }
 
-// GetIsTransitActiveOk returns a tuple with the IsTransitActive field value if set, nil otherwise
+// GetIsTransitActiveOk returns a tuple with the IsTransitActive field value
 // and a boolean to check if the value has been set.
 func (o *ModelsWarehousesResultItems) GetIsTransitActiveOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsTransitActive) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsTransitActive, true
+	return &o.IsTransitActive, true
 }
 
-// HasIsTransitActive returns a boolean if a field has been set.
-func (o *ModelsWarehousesResultItems) HasIsTransitActive() bool {
-	if o != nil && !IsNil(o.IsTransitActive) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsTransitActive gets a reference to the given bool and assigns it to the IsTransitActive field.
+// SetIsTransitActive sets field value
 func (o *ModelsWarehousesResultItems) SetIsTransitActive(v bool) {
-	o.IsTransitActive = &v
+	o.IsTransitActive = v
 }
 
 func (o ModelsWarehousesResultItems) MarshalJSON() ([]byte, error) {
@@ -252,25 +228,57 @@ func (o ModelsWarehousesResultItems) MarshalJSON() ([]byte, error) {
 
 func (o ModelsWarehousesResultItems) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ID) {
-		toSerialize["ID"] = o.ID
-	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
+	toSerialize["ID"] = o.ID
+	toSerialize["name"] = o.Name
 	if !IsNil(o.Address) {
 		toSerialize["address"] = o.Address
 	}
 	if !IsNil(o.WorkTime) {
 		toSerialize["workTime"] = o.WorkTime
 	}
-	if !IsNil(o.IsActive) {
-		toSerialize["isActive"] = o.IsActive
-	}
-	if !IsNil(o.IsTransitActive) {
-		toSerialize["isTransitActive"] = o.IsTransitActive
-	}
+	toSerialize["isActive"] = o.IsActive
+	toSerialize["isTransitActive"] = o.IsTransitActive
 	return toSerialize, nil
+}
+
+func (o *ModelsWarehousesResultItems) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"ID",
+		"name",
+		"isActive",
+		"isTransitActive",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsWarehousesResultItems := _ModelsWarehousesResultItems{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsWarehousesResultItems)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsWarehousesResultItems(varModelsWarehousesResultItems)
+
+	return err
 }
 
 type NullableModelsWarehousesResultItems struct {

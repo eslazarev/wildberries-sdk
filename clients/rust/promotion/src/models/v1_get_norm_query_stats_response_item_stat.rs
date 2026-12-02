@@ -1,7 +1,7 @@
 /*
  * Маркетинг и продвижение
  *
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
  *
  * The version of the OpenAPI document: promotion
  * 
@@ -14,54 +14,54 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct V1GetNormQueryStatsResponseItemStat {
     /// Поисковый кластер
-    #[serde(rename = "normQuery", skip_serializing_if = "Option::is_none")]
-    pub norm_query: Option<String>,
+    #[serde(rename = "normQuery")]
+    pub norm_query: String,
     /// Количество просмотров.  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
     #[serde(rename = "views", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub views: Option<Option<i32>>,
     /// Количество кликов
-    #[serde(rename = "clicks", skip_serializing_if = "Option::is_none")]
-    pub clicks: Option<i32>,
+    #[serde(rename = "clicks")]
+    pub clicks: i32,
     /// Сколько раз товар добавили в корзину
-    #[serde(rename = "atbs", skip_serializing_if = "Option::is_none")]
-    pub atbs: Option<i32>,
+    #[serde(rename = "atbs")]
+    pub atbs: i32,
     /// Количество заказов
-    #[serde(rename = "orders", skip_serializing_if = "Option::is_none")]
-    pub orders: Option<i32>,
+    #[serde(rename = "orders")]
+    pub orders: i32,
     /// Кликабельность — отношение числа кликов к количеству показов, %.  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
     #[serde(rename = "ctr", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub ctr: Option<Option<f32>>,
     /// Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-    #[serde(rename = "cpc", skip_serializing_if = "Option::is_none")]
-    pub cpc: Option<f32>,
+    #[serde(rename = "cpc")]
+    pub cpc: f32,
     /// Средняя стоимость за тысячу показов в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
     #[serde(rename = "cpm", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub cpm: Option<Option<f32>>,
     /// Средняя позиция товара на страницах поисковой выдачи
-    #[serde(rename = "avgPos", skip_serializing_if = "Option::is_none")]
-    pub avg_pos: Option<f32>,
+    #[serde(rename = "avgPos")]
+    pub avg_pos: f32,
     /// Количество заказанных товаров, шт.
-    #[serde(rename = "shks", skip_serializing_if = "Option::is_none")]
-    pub shks: Option<i32>,
+    #[serde(rename = "shks")]
+    pub shks: i32,
     /// Затраты на продвижение товаров в конкретном поисковом кластере кампании 
-    #[serde(rename = "spend", skip_serializing_if = "Option::is_none")]
-    pub spend: Option<f64>,
+    #[serde(rename = "spend")]
+    pub spend: f64,
 }
 
 impl V1GetNormQueryStatsResponseItemStat {
-    pub fn new() -> V1GetNormQueryStatsResponseItemStat {
+    pub fn new(norm_query: String, clicks: i32, atbs: i32, orders: i32, cpc: f32, avg_pos: f32, shks: i32, spend: f64) -> V1GetNormQueryStatsResponseItemStat {
         V1GetNormQueryStatsResponseItemStat {
-            norm_query: None,
+            norm_query,
             views: None,
-            clicks: None,
-            atbs: None,
-            orders: None,
+            clicks,
+            atbs,
+            orders,
             ctr: None,
-            cpc: None,
+            cpc,
             cpm: None,
-            avg_pos: None,
-            shks: None,
-            spend: None,
+            avg_pos,
+            shks,
+            spend,
         }
     }
 }

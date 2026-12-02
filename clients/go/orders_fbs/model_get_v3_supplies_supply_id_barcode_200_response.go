@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the GetV3SuppliesSupplyIdBarcode200Response type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &GetV3SuppliesSupplyIdBarcode200Response{}
 // GetV3SuppliesSupplyIdBarcode200Response struct for GetV3SuppliesSupplyIdBarcode200Response
 type GetV3SuppliesSupplyIdBarcode200Response struct {
 	// Закодированное значение стикера (ID поставки)
-	Barcode *string `json:"barcode,omitempty"`
+	Barcode string `json:"barcode"`
 	// Полное представление стикера в заданном формате (кодировка base64)
-	File *string `json:"file,omitempty"`
+	File string `json:"file"`
 }
+
+type _GetV3SuppliesSupplyIdBarcode200Response GetV3SuppliesSupplyIdBarcode200Response
 
 // NewGetV3SuppliesSupplyIdBarcode200Response instantiates a new GetV3SuppliesSupplyIdBarcode200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV3SuppliesSupplyIdBarcode200Response() *GetV3SuppliesSupplyIdBarcode200Response {
+func NewGetV3SuppliesSupplyIdBarcode200Response(barcode string, file string) *GetV3SuppliesSupplyIdBarcode200Response {
 	this := GetV3SuppliesSupplyIdBarcode200Response{}
+	this.Barcode = barcode
+	this.File = file
 	return &this
 }
 
@@ -42,68 +48,52 @@ func NewGetV3SuppliesSupplyIdBarcode200ResponseWithDefaults() *GetV3SuppliesSupp
 	return &this
 }
 
-// GetBarcode returns the Barcode field value if set, zero value otherwise.
+// GetBarcode returns the Barcode field value
 func (o *GetV3SuppliesSupplyIdBarcode200Response) GetBarcode() string {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Barcode
+
+	return o.Barcode
 }
 
-// GetBarcodeOk returns a tuple with the Barcode field value if set, nil otherwise
+// GetBarcodeOk returns a tuple with the Barcode field value
 // and a boolean to check if the value has been set.
 func (o *GetV3SuppliesSupplyIdBarcode200Response) GetBarcodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Barcode, true
+	return &o.Barcode, true
 }
 
-// HasBarcode returns a boolean if a field has been set.
-func (o *GetV3SuppliesSupplyIdBarcode200Response) HasBarcode() bool {
-	if o != nil && !IsNil(o.Barcode) {
-		return true
-	}
-
-	return false
-}
-
-// SetBarcode gets a reference to the given string and assigns it to the Barcode field.
+// SetBarcode sets field value
 func (o *GetV3SuppliesSupplyIdBarcode200Response) SetBarcode(v string) {
-	o.Barcode = &v
+	o.Barcode = v
 }
 
-// GetFile returns the File field value if set, zero value otherwise.
+// GetFile returns the File field value
 func (o *GetV3SuppliesSupplyIdBarcode200Response) GetFile() string {
-	if o == nil || IsNil(o.File) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.File
+
+	return o.File
 }
 
-// GetFileOk returns a tuple with the File field value if set, nil otherwise
+// GetFileOk returns a tuple with the File field value
 // and a boolean to check if the value has been set.
 func (o *GetV3SuppliesSupplyIdBarcode200Response) GetFileOk() (*string, bool) {
-	if o == nil || IsNil(o.File) {
+	if o == nil {
 		return nil, false
 	}
-	return o.File, true
+	return &o.File, true
 }
 
-// HasFile returns a boolean if a field has been set.
-func (o *GetV3SuppliesSupplyIdBarcode200Response) HasFile() bool {
-	if o != nil && !IsNil(o.File) {
-		return true
-	}
-
-	return false
-}
-
-// SetFile gets a reference to the given string and assigns it to the File field.
+// SetFile sets field value
 func (o *GetV3SuppliesSupplyIdBarcode200Response) SetFile(v string) {
-	o.File = &v
+	o.File = v
 }
 
 func (o GetV3SuppliesSupplyIdBarcode200Response) MarshalJSON() ([]byte, error) {
@@ -116,13 +106,47 @@ func (o GetV3SuppliesSupplyIdBarcode200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetV3SuppliesSupplyIdBarcode200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Barcode) {
-		toSerialize["barcode"] = o.Barcode
-	}
-	if !IsNil(o.File) {
-		toSerialize["file"] = o.File
-	}
+	toSerialize["barcode"] = o.Barcode
+	toSerialize["file"] = o.File
 	return toSerialize, nil
+}
+
+func (o *GetV3SuppliesSupplyIdBarcode200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"barcode",
+		"file",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varGetV3SuppliesSupplyIdBarcode200Response := _GetV3SuppliesSupplyIdBarcode200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varGetV3SuppliesSupplyIdBarcode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetV3SuppliesSupplyIdBarcode200Response(varGetV3SuppliesSupplyIdBarcode200Response)
+
+	return err
 }
 
 type NullableGetV3SuppliesSupplyIdBarcode200Response struct {

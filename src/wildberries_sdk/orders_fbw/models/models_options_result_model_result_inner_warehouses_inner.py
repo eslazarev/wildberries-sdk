@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,11 +27,11 @@ class ModelsOptionsResultModelResultInnerWarehousesInner(BaseModel):
     """
     ModelsOptionsResultModelResultInnerWarehousesInner
     """ # noqa: E501
-    warehouse_id: Optional[StrictInt] = Field(default=None, description="ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)", alias="warehouseID")
-    can_box: Optional[StrictBool] = Field(default=None, description="Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен ", alias="canBox")
-    can_monopallet: Optional[StrictBool] = Field(default=None, description="Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен ", alias="canMonopallet")
-    can_supersafe: Optional[StrictBool] = Field(default=None, description="Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен ", alias="canSupersafe")
-    is_box_on_pallet: Optional[StrictBool] = Field(default=None, description="Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен ", alias="isBoxOnPallet")
+    warehouse_id: StrictInt = Field(description="ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)", alias="warehouseID")
+    can_box: StrictBool = Field(description="Тип упаковки **Короб**:   - `true` — доступен   - `false` — недоступен ", alias="canBox")
+    can_monopallet: StrictBool = Field(description="Тип упаковки **Монопаллета**:   - `true` — доступен   - `false` — недоступен ", alias="canMonopallet")
+    can_supersafe: StrictBool = Field(description="Тип упаковки **Суперсейф**:   - `true` — доступен   - `false` — недоступен ", alias="canSupersafe")
+    is_box_on_pallet: StrictBool = Field(description="Тип поставки **Поштучная палета**:   - `true` — доступен   - `false` — недоступен ", alias="isBoxOnPallet")
     __properties: ClassVar[List[str]] = ["warehouseID", "canBox", "canMonopallet", "canSupersafe", "isBoxOnPallet"]
 
     model_config = ConfigDict(

@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -3654,7 +3654,7 @@ PatchV3OrdersOrderIdCancel Отменить сборочное задание
 
 <div class="description_important">
 Сборочное задание можно отменить до его передачи Wildberries.
-Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href ="/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">статусов сборочных заданий</a>, поле <code>isCancellable</code>.
+Чтобы проверить, можно ли отменить сборочное задание, используйте метод получения <a href ="./orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus">статусов сборочных заданий</a>, поле <code>isCancellable</code>.
 </div>
 
 <div class="description_limit">
@@ -4076,7 +4076,7 @@ PatchV3SuppliesSupplyIdOrders Добавить сборочные задания
 
 <div class="description_important">
   В пустую поставку можно добавить любые сборочные задания, поступившие на один и тот же склад.<br>
-  Поставка приобретает признаки первого добавленного в неё сборочного задания из <a href="/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">полей</a>:
+  Поставка приобретает признаки первого добавленного в неё сборочного задания из <a href="/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId">полей</a>:
     <li><code>crossBorderType</code> — трансграничная или внутренняя поставка</li>
     <li><code>cargoType</code> — габаритный тип</li>
     <li><code>isB2b</code> — B2B-продажа</li>
@@ -5430,6 +5430,9 @@ func (a *FBSAPIService) PostV3OrdersStickersCrossBorderExecute(r ApiPostV3Orders
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.postV3OrdersStickersCrossBorderRequest == nil {
+		return localVarReturnValue, nil, reportError("postV3OrdersStickersCrossBorderRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}

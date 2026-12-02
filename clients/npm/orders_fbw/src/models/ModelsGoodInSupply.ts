@@ -22,22 +22,22 @@ export interface ModelsGoodInSupply {
     /**
      * Баркод товара
      */
-    barcode?: string;
+    barcode: string;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode: string;
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID: number;
     /**
      * Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
      *   - `false` — не нужен
      *   - `true` — нужен
      * 
      */
-    needKiz?: boolean;
+    needKiz: boolean;
     /**
      * Код ТНВЭД.
      * <br>
@@ -48,7 +48,7 @@ export interface ModelsGoodInSupply {
     /**
      * Размер товара, указанный продавцом
      */
-    techSize?: string;
+    techSize: string;
     /**
      * Цвет товара
      */
@@ -60,19 +60,19 @@ export interface ModelsGoodInSupply {
     /**
      * Указано в поставке/заказе, шт
      */
-    quantity?: number;
+    quantity: number;
     /**
      * Поступило в продажу, шт
      */
-    readyForSaleQuantity?: number | null;
+    readyForSaleQuantity: number | null;
     /**
      * Принято, шт
      */
-    acceptedQuantity?: number | null;
+    acceptedQuantity: number | null;
     /**
      * Количество товара на раскладке, шт
      */
-    unloadingQuantity?: number | null;
+    unloadingQuantity: number | null;
     /**
      * Количество товара по Акту корректировки, которое не входит в `acceptedQuantity`.<br>
      * Возвращается, если по товару есть расхождения, зафиксированные при приёмке
@@ -85,6 +85,15 @@ export interface ModelsGoodInSupply {
  * Check if a given object implements the ModelsGoodInSupply interface.
  */
 export function instanceOfModelsGoodInSupply(value: object): value is ModelsGoodInSupply {
+    if (!('barcode' in value) || value['barcode'] === undefined) return false;
+    if (!('vendorCode' in value) || value['vendorCode'] === undefined) return false;
+    if (!('nmID' in value) || value['nmID'] === undefined) return false;
+    if (!('needKiz' in value) || value['needKiz'] === undefined) return false;
+    if (!('techSize' in value) || value['techSize'] === undefined) return false;
+    if (!('quantity' in value) || value['quantity'] === undefined) return false;
+    if (!('readyForSaleQuantity' in value) || value['readyForSaleQuantity'] === undefined) return false;
+    if (!('acceptedQuantity' in value) || value['acceptedQuantity'] === undefined) return false;
+    if (!('unloadingQuantity' in value) || value['unloadingQuantity'] === undefined) return false;
     return true;
 }
 
@@ -98,18 +107,18 @@ export function ModelsGoodInSupplyFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'barcode': json['barcode'] == null ? undefined : json['barcode'],
-        'vendorCode': json['vendorCode'] == null ? undefined : json['vendorCode'],
-        'nmID': json['nmID'] == null ? undefined : json['nmID'],
-        'needKiz': json['needKiz'] == null ? undefined : json['needKiz'],
+        'barcode': json['barcode'],
+        'vendorCode': json['vendorCode'],
+        'nmID': json['nmID'],
+        'needKiz': json['needKiz'],
         'tnved': json['tnved'] === undefined ? undefined : json['tnved'] === null ? null : json['tnved'],
-        'techSize': json['techSize'] == null ? undefined : json['techSize'],
+        'techSize': json['techSize'],
         'color': json['color'] === undefined ? undefined : json['color'] === null ? null : json['color'],
         'supplierBoxAmount': json['supplierBoxAmount'] === undefined ? undefined : json['supplierBoxAmount'] === null ? null : json['supplierBoxAmount'],
-        'quantity': json['quantity'] == null ? undefined : json['quantity'],
-        'readyForSaleQuantity': json['readyForSaleQuantity'] === undefined ? undefined : json['readyForSaleQuantity'] === null ? null : json['readyForSaleQuantity'],
-        'acceptedQuantity': json['acceptedQuantity'] === undefined ? undefined : json['acceptedQuantity'] === null ? null : json['acceptedQuantity'],
-        'unloadingQuantity': json['unloadingQuantity'] === undefined ? undefined : json['unloadingQuantity'] === null ? null : json['unloadingQuantity'],
+        'quantity': json['quantity'],
+        'readyForSaleQuantity': json['readyForSaleQuantity'],
+        'acceptedQuantity': json['acceptedQuantity'],
+        'unloadingQuantity': json['unloadingQuantity'],
         'correctedQuantity': json['correctedQuantity'] == null ? undefined : json['correctedQuantity'],
     };
 }

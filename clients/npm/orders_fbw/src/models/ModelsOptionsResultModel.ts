@@ -30,7 +30,7 @@ export interface ModelsOptionsResultModel {
     /**
      * 
      */
-    result?: Array<ModelsOptionsResultModelResultInner>;
+    result: Array<ModelsOptionsResultModelResultInner>;
     /**
      * ID запроса при наличии ошибок
      */
@@ -41,6 +41,7 @@ export interface ModelsOptionsResultModel {
  * Check if a given object implements the ModelsOptionsResultModel interface.
  */
 export function instanceOfModelsOptionsResultModel(value: object): value is ModelsOptionsResultModel {
+    if (!('result' in value) || value['result'] === undefined) return false;
     return true;
 }
 
@@ -54,7 +55,7 @@ export function ModelsOptionsResultModelFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'result': json['result'] == null ? undefined : ((json['result'] as Array<any>).map(ModelsOptionsResultModelResultInnerFromJSON)),
+        'result': ((json['result'] as Array<any>).map(ModelsOptionsResultModelResultInnerFromJSON)),
         'requestId': json['requestId'] == null ? undefined : json['requestId'],
     };
 }
@@ -70,7 +71,7 @@ export function ModelsOptionsResultModelToJSONTyped(value?: ModelsOptionsResultM
 
     return {
         
-        'result': value['result'] == null ? undefined : ((value['result'] as Array<any>).map(ModelsOptionsResultModelResultInnerToJSON)),
+        'result': ((value['result'] as Array<any>).map(ModelsOptionsResultModelResultInnerToJSON)),
         'requestId': value['requestId'],
     };
 }

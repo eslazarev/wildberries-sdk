@@ -1973,7 +1973,7 @@ func (r ApiGetV2DirectoryOkpdRequest) Execute() (*GetV2DirectoryOkpd200Response,
 /*
 GetV2DirectoryOkpd Код ОКПД2 предмета
 
-Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/work-with-products#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
+Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
 
 <div class="description_limit">
 <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для всех методов категории <strong>Контент</strong>:

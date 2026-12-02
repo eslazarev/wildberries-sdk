@@ -22,7 +22,7 @@ export interface ModelsSupplyDetails {
     /**
      * Телефон пользователя, создавшего поставку
      */
-    phone?: string;
+    phone: string;
     /**
      * ID статуса поставки:
      *   - `1` — Не запланировано
@@ -33,7 +33,7 @@ export interface ModelsSupplyDetails {
      *   - `6` — Отгружено на воротах
      * 
      */
-    statusID?: ModelsSupplyDetailsStatusIDEnum;
+    statusID: ModelsSupplyDetailsStatusIDEnum;
     /**
      * ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
      *   - `0` — Перенос остатков
@@ -52,11 +52,11 @@ export interface ModelsSupplyDetails {
      *   - `6` — Суперсейф
      * 
      */
-    boxTypeID?: number;
+    boxTypeID: number;
     /**
      * Дата и время создания поставки
      */
-    createDate?: string;
+    createDate: string;
     /**
      * Плановая дата отгрузки поставки
      */
@@ -72,11 +72,11 @@ export interface ModelsSupplyDetails {
     /**
      * ID склада, на который планируется поставка
      */
-    warehouseID?: number;
+    warehouseID: number;
     /**
      * Название склада, на который планируется поставка
      */
-    warehouseName?: string;
+    warehouseName: string;
     /**
      * ID склада, на который поставка была привезена
      */
@@ -84,7 +84,7 @@ export interface ModelsSupplyDetails {
     /**
      * Название склада, на который поставка привезена
      */
-    actualWarehouseName?: string;
+    actualWarehouseName: string;
     /**
      * ID транзитного склада
      */
@@ -92,7 +92,7 @@ export interface ModelsSupplyDetails {
     /**
      * Название транзитного склада
      */
-    transitWarehouseName?: string;
+    transitWarehouseName: string;
     /**
      * Предварительная стоимость приёмки, ₽
      */
@@ -120,23 +120,23 @@ export interface ModelsSupplyDetails {
     /**
      * Добавлено в поставку/заказ, шт
      */
-    quantity?: number;
+    quantity: number;
     /**
      * Поступило в продажу, шт
      */
-    readyForSaleQuantity?: number;
+    readyForSaleQuantity: number;
     /**
      * Принято, шт
      */
-    acceptedQuantity?: number;
+    acceptedQuantity: number;
     /**
      * Количество товара, находящегося на раскладке, шт
      */
-    unloadingQuantity?: number;
+    unloadingQuantity: number;
     /**
      * Количество обезличенного товара, шт
      */
-    depersonalizedQuantity?: number | null;
+    depersonalizedQuantity: number | null;
     /**
      * Расхождения между заявленным и фактическим количеством товара в поставке.
      * <br>
@@ -180,6 +180,19 @@ export type ModelsSupplyDetailsStatusIDEnum = typeof ModelsSupplyDetailsStatusID
  * Check if a given object implements the ModelsSupplyDetails interface.
  */
 export function instanceOfModelsSupplyDetails(value: object): value is ModelsSupplyDetails {
+    if (!('phone' in value) || value['phone'] === undefined) return false;
+    if (!('statusID' in value) || value['statusID'] === undefined) return false;
+    if (!('boxTypeID' in value) || value['boxTypeID'] === undefined) return false;
+    if (!('createDate' in value) || value['createDate'] === undefined) return false;
+    if (!('warehouseID' in value) || value['warehouseID'] === undefined) return false;
+    if (!('warehouseName' in value) || value['warehouseName'] === undefined) return false;
+    if (!('actualWarehouseName' in value) || value['actualWarehouseName'] === undefined) return false;
+    if (!('transitWarehouseName' in value) || value['transitWarehouseName'] === undefined) return false;
+    if (!('quantity' in value) || value['quantity'] === undefined) return false;
+    if (!('readyForSaleQuantity' in value) || value['readyForSaleQuantity'] === undefined) return false;
+    if (!('acceptedQuantity' in value) || value['acceptedQuantity'] === undefined) return false;
+    if (!('unloadingQuantity' in value) || value['unloadingQuantity'] === undefined) return false;
+    if (!('depersonalizedQuantity' in value) || value['depersonalizedQuantity'] === undefined) return false;
     return true;
 }
 
@@ -193,31 +206,31 @@ export function ModelsSupplyDetailsFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'phone': json['phone'] == null ? undefined : json['phone'],
-        'statusID': json['statusID'] == null ? undefined : json['statusID'],
+        'phone': json['phone'],
+        'statusID': json['statusID'],
         'virtualTypeID': json['virtualTypeID'] == null ? undefined : json['virtualTypeID'],
-        'boxTypeID': json['boxTypeID'] == null ? undefined : json['boxTypeID'],
-        'createDate': json['createDate'] == null ? undefined : json['createDate'],
+        'boxTypeID': json['boxTypeID'],
+        'createDate': json['createDate'],
         'supplyDate': json['supplyDate'] === undefined ? undefined : json['supplyDate'] === null ? null : json['supplyDate'],
         'factDate': json['factDate'] === undefined ? undefined : json['factDate'] === null ? null : json['factDate'],
         'updatedDate': json['updatedDate'] === undefined ? undefined : json['updatedDate'] === null ? null : json['updatedDate'],
-        'warehouseID': json['warehouseID'] == null ? undefined : json['warehouseID'],
-        'warehouseName': json['warehouseName'] == null ? undefined : json['warehouseName'],
+        'warehouseID': json['warehouseID'],
+        'warehouseName': json['warehouseName'],
         'actualWarehouseID': json['actualWarehouseID'] === undefined ? undefined : json['actualWarehouseID'] === null ? null : json['actualWarehouseID'],
-        'actualWarehouseName': json['actualWarehouseName'] == null ? undefined : json['actualWarehouseName'],
+        'actualWarehouseName': json['actualWarehouseName'],
         'transitWarehouseID': json['transitWarehouseID'] === undefined ? undefined : json['transitWarehouseID'] === null ? null : json['transitWarehouseID'],
-        'transitWarehouseName': json['transitWarehouseName'] == null ? undefined : json['transitWarehouseName'],
+        'transitWarehouseName': json['transitWarehouseName'],
         'acceptanceCost': json['acceptanceCost'] === undefined ? undefined : json['acceptanceCost'] === null ? null : json['acceptanceCost'],
         'paidAcceptanceCoefficient': json['paidAcceptanceCoefficient'] === undefined ? undefined : json['paidAcceptanceCoefficient'] === null ? null : json['paidAcceptanceCoefficient'],
         'rejectReason': json['rejectReason'] === undefined ? undefined : json['rejectReason'] === null ? null : json['rejectReason'],
         'supplierAssignName': json['supplierAssignName'] === undefined ? undefined : json['supplierAssignName'] === null ? null : json['supplierAssignName'],
         'storageCoef': json['storageCoef'] === undefined ? undefined : json['storageCoef'] === null ? null : json['storageCoef'],
         'deliveryCoef': json['deliveryCoef'] === undefined ? undefined : json['deliveryCoef'] === null ? null : json['deliveryCoef'],
-        'quantity': json['quantity'] == null ? undefined : json['quantity'],
-        'readyForSaleQuantity': json['readyForSaleQuantity'] == null ? undefined : json['readyForSaleQuantity'],
-        'acceptedQuantity': json['acceptedQuantity'] == null ? undefined : json['acceptedQuantity'],
-        'unloadingQuantity': json['unloadingQuantity'] == null ? undefined : json['unloadingQuantity'],
-        'depersonalizedQuantity': json['depersonalizedQuantity'] === undefined ? undefined : json['depersonalizedQuantity'] === null ? null : json['depersonalizedQuantity'],
+        'quantity': json['quantity'],
+        'readyForSaleQuantity': json['readyForSaleQuantity'],
+        'acceptedQuantity': json['acceptedQuantity'],
+        'unloadingQuantity': json['unloadingQuantity'],
+        'depersonalizedQuantity': json['depersonalizedQuantity'],
         'discrepancies': json['discrepancies'] == null ? undefined : json['discrepancies'],
         'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
         'correctedQuantity': json['correctedQuantity'] == null ? undefined : json['correctedQuantity'],

@@ -1,7 +1,7 @@
 /*
 Общение с покупателями
 
-<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
 
 API version: communication
 */
@@ -12,6 +12,8 @@ package communications
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Chat type satisfies the MappedNullable interface at compile time
@@ -20,22 +22,27 @@ var _ MappedNullable = &Chat{}
 // Chat struct for Chat
 type Chat struct {
 	// ID чата
-	ChatID *string `json:"chatID,omitempty"`
+	ChatID string `json:"chatID"`
 	// Подпись чата. Требуется при [отправке сообщения](./customer-communication#tag/buyersChat/operation/postV1SellerMessage) 
-	ReplySign *string `json:"replySign,omitempty"`
+	ReplySign string `json:"replySign"`
 	// Имя покупателя
-	ClientName *string `json:"clientName,omitempty"`
+	ClientName string `json:"clientName"`
 	GoodCard *Listing `json:"goodCard,omitempty"`
 	// Последнее сообщение в чате
 	LastMessage *LastMessage `json:"lastMessage,omitempty"`
 }
 
+type _Chat Chat
+
 // NewChat instantiates a new Chat object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewChat() *Chat {
+func NewChat(chatID string, replySign string, clientName string) *Chat {
 	this := Chat{}
+	this.ChatID = chatID
+	this.ReplySign = replySign
+	this.ClientName = clientName
 	return &this
 }
 
@@ -47,100 +54,76 @@ func NewChatWithDefaults() *Chat {
 	return &this
 }
 
-// GetChatID returns the ChatID field value if set, zero value otherwise.
+// GetChatID returns the ChatID field value
 func (o *Chat) GetChatID() string {
-	if o == nil || IsNil(o.ChatID) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ChatID
+
+	return o.ChatID
 }
 
-// GetChatIDOk returns a tuple with the ChatID field value if set, nil otherwise
+// GetChatIDOk returns a tuple with the ChatID field value
 // and a boolean to check if the value has been set.
 func (o *Chat) GetChatIDOk() (*string, bool) {
-	if o == nil || IsNil(o.ChatID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ChatID, true
+	return &o.ChatID, true
 }
 
-// HasChatID returns a boolean if a field has been set.
-func (o *Chat) HasChatID() bool {
-	if o != nil && !IsNil(o.ChatID) {
-		return true
-	}
-
-	return false
-}
-
-// SetChatID gets a reference to the given string and assigns it to the ChatID field.
+// SetChatID sets field value
 func (o *Chat) SetChatID(v string) {
-	o.ChatID = &v
+	o.ChatID = v
 }
 
-// GetReplySign returns the ReplySign field value if set, zero value otherwise.
+// GetReplySign returns the ReplySign field value
 func (o *Chat) GetReplySign() string {
-	if o == nil || IsNil(o.ReplySign) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ReplySign
+
+	return o.ReplySign
 }
 
-// GetReplySignOk returns a tuple with the ReplySign field value if set, nil otherwise
+// GetReplySignOk returns a tuple with the ReplySign field value
 // and a boolean to check if the value has been set.
 func (o *Chat) GetReplySignOk() (*string, bool) {
-	if o == nil || IsNil(o.ReplySign) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReplySign, true
+	return &o.ReplySign, true
 }
 
-// HasReplySign returns a boolean if a field has been set.
-func (o *Chat) HasReplySign() bool {
-	if o != nil && !IsNil(o.ReplySign) {
-		return true
-	}
-
-	return false
-}
-
-// SetReplySign gets a reference to the given string and assigns it to the ReplySign field.
+// SetReplySign sets field value
 func (o *Chat) SetReplySign(v string) {
-	o.ReplySign = &v
+	o.ReplySign = v
 }
 
-// GetClientName returns the ClientName field value if set, zero value otherwise.
+// GetClientName returns the ClientName field value
 func (o *Chat) GetClientName() string {
-	if o == nil || IsNil(o.ClientName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ClientName
+
+	return o.ClientName
 }
 
-// GetClientNameOk returns a tuple with the ClientName field value if set, nil otherwise
+// GetClientNameOk returns a tuple with the ClientName field value
 // and a boolean to check if the value has been set.
 func (o *Chat) GetClientNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ClientName, true
+	return &o.ClientName, true
 }
 
-// HasClientName returns a boolean if a field has been set.
-func (o *Chat) HasClientName() bool {
-	if o != nil && !IsNil(o.ClientName) {
-		return true
-	}
-
-	return false
-}
-
-// SetClientName gets a reference to the given string and assigns it to the ClientName field.
+// SetClientName sets field value
 func (o *Chat) SetClientName(v string) {
-	o.ClientName = &v
+	o.ClientName = v
 }
 
 // GetGoodCard returns the GoodCard field value if set, zero value otherwise.
@@ -217,15 +200,9 @@ func (o Chat) MarshalJSON() ([]byte, error) {
 
 func (o Chat) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ChatID) {
-		toSerialize["chatID"] = o.ChatID
-	}
-	if !IsNil(o.ReplySign) {
-		toSerialize["replySign"] = o.ReplySign
-	}
-	if !IsNil(o.ClientName) {
-		toSerialize["clientName"] = o.ClientName
-	}
+	toSerialize["chatID"] = o.ChatID
+	toSerialize["replySign"] = o.ReplySign
+	toSerialize["clientName"] = o.ClientName
 	if !IsNil(o.GoodCard) {
 		toSerialize["goodCard"] = o.GoodCard
 	}
@@ -233,6 +210,45 @@ func (o Chat) ToMap() (map[string]interface{}, error) {
 		toSerialize["lastMessage"] = o.LastMessage
 	}
 	return toSerialize, nil
+}
+
+func (o *Chat) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"chatID",
+		"replySign",
+		"clientName",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varChat := _Chat{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varChat)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Chat(varChat)
+
+	return err
 }
 
 type NullableChat struct {

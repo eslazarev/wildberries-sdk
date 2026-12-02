@@ -14,30 +14,30 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsTransitTariff {
     /// Транзитный склад
-    #[serde(rename = "transitWarehouseName", skip_serializing_if = "Option::is_none")]
-    pub transit_warehouse_name: Option<String>,
+    #[serde(rename = "transitWarehouseName")]
+    pub transit_warehouse_name: String,
     /// Склад назначения
-    #[serde(rename = "destinationWarehouseName", skip_serializing_if = "Option::is_none")]
-    pub destination_warehouse_name: Option<String>,
+    #[serde(rename = "destinationWarehouseName")]
+    pub destination_warehouse_name: String,
     /// С какого числа доступно транзитное направление
     #[serde(rename = "activeFrom", skip_serializing_if = "Option::is_none")]
     pub active_from: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Тариф за транзит коробов. Если `null`, транзит для коробов недоступен
-    #[serde(rename = "boxTariff", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub box_tariff: Option<Option<Vec<models::ModelsVolumeTariff>>>,
+    #[serde(rename = "boxTariff", deserialize_with = "Option::deserialize")]
+    pub box_tariff: Option<Vec<models::ModelsVolumeTariff>>,
     /// Тариф за паллету, ₽
-    #[serde(rename = "palletTariff", skip_serializing_if = "Option::is_none")]
-    pub pallet_tariff: Option<i32>,
+    #[serde(rename = "palletTariff")]
+    pub pallet_tariff: i32,
 }
 
 impl ModelsTransitTariff {
-    pub fn new() -> ModelsTransitTariff {
+    pub fn new(transit_warehouse_name: String, destination_warehouse_name: String, box_tariff: Option<Vec<models::ModelsVolumeTariff>>, pallet_tariff: i32) -> ModelsTransitTariff {
         ModelsTransitTariff {
-            transit_warehouse_name: None,
-            destination_warehouse_name: None,
+            transit_warehouse_name,
+            destination_warehouse_name,
             active_from: None,
-            box_tariff: None,
-            pallet_tariff: None,
+            box_tariff,
+            pallet_tariff,
         }
     }
 }

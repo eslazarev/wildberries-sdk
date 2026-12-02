@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Маркетинг и продвижение
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
  *
  * The version of the OpenAPI document: promotion
  * 
@@ -58,7 +58,7 @@ export interface GetV0BidsRecommendations200Response {
     /**
      * ID кампании
      */
-    advertId?: number;
+    advertId: number;
     /**
      * 
      */
@@ -66,21 +66,21 @@ export interface GetV0BidsRecommendations200Response {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId: number;
     /**
      * Рекомендуемые ставки для поисковых кластеров
      */
-    normQueries?: Array<V0BidRecommendationNormQuery>;
+    normQueries: Array<V0BidRecommendationNormQuery>;
     /**
      * Тип оплаты:
      *   - `cpc` — за клики
      * 
      */
-    paymentType?: GetV0BidsRecommendations200ResponsePaymentTypeEnum;
+    paymentType: GetV0BidsRecommendations200ResponsePaymentTypeEnum;
     /**
      * Рекомендуемые ставки для карточек товаров
      */
-    levels?: Array<V0BidRecommendationCPCLevels>;
+    levels: Array<V0BidRecommendationCPCLevels>;
 }
 
 
@@ -97,6 +97,13 @@ export type GetV0BidsRecommendations200ResponsePaymentTypeEnum = typeof GetV0Bid
  * Check if a given object implements the GetV0BidsRecommendations200Response interface.
  */
 export function instanceOfGetV0BidsRecommendations200Response(value: object): value is GetV0BidsRecommendations200Response {
+    if (!('advertId' in value) || value['advertId'] === undefined) return false;
+    if (!('nmId' in value) || value['nmId'] === undefined) return false;
+    if (!('normQueries' in value) || value['normQueries'] === undefined) return false;
+    if (!('paymentType' in value) || value['paymentType'] === undefined) return false;
+    if (value['paymentType'] !== 'cpc') return false;
+    
+    if (!('levels' in value) || value['levels'] === undefined) return false;
     return true;
 }
 
@@ -110,12 +117,12 @@ export function GetV0BidsRecommendations200ResponseFromJSONTyped(json: any, igno
     }
     return {
         
-        'advertId': json['advertId'] == null ? undefined : json['advertId'],
+        'advertId': json['advertId'],
         'base': json['base'] == null ? undefined : V0BidRecommendationBaseFromJSON(json['base']),
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'normQueries': json['normQueries'] == null ? undefined : ((json['normQueries'] as Array<any>).map(V0BidRecommendationNormQueryFromJSON)),
-        'paymentType': json['paymentType'] == null ? undefined : json['paymentType'],
-        'levels': json['levels'] == null ? undefined : ((json['levels'] as Array<any>).map(V0BidRecommendationCPCLevelsFromJSON)),
+        'nmId': json['nmId'],
+        'normQueries': ((json['normQueries'] as Array<any>).map(V0BidRecommendationNormQueryFromJSON)),
+        'paymentType': json['paymentType'],
+        'levels': ((json['levels'] as Array<any>).map(V0BidRecommendationCPCLevelsFromJSON)),
     };
 }
 
@@ -133,9 +140,9 @@ export function GetV0BidsRecommendations200ResponseToJSONTyped(value?: GetV0Bids
         'advertId': value['advertId'],
         'base': V0BidRecommendationBaseToJSON(value['base']),
         'nmId': value['nmId'],
-        'normQueries': value['normQueries'] == null ? undefined : ((value['normQueries'] as Array<any>).map(V0BidRecommendationNormQueryToJSON)),
+        'normQueries': ((value['normQueries'] as Array<any>).map(V0BidRecommendationNormQueryToJSON)),
         'paymentType': value['paymentType'],
-        'levels': value['levels'] == null ? undefined : ((value['levels'] as Array<any>).map(V0BidRecommendationCPCLevelsToJSON)),
+        'levels': ((value['levels'] as Array<any>).map(V0BidRecommendationCPCLevelsToJSON)),
     };
 }
 

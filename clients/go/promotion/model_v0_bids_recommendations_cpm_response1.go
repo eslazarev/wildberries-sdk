@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V0BidsRecommendationsCpmResponse1 type satisfies the MappedNullable interface at compile time
@@ -20,22 +22,28 @@ var _ MappedNullable = &V0BidsRecommendationsCpmResponse1{}
 // V0BidsRecommendationsCpmResponse1 struct for V0BidsRecommendationsCpmResponse1
 type V0BidsRecommendationsCpmResponse1 struct {
 	// ID кампании
-	AdvertId *int64 `json:"advertId,omitempty"`
+	AdvertId int64 `json:"advertId"`
 	Base *V0BidRecommendationBase `json:"base,omitempty"`
 	// Артикул WB
-	NmId *int64 `json:"nmId,omitempty"`
+	NmId int64 `json:"nmId"`
 	// Рекомендуемые ставки для поисковых кластеров
-	NormQueries []V0BidRecommendationNormQuery `json:"normQueries,omitempty"`
+	NormQueries []V0BidRecommendationNormQuery `json:"normQueries"`
 	// Тип оплаты:   - `cpm` — за показы 
-	PaymentType *string `json:"paymentType,omitempty"`
+	PaymentType string `json:"paymentType"`
 }
+
+type _V0BidsRecommendationsCpmResponse1 V0BidsRecommendationsCpmResponse1
 
 // NewV0BidsRecommendationsCpmResponse1 instantiates a new V0BidsRecommendationsCpmResponse1 object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV0BidsRecommendationsCpmResponse1() *V0BidsRecommendationsCpmResponse1 {
+func NewV0BidsRecommendationsCpmResponse1(advertId int64, nmId int64, normQueries []V0BidRecommendationNormQuery, paymentType string) *V0BidsRecommendationsCpmResponse1 {
 	this := V0BidsRecommendationsCpmResponse1{}
+	this.AdvertId = advertId
+	this.NmId = nmId
+	this.NormQueries = normQueries
+	this.PaymentType = paymentType
 	return &this
 }
 
@@ -47,36 +55,28 @@ func NewV0BidsRecommendationsCpmResponse1WithDefaults() *V0BidsRecommendationsCp
 	return &this
 }
 
-// GetAdvertId returns the AdvertId field value if set, zero value otherwise.
+// GetAdvertId returns the AdvertId field value
 func (o *V0BidsRecommendationsCpmResponse1) GetAdvertId() int64 {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.AdvertId
+
+	return o.AdvertId
 }
 
-// GetAdvertIdOk returns a tuple with the AdvertId field value if set, nil otherwise
+// GetAdvertIdOk returns a tuple with the AdvertId field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpmResponse1) GetAdvertIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AdvertId, true
+	return &o.AdvertId, true
 }
 
-// HasAdvertId returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpmResponse1) HasAdvertId() bool {
-	if o != nil && !IsNil(o.AdvertId) {
-		return true
-	}
-
-	return false
-}
-
-// SetAdvertId gets a reference to the given int64 and assigns it to the AdvertId field.
+// SetAdvertId sets field value
 func (o *V0BidsRecommendationsCpmResponse1) SetAdvertId(v int64) {
-	o.AdvertId = &v
+	o.AdvertId = v
 }
 
 // GetBase returns the Base field value if set, zero value otherwise.
@@ -111,100 +111,76 @@ func (o *V0BidsRecommendationsCpmResponse1) SetBase(v V0BidRecommendationBase) {
 	o.Base = &v
 }
 
-// GetNmId returns the NmId field value if set, zero value otherwise.
+// GetNmId returns the NmId field value
 func (o *V0BidsRecommendationsCpmResponse1) GetNmId() int64 {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.NmId
+
+	return o.NmId
 }
 
-// GetNmIdOk returns a tuple with the NmId field value if set, nil otherwise
+// GetNmIdOk returns a tuple with the NmId field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpmResponse1) GetNmIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmId, true
+	return &o.NmId, true
 }
 
-// HasNmId returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpmResponse1) HasNmId() bool {
-	if o != nil && !IsNil(o.NmId) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmId gets a reference to the given int64 and assigns it to the NmId field.
+// SetNmId sets field value
 func (o *V0BidsRecommendationsCpmResponse1) SetNmId(v int64) {
-	o.NmId = &v
+	o.NmId = v
 }
 
-// GetNormQueries returns the NormQueries field value if set, zero value otherwise.
+// GetNormQueries returns the NormQueries field value
 func (o *V0BidsRecommendationsCpmResponse1) GetNormQueries() []V0BidRecommendationNormQuery {
-	if o == nil || IsNil(o.NormQueries) {
+	if o == nil {
 		var ret []V0BidRecommendationNormQuery
 		return ret
 	}
+
 	return o.NormQueries
 }
 
-// GetNormQueriesOk returns a tuple with the NormQueries field value if set, nil otherwise
+// GetNormQueriesOk returns a tuple with the NormQueries field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpmResponse1) GetNormQueriesOk() ([]V0BidRecommendationNormQuery, bool) {
-	if o == nil || IsNil(o.NormQueries) {
+	if o == nil {
 		return nil, false
 	}
 	return o.NormQueries, true
 }
 
-// HasNormQueries returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpmResponse1) HasNormQueries() bool {
-	if o != nil && !IsNil(o.NormQueries) {
-		return true
-	}
-
-	return false
-}
-
-// SetNormQueries gets a reference to the given []V0BidRecommendationNormQuery and assigns it to the NormQueries field.
+// SetNormQueries sets field value
 func (o *V0BidsRecommendationsCpmResponse1) SetNormQueries(v []V0BidRecommendationNormQuery) {
 	o.NormQueries = v
 }
 
-// GetPaymentType returns the PaymentType field value if set, zero value otherwise.
+// GetPaymentType returns the PaymentType field value
 func (o *V0BidsRecommendationsCpmResponse1) GetPaymentType() string {
-	if o == nil || IsNil(o.PaymentType) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PaymentType
+
+	return o.PaymentType
 }
 
-// GetPaymentTypeOk returns a tuple with the PaymentType field value if set, nil otherwise
+// GetPaymentTypeOk returns a tuple with the PaymentType field value
 // and a boolean to check if the value has been set.
 func (o *V0BidsRecommendationsCpmResponse1) GetPaymentTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.PaymentType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PaymentType, true
+	return &o.PaymentType, true
 }
 
-// HasPaymentType returns a boolean if a field has been set.
-func (o *V0BidsRecommendationsCpmResponse1) HasPaymentType() bool {
-	if o != nil && !IsNil(o.PaymentType) {
-		return true
-	}
-
-	return false
-}
-
-// SetPaymentType gets a reference to the given string and assigns it to the PaymentType field.
+// SetPaymentType sets field value
 func (o *V0BidsRecommendationsCpmResponse1) SetPaymentType(v string) {
-	o.PaymentType = &v
+	o.PaymentType = v
 }
 
 func (o V0BidsRecommendationsCpmResponse1) MarshalJSON() ([]byte, error) {
@@ -217,22 +193,54 @@ func (o V0BidsRecommendationsCpmResponse1) MarshalJSON() ([]byte, error) {
 
 func (o V0BidsRecommendationsCpmResponse1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AdvertId) {
-		toSerialize["advertId"] = o.AdvertId
-	}
+	toSerialize["advertId"] = o.AdvertId
 	if !IsNil(o.Base) {
 		toSerialize["base"] = o.Base
 	}
-	if !IsNil(o.NmId) {
-		toSerialize["nmId"] = o.NmId
-	}
-	if !IsNil(o.NormQueries) {
-		toSerialize["normQueries"] = o.NormQueries
-	}
-	if !IsNil(o.PaymentType) {
-		toSerialize["paymentType"] = o.PaymentType
-	}
+	toSerialize["nmId"] = o.NmId
+	toSerialize["normQueries"] = o.NormQueries
+	toSerialize["paymentType"] = o.PaymentType
 	return toSerialize, nil
+}
+
+func (o *V0BidsRecommendationsCpmResponse1) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"advertId",
+		"nmId",
+		"normQueries",
+		"paymentType",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV0BidsRecommendationsCpmResponse1 := _V0BidsRecommendationsCpmResponse1{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV0BidsRecommendationsCpmResponse1)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V0BidsRecommendationsCpmResponse1(varV0BidsRecommendationsCpmResponse1)
+
+	return err
 }
 
 type NullableV0BidsRecommendationsCpmResponse1 struct {

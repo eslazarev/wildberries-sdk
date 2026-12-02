@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStickers200ResponseStickersInner type satisfies the MappedNullable interface at compile time
@@ -20,23 +22,30 @@ var _ MappedNullable = &PostV3OrdersStickers200ResponseStickersInner{}
 // PostV3OrdersStickers200ResponseStickersInner struct for PostV3OrdersStickers200ResponseStickersInner
 type PostV3OrdersStickers200ResponseStickersInner struct {
 	// ID сборочного задания
-	OrderId *int64 `json:"orderId,omitempty"`
+	OrderId int64 `json:"orderId"`
 	// Первая часть ID стикера для печати подписи
-	PartA *string `json:"partA,omitempty"`
+	PartA string `json:"partA"`
 	// Вторая часть ID стикера для печати подписи
-	PartB *string `json:"partB,omitempty"`
+	PartB string `json:"partB"`
 	// Закодированное значение стикера
-	Barcode *string `json:"barcode,omitempty"`
+	Barcode string `json:"barcode"`
 	// Полное представление стикера в заданном формате
-	File *string `json:"file,omitempty"`
+	File string `json:"file"`
 }
+
+type _PostV3OrdersStickers200ResponseStickersInner PostV3OrdersStickers200ResponseStickersInner
 
 // NewPostV3OrdersStickers200ResponseStickersInner instantiates a new PostV3OrdersStickers200ResponseStickersInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStickers200ResponseStickersInner() *PostV3OrdersStickers200ResponseStickersInner {
+func NewPostV3OrdersStickers200ResponseStickersInner(orderId int64, partA string, partB string, barcode string, file string) *PostV3OrdersStickers200ResponseStickersInner {
 	this := PostV3OrdersStickers200ResponseStickersInner{}
+	this.OrderId = orderId
+	this.PartA = partA
+	this.PartB = partB
+	this.Barcode = barcode
+	this.File = file
 	return &this
 }
 
@@ -48,164 +57,124 @@ func NewPostV3OrdersStickers200ResponseStickersInnerWithDefaults() *PostV3Orders
 	return &this
 }
 
-// GetOrderId returns the OrderId field value if set, zero value otherwise.
+// GetOrderId returns the OrderId field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetOrderId() int64 {
-	if o == nil || IsNil(o.OrderId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.OrderId
+
+	return o.OrderId
 }
 
-// GetOrderIdOk returns a tuple with the OrderId field value if set, nil otherwise
+// GetOrderIdOk returns a tuple with the OrderId field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetOrderIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.OrderId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderId, true
+	return &o.OrderId, true
 }
 
-// HasOrderId returns a boolean if a field has been set.
-func (o *PostV3OrdersStickers200ResponseStickersInner) HasOrderId() bool {
-	if o != nil && !IsNil(o.OrderId) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderId gets a reference to the given int64 and assigns it to the OrderId field.
+// SetOrderId sets field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) SetOrderId(v int64) {
-	o.OrderId = &v
+	o.OrderId = v
 }
 
-// GetPartA returns the PartA field value if set, zero value otherwise.
+// GetPartA returns the PartA field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetPartA() string {
-	if o == nil || IsNil(o.PartA) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PartA
+
+	return o.PartA
 }
 
-// GetPartAOk returns a tuple with the PartA field value if set, nil otherwise
+// GetPartAOk returns a tuple with the PartA field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetPartAOk() (*string, bool) {
-	if o == nil || IsNil(o.PartA) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PartA, true
+	return &o.PartA, true
 }
 
-// HasPartA returns a boolean if a field has been set.
-func (o *PostV3OrdersStickers200ResponseStickersInner) HasPartA() bool {
-	if o != nil && !IsNil(o.PartA) {
-		return true
-	}
-
-	return false
-}
-
-// SetPartA gets a reference to the given string and assigns it to the PartA field.
+// SetPartA sets field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) SetPartA(v string) {
-	o.PartA = &v
+	o.PartA = v
 }
 
-// GetPartB returns the PartB field value if set, zero value otherwise.
+// GetPartB returns the PartB field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetPartB() string {
-	if o == nil || IsNil(o.PartB) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PartB
+
+	return o.PartB
 }
 
-// GetPartBOk returns a tuple with the PartB field value if set, nil otherwise
+// GetPartBOk returns a tuple with the PartB field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetPartBOk() (*string, bool) {
-	if o == nil || IsNil(o.PartB) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PartB, true
+	return &o.PartB, true
 }
 
-// HasPartB returns a boolean if a field has been set.
-func (o *PostV3OrdersStickers200ResponseStickersInner) HasPartB() bool {
-	if o != nil && !IsNil(o.PartB) {
-		return true
-	}
-
-	return false
-}
-
-// SetPartB gets a reference to the given string and assigns it to the PartB field.
+// SetPartB sets field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) SetPartB(v string) {
-	o.PartB = &v
+	o.PartB = v
 }
 
-// GetBarcode returns the Barcode field value if set, zero value otherwise.
+// GetBarcode returns the Barcode field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetBarcode() string {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Barcode
+
+	return o.Barcode
 }
 
-// GetBarcodeOk returns a tuple with the Barcode field value if set, nil otherwise
+// GetBarcodeOk returns a tuple with the Barcode field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetBarcodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Barcode, true
+	return &o.Barcode, true
 }
 
-// HasBarcode returns a boolean if a field has been set.
-func (o *PostV3OrdersStickers200ResponseStickersInner) HasBarcode() bool {
-	if o != nil && !IsNil(o.Barcode) {
-		return true
-	}
-
-	return false
-}
-
-// SetBarcode gets a reference to the given string and assigns it to the Barcode field.
+// SetBarcode sets field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) SetBarcode(v string) {
-	o.Barcode = &v
+	o.Barcode = v
 }
 
-// GetFile returns the File field value if set, zero value otherwise.
+// GetFile returns the File field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetFile() string {
-	if o == nil || IsNil(o.File) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.File
+
+	return o.File
 }
 
-// GetFileOk returns a tuple with the File field value if set, nil otherwise
+// GetFileOk returns a tuple with the File field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickers200ResponseStickersInner) GetFileOk() (*string, bool) {
-	if o == nil || IsNil(o.File) {
+	if o == nil {
 		return nil, false
 	}
-	return o.File, true
+	return &o.File, true
 }
 
-// HasFile returns a boolean if a field has been set.
-func (o *PostV3OrdersStickers200ResponseStickersInner) HasFile() bool {
-	if o != nil && !IsNil(o.File) {
-		return true
-	}
-
-	return false
-}
-
-// SetFile gets a reference to the given string and assigns it to the File field.
+// SetFile sets field value
 func (o *PostV3OrdersStickers200ResponseStickersInner) SetFile(v string) {
-	o.File = &v
+	o.File = v
 }
 
 func (o PostV3OrdersStickers200ResponseStickersInner) MarshalJSON() ([]byte, error) {
@@ -218,22 +187,53 @@ func (o PostV3OrdersStickers200ResponseStickersInner) MarshalJSON() ([]byte, err
 
 func (o PostV3OrdersStickers200ResponseStickersInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.OrderId) {
-		toSerialize["orderId"] = o.OrderId
-	}
-	if !IsNil(o.PartA) {
-		toSerialize["partA"] = o.PartA
-	}
-	if !IsNil(o.PartB) {
-		toSerialize["partB"] = o.PartB
-	}
-	if !IsNil(o.Barcode) {
-		toSerialize["barcode"] = o.Barcode
-	}
-	if !IsNil(o.File) {
-		toSerialize["file"] = o.File
-	}
+	toSerialize["orderId"] = o.OrderId
+	toSerialize["partA"] = o.PartA
+	toSerialize["partB"] = o.PartB
+	toSerialize["barcode"] = o.Barcode
+	toSerialize["file"] = o.File
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStickers200ResponseStickersInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"orderId",
+		"partA",
+		"partB",
+		"barcode",
+		"file",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStickers200ResponseStickersInner := _PostV3OrdersStickers200ResponseStickersInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStickers200ResponseStickersInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStickers200ResponseStickersInner(varPostV3OrdersStickers200ResponseStickersInner)
+
+	return err
 }
 
 type NullablePostV3OrdersStickers200ResponseStickersInner struct {

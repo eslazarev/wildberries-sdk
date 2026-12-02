@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Маркетинг и продвижение
- * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+ * <div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
  *
  * The version of the OpenAPI document: promotion
  * 
@@ -22,7 +22,7 @@ export interface V1GetNormQueryStatsResponseItemStat {
     /**
      * Поисковый кластер
      */
-    normQuery?: string;
+    normQuery: string;
     /**
      * Количество просмотров.
      * 
@@ -33,15 +33,15 @@ export interface V1GetNormQueryStatsResponseItemStat {
     /**
      * Количество кликов
      */
-    clicks?: number;
+    clicks: number;
     /**
      * Сколько раз товар добавили в корзину
      */
-    atbs?: number;
+    atbs: number;
     /**
      * Количество заказов
      */
-    orders?: number;
+    orders: number;
     /**
      * Кликабельность — отношение числа кликов к количеству показов, %.
      * 
@@ -52,7 +52,7 @@ export interface V1GetNormQueryStatsResponseItemStat {
     /**
      * Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    cpc?: number;
+    cpc: number;
     /**
      * Средняя стоимость за тысячу показов в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      * 
@@ -63,22 +63,30 @@ export interface V1GetNormQueryStatsResponseItemStat {
     /**
      * Средняя позиция товара на страницах поисковой выдачи
      */
-    avgPos?: number;
+    avgPos: number;
     /**
      * Количество заказанных товаров, шт.
      */
-    shks?: number;
+    shks: number;
     /**
      * Затраты на продвижение товаров в конкретном поисковом кластере кампании
      * 
      */
-    spend?: number;
+    spend: number;
 }
 
 /**
  * Check if a given object implements the V1GetNormQueryStatsResponseItemStat interface.
  */
 export function instanceOfV1GetNormQueryStatsResponseItemStat(value: object): value is V1GetNormQueryStatsResponseItemStat {
+    if (!('normQuery' in value) || value['normQuery'] === undefined) return false;
+    if (!('clicks' in value) || value['clicks'] === undefined) return false;
+    if (!('atbs' in value) || value['atbs'] === undefined) return false;
+    if (!('orders' in value) || value['orders'] === undefined) return false;
+    if (!('cpc' in value) || value['cpc'] === undefined) return false;
+    if (!('avgPos' in value) || value['avgPos'] === undefined) return false;
+    if (!('shks' in value) || value['shks'] === undefined) return false;
+    if (!('spend' in value) || value['spend'] === undefined) return false;
     return true;
 }
 
@@ -92,17 +100,17 @@ export function V1GetNormQueryStatsResponseItemStatFromJSONTyped(json: any, igno
     }
     return {
         
-        'normQuery': json['normQuery'] == null ? undefined : json['normQuery'],
+        'normQuery': json['normQuery'],
         'views': json['views'] === undefined ? undefined : json['views'] === null ? null : json['views'],
-        'clicks': json['clicks'] == null ? undefined : json['clicks'],
-        'atbs': json['atbs'] == null ? undefined : json['atbs'],
-        'orders': json['orders'] == null ? undefined : json['orders'],
+        'clicks': json['clicks'],
+        'atbs': json['atbs'],
+        'orders': json['orders'],
         'ctr': json['ctr'] === undefined ? undefined : json['ctr'] === null ? null : json['ctr'],
-        'cpc': json['cpc'] == null ? undefined : json['cpc'],
+        'cpc': json['cpc'],
         'cpm': json['cpm'] === undefined ? undefined : json['cpm'] === null ? null : json['cpm'],
-        'avgPos': json['avgPos'] == null ? undefined : json['avgPos'],
-        'shks': json['shks'] == null ? undefined : json['shks'],
-        'spend': json['spend'] == null ? undefined : json['spend'],
+        'avgPos': json['avgPos'],
+        'shks': json['shks'],
+        'spend': json['spend'],
     };
 }
 

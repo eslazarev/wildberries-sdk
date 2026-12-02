@@ -281,6 +281,9 @@ class ModelsOptionsResultModel implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
+        if ($this->container['result'] === null) {
+            $invalidProperties[] = "'result' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -299,7 +302,7 @@ class ModelsOptionsResultModel implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets result
      *
-     * @return \Wildberries\Sdk\OrdersFbw\Model\ModelsOptionsResultModelResultInner[]|null
+     * @return \Wildberries\Sdk\OrdersFbw\Model\ModelsOptionsResultModelResultInner[]
      */
     public function getResult()
     {
@@ -309,7 +312,7 @@ class ModelsOptionsResultModel implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets result
      *
-     * @param \Wildberries\Sdk\OrdersFbw\Model\ModelsOptionsResultModelResultInner[]|null $result result
+     * @param \Wildberries\Sdk\OrdersFbw\Model\ModelsOptionsResultModelResultInner[] $result result
      *
      * @return self
      */

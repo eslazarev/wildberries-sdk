@@ -1,7 +1,7 @@
 /*
 Самовывоз
 
-<div class=\"api-block\">  Управление [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) и [идентификаторами маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers) Самовывоза.<br><br>  Протестировать методы Самовывоза вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя  </div> 
+<div class=\"api-block\">  С помощью методов раздела Самовывоз вы можете:   - управлять [сборочными заданиями](/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders)   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers)  Протестировать методы Самовывоза вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) для эмуляции действий пользователя  </div> 
 
 API version: instorepickup
 */

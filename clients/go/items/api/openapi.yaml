@@ -51,7 +51,7 @@ tags:
     Для [создания карточек товаров](./item-management#tag/listingItems) необходимо:
       1. Определить [родительскую категорию](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectParentAll), к которой будет относиться товар.
       2. Внутри категории выбрать [предмет](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll).
-      3. Подобрать для каждого предмета [характеристики](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId) товара. Характеристики [Цвет](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryColors), [Пол](item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryKinds), [Страна производства](item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryCountries), [Сезон](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectorySeasons), [Ставка НДС](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryVat) и [ТНВЭД-код](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryTnved) можно получить с помощью отдельных методов.
+      3. Подобрать для каждого предмета [характеристики](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId) товара. Отдельно получите характеристики [Цвет](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryColors), [Пол](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryKinds), [Страна производства](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryCountries), [Сезон](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectorySeasons), [Ставка НДС](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryVat) и [ТНВЭД-код](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2DirectoryTnved).
       4. Выбрать [бренд](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV1Brands) товара.
 - description: ""
   name: Создание карточек товаров
@@ -77,8 +77,8 @@ tags:
       2. Вы можете [сгенерировать баркоды](./item-management#tag/listingItems/operation/postV2Barcodes) для карточек товаров. Но если вы создадите карточку товара без баркода, он будет сгенерирован автоматически. Либо вы можете использовать свой баркод.
 
     Можно создавать карточки товаров:
-      1. [Объединёнными или отдельными](./item-management#tag/listingItems/operation/postV2CardsUpload).
-      2. [Присоединёнными](./item-management#tag/listingItems/operation/postV2CardsUploadAdd) к уже существующим карточкам товаров.
+      - [объединёнными или отдельными](./item-management#tag/listingItems/operation/postV2CardsUpload)
+      - [присоединёнными](./item-management#tag/listingItems/operation/postV2CardsUploadAdd) к уже существующим карточкам товаров
 
     Присоединять, [объединять и разъединять](./item-management#tag/listings/operation/postV2CardsMoveNm) карточки товаров можно через `imtID` — ID WB для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров.
 - description: ""
@@ -100,12 +100,13 @@ tags:
       Узнать больше о карточках товаров можно в <a href="https://seller.wildberries.ru/instructions/material/A-165?categoryId=3a795fe1-d5cb-4120-be1a-387eed6494e5">справочном центре</a>
     </div>
 
-    После [создания карточек товаров](./item-management#tag/listingItems) вы можете:
-      1. Получать [списки с подробной информацией](./item-management#tag/listings/operation/postV2GetCardsList) об уже созданных карточках. Если вы не увидели карточку товара в списке после её создания, [произошла ошибка](./item-management#tag/listings/operation/postV2CardsErrorList).
-      2. [Объединять и разъединять созданные карточки](./item-management#tag/listings/operation/postV2CardsMoveNm).
-      3. [Редактировать данные карточки товара](./item-management#tag/listings/operation/postV2CardsUpdate).
-      4. Работать с корзиной: можно [переносить карточки товаров](./item-management#tag/listings/operation/postV2CardsDeleteTrash) в корзину и [восстанавливать их](./item-management#tag/listings/operation/postV2CardsRecover).
-      5. Получать [списки карточек товаров в корзине](./item-management#tag/listings/operation/postV2GetCardsTrash).
+    С помощью методов этого подраздела вы можете:
+      - получать [списки с подробной информацией](./item-management#tag/listings/operation/postV2GetCardsList) об уже созданных карточках
+      - получать карточки, при создании или редактировании которых [произошли ошибки](./item-management#tag/listings/operation/postV2CardsErrorList)
+      - [объединять и разъединять созданные карточки](./item-management#tag/listings/operation/postV2CardsMoveNm)
+      - [редактировать данные карточки товара](./item-management#tag/listings/operation/postV2CardsUpdate)
+      - работать с корзиной: можно [переносить карточки товаров](./item-management#tag/listings/operation/postV2CardsDeleteTrash) в корзину и [восстанавливать их](./item-management#tag/listings/operation/postV2CardsRecover) оттуда
+      - получать [списки карточек товаров в корзине](./item-management#tag/listings/operation/postV2GetCardsTrash)
 - description: ""
   name: Медиафайлы
   x-displayName: Медиафайлы
@@ -123,7 +124,7 @@ tags:
 
     Управлять медиафайлами в карточке товара можно двумя способами:
       1. Через прямую [загрузку одного медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) в карточку товара.
-      2. Через [перечисление ссылок на медиафайлы](./item-management#tag/mediaFiles/operation/postV3MediaSave). В этом случае новые медиафайлы заменяют медиафайлы, уже добавленные в карточку товара.
+      1. Через [перечисление ссылок на медиафайлы](./item-management#tag/mediaFiles/operation/postV3MediaSave). В этом случае новые медиафайлы заменяют медиафайлы, уже добавленные в карточку товара.
 - description: ""
   name: Ярлыки
   x-displayName: Ярлыки
@@ -144,11 +145,11 @@ tags:
     </div>
 
     Ярлыки позволяют быстро фильтровать и искать карточки товаров в личном кабинете. В разделе вам доступны методы:
-      1. [Получения списка ярлыков продавца](./item-management#tag/labels/operation/getV2Tags). Эти ярлыки можно использовать в карточках товаров.
-      2. [Добавления новых ярлыков](./item-management#tag/labels/operation/postV2Tag).
-      3. [Изменения существующих ярлыков](./item-management#tag/labels/operation/patchV2TagId).
-      4. [Удаления ярлыков](./item-management#tag/labels/operation/deleteV2TagId).
-      5. [Управления ярлыками в карточке товара](./item-management#tag/labels/operation/postV2TagNomenclatureLink): добавления или удаления ярлыка.
+      - [получения списка ярлыков продавца](./item-management#tag/labels/operation/getV2Tags)
+      - [добавления новых ярлыков](./item-management#tag/labels/operation/postV2Tag)
+      - [изменения существующих ярлыков](./item-management#tag/labels/operation/patchV2TagId)
+      - [удаления ярлыков](./item-management#tag/labels/operation/deleteV2TagId)
+      - [управления ярлыками в карточке товара](./item-management#tag/labels/operation/postV2TagNomenclatureLink): добавления или удаления ярлыка
 - description: ""
   name: Рекомендации
   x-displayName: Рекомендации
@@ -162,9 +163,9 @@ tags:
       Узнать больше о рекомендациях можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/material/sellers-recomendation-module-in-card">справочном центре</a>
     </div>
 
-    С помощью этих методов можно:
-      1. [Получить](./item-management#tag/recommendations/operation/postV1RecommendationsList) список рекомендаций в карточках товаров
-      2. [Установить](./item-management#tag/recommendations/operation/postV1RecommendationsSet) рекомендации для товаров
+    С помощью методов этого подраздела можно:
+      1. [Получить](./item-management#tag/recommendations/operation/postV1RecommendationsList) список рекомендаций в карточках товаров.
+      2. [Установить](./item-management#tag/recommendations/operation/postV1RecommendationsSet) рекомендации для товаров.
 
     <div class="description_important">
       Вы можете использовать эти методы только с тарифом <strong>Продвинутый</strong> или <strong>Премиальный</strong> в подписке <a href='https://seller.wildberries.ru/monetization/jam'>Джем</a> либо с опцией <strong>Блок «Продавец рекомендует» в карточке товара</strong> в <a href='https://seller.wildberries.ru/tariff-constructor'>Конструкторе тарифов</a>
@@ -188,7 +189,7 @@ tags:
       Узнать больше о ценах и скидках можно в <a href="https://seller.wildberries.ru/instructions/ru/ru/subcategory/85fc88fa-a455-4df8-b530-bc67761edf84">справочном центре</a>
     </div>
 
-    С помощью этих методов можно устанавливать [цены и скидки](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTask), в том числе [цены для размеров одного товара](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskSize), [скидки WB Клуба](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskClubDiscount) и [оптовые скидки для B2B-продаж](./item-management#tag/pricesAndDiscounts/operation/postV1UploadTaskB2bWholesale).
+    С помощью методов этого подраздела можно устанавливать [цены и скидки](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTask), в том числе [цены для размеров одного товара](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskSize), [скидки WB Клуба](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskClubDiscount) и [оптовые скидки для B2B-продаж](./item-management#tag/pricesAndDiscounts/operation/postV1UploadTaskB2bWholesale).
     <br><br>
     Когда вы обновляете цены или скидки, данные по каким-то товарам могут не обновиться. Например, если вы передали неправильную цену или скидку. Проверяйте статус загрузки с помощью метода [состояния обработанной загрузки](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryTasks).
     <br><br>
@@ -226,13 +227,13 @@ tags:
 
     На складах продавца доступно управление [остатками товаров](./item-management#tag/sellerWarehousesInventory).
 
-    Чтобы работать со складами продавца, вы можете:
-      1. Получать [список складов WB](./item-management#tag/sellerWarehouses/operation/getV3Offices), чтобы связывать склады WB и склады продавца при [создании](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) и [редактировании](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) склада.
-      2. Получать [список складов продавца](./item-management#tag/sellerWarehouses/operation/getV3Warehouses).
-      3. [Получать](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) и [обновлять](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) список контактов складов модели DBW.
-      4. [Создавать](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) склады модели FBS.
-      5. [Обновлять](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) склады продавца.
-      6. [Удалять](./item-management#tag/sellerWarehouses/operation/deleteV3WarehousesWarehouseId) склады продавца.
+    С помощью методов этого подраздела вы можете:
+      - получать [список складов WB](./item-management#tag/sellerWarehouses/operation/getV3Offices), чтобы связывать склады WB и склады продавца при [создании](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) и [редактировании](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) склада
+      - получать [список складов продавца](./item-management#tag/sellerWarehouses/operation/getV3Warehouses)
+      - [получать](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) и [обновлять](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) список контактов складов модели DBW
+      - [создавать](./item-management#tag/sellerWarehouses/operation/postV3Warehouses) склады модели FBS
+      - [обновлять](./item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId) склады продавца
+      - [удалять](./item-management#tag/sellerWarehouses/operation/deleteV3WarehousesWarehouseId) склады продавца
 - description: ""
   name: Остатки на складах продавца
   x-displayName: Остатки на складах продавца
@@ -252,7 +253,7 @@ tags:
       Узнать больше об остатках на складах продавца можно в <a href="https://seller.wildberries.ru/instructions/material/A-123?categoryId=2a88d2ed-45c4-4205-a540-7d0e87f0193d">справочном центре</a>
     </div>
 
-    Если вы работаете по модели продаж со [склада продавца](./item-management#tag/sellerWarehouses), через эти методы вы можете:
+    Если вы работаете по модели продаж со [склада продавца](./item-management#tag/sellerWarehouses), с помощью этих методов вы можете:
       1. [Обновлять остатки товаров](./item-management#tag/sellerWarehousesInventory/operation/putV3StocksWarehouseId).
       2. [Удалять остатки](./item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId). После удаления остатки можно будет загрузить повторно.
       3. Проверять [количество остатков](./item-management#tag/sellerWarehousesInventory/operation/postV3StocksWarehouseId).
@@ -1504,7 +1505,7 @@ paths:
   /api/content/v2/directory/okpd:
     get:
       description: |
-        Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/work-with-products#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
+        Метод возвращает список кодов ОКПД2 по ID [предмета](/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/paths/~1content~1v2~1object~1all/get) и фрагменту кода ОКПД2.
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для всех методов категории <strong>Контент</strong>:

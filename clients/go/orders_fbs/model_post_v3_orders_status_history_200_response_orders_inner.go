@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -13,6 +13,8 @@ package orders_fbs
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStatusHistory200ResponseOrdersInner type satisfies the MappedNullable interface at compile time
@@ -23,17 +25,21 @@ type PostV3OrdersStatusHistory200ResponseOrdersInner struct {
 	// Планируемая дата доставки, [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)
 	DeliveryDate *time.Time `json:"deliveryDate,omitempty"`
 	// Статусы
-	Statuses []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner `json:"statuses,omitempty"`
+	Statuses []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner `json:"statuses"`
 	// ID сборочного задания
-	OrderID *int32 `json:"orderID,omitempty"`
+	OrderID int32 `json:"orderID"`
 }
+
+type _PostV3OrdersStatusHistory200ResponseOrdersInner PostV3OrdersStatusHistory200ResponseOrdersInner
 
 // NewPostV3OrdersStatusHistory200ResponseOrdersInner instantiates a new PostV3OrdersStatusHistory200ResponseOrdersInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStatusHistory200ResponseOrdersInner() *PostV3OrdersStatusHistory200ResponseOrdersInner {
+func NewPostV3OrdersStatusHistory200ResponseOrdersInner(statuses []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner, orderID int32) *PostV3OrdersStatusHistory200ResponseOrdersInner {
 	this := PostV3OrdersStatusHistory200ResponseOrdersInner{}
+	this.Statuses = statuses
+	this.OrderID = orderID
 	return &this
 }
 
@@ -77,68 +83,52 @@ func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) SetDeliveryDate(v time
 	o.DeliveryDate = &v
 }
 
-// GetStatuses returns the Statuses field value if set, zero value otherwise.
+// GetStatuses returns the Statuses field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) GetStatuses() []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner {
-	if o == nil || IsNil(o.Statuses) {
+	if o == nil {
 		var ret []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner
 		return ret
 	}
+
 	return o.Statuses
 }
 
-// GetStatusesOk returns a tuple with the Statuses field value if set, nil otherwise
+// GetStatusesOk returns a tuple with the Statuses field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) GetStatusesOk() ([]PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner, bool) {
-	if o == nil || IsNil(o.Statuses) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Statuses, true
 }
 
-// HasStatuses returns a boolean if a field has been set.
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) HasStatuses() bool {
-	if o != nil && !IsNil(o.Statuses) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatuses gets a reference to the given []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner and assigns it to the Statuses field.
+// SetStatuses sets field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) SetStatuses(v []PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) {
 	o.Statuses = v
 }
 
-// GetOrderID returns the OrderID field value if set, zero value otherwise.
+// GetOrderID returns the OrderID field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) GetOrderID() int32 {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.OrderID
+
+	return o.OrderID
 }
 
-// GetOrderIDOk returns a tuple with the OrderID field value if set, nil otherwise
+// GetOrderIDOk returns a tuple with the OrderID field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) GetOrderIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.OrderID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OrderID, true
+	return &o.OrderID, true
 }
 
-// HasOrderID returns a boolean if a field has been set.
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) HasOrderID() bool {
-	if o != nil && !IsNil(o.OrderID) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderID gets a reference to the given int32 and assigns it to the OrderID field.
+// SetOrderID sets field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) SetOrderID(v int32) {
-	o.OrderID = &v
+	o.OrderID = v
 }
 
 func (o PostV3OrdersStatusHistory200ResponseOrdersInner) MarshalJSON() ([]byte, error) {
@@ -154,13 +144,47 @@ func (o PostV3OrdersStatusHistory200ResponseOrdersInner) ToMap() (map[string]int
 	if !IsNil(o.DeliveryDate) {
 		toSerialize["deliveryDate"] = o.DeliveryDate
 	}
-	if !IsNil(o.Statuses) {
-		toSerialize["statuses"] = o.Statuses
-	}
-	if !IsNil(o.OrderID) {
-		toSerialize["orderID"] = o.OrderID
-	}
+	toSerialize["statuses"] = o.Statuses
+	toSerialize["orderID"] = o.OrderID
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStatusHistory200ResponseOrdersInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"statuses",
+		"orderID",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStatusHistory200ResponseOrdersInner := _PostV3OrdersStatusHistory200ResponseOrdersInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStatusHistory200ResponseOrdersInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStatusHistory200ResponseOrdersInner(varPostV3OrdersStatusHistory200ResponseOrdersInner)
+
+	return err
 }
 
 type NullablePostV3OrdersStatusHistory200ResponseOrdersInner struct {

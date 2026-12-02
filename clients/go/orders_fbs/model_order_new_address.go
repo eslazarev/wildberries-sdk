@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the OrderNewAddress type satisfies the MappedNullable interface at compile time
@@ -20,19 +22,24 @@ var _ MappedNullable = &OrderNewAddress{}
 // OrderNewAddress Точный адрес покупателя для доставки. <br> Указывается только для продавцов из Турции, в остальных случаях возвращается `null` 
 type OrderNewAddress struct {
 	// Адрес доставки
-	FullAddress *string `json:"fullAddress,omitempty"`
+	FullAddress string `json:"fullAddress"`
 	// Долгота
-	Longitude *float32 `json:"longitude,omitempty"`
+	Longitude float32 `json:"longitude"`
 	// Широта
-	Latitude *float32 `json:"latitude,omitempty"`
+	Latitude float32 `json:"latitude"`
 }
+
+type _OrderNewAddress OrderNewAddress
 
 // NewOrderNewAddress instantiates a new OrderNewAddress object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderNewAddress() *OrderNewAddress {
+func NewOrderNewAddress(fullAddress string, longitude float32, latitude float32) *OrderNewAddress {
 	this := OrderNewAddress{}
+	this.FullAddress = fullAddress
+	this.Longitude = longitude
+	this.Latitude = latitude
 	return &this
 }
 
@@ -44,100 +51,76 @@ func NewOrderNewAddressWithDefaults() *OrderNewAddress {
 	return &this
 }
 
-// GetFullAddress returns the FullAddress field value if set, zero value otherwise.
+// GetFullAddress returns the FullAddress field value
 func (o *OrderNewAddress) GetFullAddress() string {
-	if o == nil || IsNil(o.FullAddress) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FullAddress
+
+	return o.FullAddress
 }
 
-// GetFullAddressOk returns a tuple with the FullAddress field value if set, nil otherwise
+// GetFullAddressOk returns a tuple with the FullAddress field value
 // and a boolean to check if the value has been set.
 func (o *OrderNewAddress) GetFullAddressOk() (*string, bool) {
-	if o == nil || IsNil(o.FullAddress) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FullAddress, true
+	return &o.FullAddress, true
 }
 
-// HasFullAddress returns a boolean if a field has been set.
-func (o *OrderNewAddress) HasFullAddress() bool {
-	if o != nil && !IsNil(o.FullAddress) {
-		return true
-	}
-
-	return false
-}
-
-// SetFullAddress gets a reference to the given string and assigns it to the FullAddress field.
+// SetFullAddress sets field value
 func (o *OrderNewAddress) SetFullAddress(v string) {
-	o.FullAddress = &v
+	o.FullAddress = v
 }
 
-// GetLongitude returns the Longitude field value if set, zero value otherwise.
+// GetLongitude returns the Longitude field value
 func (o *OrderNewAddress) GetLongitude() float32 {
-	if o == nil || IsNil(o.Longitude) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Longitude
+
+	return o.Longitude
 }
 
-// GetLongitudeOk returns a tuple with the Longitude field value if set, nil otherwise
+// GetLongitudeOk returns a tuple with the Longitude field value
 // and a boolean to check if the value has been set.
 func (o *OrderNewAddress) GetLongitudeOk() (*float32, bool) {
-	if o == nil || IsNil(o.Longitude) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Longitude, true
+	return &o.Longitude, true
 }
 
-// HasLongitude returns a boolean if a field has been set.
-func (o *OrderNewAddress) HasLongitude() bool {
-	if o != nil && !IsNil(o.Longitude) {
-		return true
-	}
-
-	return false
-}
-
-// SetLongitude gets a reference to the given float32 and assigns it to the Longitude field.
+// SetLongitude sets field value
 func (o *OrderNewAddress) SetLongitude(v float32) {
-	o.Longitude = &v
+	o.Longitude = v
 }
 
-// GetLatitude returns the Latitude field value if set, zero value otherwise.
+// GetLatitude returns the Latitude field value
 func (o *OrderNewAddress) GetLatitude() float32 {
-	if o == nil || IsNil(o.Latitude) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Latitude
+
+	return o.Latitude
 }
 
-// GetLatitudeOk returns a tuple with the Latitude field value if set, nil otherwise
+// GetLatitudeOk returns a tuple with the Latitude field value
 // and a boolean to check if the value has been set.
 func (o *OrderNewAddress) GetLatitudeOk() (*float32, bool) {
-	if o == nil || IsNil(o.Latitude) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Latitude, true
+	return &o.Latitude, true
 }
 
-// HasLatitude returns a boolean if a field has been set.
-func (o *OrderNewAddress) HasLatitude() bool {
-	if o != nil && !IsNil(o.Latitude) {
-		return true
-	}
-
-	return false
-}
-
-// SetLatitude gets a reference to the given float32 and assigns it to the Latitude field.
+// SetLatitude sets field value
 func (o *OrderNewAddress) SetLatitude(v float32) {
-	o.Latitude = &v
+	o.Latitude = v
 }
 
 func (o OrderNewAddress) MarshalJSON() ([]byte, error) {
@@ -150,16 +133,49 @@ func (o OrderNewAddress) MarshalJSON() ([]byte, error) {
 
 func (o OrderNewAddress) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.FullAddress) {
-		toSerialize["fullAddress"] = o.FullAddress
-	}
-	if !IsNil(o.Longitude) {
-		toSerialize["longitude"] = o.Longitude
-	}
-	if !IsNil(o.Latitude) {
-		toSerialize["latitude"] = o.Latitude
-	}
+	toSerialize["fullAddress"] = o.FullAddress
+	toSerialize["longitude"] = o.Longitude
+	toSerialize["latitude"] = o.Latitude
 	return toSerialize, nil
+}
+
+func (o *OrderNewAddress) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"fullAddress",
+		"longitude",
+		"latitude",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varOrderNewAddress := _OrderNewAddress{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varOrderNewAddress)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderNewAddress(varOrderNewAddress)
+
+	return err
 }
 
 type NullableOrderNewAddress struct {

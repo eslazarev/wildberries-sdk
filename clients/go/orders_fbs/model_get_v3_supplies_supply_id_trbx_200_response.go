@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the GetV3SuppliesSupplyIdTrbx200Response type satisfies the MappedNullable interface at compile time
@@ -19,15 +21,18 @@ var _ MappedNullable = &GetV3SuppliesSupplyIdTrbx200Response{}
 
 // GetV3SuppliesSupplyIdTrbx200Response struct for GetV3SuppliesSupplyIdTrbx200Response
 type GetV3SuppliesSupplyIdTrbx200Response struct {
-	Trbxes []SupplyTrbx `json:"trbxes,omitempty"`
+	Trbxes []SupplyTrbx `json:"trbxes"`
 }
+
+type _GetV3SuppliesSupplyIdTrbx200Response GetV3SuppliesSupplyIdTrbx200Response
 
 // NewGetV3SuppliesSupplyIdTrbx200Response instantiates a new GetV3SuppliesSupplyIdTrbx200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV3SuppliesSupplyIdTrbx200Response() *GetV3SuppliesSupplyIdTrbx200Response {
+func NewGetV3SuppliesSupplyIdTrbx200Response(trbxes []SupplyTrbx) *GetV3SuppliesSupplyIdTrbx200Response {
 	this := GetV3SuppliesSupplyIdTrbx200Response{}
+	this.Trbxes = trbxes
 	return &this
 }
 
@@ -39,34 +44,26 @@ func NewGetV3SuppliesSupplyIdTrbx200ResponseWithDefaults() *GetV3SuppliesSupplyI
 	return &this
 }
 
-// GetTrbxes returns the Trbxes field value if set, zero value otherwise.
+// GetTrbxes returns the Trbxes field value
 func (o *GetV3SuppliesSupplyIdTrbx200Response) GetTrbxes() []SupplyTrbx {
-	if o == nil || IsNil(o.Trbxes) {
+	if o == nil {
 		var ret []SupplyTrbx
 		return ret
 	}
+
 	return o.Trbxes
 }
 
-// GetTrbxesOk returns a tuple with the Trbxes field value if set, nil otherwise
+// GetTrbxesOk returns a tuple with the Trbxes field value
 // and a boolean to check if the value has been set.
 func (o *GetV3SuppliesSupplyIdTrbx200Response) GetTrbxesOk() ([]SupplyTrbx, bool) {
-	if o == nil || IsNil(o.Trbxes) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Trbxes, true
 }
 
-// HasTrbxes returns a boolean if a field has been set.
-func (o *GetV3SuppliesSupplyIdTrbx200Response) HasTrbxes() bool {
-	if o != nil && !IsNil(o.Trbxes) {
-		return true
-	}
-
-	return false
-}
-
-// SetTrbxes gets a reference to the given []SupplyTrbx and assigns it to the Trbxes field.
+// SetTrbxes sets field value
 func (o *GetV3SuppliesSupplyIdTrbx200Response) SetTrbxes(v []SupplyTrbx) {
 	o.Trbxes = v
 }
@@ -81,10 +78,45 @@ func (o GetV3SuppliesSupplyIdTrbx200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetV3SuppliesSupplyIdTrbx200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Trbxes) {
-		toSerialize["trbxes"] = o.Trbxes
-	}
+	toSerialize["trbxes"] = o.Trbxes
 	return toSerialize, nil
+}
+
+func (o *GetV3SuppliesSupplyIdTrbx200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"trbxes",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varGetV3SuppliesSupplyIdTrbx200Response := _GetV3SuppliesSupplyIdTrbx200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varGetV3SuppliesSupplyIdTrbx200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GetV3SuppliesSupplyIdTrbx200Response(varGetV3SuppliesSupplyIdTrbx200Response)
+
+	return err
 }
 
 type NullableGetV3SuppliesSupplyIdTrbx200Response struct {

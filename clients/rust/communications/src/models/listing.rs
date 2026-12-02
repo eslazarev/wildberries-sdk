@@ -1,7 +1,7 @@
 /*
  * Общение с покупателями
  *
- * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+ * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
  *
  * The version of the OpenAPI document: communication
  * 
@@ -15,31 +15,31 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Listing {
     /// Артикул WB
-    #[serde(rename = "nmID", skip_serializing_if = "Option::is_none")]
-    pub nm_id: Option<i32>,
+    #[serde(rename = "nmID")]
+    pub nm_id: i32,
     /// Фактическая цена с учетом всех скидок. Взимается с покупателя
-    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
-    pub price: Option<i32>,
+    #[serde(rename = "price")]
+    pub price: i32,
     /// Валюта
-    #[serde(rename = "priceCurrency", skip_serializing_if = "Option::is_none")]
-    pub price_currency: Option<String>,
+    #[serde(rename = "priceCurrency")]
+    pub price_currency: String,
     /// Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчёт о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed) 
-    #[serde(rename = "rid", skip_serializing_if = "Option::is_none")]
-    pub rid: Option<String>,
+    #[serde(rename = "rid")]
+    pub rid: String,
     /// Размер товара, соответствует `wbSize` в [карточке товара](./item-management#tag/listings/operation/postV2GetCardsList)
-    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
-    pub size: Option<String>,
+    #[serde(rename = "size")]
+    pub size: String,
 }
 
 impl Listing {
     /// Информация о заказе
-    pub fn new() -> Listing {
+    pub fn new(nm_id: i32, price: i32, price_currency: String, rid: String, size: String) -> Listing {
         Listing {
-            nm_id: None,
-            price: None,
-            price_currency: None,
-            rid: None,
-            size: None,
+            nm_id,
+            price,
+            price_currency,
+            rid,
+            size,
         }
     }
 }

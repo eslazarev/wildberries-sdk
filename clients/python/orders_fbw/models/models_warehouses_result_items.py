@@ -27,12 +27,12 @@ class ModelsWarehousesResultItems(BaseModel):
     """
     ModelsWarehousesResultItems
     """ # noqa: E501
-    id: Optional[StrictInt] = Field(default=None, description="ID склада", alias="ID")
-    name: Optional[StrictStr] = Field(default=None, description="Название склада")
+    id: StrictInt = Field(description="ID склада", alias="ID")
+    name: StrictStr = Field(description="Название склада")
     address: Optional[StrictStr] = Field(default=None, description="Адрес склада")
     work_time: Optional[StrictStr] = Field(default=None, description="Режим работы склада", alias="workTime")
-    is_active: Optional[StrictBool] = Field(default=None, description="Доступен ли в качестве склада назначения: - `true` — да - `false` — нет ", alias="isActive")
-    is_transit_active: Optional[StrictBool] = Field(default=None, description="Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет ", alias="isTransitActive")
+    is_active: StrictBool = Field(description="Доступен ли в качестве склада назначения: - `true` — да - `false` — нет ", alias="isActive")
+    is_transit_active: StrictBool = Field(description="Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет ", alias="isTransitActive")
     __properties: ClassVar[List[str]] = ["ID", "name", "address", "workTime", "isActive", "isTransitActive"]
 
     model_config = ConfigDict(

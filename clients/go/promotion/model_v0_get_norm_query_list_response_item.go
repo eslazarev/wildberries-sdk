@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V0GetNormQueryListResponseItem type satisfies the MappedNullable interface at compile time
@@ -20,18 +22,23 @@ var _ MappedNullable = &V0GetNormQueryListResponseItem{}
 // V0GetNormQueryListResponseItem struct for V0GetNormQueryListResponseItem
 type V0GetNormQueryListResponseItem struct {
 	// ID кампании
-	AdvertId *int64 `json:"advertId,omitempty"`
+	AdvertId int64 `json:"advertId"`
 	// Артикул WB
-	NmId *int64 `json:"nmId,omitempty"`
-	NormQueries *V0GetNormQueryListResponseItemNormQueries `json:"normQueries,omitempty"`
+	NmId int64 `json:"nmId"`
+	NormQueries V0GetNormQueryListResponseItemNormQueries `json:"normQueries"`
 }
+
+type _V0GetNormQueryListResponseItem V0GetNormQueryListResponseItem
 
 // NewV0GetNormQueryListResponseItem instantiates a new V0GetNormQueryListResponseItem object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV0GetNormQueryListResponseItem() *V0GetNormQueryListResponseItem {
+func NewV0GetNormQueryListResponseItem(advertId int64, nmId int64, normQueries V0GetNormQueryListResponseItemNormQueries) *V0GetNormQueryListResponseItem {
 	this := V0GetNormQueryListResponseItem{}
+	this.AdvertId = advertId
+	this.NmId = nmId
+	this.NormQueries = normQueries
 	return &this
 }
 
@@ -43,100 +50,76 @@ func NewV0GetNormQueryListResponseItemWithDefaults() *V0GetNormQueryListResponse
 	return &this
 }
 
-// GetAdvertId returns the AdvertId field value if set, zero value otherwise.
+// GetAdvertId returns the AdvertId field value
 func (o *V0GetNormQueryListResponseItem) GetAdvertId() int64 {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.AdvertId
+
+	return o.AdvertId
 }
 
-// GetAdvertIdOk returns a tuple with the AdvertId field value if set, nil otherwise
+// GetAdvertIdOk returns a tuple with the AdvertId field value
 // and a boolean to check if the value has been set.
 func (o *V0GetNormQueryListResponseItem) GetAdvertIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.AdvertId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AdvertId, true
+	return &o.AdvertId, true
 }
 
-// HasAdvertId returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItem) HasAdvertId() bool {
-	if o != nil && !IsNil(o.AdvertId) {
-		return true
-	}
-
-	return false
-}
-
-// SetAdvertId gets a reference to the given int64 and assigns it to the AdvertId field.
+// SetAdvertId sets field value
 func (o *V0GetNormQueryListResponseItem) SetAdvertId(v int64) {
-	o.AdvertId = &v
+	o.AdvertId = v
 }
 
-// GetNmId returns the NmId field value if set, zero value otherwise.
+// GetNmId returns the NmId field value
 func (o *V0GetNormQueryListResponseItem) GetNmId() int64 {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.NmId
+
+	return o.NmId
 }
 
-// GetNmIdOk returns a tuple with the NmId field value if set, nil otherwise
+// GetNmIdOk returns a tuple with the NmId field value
 // and a boolean to check if the value has been set.
 func (o *V0GetNormQueryListResponseItem) GetNmIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmId, true
+	return &o.NmId, true
 }
 
-// HasNmId returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItem) HasNmId() bool {
-	if o != nil && !IsNil(o.NmId) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmId gets a reference to the given int64 and assigns it to the NmId field.
+// SetNmId sets field value
 func (o *V0GetNormQueryListResponseItem) SetNmId(v int64) {
-	o.NmId = &v
+	o.NmId = v
 }
 
-// GetNormQueries returns the NormQueries field value if set, zero value otherwise.
+// GetNormQueries returns the NormQueries field value
 func (o *V0GetNormQueryListResponseItem) GetNormQueries() V0GetNormQueryListResponseItemNormQueries {
-	if o == nil || IsNil(o.NormQueries) {
+	if o == nil {
 		var ret V0GetNormQueryListResponseItemNormQueries
 		return ret
 	}
-	return *o.NormQueries
+
+	return o.NormQueries
 }
 
-// GetNormQueriesOk returns a tuple with the NormQueries field value if set, nil otherwise
+// GetNormQueriesOk returns a tuple with the NormQueries field value
 // and a boolean to check if the value has been set.
 func (o *V0GetNormQueryListResponseItem) GetNormQueriesOk() (*V0GetNormQueryListResponseItemNormQueries, bool) {
-	if o == nil || IsNil(o.NormQueries) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NormQueries, true
+	return &o.NormQueries, true
 }
 
-// HasNormQueries returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItem) HasNormQueries() bool {
-	if o != nil && !IsNil(o.NormQueries) {
-		return true
-	}
-
-	return false
-}
-
-// SetNormQueries gets a reference to the given V0GetNormQueryListResponseItemNormQueries and assigns it to the NormQueries field.
+// SetNormQueries sets field value
 func (o *V0GetNormQueryListResponseItem) SetNormQueries(v V0GetNormQueryListResponseItemNormQueries) {
-	o.NormQueries = &v
+	o.NormQueries = v
 }
 
 func (o V0GetNormQueryListResponseItem) MarshalJSON() ([]byte, error) {
@@ -149,16 +132,49 @@ func (o V0GetNormQueryListResponseItem) MarshalJSON() ([]byte, error) {
 
 func (o V0GetNormQueryListResponseItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AdvertId) {
-		toSerialize["advertId"] = o.AdvertId
-	}
-	if !IsNil(o.NmId) {
-		toSerialize["nmId"] = o.NmId
-	}
-	if !IsNil(o.NormQueries) {
-		toSerialize["normQueries"] = o.NormQueries
-	}
+	toSerialize["advertId"] = o.AdvertId
+	toSerialize["nmId"] = o.NmId
+	toSerialize["normQueries"] = o.NormQueries
 	return toSerialize, nil
+}
+
+func (o *V0GetNormQueryListResponseItem) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"advertId",
+		"nmId",
+		"normQueries",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV0GetNormQueryListResponseItem := _V0GetNormQueryListResponseItem{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV0GetNormQueryListResponseItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V0GetNormQueryListResponseItem(varV0GetNormQueryListResponseItem)
+
+	return err
 }
 
 type NullableV0GetNormQueryListResponseItem struct {

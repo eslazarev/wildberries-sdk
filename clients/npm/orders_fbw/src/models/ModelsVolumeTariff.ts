@@ -22,21 +22,24 @@ export interface ModelsVolumeTariff {
     /**
      * Объём поставки от, литры
      */
-    from?: number;
+    from: number;
     /**
      * Объём поставки до, литры
      */
-    to?: number;
+    to: number;
     /**
      * Тариф, ₽ за литр
      */
-    value?: number;
+    value: number;
 }
 
 /**
  * Check if a given object implements the ModelsVolumeTariff interface.
  */
 export function instanceOfModelsVolumeTariff(value: object): value is ModelsVolumeTariff {
+    if (!('from' in value) || value['from'] === undefined) return false;
+    if (!('to' in value) || value['to'] === undefined) return false;
+    if (!('value' in value) || value['value'] === undefined) return false;
     return true;
 }
 
@@ -50,9 +53,9 @@ export function ModelsVolumeTariffFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'from': json['from'] == null ? undefined : json['from'],
-        'to': json['to'] == null ? undefined : json['to'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'from': json['from'],
+        'to': json['to'],
+        'value': json['value'],
     };
 }
 

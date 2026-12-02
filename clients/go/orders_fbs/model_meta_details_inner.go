@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the MetaDetailsInner type satisfies the MappedNullable interface at compile time
@@ -20,19 +22,24 @@ var _ MappedNullable = &MetaDetailsInner{}
 // MetaDetailsInner struct for MetaDetailsInner
 type MetaDetailsInner struct {
 	// Идентификатор маркировки
-	Key *string `json:"key,omitempty"`
+	Key string `json:"key"`
 	// Значение идентификатора маркировки
-	Value NullableString `json:"value,omitempty"`
+	Value NullableString `json:"value"`
 	// [Статусы проверки идентификаторов маркировки](/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs). <br><br> Статусы проверки `imei`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `imeiMaySell` — Товар допущен к продаже. Проверка пройдена   - `imeiSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена  <br><br> Статусы проверки `imei`, с которыми поставку нельзя перевести в доставку:   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `imeiInvalidFormat` — Указан неверный формат маркировки. Проверка не пройдена   - `imeiAlreadySold` — Товар с этим IMEI уже продан. Проверка не пройдена  <br><br> Статусы проверки `uin`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна   - `uinMaySell` — Товар допущен к продаже. Проверка пройдена  <br><br> Статусы проверки `uin`, с которыми поставку нельзя перевести в доставку:   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `uinBadStatus` — Некорректный статус партии. Проверка не пройдена   - `uinBadProcess` — Некорректная стадия обработки. Проверка не пройдена   - `uinBadStatusAndBadProcess` — Некорректный статус партии. Некорректная стадия обработки. Проверка не пройдена   - `uinInvalidFormat` — Неверный формат маркировки. Проверка не пройдена   - `uinNotFound` — Не найден в [ГИИС](https://minfin.gov.ru/ru/perfomance/jewels/dmdk). Проверка не пройдена.     Статус может означать, что УИН:       - не указан в загруженной спецификации с договором на доставку       - не зарегистрирован в ГИИС ДМДК       - указан некорректно и считывается с бирки с ошибками       - не находится в обороте  <br><br> Статусы проверки `sgtin`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `deadlineExceeded` — Проверка маркировки не завершена и будет продолжена. Проверка может завершиться и успешно, и неуспешно   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна   - `sgtinIntroduced` — Товар допущен к продаже. Проверка пройдена   - `sgtinSoldB2B` — Товар продан покупателю B2B, допущен к продаже повторно. Проверка пройдена  <br><br> Статусы проверки `sgtin`, с которыми поставку нельзя перевести в доставку:   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена   - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки   - `sgtinInvalidFormat` — Неверный формат маркировки. Проверка не пройдена   - `sgtinNoGS` — Маркировка не содержит GS-разделитель `\\u001d`. Проверка не пройдена   - `sgtinHasInvalidSymbols` — Маркировка содержит некорректные символы или пробелы. Проверка не пройдена   - `sgtinHasNonLatinSymbols` — Маркировка содержит символы, не относящиеся к специальным или латинице. Проверка не пройдена   - `sgtinInvalidPattern` — Структура маркировки некорректна. Проверка не пройдена   - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru). Проверка не пройдена   - `sgtinEmitted` —  Маркировка эмитирована. Проверка не пройдена   - `sgtinApplied` — Не пройдена процедура Ввод в оборот. Проверка не пройдена   - `sgtinWrittenOff` — Списан. Проверка не пройдена   - `sgtinWithdrawn` — Выбыл. Проверка не пройдена   - `sgtinRetired` — Выбыл. Проверка не пройдена   - `sgtinDisaggregated` — Расформирован. Проверка не пройдена   - `sgtinDisaggregation` — Расформирован. Проверка не пройдена   - `sgtinAppliedNotPaid` — Не оплачен. Проверка не пройдена  <br><br> Статусы проверки `gtin`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена  <br><br> Статусы проверки `expiration`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена  <br><br> Статусы проверки `customsDeclaration`, с которыми поставку нельзя перевести в доставку:   - `required` — Маркировка обязательна и не закреплена за сборочным заданием. Проверка не пройдена  <br><br> Статусы проверки `customsDeclaration`, с которыми поставку можно перевести в доставку:   - `filled` — Маркировка закреплена за сборочным заданием, проверка не требуется   - `optional` — Маркировка не закреплена за сборочным заданием и не обязательна 
-	Decision *string `json:"decision,omitempty"`
+	Decision string `json:"decision"`
 }
+
+type _MetaDetailsInner MetaDetailsInner
 
 // NewMetaDetailsInner instantiates a new MetaDetailsInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMetaDetailsInner() *MetaDetailsInner {
+func NewMetaDetailsInner(key string, value NullableString, decision string) *MetaDetailsInner {
 	this := MetaDetailsInner{}
+	this.Key = key
+	this.Value = value
+	this.Decision = decision
 	return &this
 }
 
@@ -44,48 +51,42 @@ func NewMetaDetailsInnerWithDefaults() *MetaDetailsInner {
 	return &this
 }
 
-// GetKey returns the Key field value if set, zero value otherwise.
+// GetKey returns the Key field value
 func (o *MetaDetailsInner) GetKey() string {
-	if o == nil || IsNil(o.Key) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Key
+
+	return o.Key
 }
 
-// GetKeyOk returns a tuple with the Key field value if set, nil otherwise
+// GetKeyOk returns a tuple with the Key field value
 // and a boolean to check if the value has been set.
 func (o *MetaDetailsInner) GetKeyOk() (*string, bool) {
-	if o == nil || IsNil(o.Key) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Key, true
+	return &o.Key, true
 }
 
-// HasKey returns a boolean if a field has been set.
-func (o *MetaDetailsInner) HasKey() bool {
-	if o != nil && !IsNil(o.Key) {
-		return true
-	}
-
-	return false
-}
-
-// SetKey gets a reference to the given string and assigns it to the Key field.
+// SetKey sets field value
 func (o *MetaDetailsInner) SetKey(v string) {
-	o.Key = &v
+	o.Key = v
 }
 
-// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetValue returns the Value field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *MetaDetailsInner) GetValue() string {
-	if o == nil || IsNil(o.Value.Get()) {
+	if o == nil || o.Value.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.Value.Get()
 }
 
-// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MetaDetailsInner) GetValueOk() (*string, bool) {
@@ -95,59 +96,33 @@ func (o *MetaDetailsInner) GetValueOk() (*string, bool) {
 	return o.Value.Get(), o.Value.IsSet()
 }
 
-// HasValue returns a boolean if a field has been set.
-func (o *MetaDetailsInner) HasValue() bool {
-	if o != nil && o.Value.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetValue gets a reference to the given NullableString and assigns it to the Value field.
+// SetValue sets field value
 func (o *MetaDetailsInner) SetValue(v string) {
 	o.Value.Set(&v)
 }
-// SetValueNil sets the value for Value to be an explicit nil
-func (o *MetaDetailsInner) SetValueNil() {
-	o.Value.Set(nil)
-}
 
-// UnsetValue ensures that no value is present for Value, not even an explicit nil
-func (o *MetaDetailsInner) UnsetValue() {
-	o.Value.Unset()
-}
-
-// GetDecision returns the Decision field value if set, zero value otherwise.
+// GetDecision returns the Decision field value
 func (o *MetaDetailsInner) GetDecision() string {
-	if o == nil || IsNil(o.Decision) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Decision
+
+	return o.Decision
 }
 
-// GetDecisionOk returns a tuple with the Decision field value if set, nil otherwise
+// GetDecisionOk returns a tuple with the Decision field value
 // and a boolean to check if the value has been set.
 func (o *MetaDetailsInner) GetDecisionOk() (*string, bool) {
-	if o == nil || IsNil(o.Decision) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Decision, true
+	return &o.Decision, true
 }
 
-// HasDecision returns a boolean if a field has been set.
-func (o *MetaDetailsInner) HasDecision() bool {
-	if o != nil && !IsNil(o.Decision) {
-		return true
-	}
-
-	return false
-}
-
-// SetDecision gets a reference to the given string and assigns it to the Decision field.
+// SetDecision sets field value
 func (o *MetaDetailsInner) SetDecision(v string) {
-	o.Decision = &v
+	o.Decision = v
 }
 
 func (o MetaDetailsInner) MarshalJSON() ([]byte, error) {
@@ -160,16 +135,49 @@ func (o MetaDetailsInner) MarshalJSON() ([]byte, error) {
 
 func (o MetaDetailsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Key) {
-		toSerialize["key"] = o.Key
-	}
-	if o.Value.IsSet() {
-		toSerialize["value"] = o.Value.Get()
-	}
-	if !IsNil(o.Decision) {
-		toSerialize["decision"] = o.Decision
-	}
+	toSerialize["key"] = o.Key
+	toSerialize["value"] = o.Value.Get()
+	toSerialize["decision"] = o.Decision
 	return toSerialize, nil
+}
+
+func (o *MetaDetailsInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"key",
+		"value",
+		"decision",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varMetaDetailsInner := _MetaDetailsInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varMetaDetailsInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = MetaDetailsInner(varMetaDetailsInner)
+
+	return err
 }
 
 type NullableMetaDetailsInner struct {

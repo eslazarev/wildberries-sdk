@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V1GetNormQueryStatsResponseItemStat type satisfies the MappedNullable interface at compile time
@@ -20,35 +22,45 @@ var _ MappedNullable = &V1GetNormQueryStatsResponseItemStat{}
 // V1GetNormQueryStatsResponseItemStat struct for V1GetNormQueryStatsResponseItemStat
 type V1GetNormQueryStatsResponseItemStat struct {
 	// Поисковый кластер
-	NormQuery *string `json:"normQuery,omitempty"`
+	NormQuery string `json:"normQuery"`
 	// Количество просмотров.  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
 	Views NullableInt32 `json:"views,omitempty"`
 	// Количество кликов
-	Clicks *int32 `json:"clicks,omitempty"`
+	Clicks int32 `json:"clicks"`
 	// Сколько раз товар добавили в корзину
-	Atbs *int32 `json:"atbs,omitempty"`
+	Atbs int32 `json:"atbs"`
 	// Количество заказов
-	Orders *int32 `json:"orders,omitempty"`
+	Orders int32 `json:"orders"`
 	// Кликабельность — отношение числа кликов к количеству показов, %.  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
 	Ctr NullableFloat32 `json:"ctr,omitempty"`
 	// Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-	Cpc *float32 `json:"cpc,omitempty"`
+	Cpc float32 `json:"cpc"`
 	// Средняя стоимость за тысячу показов в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Для кампаний с типом оплаты `cpc` — за клики — значение будет `null` 
 	Cpm NullableFloat32 `json:"cpm,omitempty"`
 	// Средняя позиция товара на страницах поисковой выдачи
-	AvgPos *float32 `json:"avgPos,omitempty"`
+	AvgPos float32 `json:"avgPos"`
 	// Количество заказанных товаров, шт.
-	Shks *int32 `json:"shks,omitempty"`
+	Shks int32 `json:"shks"`
 	// Затраты на продвижение товаров в конкретном поисковом кластере кампании 
-	Spend *float64 `json:"spend,omitempty"`
+	Spend float64 `json:"spend"`
 }
+
+type _V1GetNormQueryStatsResponseItemStat V1GetNormQueryStatsResponseItemStat
 
 // NewV1GetNormQueryStatsResponseItemStat instantiates a new V1GetNormQueryStatsResponseItemStat object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV1GetNormQueryStatsResponseItemStat() *V1GetNormQueryStatsResponseItemStat {
+func NewV1GetNormQueryStatsResponseItemStat(normQuery string, clicks int32, atbs int32, orders int32, cpc float32, avgPos float32, shks int32, spend float64) *V1GetNormQueryStatsResponseItemStat {
 	this := V1GetNormQueryStatsResponseItemStat{}
+	this.NormQuery = normQuery
+	this.Clicks = clicks
+	this.Atbs = atbs
+	this.Orders = orders
+	this.Cpc = cpc
+	this.AvgPos = avgPos
+	this.Shks = shks
+	this.Spend = spend
 	return &this
 }
 
@@ -60,36 +72,28 @@ func NewV1GetNormQueryStatsResponseItemStatWithDefaults() *V1GetNormQueryStatsRe
 	return &this
 }
 
-// GetNormQuery returns the NormQuery field value if set, zero value otherwise.
+// GetNormQuery returns the NormQuery field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetNormQuery() string {
-	if o == nil || IsNil(o.NormQuery) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.NormQuery
+
+	return o.NormQuery
 }
 
-// GetNormQueryOk returns a tuple with the NormQuery field value if set, nil otherwise
+// GetNormQueryOk returns a tuple with the NormQuery field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetNormQueryOk() (*string, bool) {
-	if o == nil || IsNil(o.NormQuery) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NormQuery, true
+	return &o.NormQuery, true
 }
 
-// HasNormQuery returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasNormQuery() bool {
-	if o != nil && !IsNil(o.NormQuery) {
-		return true
-	}
-
-	return false
-}
-
-// SetNormQuery gets a reference to the given string and assigns it to the NormQuery field.
+// SetNormQuery sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetNormQuery(v string) {
-	o.NormQuery = &v
+	o.NormQuery = v
 }
 
 // GetViews returns the Views field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -134,100 +138,76 @@ func (o *V1GetNormQueryStatsResponseItemStat) UnsetViews() {
 	o.Views.Unset()
 }
 
-// GetClicks returns the Clicks field value if set, zero value otherwise.
+// GetClicks returns the Clicks field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetClicks() int32 {
-	if o == nil || IsNil(o.Clicks) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Clicks
+
+	return o.Clicks
 }
 
-// GetClicksOk returns a tuple with the Clicks field value if set, nil otherwise
+// GetClicksOk returns a tuple with the Clicks field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetClicksOk() (*int32, bool) {
-	if o == nil || IsNil(o.Clicks) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Clicks, true
+	return &o.Clicks, true
 }
 
-// HasClicks returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasClicks() bool {
-	if o != nil && !IsNil(o.Clicks) {
-		return true
-	}
-
-	return false
-}
-
-// SetClicks gets a reference to the given int32 and assigns it to the Clicks field.
+// SetClicks sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetClicks(v int32) {
-	o.Clicks = &v
+	o.Clicks = v
 }
 
-// GetAtbs returns the Atbs field value if set, zero value otherwise.
+// GetAtbs returns the Atbs field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetAtbs() int32 {
-	if o == nil || IsNil(o.Atbs) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Atbs
+
+	return o.Atbs
 }
 
-// GetAtbsOk returns a tuple with the Atbs field value if set, nil otherwise
+// GetAtbsOk returns a tuple with the Atbs field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetAtbsOk() (*int32, bool) {
-	if o == nil || IsNil(o.Atbs) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Atbs, true
+	return &o.Atbs, true
 }
 
-// HasAtbs returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasAtbs() bool {
-	if o != nil && !IsNil(o.Atbs) {
-		return true
-	}
-
-	return false
-}
-
-// SetAtbs gets a reference to the given int32 and assigns it to the Atbs field.
+// SetAtbs sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetAtbs(v int32) {
-	o.Atbs = &v
+	o.Atbs = v
 }
 
-// GetOrders returns the Orders field value if set, zero value otherwise.
+// GetOrders returns the Orders field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetOrders() int32 {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Orders
+
+	return o.Orders
 }
 
-// GetOrdersOk returns a tuple with the Orders field value if set, nil otherwise
+// GetOrdersOk returns a tuple with the Orders field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetOrdersOk() (*int32, bool) {
-	if o == nil || IsNil(o.Orders) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Orders, true
+	return &o.Orders, true
 }
 
-// HasOrders returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasOrders() bool {
-	if o != nil && !IsNil(o.Orders) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrders gets a reference to the given int32 and assigns it to the Orders field.
+// SetOrders sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetOrders(v int32) {
-	o.Orders = &v
+	o.Orders = v
 }
 
 // GetCtr returns the Ctr field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -272,36 +252,28 @@ func (o *V1GetNormQueryStatsResponseItemStat) UnsetCtr() {
 	o.Ctr.Unset()
 }
 
-// GetCpc returns the Cpc field value if set, zero value otherwise.
+// GetCpc returns the Cpc field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetCpc() float32 {
-	if o == nil || IsNil(o.Cpc) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Cpc
+
+	return o.Cpc
 }
 
-// GetCpcOk returns a tuple with the Cpc field value if set, nil otherwise
+// GetCpcOk returns a tuple with the Cpc field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetCpcOk() (*float32, bool) {
-	if o == nil || IsNil(o.Cpc) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Cpc, true
+	return &o.Cpc, true
 }
 
-// HasCpc returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasCpc() bool {
-	if o != nil && !IsNil(o.Cpc) {
-		return true
-	}
-
-	return false
-}
-
-// SetCpc gets a reference to the given float32 and assigns it to the Cpc field.
+// SetCpc sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetCpc(v float32) {
-	o.Cpc = &v
+	o.Cpc = v
 }
 
 // GetCpm returns the Cpm field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -346,100 +318,76 @@ func (o *V1GetNormQueryStatsResponseItemStat) UnsetCpm() {
 	o.Cpm.Unset()
 }
 
-// GetAvgPos returns the AvgPos field value if set, zero value otherwise.
+// GetAvgPos returns the AvgPos field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetAvgPos() float32 {
-	if o == nil || IsNil(o.AvgPos) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.AvgPos
+
+	return o.AvgPos
 }
 
-// GetAvgPosOk returns a tuple with the AvgPos field value if set, nil otherwise
+// GetAvgPosOk returns a tuple with the AvgPos field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetAvgPosOk() (*float32, bool) {
-	if o == nil || IsNil(o.AvgPos) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AvgPos, true
+	return &o.AvgPos, true
 }
 
-// HasAvgPos returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasAvgPos() bool {
-	if o != nil && !IsNil(o.AvgPos) {
-		return true
-	}
-
-	return false
-}
-
-// SetAvgPos gets a reference to the given float32 and assigns it to the AvgPos field.
+// SetAvgPos sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetAvgPos(v float32) {
-	o.AvgPos = &v
+	o.AvgPos = v
 }
 
-// GetShks returns the Shks field value if set, zero value otherwise.
+// GetShks returns the Shks field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetShks() int32 {
-	if o == nil || IsNil(o.Shks) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Shks
+
+	return o.Shks
 }
 
-// GetShksOk returns a tuple with the Shks field value if set, nil otherwise
+// GetShksOk returns a tuple with the Shks field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetShksOk() (*int32, bool) {
-	if o == nil || IsNil(o.Shks) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Shks, true
+	return &o.Shks, true
 }
 
-// HasShks returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasShks() bool {
-	if o != nil && !IsNil(o.Shks) {
-		return true
-	}
-
-	return false
-}
-
-// SetShks gets a reference to the given int32 and assigns it to the Shks field.
+// SetShks sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetShks(v int32) {
-	o.Shks = &v
+	o.Shks = v
 }
 
-// GetSpend returns the Spend field value if set, zero value otherwise.
+// GetSpend returns the Spend field value
 func (o *V1GetNormQueryStatsResponseItemStat) GetSpend() float64 {
-	if o == nil || IsNil(o.Spend) {
+	if o == nil {
 		var ret float64
 		return ret
 	}
-	return *o.Spend
+
+	return o.Spend
 }
 
-// GetSpendOk returns a tuple with the Spend field value if set, nil otherwise
+// GetSpendOk returns a tuple with the Spend field value
 // and a boolean to check if the value has been set.
 func (o *V1GetNormQueryStatsResponseItemStat) GetSpendOk() (*float64, bool) {
-	if o == nil || IsNil(o.Spend) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Spend, true
+	return &o.Spend, true
 }
 
-// HasSpend returns a boolean if a field has been set.
-func (o *V1GetNormQueryStatsResponseItemStat) HasSpend() bool {
-	if o != nil && !IsNil(o.Spend) {
-		return true
-	}
-
-	return false
-}
-
-// SetSpend gets a reference to the given float64 and assigns it to the Spend field.
+// SetSpend sets field value
 func (o *V1GetNormQueryStatsResponseItemStat) SetSpend(v float64) {
-	o.Spend = &v
+	o.Spend = v
 }
 
 func (o V1GetNormQueryStatsResponseItemStat) MarshalJSON() ([]byte, error) {
@@ -452,40 +400,68 @@ func (o V1GetNormQueryStatsResponseItemStat) MarshalJSON() ([]byte, error) {
 
 func (o V1GetNormQueryStatsResponseItemStat) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.NormQuery) {
-		toSerialize["normQuery"] = o.NormQuery
-	}
+	toSerialize["normQuery"] = o.NormQuery
 	if o.Views.IsSet() {
 		toSerialize["views"] = o.Views.Get()
 	}
-	if !IsNil(o.Clicks) {
-		toSerialize["clicks"] = o.Clicks
-	}
-	if !IsNil(o.Atbs) {
-		toSerialize["atbs"] = o.Atbs
-	}
-	if !IsNil(o.Orders) {
-		toSerialize["orders"] = o.Orders
-	}
+	toSerialize["clicks"] = o.Clicks
+	toSerialize["atbs"] = o.Atbs
+	toSerialize["orders"] = o.Orders
 	if o.Ctr.IsSet() {
 		toSerialize["ctr"] = o.Ctr.Get()
 	}
-	if !IsNil(o.Cpc) {
-		toSerialize["cpc"] = o.Cpc
-	}
+	toSerialize["cpc"] = o.Cpc
 	if o.Cpm.IsSet() {
 		toSerialize["cpm"] = o.Cpm.Get()
 	}
-	if !IsNil(o.AvgPos) {
-		toSerialize["avgPos"] = o.AvgPos
-	}
-	if !IsNil(o.Shks) {
-		toSerialize["shks"] = o.Shks
-	}
-	if !IsNil(o.Spend) {
-		toSerialize["spend"] = o.Spend
-	}
+	toSerialize["avgPos"] = o.AvgPos
+	toSerialize["shks"] = o.Shks
+	toSerialize["spend"] = o.Spend
 	return toSerialize, nil
+}
+
+func (o *V1GetNormQueryStatsResponseItemStat) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"normQuery",
+		"clicks",
+		"atbs",
+		"orders",
+		"cpc",
+		"avgPos",
+		"shks",
+		"spend",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV1GetNormQueryStatsResponseItemStat := _V1GetNormQueryStatsResponseItemStat{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV1GetNormQueryStatsResponseItemStat)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V1GetNormQueryStatsResponseItemStat(varV1GetNormQueryStatsResponseItemStat)
+
+	return err
 }
 
 type NullableV1GetNormQueryStatsResponseItemStat struct {

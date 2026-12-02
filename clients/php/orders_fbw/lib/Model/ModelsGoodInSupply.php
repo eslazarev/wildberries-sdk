@@ -358,6 +358,33 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $invalidProperties = [];
 
+        if ($this->container['barcode'] === null) {
+            $invalidProperties[] = "'barcode' can't be null";
+        }
+        if ($this->container['vendor_code'] === null) {
+            $invalidProperties[] = "'vendor_code' can't be null";
+        }
+        if ($this->container['nm_id'] === null) {
+            $invalidProperties[] = "'nm_id' can't be null";
+        }
+        if ($this->container['need_kiz'] === null) {
+            $invalidProperties[] = "'need_kiz' can't be null";
+        }
+        if ($this->container['tech_size'] === null) {
+            $invalidProperties[] = "'tech_size' can't be null";
+        }
+        if ($this->container['quantity'] === null) {
+            $invalidProperties[] = "'quantity' can't be null";
+        }
+        if ($this->container['ready_for_sale_quantity'] === null && !$this->isNullableSetToNull('ready_for_sale_quantity')) {
+            $invalidProperties[] = "'ready_for_sale_quantity' is required";
+        }
+        if ($this->container['accepted_quantity'] === null && !$this->isNullableSetToNull('accepted_quantity')) {
+            $invalidProperties[] = "'accepted_quantity' is required";
+        }
+        if ($this->container['unloading_quantity'] === null && !$this->isNullableSetToNull('unloading_quantity')) {
+            $invalidProperties[] = "'unloading_quantity' is required";
+        }
         return $invalidProperties;
     }
 
@@ -376,7 +403,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets barcode
      *
-     * @return string|null
+     * @return string
      */
     public function getBarcode()
     {
@@ -386,7 +413,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets barcode
      *
-     * @param string|null $barcode Баркод товара
+     * @param string $barcode Баркод товара
      *
      * @return self
      */
@@ -403,7 +430,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets vendor_code
      *
-     * @return string|null
+     * @return string
      */
     public function getVendorCode()
     {
@@ -413,7 +440,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets vendor_code
      *
-     * @param string|null $vendor_code Артикул продавца
+     * @param string $vendor_code Артикул продавца
      *
      * @return self
      */
@@ -430,7 +457,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets nm_id
      *
-     * @return int|null
+     * @return int
      */
     public function getNmId()
     {
@@ -440,7 +467,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets nm_id
      *
-     * @param int|null $nm_id Артикул WB
+     * @param int $nm_id Артикул WB
      *
      * @return self
      */
@@ -457,7 +484,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets need_kiz
      *
-     * @return bool|null
+     * @return bool
      */
     public function getNeedKiz()
     {
@@ -467,7 +494,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets need_kiz
      *
-     * @param bool|null $need_kiz Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен
+     * @param bool $need_kiz Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен
      *
      * @return self
      */
@@ -518,7 +545,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets tech_size
      *
-     * @return string|null
+     * @return string
      */
     public function getTechSize()
     {
@@ -528,7 +555,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets tech_size
      *
-     * @param string|null $tech_size Размер товара, указанный продавцом
+     * @param string $tech_size Размер товара, указанный продавцом
      *
      * @return self
      */
@@ -613,7 +640,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets quantity
      *
-     * @return int|null
+     * @return int
      */
     public function getQuantity()
     {
@@ -623,7 +650,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets quantity
      *
-     * @param int|null $quantity Указано в поставке/заказе, шт
+     * @param int $quantity Указано в поставке/заказе, шт
      *
      * @return self
      */

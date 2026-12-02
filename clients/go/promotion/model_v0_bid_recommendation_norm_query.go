@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V0BidRecommendationNormQuery type satisfies the MappedNullable interface at compile time
@@ -20,18 +22,21 @@ var _ MappedNullable = &V0BidRecommendationNormQuery{}
 // V0BidRecommendationNormQuery struct for V0BidRecommendationNormQuery
 type V0BidRecommendationNormQuery struct {
 	// Поисковый кластер
-	NormQuery *string `json:"normQuery,omitempty"`
+	NormQuery string `json:"normQuery"`
 	ReachMax *V0BidRecommendationReachMax `json:"reachMax,omitempty"`
 	ReachMedium *V0BidRecommendationReachMedium `json:"reachMedium,omitempty"`
 	ReachMin *V0BidRecommendationReachMin `json:"reachMin,omitempty"`
 }
 
+type _V0BidRecommendationNormQuery V0BidRecommendationNormQuery
+
 // NewV0BidRecommendationNormQuery instantiates a new V0BidRecommendationNormQuery object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV0BidRecommendationNormQuery() *V0BidRecommendationNormQuery {
+func NewV0BidRecommendationNormQuery(normQuery string) *V0BidRecommendationNormQuery {
 	this := V0BidRecommendationNormQuery{}
+	this.NormQuery = normQuery
 	return &this
 }
 
@@ -43,36 +48,28 @@ func NewV0BidRecommendationNormQueryWithDefaults() *V0BidRecommendationNormQuery
 	return &this
 }
 
-// GetNormQuery returns the NormQuery field value if set, zero value otherwise.
+// GetNormQuery returns the NormQuery field value
 func (o *V0BidRecommendationNormQuery) GetNormQuery() string {
-	if o == nil || IsNil(o.NormQuery) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.NormQuery
+
+	return o.NormQuery
 }
 
-// GetNormQueryOk returns a tuple with the NormQuery field value if set, nil otherwise
+// GetNormQueryOk returns a tuple with the NormQuery field value
 // and a boolean to check if the value has been set.
 func (o *V0BidRecommendationNormQuery) GetNormQueryOk() (*string, bool) {
-	if o == nil || IsNil(o.NormQuery) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NormQuery, true
+	return &o.NormQuery, true
 }
 
-// HasNormQuery returns a boolean if a field has been set.
-func (o *V0BidRecommendationNormQuery) HasNormQuery() bool {
-	if o != nil && !IsNil(o.NormQuery) {
-		return true
-	}
-
-	return false
-}
-
-// SetNormQuery gets a reference to the given string and assigns it to the NormQuery field.
+// SetNormQuery sets field value
 func (o *V0BidRecommendationNormQuery) SetNormQuery(v string) {
-	o.NormQuery = &v
+	o.NormQuery = v
 }
 
 // GetReachMax returns the ReachMax field value if set, zero value otherwise.
@@ -181,9 +178,7 @@ func (o V0BidRecommendationNormQuery) MarshalJSON() ([]byte, error) {
 
 func (o V0BidRecommendationNormQuery) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.NormQuery) {
-		toSerialize["normQuery"] = o.NormQuery
-	}
+	toSerialize["normQuery"] = o.NormQuery
 	if !IsNil(o.ReachMax) {
 		toSerialize["reachMax"] = o.ReachMax
 	}
@@ -194,6 +189,43 @@ func (o V0BidRecommendationNormQuery) ToMap() (map[string]interface{}, error) {
 		toSerialize["reachMin"] = o.ReachMin
 	}
 	return toSerialize, nil
+}
+
+func (o *V0BidRecommendationNormQuery) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"normQuery",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV0BidRecommendationNormQuery := _V0BidRecommendationNormQuery{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV0BidRecommendationNormQuery)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V0BidRecommendationNormQuery(varV0BidRecommendationNormQuery)
+
+	return err
 }
 
 type NullableV0BidRecommendationNormQuery struct {

@@ -309,6 +309,18 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['is_active'] === null) {
+            $invalidProperties[] = "'is_active' can't be null";
+        }
+        if ($this->container['is_transit_active'] === null) {
+            $invalidProperties[] = "'is_transit_active' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -327,7 +339,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -337,7 +349,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets id
      *
-     * @param int|null $id ID склада
+     * @param int $id ID склада
      *
      * @return self
      */
@@ -354,7 +366,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
     public function getName()
     {
@@ -364,7 +376,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets name
      *
-     * @param string|null $name Название склада
+     * @param string $name Название склада
      *
      * @return self
      */
@@ -435,7 +447,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets is_active
      *
-     * @return bool|null
+     * @return bool
      */
     public function getIsActive()
     {
@@ -445,7 +457,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets is_active
      *
-     * @param bool|null $is_active Доступен ли в качестве склада назначения: - `true` — да - `false` — нет
+     * @param bool $is_active Доступен ли в качестве склада назначения: - `true` — да - `false` — нет
      *
      * @return self
      */
@@ -462,7 +474,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets is_transit_active
      *
-     * @return bool|null
+     * @return bool
      */
     public function getIsTransitActive()
     {
@@ -472,7 +484,7 @@ class ModelsWarehousesResultItems implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets is_transit_active
      *
-     * @param bool|null $is_transit_active Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет
+     * @param bool $is_transit_active Доступен ли в качестве транзитного склада: - `true` — да - `false` — нет
      *
      * @return self
      */

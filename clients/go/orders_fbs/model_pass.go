@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Pass type satisfies the MappedNullable interface at compile time
@@ -20,31 +22,42 @@ var _ MappedNullable = &Pass{}
 // Pass Данные о пропуске продавца
 type Pass struct {
 	// Имя водителя
-	FirstName *string `json:"firstName,omitempty"`
+	FirstName string `json:"firstName"`
 	// Дата окончания действия пропуска
-	DateEnd *string `json:"dateEnd,omitempty"`
+	DateEnd string `json:"dateEnd"`
 	// Фамилия водителя
-	LastName *string `json:"lastName,omitempty"`
+	LastName string `json:"lastName"`
 	// Марка машины
-	CarModel *string `json:"carModel,omitempty"`
+	CarModel string `json:"carModel"`
 	// Номер машины
-	CarNumber *string `json:"carNumber,omitempty"`
+	CarNumber string `json:"carNumber"`
 	// Название склада
-	OfficeName *string `json:"officeName,omitempty"`
+	OfficeName string `json:"officeName"`
 	// Адрес склада
-	OfficeAddress *string `json:"officeAddress,omitempty"`
+	OfficeAddress string `json:"officeAddress"`
 	// ID склада
-	OfficeId *int64 `json:"officeId,omitempty"`
+	OfficeId int64 `json:"officeId"`
 	// ID пропуска
-	Id *int64 `json:"id,omitempty"`
+	Id int64 `json:"id"`
 }
+
+type _Pass Pass
 
 // NewPass instantiates a new Pass object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPass() *Pass {
+func NewPass(firstName string, dateEnd string, lastName string, carModel string, carNumber string, officeName string, officeAddress string, officeId int64, id int64) *Pass {
 	this := Pass{}
+	this.FirstName = firstName
+	this.DateEnd = dateEnd
+	this.LastName = lastName
+	this.CarModel = carModel
+	this.CarNumber = carNumber
+	this.OfficeName = officeName
+	this.OfficeAddress = officeAddress
+	this.OfficeId = officeId
+	this.Id = id
 	return &this
 }
 
@@ -56,292 +69,220 @@ func NewPassWithDefaults() *Pass {
 	return &this
 }
 
-// GetFirstName returns the FirstName field value if set, zero value otherwise.
+// GetFirstName returns the FirstName field value
 func (o *Pass) GetFirstName() string {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FirstName
+
+	return o.FirstName
 }
 
-// GetFirstNameOk returns a tuple with the FirstName field value if set, nil otherwise
+// GetFirstNameOk returns a tuple with the FirstName field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetFirstNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FirstName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FirstName, true
+	return &o.FirstName, true
 }
 
-// HasFirstName returns a boolean if a field has been set.
-func (o *Pass) HasFirstName() bool {
-	if o != nil && !IsNil(o.FirstName) {
-		return true
-	}
-
-	return false
-}
-
-// SetFirstName gets a reference to the given string and assigns it to the FirstName field.
+// SetFirstName sets field value
 func (o *Pass) SetFirstName(v string) {
-	o.FirstName = &v
+	o.FirstName = v
 }
 
-// GetDateEnd returns the DateEnd field value if set, zero value otherwise.
+// GetDateEnd returns the DateEnd field value
 func (o *Pass) GetDateEnd() string {
-	if o == nil || IsNil(o.DateEnd) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.DateEnd
+
+	return o.DateEnd
 }
 
-// GetDateEndOk returns a tuple with the DateEnd field value if set, nil otherwise
+// GetDateEndOk returns a tuple with the DateEnd field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetDateEndOk() (*string, bool) {
-	if o == nil || IsNil(o.DateEnd) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DateEnd, true
+	return &o.DateEnd, true
 }
 
-// HasDateEnd returns a boolean if a field has been set.
-func (o *Pass) HasDateEnd() bool {
-	if o != nil && !IsNil(o.DateEnd) {
-		return true
-	}
-
-	return false
-}
-
-// SetDateEnd gets a reference to the given string and assigns it to the DateEnd field.
+// SetDateEnd sets field value
 func (o *Pass) SetDateEnd(v string) {
-	o.DateEnd = &v
+	o.DateEnd = v
 }
 
-// GetLastName returns the LastName field value if set, zero value otherwise.
+// GetLastName returns the LastName field value
 func (o *Pass) GetLastName() string {
-	if o == nil || IsNil(o.LastName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.LastName
+
+	return o.LastName
 }
 
-// GetLastNameOk returns a tuple with the LastName field value if set, nil otherwise
+// GetLastNameOk returns a tuple with the LastName field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetLastNameOk() (*string, bool) {
-	if o == nil || IsNil(o.LastName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LastName, true
+	return &o.LastName, true
 }
 
-// HasLastName returns a boolean if a field has been set.
-func (o *Pass) HasLastName() bool {
-	if o != nil && !IsNil(o.LastName) {
-		return true
-	}
-
-	return false
-}
-
-// SetLastName gets a reference to the given string and assigns it to the LastName field.
+// SetLastName sets field value
 func (o *Pass) SetLastName(v string) {
-	o.LastName = &v
+	o.LastName = v
 }
 
-// GetCarModel returns the CarModel field value if set, zero value otherwise.
+// GetCarModel returns the CarModel field value
 func (o *Pass) GetCarModel() string {
-	if o == nil || IsNil(o.CarModel) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.CarModel
+
+	return o.CarModel
 }
 
-// GetCarModelOk returns a tuple with the CarModel field value if set, nil otherwise
+// GetCarModelOk returns a tuple with the CarModel field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetCarModelOk() (*string, bool) {
-	if o == nil || IsNil(o.CarModel) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CarModel, true
+	return &o.CarModel, true
 }
 
-// HasCarModel returns a boolean if a field has been set.
-func (o *Pass) HasCarModel() bool {
-	if o != nil && !IsNil(o.CarModel) {
-		return true
-	}
-
-	return false
-}
-
-// SetCarModel gets a reference to the given string and assigns it to the CarModel field.
+// SetCarModel sets field value
 func (o *Pass) SetCarModel(v string) {
-	o.CarModel = &v
+	o.CarModel = v
 }
 
-// GetCarNumber returns the CarNumber field value if set, zero value otherwise.
+// GetCarNumber returns the CarNumber field value
 func (o *Pass) GetCarNumber() string {
-	if o == nil || IsNil(o.CarNumber) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.CarNumber
+
+	return o.CarNumber
 }
 
-// GetCarNumberOk returns a tuple with the CarNumber field value if set, nil otherwise
+// GetCarNumberOk returns a tuple with the CarNumber field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetCarNumberOk() (*string, bool) {
-	if o == nil || IsNil(o.CarNumber) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CarNumber, true
+	return &o.CarNumber, true
 }
 
-// HasCarNumber returns a boolean if a field has been set.
-func (o *Pass) HasCarNumber() bool {
-	if o != nil && !IsNil(o.CarNumber) {
-		return true
-	}
-
-	return false
-}
-
-// SetCarNumber gets a reference to the given string and assigns it to the CarNumber field.
+// SetCarNumber sets field value
 func (o *Pass) SetCarNumber(v string) {
-	o.CarNumber = &v
+	o.CarNumber = v
 }
 
-// GetOfficeName returns the OfficeName field value if set, zero value otherwise.
+// GetOfficeName returns the OfficeName field value
 func (o *Pass) GetOfficeName() string {
-	if o == nil || IsNil(o.OfficeName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.OfficeName
+
+	return o.OfficeName
 }
 
-// GetOfficeNameOk returns a tuple with the OfficeName field value if set, nil otherwise
+// GetOfficeNameOk returns a tuple with the OfficeName field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetOfficeNameOk() (*string, bool) {
-	if o == nil || IsNil(o.OfficeName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OfficeName, true
+	return &o.OfficeName, true
 }
 
-// HasOfficeName returns a boolean if a field has been set.
-func (o *Pass) HasOfficeName() bool {
-	if o != nil && !IsNil(o.OfficeName) {
-		return true
-	}
-
-	return false
-}
-
-// SetOfficeName gets a reference to the given string and assigns it to the OfficeName field.
+// SetOfficeName sets field value
 func (o *Pass) SetOfficeName(v string) {
-	o.OfficeName = &v
+	o.OfficeName = v
 }
 
-// GetOfficeAddress returns the OfficeAddress field value if set, zero value otherwise.
+// GetOfficeAddress returns the OfficeAddress field value
 func (o *Pass) GetOfficeAddress() string {
-	if o == nil || IsNil(o.OfficeAddress) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.OfficeAddress
+
+	return o.OfficeAddress
 }
 
-// GetOfficeAddressOk returns a tuple with the OfficeAddress field value if set, nil otherwise
+// GetOfficeAddressOk returns a tuple with the OfficeAddress field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetOfficeAddressOk() (*string, bool) {
-	if o == nil || IsNil(o.OfficeAddress) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OfficeAddress, true
+	return &o.OfficeAddress, true
 }
 
-// HasOfficeAddress returns a boolean if a field has been set.
-func (o *Pass) HasOfficeAddress() bool {
-	if o != nil && !IsNil(o.OfficeAddress) {
-		return true
-	}
-
-	return false
-}
-
-// SetOfficeAddress gets a reference to the given string and assigns it to the OfficeAddress field.
+// SetOfficeAddress sets field value
 func (o *Pass) SetOfficeAddress(v string) {
-	o.OfficeAddress = &v
+	o.OfficeAddress = v
 }
 
-// GetOfficeId returns the OfficeId field value if set, zero value otherwise.
+// GetOfficeId returns the OfficeId field value
 func (o *Pass) GetOfficeId() int64 {
-	if o == nil || IsNil(o.OfficeId) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.OfficeId
+
+	return o.OfficeId
 }
 
-// GetOfficeIdOk returns a tuple with the OfficeId field value if set, nil otherwise
+// GetOfficeIdOk returns a tuple with the OfficeId field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetOfficeIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.OfficeId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OfficeId, true
+	return &o.OfficeId, true
 }
 
-// HasOfficeId returns a boolean if a field has been set.
-func (o *Pass) HasOfficeId() bool {
-	if o != nil && !IsNil(o.OfficeId) {
-		return true
-	}
-
-	return false
-}
-
-// SetOfficeId gets a reference to the given int64 and assigns it to the OfficeId field.
+// SetOfficeId sets field value
 func (o *Pass) SetOfficeId(v int64) {
-	o.OfficeId = &v
+	o.OfficeId = v
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *Pass) GetId() int64 {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret int64
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *Pass) GetIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *Pass) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given int64 and assigns it to the Id field.
+// SetId sets field value
 func (o *Pass) SetId(v int64) {
-	o.Id = &v
+	o.Id = v
 }
 
 func (o Pass) MarshalJSON() ([]byte, error) {
@@ -354,34 +295,61 @@ func (o Pass) MarshalJSON() ([]byte, error) {
 
 func (o Pass) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.FirstName) {
-		toSerialize["firstName"] = o.FirstName
-	}
-	if !IsNil(o.DateEnd) {
-		toSerialize["dateEnd"] = o.DateEnd
-	}
-	if !IsNil(o.LastName) {
-		toSerialize["lastName"] = o.LastName
-	}
-	if !IsNil(o.CarModel) {
-		toSerialize["carModel"] = o.CarModel
-	}
-	if !IsNil(o.CarNumber) {
-		toSerialize["carNumber"] = o.CarNumber
-	}
-	if !IsNil(o.OfficeName) {
-		toSerialize["officeName"] = o.OfficeName
-	}
-	if !IsNil(o.OfficeAddress) {
-		toSerialize["officeAddress"] = o.OfficeAddress
-	}
-	if !IsNil(o.OfficeId) {
-		toSerialize["officeId"] = o.OfficeId
-	}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
+	toSerialize["firstName"] = o.FirstName
+	toSerialize["dateEnd"] = o.DateEnd
+	toSerialize["lastName"] = o.LastName
+	toSerialize["carModel"] = o.CarModel
+	toSerialize["carNumber"] = o.CarNumber
+	toSerialize["officeName"] = o.OfficeName
+	toSerialize["officeAddress"] = o.OfficeAddress
+	toSerialize["officeId"] = o.OfficeId
+	toSerialize["id"] = o.Id
 	return toSerialize, nil
+}
+
+func (o *Pass) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"firstName",
+		"dateEnd",
+		"lastName",
+		"carModel",
+		"carNumber",
+		"officeName",
+		"officeAddress",
+		"officeId",
+		"id",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPass := _Pass{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPass)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Pass(varPass)
+
+	return err
 }
 
 type NullablePass struct {

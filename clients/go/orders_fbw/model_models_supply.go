@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsSupply type satisfies the MappedNullable interface at compile time
@@ -20,11 +22,11 @@ var _ MappedNullable = &ModelsSupply{}
 // ModelsSupply struct for ModelsSupply
 type ModelsSupply struct {
 	// Телефон пользователя, создавшего поставку
-	Phone *string `json:"phone,omitempty"`
+	Phone string `json:"phone"`
 	// ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`
 	SupplyID NullableInt32 `json:"supplyID,omitempty"`
 	// ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
-	PreorderID *int32 `json:"preorderID,omitempty"`
+	PreorderID int32 `json:"preorderID"`
 	// Дата и время создания поставки
 	CreateDate *string `json:"createDate,omitempty"`
 	// Плановая дата отгрузки поставки
@@ -34,19 +36,25 @@ type ModelsSupply struct {
 	// Дата изменения поставки
 	UpdatedDate NullableString `json:"updatedDate,omitempty"`
 	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-	StatusID *int32 `json:"statusID,omitempty"`
+	StatusID int32 `json:"statusID"`
 	// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-	BoxTypeID interface{} `json:"boxTypeID,omitempty"`
+	BoxTypeID interface{} `json:"boxTypeID"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
 	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
 }
+
+type _ModelsSupply ModelsSupply
 
 // NewModelsSupply instantiates a new ModelsSupply object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsSupply() *ModelsSupply {
+func NewModelsSupply(phone string, preorderID int32, statusID int32, boxTypeID interface{}) *ModelsSupply {
 	this := ModelsSupply{}
+	this.Phone = phone
+	this.PreorderID = preorderID
+	this.StatusID = statusID
+	this.BoxTypeID = boxTypeID
 	return &this
 }
 
@@ -58,36 +66,28 @@ func NewModelsSupplyWithDefaults() *ModelsSupply {
 	return &this
 }
 
-// GetPhone returns the Phone field value if set, zero value otherwise.
+// GetPhone returns the Phone field value
 func (o *ModelsSupply) GetPhone() string {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Phone
+
+	return o.Phone
 }
 
-// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// GetPhoneOk returns a tuple with the Phone field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupply) GetPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.Phone) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Phone, true
+	return &o.Phone, true
 }
 
-// HasPhone returns a boolean if a field has been set.
-func (o *ModelsSupply) HasPhone() bool {
-	if o != nil && !IsNil(o.Phone) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhone gets a reference to the given string and assigns it to the Phone field.
+// SetPhone sets field value
 func (o *ModelsSupply) SetPhone(v string) {
-	o.Phone = &v
+	o.Phone = v
 }
 
 // GetSupplyID returns the SupplyID field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -132,36 +132,28 @@ func (o *ModelsSupply) UnsetSupplyID() {
 	o.SupplyID.Unset()
 }
 
-// GetPreorderID returns the PreorderID field value if set, zero value otherwise.
+// GetPreorderID returns the PreorderID field value
 func (o *ModelsSupply) GetPreorderID() int32 {
-	if o == nil || IsNil(o.PreorderID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.PreorderID
+
+	return o.PreorderID
 }
 
-// GetPreorderIDOk returns a tuple with the PreorderID field value if set, nil otherwise
+// GetPreorderIDOk returns a tuple with the PreorderID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupply) GetPreorderIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.PreorderID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PreorderID, true
+	return &o.PreorderID, true
 }
 
-// HasPreorderID returns a boolean if a field has been set.
-func (o *ModelsSupply) HasPreorderID() bool {
-	if o != nil && !IsNil(o.PreorderID) {
-		return true
-	}
-
-	return false
-}
-
-// SetPreorderID gets a reference to the given int32 and assigns it to the PreorderID field.
+// SetPreorderID sets field value
 func (o *ModelsSupply) SetPreorderID(v int32) {
-	o.PreorderID = &v
+	o.PreorderID = v
 }
 
 // GetCreateDate returns the CreateDate field value if set, zero value otherwise.
@@ -322,48 +314,42 @@ func (o *ModelsSupply) UnsetUpdatedDate() {
 	o.UpdatedDate.Unset()
 }
 
-// GetStatusID returns the StatusID field value if set, zero value otherwise.
+// GetStatusID returns the StatusID field value
 func (o *ModelsSupply) GetStatusID() int32 {
-	if o == nil || IsNil(o.StatusID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.StatusID
+
+	return o.StatusID
 }
 
-// GetStatusIDOk returns a tuple with the StatusID field value if set, nil otherwise
+// GetStatusIDOk returns a tuple with the StatusID field value
 // and a boolean to check if the value has been set.
 func (o *ModelsSupply) GetStatusIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.StatusID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.StatusID, true
+	return &o.StatusID, true
 }
 
-// HasStatusID returns a boolean if a field has been set.
-func (o *ModelsSupply) HasStatusID() bool {
-	if o != nil && !IsNil(o.StatusID) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatusID gets a reference to the given int32 and assigns it to the StatusID field.
+// SetStatusID sets field value
 func (o *ModelsSupply) SetStatusID(v int32) {
-	o.StatusID = &v
+	o.StatusID = v
 }
 
-// GetBoxTypeID returns the BoxTypeID field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetBoxTypeID returns the BoxTypeID field value
+// If the value is explicit nil, the zero value for interface{} will be returned
 func (o *ModelsSupply) GetBoxTypeID() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
 	}
+
 	return o.BoxTypeID
 }
 
-// GetBoxTypeIDOk returns a tuple with the BoxTypeID field value if set, nil otherwise
+// GetBoxTypeIDOk returns a tuple with the BoxTypeID field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsSupply) GetBoxTypeIDOk() (*interface{}, bool) {
@@ -373,16 +359,7 @@ func (o *ModelsSupply) GetBoxTypeIDOk() (*interface{}, bool) {
 	return &o.BoxTypeID, true
 }
 
-// HasBoxTypeID returns a boolean if a field has been set.
-func (o *ModelsSupply) HasBoxTypeID() bool {
-	if o != nil && !IsNil(o.BoxTypeID) {
-		return true
-	}
-
-	return false
-}
-
-// SetBoxTypeID gets a reference to the given interface{} and assigns it to the BoxTypeID field.
+// SetBoxTypeID sets field value
 func (o *ModelsSupply) SetBoxTypeID(v interface{}) {
 	o.BoxTypeID = v
 }
@@ -429,15 +406,11 @@ func (o ModelsSupply) MarshalJSON() ([]byte, error) {
 
 func (o ModelsSupply) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Phone) {
-		toSerialize["phone"] = o.Phone
-	}
+	toSerialize["phone"] = o.Phone
 	if o.SupplyID.IsSet() {
 		toSerialize["supplyID"] = o.SupplyID.Get()
 	}
-	if !IsNil(o.PreorderID) {
-		toSerialize["preorderID"] = o.PreorderID
-	}
+	toSerialize["preorderID"] = o.PreorderID
 	if !IsNil(o.CreateDate) {
 		toSerialize["createDate"] = o.CreateDate
 	}
@@ -450,9 +423,7 @@ func (o ModelsSupply) ToMap() (map[string]interface{}, error) {
 	if o.UpdatedDate.IsSet() {
 		toSerialize["updatedDate"] = o.UpdatedDate.Get()
 	}
-	if !IsNil(o.StatusID) {
-		toSerialize["statusID"] = o.StatusID
-	}
+	toSerialize["statusID"] = o.StatusID
 	if o.BoxTypeID != nil {
 		toSerialize["boxTypeID"] = o.BoxTypeID
 	}
@@ -460,6 +431,46 @@ func (o ModelsSupply) ToMap() (map[string]interface{}, error) {
 		toSerialize["isBoxOnPallet"] = o.IsBoxOnPallet
 	}
 	return toSerialize, nil
+}
+
+func (o *ModelsSupply) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"phone",
+		"preorderID",
+		"statusID",
+		"boxTypeID",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsSupply := _ModelsSupply{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsSupply)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsSupply(varModelsSupply)
+
+	return err
 }
 
 type NullableModelsSupply struct {

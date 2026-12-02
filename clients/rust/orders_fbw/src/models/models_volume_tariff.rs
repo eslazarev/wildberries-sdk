@@ -14,22 +14,22 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsVolumeTariff {
     /// Объём поставки от, литры
-    #[serde(rename = "from", skip_serializing_if = "Option::is_none")]
-    pub from: Option<i32>,
+    #[serde(rename = "from")]
+    pub from: i32,
     /// Объём поставки до, литры
-    #[serde(rename = "to", skip_serializing_if = "Option::is_none")]
-    pub to: Option<i32>,
+    #[serde(rename = "to")]
+    pub to: i32,
     /// Тариф, ₽ за литр
-    #[serde(rename = "value", skip_serializing_if = "Option::is_none")]
-    pub value: Option<f64>,
+    #[serde(rename = "value")]
+    pub value: f64,
 }
 
 impl ModelsVolumeTariff {
-    pub fn new() -> ModelsVolumeTariff {
+    pub fn new(from: i32, to: i32, value: f64) -> ModelsVolumeTariff {
         ModelsVolumeTariff {
-            from: None,
-            to: None,
-            value: None,
+            from,
+            to,
+            value,
         }
     }
 }

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,9 +27,9 @@ class ModelsVolumeTariff(BaseModel):
     """
     ModelsVolumeTariff
     """ # noqa: E501
-    var_from: Optional[StrictInt] = Field(default=None, description="Объём поставки от, литры", alias="from")
-    to: Optional[StrictInt] = Field(default=None, description="Объём поставки до, литры")
-    value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Тариф, ₽ за литр")
+    var_from: StrictInt = Field(description="Объём поставки от, литры", alias="from")
+    to: StrictInt = Field(description="Объём поставки до, литры")
+    value: Union[StrictFloat, StrictInt] = Field(description="Тариф, ₽ за литр")
     __properties: ClassVar[List[str]] = ["from", "to", "value"]
 
     model_config = ConfigDict(

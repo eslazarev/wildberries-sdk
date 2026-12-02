@@ -302,6 +302,18 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['transit_warehouse_name'] === null) {
+            $invalidProperties[] = "'transit_warehouse_name' can't be null";
+        }
+        if ($this->container['destination_warehouse_name'] === null) {
+            $invalidProperties[] = "'destination_warehouse_name' can't be null";
+        }
+        if ($this->container['box_tariff'] === null && !$this->isNullableSetToNull('box_tariff')) {
+            $invalidProperties[] = "'box_tariff' is required";
+        }
+        if ($this->container['pallet_tariff'] === null) {
+            $invalidProperties[] = "'pallet_tariff' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -320,7 +332,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets transit_warehouse_name
      *
-     * @return string|null
+     * @return string
      */
     public function getTransitWarehouseName()
     {
@@ -330,7 +342,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets transit_warehouse_name
      *
-     * @param string|null $transit_warehouse_name Транзитный склад
+     * @param string $transit_warehouse_name Транзитный склад
      *
      * @return self
      */
@@ -347,7 +359,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets destination_warehouse_name
      *
-     * @return string|null
+     * @return string
      */
     public function getDestinationWarehouseName()
     {
@@ -357,7 +369,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets destination_warehouse_name
      *
-     * @param string|null $destination_warehouse_name Склад назначения
+     * @param string $destination_warehouse_name Склад назначения
      *
      * @return self
      */
@@ -435,7 +447,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets pallet_tariff
      *
-     * @return int|null
+     * @return int
      */
     public function getPalletTariff()
     {
@@ -445,7 +457,7 @@ class ModelsTransitTariff implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets pallet_tariff
      *
-     * @param int|null $pallet_tariff Тариф за паллету, ₽
+     * @param int $pallet_tariff Тариф за паллету, ₽
      *
      * @return self
      */

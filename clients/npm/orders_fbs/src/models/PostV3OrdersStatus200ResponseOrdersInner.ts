@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -22,14 +22,14 @@ export interface PostV3OrdersStatus200ResponseOrdersInner {
     /**
      * ID сборочного задания
      */
-    id?: number;
+    id: number;
     /**
      * Доступна ли [отмена](./orders-fbs#tag/fbsAssemblyOrders/operation/patchV3OrdersOrderIdCancel) сборочного задания:
      * - `false` — недоступна
      * - `true` — доступна
      * 
      */
-    isCancellable?: boolean;
+    isCancellable: boolean;
     /**
      * Можно ли [перевести сборочное задание](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesSupplyIdOrdersTransfer) из доставки на сборку:
      * - `false` — нет
@@ -41,15 +41,15 @@ export interface PostV3OrdersStatus200ResponseOrdersInner {
      *   - сборочное задание ранее не переносили
      * 
      */
-    isTransferable?: boolean;
+    isTransferable: boolean;
     /**
      * Статус сборочного задания, установленный продавцом
      */
-    supplierStatus?: PostV3OrdersStatus200ResponseOrdersInnerSupplierStatusEnum;
+    supplierStatus: PostV3OrdersStatus200ResponseOrdersInnerSupplierStatusEnum;
     /**
      * Статус сборочного задания в системе Wildberries
      */
-    wbStatus?: PostV3OrdersStatus200ResponseOrdersInnerWbStatusEnum;
+    wbStatus: PostV3OrdersStatus200ResponseOrdersInnerWbStatusEnum;
 }
 
 
@@ -88,6 +88,11 @@ export type PostV3OrdersStatus200ResponseOrdersInnerWbStatusEnum = typeof PostV3
  * Check if a given object implements the PostV3OrdersStatus200ResponseOrdersInner interface.
  */
 export function instanceOfPostV3OrdersStatus200ResponseOrdersInner(value: object): value is PostV3OrdersStatus200ResponseOrdersInner {
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('isCancellable' in value) || value['isCancellable'] === undefined) return false;
+    if (!('isTransferable' in value) || value['isTransferable'] === undefined) return false;
+    if (!('supplierStatus' in value) || value['supplierStatus'] === undefined) return false;
+    if (!('wbStatus' in value) || value['wbStatus'] === undefined) return false;
     return true;
 }
 
@@ -101,11 +106,11 @@ export function PostV3OrdersStatus200ResponseOrdersInnerFromJSONTyped(json: any,
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'isCancellable': json['isCancellable'] == null ? undefined : json['isCancellable'],
-        'isTransferable': json['isTransferable'] == null ? undefined : json['isTransferable'],
-        'supplierStatus': json['supplierStatus'] == null ? undefined : json['supplierStatus'],
-        'wbStatus': json['wbStatus'] == null ? undefined : json['wbStatus'],
+        'id': json['id'],
+        'isCancellable': json['isCancellable'],
+        'isTransferable': json['isTransferable'],
+        'supplierStatus': json['supplierStatus'],
+        'wbStatus': json['wbStatus'],
     };
 }
 

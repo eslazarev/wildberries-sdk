@@ -27,31 +27,31 @@ class ModelsSupplyDetails(BaseModel):
     """
     ModelsSupplyDetails
     """ # noqa: E501
-    phone: Optional[StrictStr] = Field(default=None, description="Телефон пользователя, создавшего поставку")
-    status_id: Optional[StrictInt] = Field(default=None, description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ", alias="statusID")
+    phone: StrictStr = Field(description="Телефон пользователя, создавшего поставку")
+    status_id: StrictInt = Field(description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ", alias="statusID")
     virtual_type_id: Optional[StrictInt] = Field(default=None, description="ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка ", alias="virtualTypeID")
-    box_type_id: Optional[StrictInt] = Field(default=None, description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID")
-    create_date: Optional[StrictStr] = Field(default=None, description="Дата и время создания поставки", alias="createDate")
+    box_type_id: StrictInt = Field(description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID")
+    create_date: StrictStr = Field(description="Дата и время создания поставки", alias="createDate")
     supply_date: Optional[StrictStr] = Field(default=None, description="Плановая дата отгрузки поставки", alias="supplyDate")
     fact_date: Optional[StrictStr] = Field(default=None, description="Дата фактической отгрузки поставки", alias="factDate")
     updated_date: Optional[StrictStr] = Field(default=None, description="Дата изменения поставки", alias="updatedDate")
-    warehouse_id: Optional[StrictInt] = Field(default=None, description="ID склада, на который планируется поставка", alias="warehouseID")
-    warehouse_name: Optional[StrictStr] = Field(default=None, description="Название склада, на который планируется поставка", alias="warehouseName")
+    warehouse_id: StrictInt = Field(description="ID склада, на который планируется поставка", alias="warehouseID")
+    warehouse_name: StrictStr = Field(description="Название склада, на который планируется поставка", alias="warehouseName")
     actual_warehouse_id: Optional[StrictInt] = Field(default=None, description="ID склада, на который поставка была привезена", alias="actualWarehouseID")
-    actual_warehouse_name: Optional[StrictStr] = Field(default=None, description="Название склада, на который поставка привезена", alias="actualWarehouseName")
+    actual_warehouse_name: StrictStr = Field(description="Название склада, на который поставка привезена", alias="actualWarehouseName")
     transit_warehouse_id: Optional[StrictInt] = Field(default=None, description="ID транзитного склада", alias="transitWarehouseID")
-    transit_warehouse_name: Optional[StrictStr] = Field(default=None, description="Название транзитного склада", alias="transitWarehouseName")
+    transit_warehouse_name: StrictStr = Field(description="Название транзитного склада", alias="transitWarehouseName")
     acceptance_cost: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Предварительная стоимость приёмки, ₽", alias="acceptanceCost")
     paid_acceptance_coefficient: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Коэффициент приёмки", alias="paidAcceptanceCoefficient")
     reject_reason: Optional[StrictStr] = Field(default=None, description="Причина, по которой поставка не может быть принята", alias="rejectReason")
     supplier_assign_name: Optional[StrictStr] = Field(default=None, description="Краткое название продавца", alias="supplierAssignName")
     storage_coef: Optional[StrictStr] = Field(default=None, description="Коэффициент хранения", alias="storageCoef")
     delivery_coef: Optional[StrictStr] = Field(default=None, description="Коэффициент логистики", alias="deliveryCoef")
-    quantity: Optional[StrictInt] = Field(default=None, description="Добавлено в поставку/заказ, шт")
-    ready_for_sale_quantity: Optional[StrictInt] = Field(default=None, description="Поступило в продажу, шт", alias="readyForSaleQuantity")
-    accepted_quantity: Optional[StrictInt] = Field(default=None, description="Принято, шт", alias="acceptedQuantity")
-    unloading_quantity: Optional[StrictInt] = Field(default=None, description="Количество товара, находящегося на раскладке, шт", alias="unloadingQuantity")
-    depersonalized_quantity: Optional[StrictInt] = Field(default=None, description="Количество обезличенного товара, шт", alias="depersonalizedQuantity")
+    quantity: StrictInt = Field(description="Добавлено в поставку/заказ, шт")
+    ready_for_sale_quantity: StrictInt = Field(description="Поступило в продажу, шт", alias="readyForSaleQuantity")
+    accepted_quantity: StrictInt = Field(description="Принято, шт", alias="acceptedQuantity")
+    unloading_quantity: StrictInt = Field(description="Количество товара, находящегося на раскладке, шт", alias="unloadingQuantity")
+    depersonalized_quantity: Optional[StrictInt] = Field(description="Количество обезличенного товара, шт", alias="depersonalizedQuantity")
     discrepancies: Optional[StrictInt] = Field(default=None, description="Расхождения между заявленным и фактическим количеством товара в поставке. <br> Только при `\"statusID\":5` ")
     is_box_on_pallet: Optional[StrictBool] = Field(default=None, description="Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` ", alias="isBoxOnPallet")
     corrected_quantity: Optional[StrictInt] = Field(default=None, description="Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если есть расхождения, зафиксированные при приёмке поставки ", alias="correctedQuantity")
@@ -60,9 +60,6 @@ class ModelsSupplyDetails(BaseModel):
     @field_validator('status_id')
     def status_id_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set([1, 2, 3, 4, 5, 6]):
             raise ValueError("must be one of enum values (1, 2, 3, 4, 5, 6)")
         return value

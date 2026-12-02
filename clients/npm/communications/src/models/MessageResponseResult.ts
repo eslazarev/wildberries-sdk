@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Общение с покупателями
- * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+ * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
  *
  * The version of the OpenAPI document: communication
  * 
@@ -22,21 +22,24 @@ export interface MessageResponseResult {
     /**
      * Дата и время создания чата
      */
-    addTime?: number;
+    addTime: number;
     /**
      * ID чата
      */
-    chatID?: string;
+    chatID: string;
     /**
      * Подпись чата
      */
-    sign?: string;
+    sign: string;
 }
 
 /**
  * Check if a given object implements the MessageResponseResult interface.
  */
 export function instanceOfMessageResponseResult(value: object): value is MessageResponseResult {
+    if (!('addTime' in value) || value['addTime'] === undefined) return false;
+    if (!('chatID' in value) || value['chatID'] === undefined) return false;
+    if (!('sign' in value) || value['sign'] === undefined) return false;
     return true;
 }
 
@@ -50,9 +53,9 @@ export function MessageResponseResultFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'addTime': json['addTime'] == null ? undefined : json['addTime'],
-        'chatID': json['chatID'] == null ? undefined : json['chatID'],
-        'sign': json['sign'] == null ? undefined : json['sign'],
+        'addTime': json['addTime'],
+        'chatID': json['chatID'],
+        'sign': json['sign'],
     };
 }
 

@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,8 +27,8 @@ class ModelsOptionsResultModelResultInnerError(BaseModel):
     """
     Данные ошибки. При наличии
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description="ID ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    title: StrictStr = Field(description="ID ошибки")
+    detail: StrictStr = Field(description="Описание ошибки")
     __properties: ClassVar[List[str]] = ["title", "detail"]
 
     model_config = ConfigDict(

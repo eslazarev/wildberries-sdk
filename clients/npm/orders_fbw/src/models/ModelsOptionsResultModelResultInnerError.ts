@@ -22,17 +22,19 @@ export interface ModelsOptionsResultModelResultInnerError {
     /**
      * ID ошибки
      */
-    title?: string;
+    title: string;
     /**
      * Описание ошибки
      */
-    detail?: string;
+    detail: string;
 }
 
 /**
  * Check if a given object implements the ModelsOptionsResultModelResultInnerError interface.
  */
 export function instanceOfModelsOptionsResultModelResultInnerError(value: object): value is ModelsOptionsResultModelResultInnerError {
+    if (!('title' in value) || value['title'] === undefined) return false;
+    if (!('detail' in value) || value['detail'] === undefined) return false;
     return true;
 }
 
@@ -46,8 +48,8 @@ export function ModelsOptionsResultModelResultInnerErrorFromJSONTyped(json: any,
     }
     return {
         
-        'title': json['title'] == null ? undefined : json['title'],
-        'detail': json['detail'] == null ? undefined : json['detail'],
+        'title': json['title'],
+        'detail': json['detail'],
     };
 }
 

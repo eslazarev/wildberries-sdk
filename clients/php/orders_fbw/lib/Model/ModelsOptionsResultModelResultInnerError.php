@@ -282,6 +282,12 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     {
         $invalidProperties = [];
 
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
+        }
+        if ($this->container['detail'] === null) {
+            $invalidProperties[] = "'detail' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -300,7 +306,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Gets title
      *
-     * @return string|null
+     * @return string
      */
     public function getTitle()
     {
@@ -310,7 +316,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Sets title
      *
-     * @param string|null $title ID ошибки
+     * @param string $title ID ошибки
      *
      * @return self
      */
@@ -327,7 +333,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Gets detail
      *
-     * @return string|null
+     * @return string
      */
     public function getDetail()
     {
@@ -337,7 +343,7 @@ class ModelsOptionsResultModelResultInnerError implements ModelInterface, ArrayA
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string $detail Описание ошибки
      *
      * @return self
      */

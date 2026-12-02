@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы FBS
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -37,33 +37,33 @@ export interface Order {
     /**
      * 
      */
-    address?: OrderAddress | null;
+    address: OrderAddress | null;
     /**
      * Цена приёмки в копейках. Отображается после фактической приёмки заказа
      */
-    scanPrice?: number | null;
+    scanPrice: number | null;
     /**
      * Тип доставки:
      * - `fbs` — доставка на склад Wildberries (FBS)
      * 
      */
-    deliveryType?: OrderDeliveryTypeEnum;
+    deliveryType: OrderDeliveryTypeEnum;
     /**
      * ID поставки. Возвращается, если заказ закреплён за поставкой
      */
-    supplyId?: string;
+    supplyId: string;
     /**
      * ID транзакции для группировки сборочных заданий. Сборочные задания в одной корзине покупателя будут иметь одинаковый `orderUid`
      */
-    orderUid?: string;
+    orderUid: string;
     /**
      * Артикул продавца
      */
-    article?: string;
+    article: string;
     /**
      * Код цвета (только для колеруемых товаров)
      */
-    colorCode?: string;
+    colorCode: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -78,56 +78,56 @@ export interface Order {
      *   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
      * 
      */
-    rid?: string;
+    rid: string;
     /**
      * Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
      */
-    createdAt?: Date;
+    createdAt: Date;
     /**
      * Список офисов, куда следует привезти товар
      */
-    offices?: Array<string> | null;
+    offices: Array<string> | null;
     /**
      * Список баркодов
      */
-    skus?: Array<string>;
+    skus: Array<string>;
     /**
      * ID сборочного задания
      */
-    id?: number;
+    id: number;
     /**
      * ID склада продавца, на который поступило сборочное задание
      */
-    warehouseId?: number;
+    warehouseId: number;
     /**
      * ID склада WB, к которому привязан склад продавца
      */
-    officeId?: number;
+    officeId: number;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId: number;
     /**
      * ID размера товара в системе WB
      */
-    chrtId?: number;
+    chrtId: number;
     /**
      * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
      * 
      */
-    price?: number;
+    price: number;
     /**
      * Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях
      */
-    convertedPrice?: number;
+    convertedPrice: number;
     /**
      * Код валюты продажи
      */
-    currencyCode?: number;
+    currencyCode: number;
     /**
      * Код валюты страны продавца
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode: number;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -135,34 +135,34 @@ export interface Order {
      *   - `3` — крупногабаритный товар (КГТ+)
      * 
      */
-    cargoType?: OrderCargoTypeEnum;
+    cargoType: OrderCargoTypeEnum;
     /**
      * Тип сборочного задания:
      *   - `0` — внутренняя поставка
      *   - `1` — трансграничная поставка
      * 
      */
-    crossBorderType?: OrderCrossBorderTypeEnum;
+    crossBorderType: OrderCrossBorderTypeEnum;
     /**
      * Комментарий покупателя
      */
-    comment?: string;
+    comment: string;
     /**
      * Признак заказа товара с нулевым остатком:
      *   - `false` — заказ сделан на товар с ненулевым остатком
      *   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
      * 
      */
-    isZeroOrder?: boolean;
+    isZeroOrder: boolean;
     /**
      * Трек-номер для трансграничной поставки
      * 
      */
-    trackNumber?: string;
+    trackNumber: string;
     /**
      * 
      */
-    options?: OrderOptions;
+    options: OrderOptions;
 }
 
 
@@ -198,6 +198,34 @@ export type OrderCrossBorderTypeEnum = typeof OrderCrossBorderTypeEnum[keyof typ
  * Check if a given object implements the Order interface.
  */
 export function instanceOfOrder(value: object): value is Order {
+    if (!('address' in value) || value['address'] === undefined) return false;
+    if (!('scanPrice' in value) || value['scanPrice'] === undefined) return false;
+    if (!('deliveryType' in value) || value['deliveryType'] === undefined) return false;
+    if (value['deliveryType'] !== 'fbs') return false;
+    
+    if (!('supplyId' in value) || value['supplyId'] === undefined) return false;
+    if (!('orderUid' in value) || value['orderUid'] === undefined) return false;
+    if (!('article' in value) || value['article'] === undefined) return false;
+    if (!('colorCode' in value) || value['colorCode'] === undefined) return false;
+    if (!('rid' in value) || value['rid'] === undefined) return false;
+    if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
+    if (!('offices' in value) || value['offices'] === undefined) return false;
+    if (!('skus' in value) || value['skus'] === undefined) return false;
+    if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('warehouseId' in value) || value['warehouseId'] === undefined) return false;
+    if (!('officeId' in value) || value['officeId'] === undefined) return false;
+    if (!('nmId' in value) || value['nmId'] === undefined) return false;
+    if (!('chrtId' in value) || value['chrtId'] === undefined) return false;
+    if (!('price' in value) || value['price'] === undefined) return false;
+    if (!('convertedPrice' in value) || value['convertedPrice'] === undefined) return false;
+    if (!('currencyCode' in value) || value['currencyCode'] === undefined) return false;
+    if (!('convertedCurrencyCode' in value) || value['convertedCurrencyCode'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
+    if (!('crossBorderType' in value) || value['crossBorderType'] === undefined) return false;
+    if (!('comment' in value) || value['comment'] === undefined) return false;
+    if (!('isZeroOrder' in value) || value['isZeroOrder'] === undefined) return false;
+    if (!('trackNumber' in value) || value['trackNumber'] === undefined) return false;
+    if (!('options' in value) || value['options'] === undefined) return false;
     return true;
 }
 
@@ -211,32 +239,32 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
     }
     return {
         
-        'address': json['address'] === undefined ? undefined : json['address'] === null ? null : OrderAddressFromJSON(json['address']),
-        'scanPrice': json['scanPrice'] === undefined ? undefined : json['scanPrice'] === null ? null : json['scanPrice'],
-        'deliveryType': json['deliveryType'] == null ? undefined : json['deliveryType'],
-        'supplyId': json['supplyId'] == null ? undefined : json['supplyId'],
-        'orderUid': json['orderUid'] == null ? undefined : json['orderUid'],
-        'article': json['article'] == null ? undefined : json['article'],
-        'colorCode': json['colorCode'] == null ? undefined : json['colorCode'],
-        'rid': json['rid'] == null ? undefined : json['rid'],
-        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
-        'offices': json['offices'] === undefined ? undefined : json['offices'] === null ? null : json['offices'],
-        'skus': json['skus'] == null ? undefined : json['skus'],
-        'id': json['id'] == null ? undefined : json['id'],
-        'warehouseId': json['warehouseId'] == null ? undefined : json['warehouseId'],
-        'officeId': json['officeId'] == null ? undefined : json['officeId'],
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'chrtId': json['chrtId'] == null ? undefined : json['chrtId'],
-        'price': json['price'] == null ? undefined : json['price'],
-        'convertedPrice': json['convertedPrice'] == null ? undefined : json['convertedPrice'],
-        'currencyCode': json['currencyCode'] == null ? undefined : json['currencyCode'],
-        'convertedCurrencyCode': json['convertedCurrencyCode'] == null ? undefined : json['convertedCurrencyCode'],
-        'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
-        'crossBorderType': json['crossBorderType'] == null ? undefined : json['crossBorderType'],
-        'comment': json['comment'] == null ? undefined : json['comment'],
-        'isZeroOrder': json['isZeroOrder'] == null ? undefined : json['isZeroOrder'],
-        'trackNumber': json['trackNumber'] == null ? undefined : json['trackNumber'],
-        'options': json['options'] == null ? undefined : OrderOptionsFromJSON(json['options']),
+        'address': OrderAddressFromJSON(json['address']),
+        'scanPrice': json['scanPrice'],
+        'deliveryType': json['deliveryType'],
+        'supplyId': json['supplyId'],
+        'orderUid': json['orderUid'],
+        'article': json['article'],
+        'colorCode': json['colorCode'],
+        'rid': json['rid'],
+        'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
+        'offices': json['offices'] == null ? null : json['offices'],
+        'skus': json['skus'],
+        'id': json['id'],
+        'warehouseId': json['warehouseId'],
+        'officeId': json['officeId'],
+        'nmId': json['nmId'],
+        'chrtId': json['chrtId'],
+        'price': json['price'],
+        'convertedPrice': json['convertedPrice'],
+        'currencyCode': json['currencyCode'],
+        'convertedCurrencyCode': json['convertedCurrencyCode'],
+        'cargoType': json['cargoType'],
+        'crossBorderType': json['crossBorderType'],
+        'comment': json['comment'],
+        'isZeroOrder': json['isZeroOrder'],
+        'trackNumber': json['trackNumber'],
+        'options': OrderOptionsFromJSON(json['options']),
     };
 }
 

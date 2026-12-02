@@ -29,11 +29,11 @@ class ModelsTransitTariff(BaseModel):
     """
     ModelsTransitTariff
     """ # noqa: E501
-    transit_warehouse_name: Optional[StrictStr] = Field(default=None, description="Транзитный склад", alias="transitWarehouseName")
-    destination_warehouse_name: Optional[StrictStr] = Field(default=None, description="Склад назначения", alias="destinationWarehouseName")
+    transit_warehouse_name: StrictStr = Field(description="Транзитный склад", alias="transitWarehouseName")
+    destination_warehouse_name: StrictStr = Field(description="Склад назначения", alias="destinationWarehouseName")
     active_from: Optional[datetime] = Field(default=None, description="С какого числа доступно транзитное направление", alias="activeFrom")
-    box_tariff: Optional[List[ModelsVolumeTariff]] = Field(default=None, description="Тариф за транзит коробов. Если `null`, транзит для коробов недоступен", alias="boxTariff")
-    pallet_tariff: Optional[StrictInt] = Field(default=None, description="Тариф за паллету, ₽", alias="palletTariff")
+    box_tariff: Optional[List[ModelsVolumeTariff]] = Field(description="Тариф за транзит коробов. Если `null`, транзит для коробов недоступен", alias="boxTariff")
+    pallet_tariff: StrictInt = Field(description="Тариф за паллету, ₽", alias="palletTariff")
     __properties: ClassVar[List[str]] = ["transitWarehouseName", "destinationWarehouseName", "activeFrom", "boxTariff", "palletTariff"]
 
     model_config = ConfigDict(

@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsOptionsResultModel type satisfies the MappedNullable interface at compile time
@@ -19,17 +21,20 @@ var _ MappedNullable = &ModelsOptionsResultModel{}
 
 // ModelsOptionsResultModel struct for ModelsOptionsResultModel
 type ModelsOptionsResultModel struct {
-	Result []ModelsOptionsResultModelResultInner `json:"result,omitempty"`
+	Result []ModelsOptionsResultModelResultInner `json:"result"`
 	// ID запроса при наличии ошибок
 	RequestId *string `json:"requestId,omitempty"`
 }
+
+type _ModelsOptionsResultModel ModelsOptionsResultModel
 
 // NewModelsOptionsResultModel instantiates a new ModelsOptionsResultModel object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsOptionsResultModel() *ModelsOptionsResultModel {
+func NewModelsOptionsResultModel(result []ModelsOptionsResultModelResultInner) *ModelsOptionsResultModel {
 	this := ModelsOptionsResultModel{}
+	this.Result = result
 	return &this
 }
 
@@ -41,34 +46,26 @@ func NewModelsOptionsResultModelWithDefaults() *ModelsOptionsResultModel {
 	return &this
 }
 
-// GetResult returns the Result field value if set, zero value otherwise.
+// GetResult returns the Result field value
 func (o *ModelsOptionsResultModel) GetResult() []ModelsOptionsResultModelResultInner {
-	if o == nil || IsNil(o.Result) {
+	if o == nil {
 		var ret []ModelsOptionsResultModelResultInner
 		return ret
 	}
+
 	return o.Result
 }
 
-// GetResultOk returns a tuple with the Result field value if set, nil otherwise
+// GetResultOk returns a tuple with the Result field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModel) GetResultOk() ([]ModelsOptionsResultModelResultInner, bool) {
-	if o == nil || IsNil(o.Result) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Result, true
 }
 
-// HasResult returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModel) HasResult() bool {
-	if o != nil && !IsNil(o.Result) {
-		return true
-	}
-
-	return false
-}
-
-// SetResult gets a reference to the given []ModelsOptionsResultModelResultInner and assigns it to the Result field.
+// SetResult sets field value
 func (o *ModelsOptionsResultModel) SetResult(v []ModelsOptionsResultModelResultInner) {
 	o.Result = v
 }
@@ -115,13 +112,48 @@ func (o ModelsOptionsResultModel) MarshalJSON() ([]byte, error) {
 
 func (o ModelsOptionsResultModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Result) {
-		toSerialize["result"] = o.Result
-	}
+	toSerialize["result"] = o.Result
 	if !IsNil(o.RequestId) {
 		toSerialize["requestId"] = o.RequestId
 	}
 	return toSerialize, nil
+}
+
+func (o *ModelsOptionsResultModel) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"result",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsOptionsResultModel := _ModelsOptionsResultModel{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsOptionsResultModel)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsOptionsResultModel(varModelsOptionsResultModel)
+
+	return err
 }
 
 type NullableModelsOptionsResultModel struct {

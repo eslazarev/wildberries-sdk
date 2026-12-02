@@ -295,6 +295,12 @@ class ModelsOptionsResultModelResultInner implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['barcode'] === null) {
+            $invalidProperties[] = "'barcode' can't be null";
+        }
+        if ($this->container['warehouses'] === null && !$this->isNullableSetToNull('warehouses')) {
+            $invalidProperties[] = "'warehouses' is required";
+        }
         return $invalidProperties;
     }
 
@@ -313,7 +319,7 @@ class ModelsOptionsResultModelResultInner implements ModelInterface, ArrayAccess
     /**
      * Gets barcode
      *
-     * @return string|null
+     * @return string
      */
     public function getBarcode()
     {
@@ -323,7 +329,7 @@ class ModelsOptionsResultModelResultInner implements ModelInterface, ArrayAccess
     /**
      * Sets barcode
      *
-     * @param string|null $barcode Баркод из карточки товара
+     * @param string $barcode Баркод из карточки товара
      *
      * @return self
      */

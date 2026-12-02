@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the OrderOptions type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &OrderOptions{}
 // OrderOptions Опции заказа
 type OrderOptions struct {
 	// Признак B2B-продажи:   - `false` — не B2B-продажа   - `true` — B2B-продажа 
-	IsB2B *bool `json:"isB2B,omitempty"`
+	IsB2B bool `json:"isB2B"`
 }
+
+type _OrderOptions OrderOptions
 
 // NewOrderOptions instantiates a new OrderOptions object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderOptions() *OrderOptions {
+func NewOrderOptions(isB2B bool) *OrderOptions {
 	this := OrderOptions{}
+	this.IsB2B = isB2B
 	return &this
 }
 
@@ -40,36 +45,28 @@ func NewOrderOptionsWithDefaults() *OrderOptions {
 	return &this
 }
 
-// GetIsB2B returns the IsB2B field value if set, zero value otherwise.
+// GetIsB2B returns the IsB2B field value
 func (o *OrderOptions) GetIsB2B() bool {
-	if o == nil || IsNil(o.IsB2B) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.IsB2B
+
+	return o.IsB2B
 }
 
-// GetIsB2BOk returns a tuple with the IsB2B field value if set, nil otherwise
+// GetIsB2BOk returns a tuple with the IsB2B field value
 // and a boolean to check if the value has been set.
 func (o *OrderOptions) GetIsB2BOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsB2B) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IsB2B, true
+	return &o.IsB2B, true
 }
 
-// HasIsB2B returns a boolean if a field has been set.
-func (o *OrderOptions) HasIsB2B() bool {
-	if o != nil && !IsNil(o.IsB2B) {
-		return true
-	}
-
-	return false
-}
-
-// SetIsB2B gets a reference to the given bool and assigns it to the IsB2B field.
+// SetIsB2B sets field value
 func (o *OrderOptions) SetIsB2B(v bool) {
-	o.IsB2B = &v
+	o.IsB2B = v
 }
 
 func (o OrderOptions) MarshalJSON() ([]byte, error) {
@@ -82,10 +79,45 @@ func (o OrderOptions) MarshalJSON() ([]byte, error) {
 
 func (o OrderOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.IsB2B) {
-		toSerialize["isB2B"] = o.IsB2B
-	}
+	toSerialize["isB2B"] = o.IsB2B
 	return toSerialize, nil
+}
+
+func (o *OrderOptions) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"isB2B",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varOrderOptions := _OrderOptions{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varOrderOptions)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OrderOptions(varOrderOptions)
+
+	return err
 }
 
 type NullableOrderOptions struct {

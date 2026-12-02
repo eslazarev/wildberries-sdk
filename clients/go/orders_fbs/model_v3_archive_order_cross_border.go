@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V3ArchiveOrderCrossBorder type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &V3ArchiveOrderCrossBorder{}
 // V3ArchiveOrderCrossBorder Информация о трансграничной поставке
 type V3ArchiveOrderCrossBorder struct {
 	// ID посылки
-	Parcel *string `json:"parcel,omitempty"`
+	Parcel string `json:"parcel"`
 }
+
+type _V3ArchiveOrderCrossBorder V3ArchiveOrderCrossBorder
 
 // NewV3ArchiveOrderCrossBorder instantiates a new V3ArchiveOrderCrossBorder object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV3ArchiveOrderCrossBorder() *V3ArchiveOrderCrossBorder {
+func NewV3ArchiveOrderCrossBorder(parcel string) *V3ArchiveOrderCrossBorder {
 	this := V3ArchiveOrderCrossBorder{}
+	this.Parcel = parcel
 	return &this
 }
 
@@ -40,36 +45,28 @@ func NewV3ArchiveOrderCrossBorderWithDefaults() *V3ArchiveOrderCrossBorder {
 	return &this
 }
 
-// GetParcel returns the Parcel field value if set, zero value otherwise.
+// GetParcel returns the Parcel field value
 func (o *V3ArchiveOrderCrossBorder) GetParcel() string {
-	if o == nil || IsNil(o.Parcel) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Parcel
+
+	return o.Parcel
 }
 
-// GetParcelOk returns a tuple with the Parcel field value if set, nil otherwise
+// GetParcelOk returns a tuple with the Parcel field value
 // and a boolean to check if the value has been set.
 func (o *V3ArchiveOrderCrossBorder) GetParcelOk() (*string, bool) {
-	if o == nil || IsNil(o.Parcel) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Parcel, true
+	return &o.Parcel, true
 }
 
-// HasParcel returns a boolean if a field has been set.
-func (o *V3ArchiveOrderCrossBorder) HasParcel() bool {
-	if o != nil && !IsNil(o.Parcel) {
-		return true
-	}
-
-	return false
-}
-
-// SetParcel gets a reference to the given string and assigns it to the Parcel field.
+// SetParcel sets field value
 func (o *V3ArchiveOrderCrossBorder) SetParcel(v string) {
-	o.Parcel = &v
+	o.Parcel = v
 }
 
 func (o V3ArchiveOrderCrossBorder) MarshalJSON() ([]byte, error) {
@@ -82,10 +79,45 @@ func (o V3ArchiveOrderCrossBorder) MarshalJSON() ([]byte, error) {
 
 func (o V3ArchiveOrderCrossBorder) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Parcel) {
-		toSerialize["parcel"] = o.Parcel
-	}
+	toSerialize["parcel"] = o.Parcel
 	return toSerialize, nil
+}
+
+func (o *V3ArchiveOrderCrossBorder) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"parcel",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV3ArchiveOrderCrossBorder := _V3ArchiveOrderCrossBorder{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV3ArchiveOrderCrossBorder)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V3ArchiveOrderCrossBorder(varV3ArchiveOrderCrossBorder)
+
+	return err
 }
 
 type NullableV3ArchiveOrderCrossBorder struct {

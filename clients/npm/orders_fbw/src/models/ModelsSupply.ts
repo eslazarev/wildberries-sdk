@@ -22,7 +22,7 @@ export interface ModelsSupply {
     /**
      * Телефон пользователя, создавшего поставку
      */
-    phone?: string;
+    phone: string;
     /**
      * ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`
      */
@@ -30,7 +30,7 @@ export interface ModelsSupply {
     /**
      * ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
      */
-    preorderID?: number;
+    preorderID: number;
     /**
      * Дата и время создания поставки
      */
@@ -57,7 +57,7 @@ export interface ModelsSupply {
      *   - `6` — Отгружено на воротах
      * 
      */
-    statusID?: ModelsSupplyStatusIDEnum;
+    statusID: ModelsSupplyStatusIDEnum;
     /**
      * ID типа поставки:
      *   - `0` — Без коробов (виртуальная поставка)
@@ -66,7 +66,7 @@ export interface ModelsSupply {
      *   - `6` — Суперсейф
      * 
      */
-    boxTypeID?: any | null;
+    boxTypeID: any | null;
     /**
      * Тип поставки — **Поштучная палета**:
      *   - `true` — да
@@ -97,6 +97,10 @@ export type ModelsSupplyStatusIDEnum = typeof ModelsSupplyStatusIDEnum[keyof typ
  * Check if a given object implements the ModelsSupply interface.
  */
 export function instanceOfModelsSupply(value: object): value is ModelsSupply {
+    if (!('phone' in value) || value['phone'] === undefined) return false;
+    if (!('preorderID' in value) || value['preorderID'] === undefined) return false;
+    if (!('statusID' in value) || value['statusID'] === undefined) return false;
+    if (!('boxTypeID' in value) || value['boxTypeID'] === undefined) return false;
     return true;
 }
 
@@ -110,15 +114,15 @@ export function ModelsSupplyFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'phone': json['phone'] == null ? undefined : json['phone'],
+        'phone': json['phone'],
         'supplyID': json['supplyID'] === undefined ? undefined : json['supplyID'] === null ? null : json['supplyID'],
-        'preorderID': json['preorderID'] == null ? undefined : json['preorderID'],
+        'preorderID': json['preorderID'],
         'createDate': json['createDate'] == null ? undefined : json['createDate'],
         'supplyDate': json['supplyDate'] === undefined ? undefined : json['supplyDate'] === null ? null : json['supplyDate'],
         'factDate': json['factDate'] === undefined ? undefined : json['factDate'] === null ? null : json['factDate'],
         'updatedDate': json['updatedDate'] === undefined ? undefined : json['updatedDate'] === null ? null : json['updatedDate'],
-        'statusID': json['statusID'] == null ? undefined : json['statusID'],
-        'boxTypeID': json['boxTypeID'] === undefined ? undefined : json['boxTypeID'] === null ? null : json['boxTypeID'],
+        'statusID': json['statusID'],
+        'boxTypeID': json['boxTypeID'],
         'isBoxOnPallet': json['isBoxOnPallet'] == null ? undefined : json['isBoxOnPallet'],
     };
 }

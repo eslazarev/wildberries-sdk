@@ -13,17 +13,17 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsOptionsResultModel {
-    #[serde(rename = "result", skip_serializing_if = "Option::is_none")]
-    pub result: Option<Vec<models::ModelsOptionsResultModelResultInner>>,
+    #[serde(rename = "result")]
+    pub result: Vec<models::ModelsOptionsResultModelResultInner>,
     /// ID запроса при наличии ошибок
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
 }
 
 impl ModelsOptionsResultModel {
-    pub fn new() -> ModelsOptionsResultModel {
+    pub fn new(result: Vec<models::ModelsOptionsResultModelResultInner>) -> ModelsOptionsResultModel {
         ModelsOptionsResultModel {
-            result: None,
+            result,
             request_id: None,
         }
     }

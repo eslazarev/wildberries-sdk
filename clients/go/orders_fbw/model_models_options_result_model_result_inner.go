@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsOptionsResultModelResultInner type satisfies the MappedNullable interface at compile time
@@ -20,20 +22,24 @@ var _ MappedNullable = &ModelsOptionsResultModelResultInner{}
 // ModelsOptionsResultModelResultInner struct for ModelsOptionsResultModelResultInner
 type ModelsOptionsResultModelResultInner struct {
 	// Баркод из карточки товара
-	Barcode *string `json:"barcode,omitempty"`
+	Barcode string `json:"barcode"`
 	Error *ModelsOptionsResultModelResultInnerError `json:"error,omitempty"`
 	// Наличие ошибки:   - `true` — ошибка есть   - Поля нет — ошибка отсутствует 
 	IsError *bool `json:"isError,omitempty"`
 	// Список складов. При наличии ошибки будет `null`
-	Warehouses []ModelsOptionsResultModelResultInnerWarehousesInner `json:"warehouses,omitempty"`
+	Warehouses []ModelsOptionsResultModelResultInnerWarehousesInner `json:"warehouses"`
 }
+
+type _ModelsOptionsResultModelResultInner ModelsOptionsResultModelResultInner
 
 // NewModelsOptionsResultModelResultInner instantiates a new ModelsOptionsResultModelResultInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsOptionsResultModelResultInner() *ModelsOptionsResultModelResultInner {
+func NewModelsOptionsResultModelResultInner(barcode string, warehouses []ModelsOptionsResultModelResultInnerWarehousesInner) *ModelsOptionsResultModelResultInner {
 	this := ModelsOptionsResultModelResultInner{}
+	this.Barcode = barcode
+	this.Warehouses = warehouses
 	return &this
 }
 
@@ -45,36 +51,28 @@ func NewModelsOptionsResultModelResultInnerWithDefaults() *ModelsOptionsResultMo
 	return &this
 }
 
-// GetBarcode returns the Barcode field value if set, zero value otherwise.
+// GetBarcode returns the Barcode field value
 func (o *ModelsOptionsResultModelResultInner) GetBarcode() string {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Barcode
+
+	return o.Barcode
 }
 
-// GetBarcodeOk returns a tuple with the Barcode field value if set, nil otherwise
+// GetBarcodeOk returns a tuple with the Barcode field value
 // and a boolean to check if the value has been set.
 func (o *ModelsOptionsResultModelResultInner) GetBarcodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Barcode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Barcode, true
+	return &o.Barcode, true
 }
 
-// HasBarcode returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInner) HasBarcode() bool {
-	if o != nil && !IsNil(o.Barcode) {
-		return true
-	}
-
-	return false
-}
-
-// SetBarcode gets a reference to the given string and assigns it to the Barcode field.
+// SetBarcode sets field value
 func (o *ModelsOptionsResultModelResultInner) SetBarcode(v string) {
-	o.Barcode = &v
+	o.Barcode = v
 }
 
 // GetError returns the Error field value if set, zero value otherwise.
@@ -141,16 +139,18 @@ func (o *ModelsOptionsResultModelResultInner) SetIsError(v bool) {
 	o.IsError = &v
 }
 
-// GetWarehouses returns the Warehouses field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWarehouses returns the Warehouses field value
+// If the value is explicit nil, the zero value for []ModelsOptionsResultModelResultInnerWarehousesInner will be returned
 func (o *ModelsOptionsResultModelResultInner) GetWarehouses() []ModelsOptionsResultModelResultInnerWarehousesInner {
 	if o == nil {
 		var ret []ModelsOptionsResultModelResultInnerWarehousesInner
 		return ret
 	}
+
 	return o.Warehouses
 }
 
-// GetWarehousesOk returns a tuple with the Warehouses field value if set, nil otherwise
+// GetWarehousesOk returns a tuple with the Warehouses field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ModelsOptionsResultModelResultInner) GetWarehousesOk() ([]ModelsOptionsResultModelResultInnerWarehousesInner, bool) {
@@ -160,16 +160,7 @@ func (o *ModelsOptionsResultModelResultInner) GetWarehousesOk() ([]ModelsOptions
 	return o.Warehouses, true
 }
 
-// HasWarehouses returns a boolean if a field has been set.
-func (o *ModelsOptionsResultModelResultInner) HasWarehouses() bool {
-	if o != nil && !IsNil(o.Warehouses) {
-		return true
-	}
-
-	return false
-}
-
-// SetWarehouses gets a reference to the given []ModelsOptionsResultModelResultInnerWarehousesInner and assigns it to the Warehouses field.
+// SetWarehouses sets field value
 func (o *ModelsOptionsResultModelResultInner) SetWarehouses(v []ModelsOptionsResultModelResultInnerWarehousesInner) {
 	o.Warehouses = v
 }
@@ -184,9 +175,7 @@ func (o ModelsOptionsResultModelResultInner) MarshalJSON() ([]byte, error) {
 
 func (o ModelsOptionsResultModelResultInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Barcode) {
-		toSerialize["barcode"] = o.Barcode
-	}
+	toSerialize["barcode"] = o.Barcode
 	if !IsNil(o.Error) {
 		toSerialize["error"] = o.Error
 	}
@@ -197,6 +186,44 @@ func (o ModelsOptionsResultModelResultInner) ToMap() (map[string]interface{}, er
 		toSerialize["warehouses"] = o.Warehouses
 	}
 	return toSerialize, nil
+}
+
+func (o *ModelsOptionsResultModelResultInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"barcode",
+		"warehouses",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsOptionsResultModelResultInner := _ModelsOptionsResultModelResultInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsOptionsResultModelResultInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsOptionsResultModelResultInner(varModelsOptionsResultModelResultInner)
+
+	return err
 }
 
 type NullableModelsOptionsResultModelResultInner struct {

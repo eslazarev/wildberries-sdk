@@ -1,7 +1,7 @@
 /*
  * Общение с покупателями
  *
- * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+ * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
  *
  * The version of the OpenAPI document: communication
  * 
@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Chat {
     /// ID чата
-    #[serde(rename = "chatID", skip_serializing_if = "Option::is_none")]
-    pub chat_id: Option<String>,
+    #[serde(rename = "chatID")]
+    pub chat_id: String,
     /// Подпись чата. Требуется при [отправке сообщения](./customer-communication#tag/buyersChat/operation/postV1SellerMessage) 
-    #[serde(rename = "replySign", skip_serializing_if = "Option::is_none")]
-    pub reply_sign: Option<String>,
+    #[serde(rename = "replySign")]
+    pub reply_sign: String,
     /// Имя покупателя
-    #[serde(rename = "clientName", skip_serializing_if = "Option::is_none")]
-    pub client_name: Option<String>,
+    #[serde(rename = "clientName")]
+    pub client_name: String,
     #[serde(rename = "goodCard", skip_serializing_if = "Option::is_none")]
     pub good_card: Option<Box<models::Listing>>,
     /// Последнее сообщение в чате
@@ -30,11 +30,11 @@ pub struct Chat {
 }
 
 impl Chat {
-    pub fn new() -> Chat {
+    pub fn new(chat_id: String, reply_sign: String, client_name: String) -> Chat {
         Chat {
-            chat_id: None,
-            reply_sign: None,
-            client_name: None,
+            chat_id,
+            reply_sign,
+            client_name,
             good_card: None,
             last_message: None,
         }

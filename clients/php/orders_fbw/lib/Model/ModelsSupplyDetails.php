@@ -486,6 +486,12 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['phone'] === null) {
+            $invalidProperties[] = "'phone' can't be null";
+        }
+        if ($this->container['status_id'] === null) {
+            $invalidProperties[] = "'status_id' can't be null";
+        }
         $allowedValues = $this->getStatusIdAllowableValues();
         if (!is_null($this->container['status_id']) && !in_array($this->container['status_id'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -495,6 +501,39 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
             );
         }
 
+        if ($this->container['box_type_id'] === null) {
+            $invalidProperties[] = "'box_type_id' can't be null";
+        }
+        if ($this->container['create_date'] === null) {
+            $invalidProperties[] = "'create_date' can't be null";
+        }
+        if ($this->container['warehouse_id'] === null) {
+            $invalidProperties[] = "'warehouse_id' can't be null";
+        }
+        if ($this->container['warehouse_name'] === null) {
+            $invalidProperties[] = "'warehouse_name' can't be null";
+        }
+        if ($this->container['actual_warehouse_name'] === null) {
+            $invalidProperties[] = "'actual_warehouse_name' can't be null";
+        }
+        if ($this->container['transit_warehouse_name'] === null) {
+            $invalidProperties[] = "'transit_warehouse_name' can't be null";
+        }
+        if ($this->container['quantity'] === null) {
+            $invalidProperties[] = "'quantity' can't be null";
+        }
+        if ($this->container['ready_for_sale_quantity'] === null) {
+            $invalidProperties[] = "'ready_for_sale_quantity' can't be null";
+        }
+        if ($this->container['accepted_quantity'] === null) {
+            $invalidProperties[] = "'accepted_quantity' can't be null";
+        }
+        if ($this->container['unloading_quantity'] === null) {
+            $invalidProperties[] = "'unloading_quantity' can't be null";
+        }
+        if ($this->container['depersonalized_quantity'] === null && !$this->isNullableSetToNull('depersonalized_quantity')) {
+            $invalidProperties[] = "'depersonalized_quantity' is required";
+        }
         return $invalidProperties;
     }
 
@@ -513,7 +552,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets phone
      *
-     * @return string|null
+     * @return string
      */
     public function getPhone()
     {
@@ -523,7 +562,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets phone
      *
-     * @param string|null $phone Телефон пользователя, создавшего поставку
+     * @param string $phone Телефон пользователя, создавшего поставку
      *
      * @return self
      */
@@ -540,7 +579,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets status_id
      *
-     * @return int|null
+     * @return int
      */
     public function getStatusId()
     {
@@ -550,7 +589,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status_id
      *
-     * @param int|null $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+     * @param int $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
      *
      * @return self
      */
@@ -604,7 +643,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets box_type_id
      *
-     * @return int|null
+     * @return int
      */
     public function getBoxTypeId()
     {
@@ -614,7 +653,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets box_type_id
      *
-     * @param int|null $box_type_id ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
+     * @param int $box_type_id ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
      *
      * @return self
      */
@@ -631,7 +670,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets create_date
      *
-     * @return string|null
+     * @return string
      */
     public function getCreateDate()
     {
@@ -641,7 +680,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets create_date
      *
-     * @param string|null $create_date Дата и время создания поставки
+     * @param string $create_date Дата и время создания поставки
      *
      * @return self
      */
@@ -760,7 +799,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets warehouse_id
      *
-     * @return int|null
+     * @return int
      */
     public function getWarehouseId()
     {
@@ -770,7 +809,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets warehouse_id
      *
-     * @param int|null $warehouse_id ID склада, на который планируется поставка
+     * @param int $warehouse_id ID склада, на который планируется поставка
      *
      * @return self
      */
@@ -787,7 +826,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets warehouse_name
      *
-     * @return string|null
+     * @return string
      */
     public function getWarehouseName()
     {
@@ -797,7 +836,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets warehouse_name
      *
-     * @param string|null $warehouse_name Название склада, на который планируется поставка
+     * @param string $warehouse_name Название склада, на который планируется поставка
      *
      * @return self
      */
@@ -848,7 +887,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets actual_warehouse_name
      *
-     * @return string|null
+     * @return string
      */
     public function getActualWarehouseName()
     {
@@ -858,7 +897,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets actual_warehouse_name
      *
-     * @param string|null $actual_warehouse_name Название склада, на который поставка привезена
+     * @param string $actual_warehouse_name Название склада, на который поставка привезена
      *
      * @return self
      */
@@ -909,7 +948,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets transit_warehouse_name
      *
-     * @return string|null
+     * @return string
      */
     public function getTransitWarehouseName()
     {
@@ -919,7 +958,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets transit_warehouse_name
      *
-     * @param string|null $transit_warehouse_name Название транзитного склада
+     * @param string $transit_warehouse_name Название транзитного склада
      *
      * @return self
      */
@@ -1140,7 +1179,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets quantity
      *
-     * @return int|null
+     * @return int
      */
     public function getQuantity()
     {
@@ -1150,7 +1189,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets quantity
      *
-     * @param int|null $quantity Добавлено в поставку/заказ, шт
+     * @param int $quantity Добавлено в поставку/заказ, шт
      *
      * @return self
      */
@@ -1167,7 +1206,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets ready_for_sale_quantity
      *
-     * @return int|null
+     * @return int
      */
     public function getReadyForSaleQuantity()
     {
@@ -1177,7 +1216,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets ready_for_sale_quantity
      *
-     * @param int|null $ready_for_sale_quantity Поступило в продажу, шт
+     * @param int $ready_for_sale_quantity Поступило в продажу, шт
      *
      * @return self
      */
@@ -1194,7 +1233,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets accepted_quantity
      *
-     * @return int|null
+     * @return int
      */
     public function getAcceptedQuantity()
     {
@@ -1204,7 +1243,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets accepted_quantity
      *
-     * @param int|null $accepted_quantity Принято, шт
+     * @param int $accepted_quantity Принято, шт
      *
      * @return self
      */
@@ -1221,7 +1260,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets unloading_quantity
      *
-     * @return int|null
+     * @return int
      */
     public function getUnloadingQuantity()
     {
@@ -1231,7 +1270,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets unloading_quantity
      *
-     * @param int|null $unloading_quantity Количество товара, находящегося на раскладке, шт
+     * @param int $unloading_quantity Количество товара, находящегося на раскладке, шт
      *
      * @return self
      */

@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V3OrderMetaAPI type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &V3OrderMetaAPI{}
 // V3OrderMetaAPI struct for V3OrderMetaAPI
 type V3OrderMetaAPI struct {
 	// ID сборочного задания
-	Id *int32 `json:"id,omitempty"`
+	Id int32 `json:"id"`
 	// Идентификаторы маркировки сборочного задания
-	MetaDetails []MetaDetailsInner `json:"metaDetails,omitempty"`
+	MetaDetails []MetaDetailsInner `json:"metaDetails"`
 }
+
+type _V3OrderMetaAPI V3OrderMetaAPI
 
 // NewV3OrderMetaAPI instantiates a new V3OrderMetaAPI object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV3OrderMetaAPI() *V3OrderMetaAPI {
+func NewV3OrderMetaAPI(id int32, metaDetails []MetaDetailsInner) *V3OrderMetaAPI {
 	this := V3OrderMetaAPI{}
+	this.Id = id
+	this.MetaDetails = metaDetails
 	return &this
 }
 
@@ -42,66 +48,50 @@ func NewV3OrderMetaAPIWithDefaults() *V3OrderMetaAPI {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *V3OrderMetaAPI) GetId() int32 {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *V3OrderMetaAPI) GetIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *V3OrderMetaAPI) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given int32 and assigns it to the Id field.
+// SetId sets field value
 func (o *V3OrderMetaAPI) SetId(v int32) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetMetaDetails returns the MetaDetails field value if set, zero value otherwise.
+// GetMetaDetails returns the MetaDetails field value
 func (o *V3OrderMetaAPI) GetMetaDetails() []MetaDetailsInner {
-	if o == nil || IsNil(o.MetaDetails) {
+	if o == nil {
 		var ret []MetaDetailsInner
 		return ret
 	}
+
 	return o.MetaDetails
 }
 
-// GetMetaDetailsOk returns a tuple with the MetaDetails field value if set, nil otherwise
+// GetMetaDetailsOk returns a tuple with the MetaDetails field value
 // and a boolean to check if the value has been set.
 func (o *V3OrderMetaAPI) GetMetaDetailsOk() ([]MetaDetailsInner, bool) {
-	if o == nil || IsNil(o.MetaDetails) {
+	if o == nil {
 		return nil, false
 	}
 	return o.MetaDetails, true
 }
 
-// HasMetaDetails returns a boolean if a field has been set.
-func (o *V3OrderMetaAPI) HasMetaDetails() bool {
-	if o != nil && !IsNil(o.MetaDetails) {
-		return true
-	}
-
-	return false
-}
-
-// SetMetaDetails gets a reference to the given []MetaDetailsInner and assigns it to the MetaDetails field.
+// SetMetaDetails sets field value
 func (o *V3OrderMetaAPI) SetMetaDetails(v []MetaDetailsInner) {
 	o.MetaDetails = v
 }
@@ -116,13 +106,47 @@ func (o V3OrderMetaAPI) MarshalJSON() ([]byte, error) {
 
 func (o V3OrderMetaAPI) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	if !IsNil(o.MetaDetails) {
-		toSerialize["metaDetails"] = o.MetaDetails
-	}
+	toSerialize["id"] = o.Id
+	toSerialize["metaDetails"] = o.MetaDetails
 	return toSerialize, nil
+}
+
+func (o *V3OrderMetaAPI) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"metaDetails",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV3OrderMetaAPI := _V3OrderMetaAPI{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV3OrderMetaAPI)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V3OrderMetaAPI(varV3OrderMetaAPI)
+
+	return err
 }
 
 type NullableV3OrderMetaAPI struct {

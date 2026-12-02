@@ -14,25 +14,25 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsOptionsResultModelResultInner {
     /// Баркод из карточки товара
-    #[serde(rename = "barcode", skip_serializing_if = "Option::is_none")]
-    pub barcode: Option<String>,
+    #[serde(rename = "barcode")]
+    pub barcode: String,
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<Box<models::ModelsOptionsResultModelResultInnerError>>,
     /// Наличие ошибки:   - `true` — ошибка есть   - Поля нет — ошибка отсутствует 
     #[serde(rename = "isError", skip_serializing_if = "Option::is_none")]
     pub is_error: Option<bool>,
     /// Список складов. При наличии ошибки будет `null`
-    #[serde(rename = "warehouses", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub warehouses: Option<Option<Vec<models::ModelsOptionsResultModelResultInnerWarehousesInner>>>,
+    #[serde(rename = "warehouses", deserialize_with = "Option::deserialize")]
+    pub warehouses: Option<Vec<models::ModelsOptionsResultModelResultInnerWarehousesInner>>,
 }
 
 impl ModelsOptionsResultModelResultInner {
-    pub fn new() -> ModelsOptionsResultModelResultInner {
+    pub fn new(barcode: String, warehouses: Option<Vec<models::ModelsOptionsResultModelResultInnerWarehousesInner>>) -> ModelsOptionsResultModelResultInner {
         ModelsOptionsResultModelResultInner {
-            barcode: None,
+            barcode,
             error: None,
             is_error: None,
-            warehouses: None,
+            warehouses,
         }
     }
 }

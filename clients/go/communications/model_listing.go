@@ -1,7 +1,7 @@
 /*
 Общение с покупателями
 
-<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+<div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
 
 API version: communication
 */
@@ -12,6 +12,8 @@ package communications
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Listing type satisfies the MappedNullable interface at compile time
@@ -20,23 +22,30 @@ var _ MappedNullable = &Listing{}
 // Listing Информация о заказе
 type Listing struct {
 	// Артикул WB
-	NmID *int32 `json:"nmID,omitempty"`
+	NmID int32 `json:"nmID"`
 	// Фактическая цена с учетом всех скидок. Взимается с покупателя
-	Price *int32 `json:"price,omitempty"`
+	Price int32 `json:"price"`
 	// Валюта
-	PriceCurrency *string `json:"priceCurrency,omitempty"`
+	PriceCurrency string `json:"priceCurrency"`
 	// Уникальный ID заказа. <br> Примечание: `rid` — это `srid` в ответах методов:   - [Заявки покупателей на возврат](./customer-communication#tag/buyersReturns/operation/getV1Claims)   - [Лента заказов](./analytics#tag/orderFeed/operation/postV1OrderFeed)   - [Заказы](./reports#tag/mainReports/operation/getV1SupplierOrders)   - [Продажи](./reports#tag/mainReports/operation/getV1SupplierSales)   - [Отчёт о возвратах и перемещении товаров](./reports#tag/returnsAndItemMovementReport)   - [Детализации к отчётам реализации по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailedReportId)   - [Детализации к отчётам реализации за период](./documents-and-accounting#tag/financialReports/operation/postV1SalesReportsDetailed)   - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed) 
-	Rid *string `json:"rid,omitempty"`
+	Rid string `json:"rid"`
 	// Размер товара, соответствует `wbSize` в [карточке товара](./item-management#tag/listings/operation/postV2GetCardsList)
-	Size *string `json:"size,omitempty"`
+	Size string `json:"size"`
 }
+
+type _Listing Listing
 
 // NewListing instantiates a new Listing object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewListing() *Listing {
+func NewListing(nmID int32, price int32, priceCurrency string, rid string, size string) *Listing {
 	this := Listing{}
+	this.NmID = nmID
+	this.Price = price
+	this.PriceCurrency = priceCurrency
+	this.Rid = rid
+	this.Size = size
 	return &this
 }
 
@@ -48,164 +57,124 @@ func NewListingWithDefaults() *Listing {
 	return &this
 }
 
-// GetNmID returns the NmID field value if set, zero value otherwise.
+// GetNmID returns the NmID field value
 func (o *Listing) GetNmID() int32 {
-	if o == nil || IsNil(o.NmID) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.NmID
+
+	return o.NmID
 }
 
-// GetNmIDOk returns a tuple with the NmID field value if set, nil otherwise
+// GetNmIDOk returns a tuple with the NmID field value
 // and a boolean to check if the value has been set.
 func (o *Listing) GetNmIDOk() (*int32, bool) {
-	if o == nil || IsNil(o.NmID) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmID, true
+	return &o.NmID, true
 }
 
-// HasNmID returns a boolean if a field has been set.
-func (o *Listing) HasNmID() bool {
-	if o != nil && !IsNil(o.NmID) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmID gets a reference to the given int32 and assigns it to the NmID field.
+// SetNmID sets field value
 func (o *Listing) SetNmID(v int32) {
-	o.NmID = &v
+	o.NmID = v
 }
 
-// GetPrice returns the Price field value if set, zero value otherwise.
+// GetPrice returns the Price field value
 func (o *Listing) GetPrice() int32 {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Price
+
+	return o.Price
 }
 
-// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
 func (o *Listing) GetPriceOk() (*int32, bool) {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Price, true
+	return &o.Price, true
 }
 
-// HasPrice returns a boolean if a field has been set.
-func (o *Listing) HasPrice() bool {
-	if o != nil && !IsNil(o.Price) {
-		return true
-	}
-
-	return false
-}
-
-// SetPrice gets a reference to the given int32 and assigns it to the Price field.
+// SetPrice sets field value
 func (o *Listing) SetPrice(v int32) {
-	o.Price = &v
+	o.Price = v
 }
 
-// GetPriceCurrency returns the PriceCurrency field value if set, zero value otherwise.
+// GetPriceCurrency returns the PriceCurrency field value
 func (o *Listing) GetPriceCurrency() string {
-	if o == nil || IsNil(o.PriceCurrency) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.PriceCurrency
+
+	return o.PriceCurrency
 }
 
-// GetPriceCurrencyOk returns a tuple with the PriceCurrency field value if set, nil otherwise
+// GetPriceCurrencyOk returns a tuple with the PriceCurrency field value
 // and a boolean to check if the value has been set.
 func (o *Listing) GetPriceCurrencyOk() (*string, bool) {
-	if o == nil || IsNil(o.PriceCurrency) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PriceCurrency, true
+	return &o.PriceCurrency, true
 }
 
-// HasPriceCurrency returns a boolean if a field has been set.
-func (o *Listing) HasPriceCurrency() bool {
-	if o != nil && !IsNil(o.PriceCurrency) {
-		return true
-	}
-
-	return false
-}
-
-// SetPriceCurrency gets a reference to the given string and assigns it to the PriceCurrency field.
+// SetPriceCurrency sets field value
 func (o *Listing) SetPriceCurrency(v string) {
-	o.PriceCurrency = &v
+	o.PriceCurrency = v
 }
 
-// GetRid returns the Rid field value if set, zero value otherwise.
+// GetRid returns the Rid field value
 func (o *Listing) GetRid() string {
-	if o == nil || IsNil(o.Rid) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Rid
+
+	return o.Rid
 }
 
-// GetRidOk returns a tuple with the Rid field value if set, nil otherwise
+// GetRidOk returns a tuple with the Rid field value
 // and a boolean to check if the value has been set.
 func (o *Listing) GetRidOk() (*string, bool) {
-	if o == nil || IsNil(o.Rid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Rid, true
+	return &o.Rid, true
 }
 
-// HasRid returns a boolean if a field has been set.
-func (o *Listing) HasRid() bool {
-	if o != nil && !IsNil(o.Rid) {
-		return true
-	}
-
-	return false
-}
-
-// SetRid gets a reference to the given string and assigns it to the Rid field.
+// SetRid sets field value
 func (o *Listing) SetRid(v string) {
-	o.Rid = &v
+	o.Rid = v
 }
 
-// GetSize returns the Size field value if set, zero value otherwise.
+// GetSize returns the Size field value
 func (o *Listing) GetSize() string {
-	if o == nil || IsNil(o.Size) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Size
+
+	return o.Size
 }
 
-// GetSizeOk returns a tuple with the Size field value if set, nil otherwise
+// GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
 func (o *Listing) GetSizeOk() (*string, bool) {
-	if o == nil || IsNil(o.Size) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Size, true
+	return &o.Size, true
 }
 
-// HasSize returns a boolean if a field has been set.
-func (o *Listing) HasSize() bool {
-	if o != nil && !IsNil(o.Size) {
-		return true
-	}
-
-	return false
-}
-
-// SetSize gets a reference to the given string and assigns it to the Size field.
+// SetSize sets field value
 func (o *Listing) SetSize(v string) {
-	o.Size = &v
+	o.Size = v
 }
 
 func (o Listing) MarshalJSON() ([]byte, error) {
@@ -218,22 +187,53 @@ func (o Listing) MarshalJSON() ([]byte, error) {
 
 func (o Listing) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.NmID) {
-		toSerialize["nmID"] = o.NmID
-	}
-	if !IsNil(o.Price) {
-		toSerialize["price"] = o.Price
-	}
-	if !IsNil(o.PriceCurrency) {
-		toSerialize["priceCurrency"] = o.PriceCurrency
-	}
-	if !IsNil(o.Rid) {
-		toSerialize["rid"] = o.Rid
-	}
-	if !IsNil(o.Size) {
-		toSerialize["size"] = o.Size
-	}
+	toSerialize["nmID"] = o.NmID
+	toSerialize["price"] = o.Price
+	toSerialize["priceCurrency"] = o.PriceCurrency
+	toSerialize["rid"] = o.Rid
+	toSerialize["size"] = o.Size
 	return toSerialize, nil
+}
+
+func (o *Listing) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"nmID",
+		"price",
+		"priceCurrency",
+		"rid",
+		"size",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varListing := _Listing{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varListing)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Listing(varListing)
+
+	return err
 }
 
 type NullableListing struct {

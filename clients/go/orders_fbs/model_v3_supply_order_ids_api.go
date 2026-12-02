@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V3SupplyOrderIDsAPI type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &V3SupplyOrderIDsAPI{}
 // V3SupplyOrderIDsAPI struct for V3SupplyOrderIDsAPI
 type V3SupplyOrderIDsAPI struct {
 	// ID сборочных заданий
-	OrderIds []int32 `json:"orderIds,omitempty"`
+	OrderIds []int32 `json:"orderIds"`
 }
+
+type _V3SupplyOrderIDsAPI V3SupplyOrderIDsAPI
 
 // NewV3SupplyOrderIDsAPI instantiates a new V3SupplyOrderIDsAPI object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV3SupplyOrderIDsAPI() *V3SupplyOrderIDsAPI {
+func NewV3SupplyOrderIDsAPI(orderIds []int32) *V3SupplyOrderIDsAPI {
 	this := V3SupplyOrderIDsAPI{}
+	this.OrderIds = orderIds
 	return &this
 }
 
@@ -40,16 +45,18 @@ func NewV3SupplyOrderIDsAPIWithDefaults() *V3SupplyOrderIDsAPI {
 	return &this
 }
 
-// GetOrderIds returns the OrderIds field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOrderIds returns the OrderIds field value
+// If the value is explicit nil, the zero value for []int32 will be returned
 func (o *V3SupplyOrderIDsAPI) GetOrderIds() []int32 {
 	if o == nil {
 		var ret []int32
 		return ret
 	}
+
 	return o.OrderIds
 }
 
-// GetOrderIdsOk returns a tuple with the OrderIds field value if set, nil otherwise
+// GetOrderIdsOk returns a tuple with the OrderIds field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V3SupplyOrderIDsAPI) GetOrderIdsOk() ([]int32, bool) {
@@ -59,16 +66,7 @@ func (o *V3SupplyOrderIDsAPI) GetOrderIdsOk() ([]int32, bool) {
 	return o.OrderIds, true
 }
 
-// HasOrderIds returns a boolean if a field has been set.
-func (o *V3SupplyOrderIDsAPI) HasOrderIds() bool {
-	if o != nil && !IsNil(o.OrderIds) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrderIds gets a reference to the given []int32 and assigns it to the OrderIds field.
+// SetOrderIds sets field value
 func (o *V3SupplyOrderIDsAPI) SetOrderIds(v []int32) {
 	o.OrderIds = v
 }
@@ -87,6 +85,43 @@ func (o V3SupplyOrderIDsAPI) ToMap() (map[string]interface{}, error) {
 		toSerialize["orderIds"] = o.OrderIds
 	}
 	return toSerialize, nil
+}
+
+func (o *V3SupplyOrderIDsAPI) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"orderIds",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV3SupplyOrderIDsAPI := _V3SupplyOrderIDsAPI{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV3SupplyOrderIDsAPI)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V3SupplyOrderIDsAPI(varV3SupplyOrderIDsAPI)
+
+	return err
 }
 
 type NullableV3SupplyOrderIDsAPI struct {

@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  Методы маркетинга и продвижения позволяют:   1. Получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   2. [Создавать](/openapi/promotion#tag/creatingCampaigns) и [управлять](/openapi/promotion#tag/campaignManagement) кампаниями   3. Управлять [финансами](/openapi/promotion#tag/finances) кампаний   4. Выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   5. Работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.<br><br>   </div> 
+<div class=\"description_important\">   Узнать больше о маркетинге и продвижении можно в <a href=\"https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - получать информацию о кампаниях [продвижения](/openapi/promotion#tag/campaigns) и [медиакампаниях](/openapi/promotion#tag/media)   - [создавать](/openapi/promotion#tag/creatingCampaigns) кампании   - [управлять](/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](/openapi/promotion#tag/finances) кампаний   - настраивать [поисковые кластеры](/openapi/promotion#tag/searchClusters) кампаний   - выгружать [статистику](/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний   - работать с [календарём акций](/openapi/promotion#tag/promoCalendar)  Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.  </div> 
 
 API version: promotion
 */
@@ -12,6 +12,8 @@ package promotion
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the V0GetNormQueryListResponseItemNormQueries type satisfies the MappedNullable interface at compile time
@@ -20,19 +22,24 @@ var _ MappedNullable = &V0GetNormQueryListResponseItemNormQueries{}
 // V0GetNormQueryListResponseItemNormQueries Поисковые кластеры
 type V0GetNormQueryListResponseItemNormQueries struct {
 	// Активные поисковые кластеры
-	Active []string `json:"active,omitempty"`
+	Active []string `json:"active"`
 	// Неактивные поисковые кластеры
-	Excluded []string `json:"excluded,omitempty"`
+	Excluded []string `json:"excluded"`
 	// Архивные поисковые кластеры
-	Archived []string `json:"archived,omitempty"`
+	Archived []string `json:"archived"`
 }
+
+type _V0GetNormQueryListResponseItemNormQueries V0GetNormQueryListResponseItemNormQueries
 
 // NewV0GetNormQueryListResponseItemNormQueries instantiates a new V0GetNormQueryListResponseItemNormQueries object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV0GetNormQueryListResponseItemNormQueries() *V0GetNormQueryListResponseItemNormQueries {
+func NewV0GetNormQueryListResponseItemNormQueries(active []string, excluded []string, archived []string) *V0GetNormQueryListResponseItemNormQueries {
 	this := V0GetNormQueryListResponseItemNormQueries{}
+	this.Active = active
+	this.Excluded = excluded
+	this.Archived = archived
 	return &this
 }
 
@@ -44,16 +51,18 @@ func NewV0GetNormQueryListResponseItemNormQueriesWithDefaults() *V0GetNormQueryL
 	return &this
 }
 
-// GetActive returns the Active field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetActive returns the Active field value
+// If the value is explicit nil, the zero value for []string will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetActive() []string {
 	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Active
 }
 
-// GetActiveOk returns a tuple with the Active field value if set, nil otherwise
+// GetActiveOk returns a tuple with the Active field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetActiveOk() ([]string, bool) {
@@ -63,82 +72,55 @@ func (o *V0GetNormQueryListResponseItemNormQueries) GetActiveOk() ([]string, boo
 	return o.Active, true
 }
 
-// HasActive returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItemNormQueries) HasActive() bool {
-	if o != nil && !IsNil(o.Active) {
-		return true
-	}
-
-	return false
-}
-
-// SetActive gets a reference to the given []string and assigns it to the Active field.
+// SetActive sets field value
 func (o *V0GetNormQueryListResponseItemNormQueries) SetActive(v []string) {
 	o.Active = v
 }
 
-// GetExcluded returns the Excluded field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetExcluded returns the Excluded field value
 func (o *V0GetNormQueryListResponseItemNormQueries) GetExcluded() []string {
 	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Excluded
 }
 
-// GetExcludedOk returns a tuple with the Excluded field value if set, nil otherwise
+// GetExcludedOk returns a tuple with the Excluded field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetExcludedOk() ([]string, bool) {
-	if o == nil || IsNil(o.Excluded) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Excluded, true
 }
 
-// HasExcluded returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItemNormQueries) HasExcluded() bool {
-	if o != nil && !IsNil(o.Excluded) {
-		return true
-	}
-
-	return false
-}
-
-// SetExcluded gets a reference to the given []string and assigns it to the Excluded field.
+// SetExcluded sets field value
 func (o *V0GetNormQueryListResponseItemNormQueries) SetExcluded(v []string) {
 	o.Excluded = v
 }
 
-// GetArchived returns the Archived field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetArchived returns the Archived field value
 func (o *V0GetNormQueryListResponseItemNormQueries) GetArchived() []string {
 	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Archived
 }
 
-// GetArchivedOk returns a tuple with the Archived field value if set, nil otherwise
+// GetArchivedOk returns a tuple with the Archived field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetArchivedOk() ([]string, bool) {
-	if o == nil || IsNil(o.Archived) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Archived, true
 }
 
-// HasArchived returns a boolean if a field has been set.
-func (o *V0GetNormQueryListResponseItemNormQueries) HasArchived() bool {
-	if o != nil && !IsNil(o.Archived) {
-		return true
-	}
-
-	return false
-}
-
-// SetArchived gets a reference to the given []string and assigns it to the Archived field.
+// SetArchived sets field value
 func (o *V0GetNormQueryListResponseItemNormQueries) SetArchived(v []string) {
 	o.Archived = v
 }
@@ -156,13 +138,48 @@ func (o V0GetNormQueryListResponseItemNormQueries) ToMap() (map[string]interface
 	if o.Active != nil {
 		toSerialize["active"] = o.Active
 	}
-	if o.Excluded != nil {
-		toSerialize["excluded"] = o.Excluded
-	}
-	if o.Archived != nil {
-		toSerialize["archived"] = o.Archived
-	}
+	toSerialize["excluded"] = o.Excluded
+	toSerialize["archived"] = o.Archived
 	return toSerialize, nil
+}
+
+func (o *V0GetNormQueryListResponseItemNormQueries) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"active",
+		"excluded",
+		"archived",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varV0GetNormQueryListResponseItemNormQueries := _V0GetNormQueryListResponseItemNormQueries{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varV0GetNormQueryListResponseItemNormQueries)
+
+	if err != nil {
+		return err
+	}
+
+	*o = V0GetNormQueryListResponseItemNormQueries(varV0GetNormQueryListResponseItemNormQueries)
+
+	return err
 }
 
 type NullableV0GetNormQueryListResponseItemNormQueries struct {

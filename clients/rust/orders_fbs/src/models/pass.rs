@@ -1,7 +1,7 @@
 /*
  * Заказы FBS
  *
- * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+ * <div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
  *
  * The version of the OpenAPI document: order
  * 
@@ -15,47 +15,47 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Pass {
     /// Имя водителя
-    #[serde(rename = "firstName", skip_serializing_if = "Option::is_none")]
-    pub first_name: Option<String>,
+    #[serde(rename = "firstName")]
+    pub first_name: String,
     /// Дата окончания действия пропуска
-    #[serde(rename = "dateEnd", skip_serializing_if = "Option::is_none")]
-    pub date_end: Option<String>,
+    #[serde(rename = "dateEnd")]
+    pub date_end: String,
     /// Фамилия водителя
-    #[serde(rename = "lastName", skip_serializing_if = "Option::is_none")]
-    pub last_name: Option<String>,
+    #[serde(rename = "lastName")]
+    pub last_name: String,
     /// Марка машины
-    #[serde(rename = "carModel", skip_serializing_if = "Option::is_none")]
-    pub car_model: Option<String>,
+    #[serde(rename = "carModel")]
+    pub car_model: String,
     /// Номер машины
-    #[serde(rename = "carNumber", skip_serializing_if = "Option::is_none")]
-    pub car_number: Option<String>,
+    #[serde(rename = "carNumber")]
+    pub car_number: String,
     /// Название склада
-    #[serde(rename = "officeName", skip_serializing_if = "Option::is_none")]
-    pub office_name: Option<String>,
+    #[serde(rename = "officeName")]
+    pub office_name: String,
     /// Адрес склада
-    #[serde(rename = "officeAddress", skip_serializing_if = "Option::is_none")]
-    pub office_address: Option<String>,
+    #[serde(rename = "officeAddress")]
+    pub office_address: String,
     /// ID склада
-    #[serde(rename = "officeId", skip_serializing_if = "Option::is_none")]
-    pub office_id: Option<i64>,
+    #[serde(rename = "officeId")]
+    pub office_id: i64,
     /// ID пропуска
-    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
-    pub id: Option<i64>,
+    #[serde(rename = "id")]
+    pub id: i64,
 }
 
 impl Pass {
     /// Данные о пропуске продавца
-    pub fn new() -> Pass {
+    pub fn new(first_name: String, date_end: String, last_name: String, car_model: String, car_number: String, office_name: String, office_address: String, office_id: i64, id: i64) -> Pass {
         Pass {
-            first_name: None,
-            date_end: None,
-            last_name: None,
-            car_model: None,
-            car_number: None,
-            office_name: None,
-            office_address: None,
-            office_id: None,
-            id: None,
+            first_name,
+            date_end,
+            last_name,
+            car_model,
+            car_number,
+            office_name,
+            office_address,
+            office_id,
+            id,
         }
     }
 }

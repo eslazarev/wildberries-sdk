@@ -27,24 +27,21 @@ class ModelsSupply(BaseModel):
     """
     ModelsSupply
     """ # noqa: E501
-    phone: Optional[StrictStr] = Field(default=None, description="Телефон пользователя, создавшего поставку")
+    phone: StrictStr = Field(description="Телефон пользователя, создавшего поставку")
     supply_id: Optional[StrictInt] = Field(default=None, description="ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`", alias="supplyID")
-    preorder_id: Optional[StrictInt] = Field(default=None, description="ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`", alias="preorderID")
+    preorder_id: StrictInt = Field(description="ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`", alias="preorderID")
     create_date: Optional[StrictStr] = Field(default=None, description="Дата и время создания поставки", alias="createDate")
     supply_date: Optional[StrictStr] = Field(default=None, description="Плановая дата отгрузки поставки", alias="supplyDate")
     fact_date: Optional[StrictStr] = Field(default=None, description="Дата фактической отгрузки поставки", alias="factDate")
     updated_date: Optional[StrictStr] = Field(default=None, description="Дата изменения поставки", alias="updatedDate")
-    status_id: Optional[StrictInt] = Field(default=None, description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ", alias="statusID")
-    box_type_id: Optional[Any] = Field(default=None, description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID")
+    status_id: StrictInt = Field(description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ", alias="statusID")
+    box_type_id: Optional[Any] = Field(description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID")
     is_box_on_pallet: Optional[StrictBool] = Field(default=None, description="Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` ", alias="isBoxOnPallet")
     __properties: ClassVar[List[str]] = ["phone", "supplyID", "preorderID", "createDate", "supplyDate", "factDate", "updatedDate", "statusID", "boxTypeID", "isBoxOnPallet"]
 
     @field_validator('status_id')
     def status_id_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set([1, 2, 3, 4, 5, 6]):
             raise ValueError("must be one of enum values (1, 2, 3, 4, 5, 6)")
         return value

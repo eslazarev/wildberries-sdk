@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Общение с покупателями
- * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов общения с покупателями вы можете работать с:   1. [Вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   2. [Закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   3. [Чатами с покупателями](/openapi/customer-communication#tag/buyersChat)   4. [Заявками покупателей на возврат](/openapi/customer-communication#tag/buyersReturns)  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
+ * <div class=\"description_important\">   Узнать больше об общении с покупателями можно в <a href=\"https://seller.wildberries.ru/instructions/category/f7f6c465-dd12-422d-80a0-a6d9562115d5?goBackOption=prevRoute&categoryId=30817062-14cc-4a82-bc78-3600c2b0685b\">справочном центре</a> </div>  <div class=\"api-block\">  С помощью методов этого раздела вы можете:   - работать с [вопросами](/openapi/customer-communication#tag/questions) и [отзывами](/openapi/customer-communication#tag/feedbacks) покупателей   - управлять [закреплёнными отзывами](/openapi/customer-communication#tag/pinnedFeedbacks)   - отвечать в [чатах с покупателями](/openapi/customer-communication#tag/buyersChat) и получать информацию о них   - получать [заявки покупателей на возврат](/openapi/customer-communication#tag/buyersReturns) и отвечать на них  Протестировать методы общения с покупателями вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) для управления тестовыми вопросами и отзывами  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/obshchenie-s-pokupateliami\">инструкции</a> по работе с разделом <strong>Общение с покупателями</strong> </div>  
  *
  * The version of the OpenAPI document: communication
  * 
@@ -22,15 +22,15 @@ export interface Listing {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID: number;
     /**
      * Фактическая цена с учетом всех скидок. Взимается с покупателя
      */
-    price?: number;
+    price: number;
     /**
      * Валюта
      */
-    priceCurrency?: string;
+    priceCurrency: string;
     /**
      * Уникальный ID заказа. <br>
      * Примечание: `rid` — это `srid` в ответах методов:
@@ -45,17 +45,22 @@ export interface Listing {
      *   - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
      * 
      */
-    rid?: string;
+    rid: string;
     /**
      * Размер товара, соответствует `wbSize` в [карточке товара](./item-management#tag/listings/operation/postV2GetCardsList)
      */
-    size?: string;
+    size: string;
 }
 
 /**
  * Check if a given object implements the Listing interface.
  */
 export function instanceOfListing(value: object): value is Listing {
+    if (!('nmID' in value) || value['nmID'] === undefined) return false;
+    if (!('price' in value) || value['price'] === undefined) return false;
+    if (!('priceCurrency' in value) || value['priceCurrency'] === undefined) return false;
+    if (!('rid' in value) || value['rid'] === undefined) return false;
+    if (!('size' in value) || value['size'] === undefined) return false;
     return true;
 }
 
@@ -69,11 +74,11 @@ export function ListingFromJSONTyped(json: any, ignoreDiscriminator: boolean): L
     }
     return {
         
-        'nmID': json['nmID'] == null ? undefined : json['nmID'],
-        'price': json['price'] == null ? undefined : json['price'],
-        'priceCurrency': json['priceCurrency'] == null ? undefined : json['priceCurrency'],
-        'rid': json['rid'] == null ? undefined : json['rid'],
-        'size': json['size'] == null ? undefined : json['size'],
+        'nmID': json['nmID'],
+        'price': json['price'],
+        'priceCurrency': json['priceCurrency'],
+        'rid': json['rid'],
+        'size': json['size'],
     };
 }
 

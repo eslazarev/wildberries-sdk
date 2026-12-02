@@ -29,10 +29,10 @@ class ModelsOptionsResultModelResultInner(BaseModel):
     """
     ModelsOptionsResultModelResultInner
     """ # noqa: E501
-    barcode: Optional[StrictStr] = Field(default=None, description="Баркод из карточки товара")
+    barcode: StrictStr = Field(description="Баркод из карточки товара")
     error: Optional[ModelsOptionsResultModelResultInnerError] = None
     is_error: Optional[StrictBool] = Field(default=None, description="Наличие ошибки:   - `true` — ошибка есть   - Поля нет — ошибка отсутствует ", alias="isError")
-    warehouses: Optional[List[ModelsOptionsResultModelResultInnerWarehousesInner]] = Field(default=None, description="Список складов. При наличии ошибки будет `null`")
+    warehouses: Optional[List[ModelsOptionsResultModelResultInnerWarehousesInner]] = Field(description="Список складов. При наличии ошибки будет `null`")
     __properties: ClassVar[List[str]] = ["barcode", "error", "isError", "warehouses"]
 
     model_config = ConfigDict(

@@ -27,18 +27,18 @@ class ModelsGoodInSupply(BaseModel):
     """
     ModelsGoodInSupply
     """ # noqa: E501
-    barcode: Optional[StrictStr] = Field(default=None, description="Баркод товара")
-    vendor_code: Optional[StrictStr] = Field(default=None, description="Артикул продавца", alias="vendorCode")
-    nm_id: Optional[StrictInt] = Field(default=None, description="Артикул WB", alias="nmID")
-    need_kiz: Optional[StrictBool] = Field(default=None, description="Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен ", alias="needKiz")
+    barcode: StrictStr = Field(description="Баркод товара")
+    vendor_code: StrictStr = Field(description="Артикул продавца", alias="vendorCode")
+    nm_id: StrictInt = Field(description="Артикул WB", alias="nmID")
+    need_kiz: StrictBool = Field(description="Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен ", alias="needKiz")
     tnved: Optional[StrictStr] = Field(default=None, description="Код ТНВЭД. <br> Если `\"needKiz\":true`, а `\"tnved\":null`, нужно заполнить характеристику товара **ТН ВЭД** в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate) ")
-    tech_size: Optional[StrictStr] = Field(default=None, description="Размер товара, указанный продавцом", alias="techSize")
+    tech_size: StrictStr = Field(description="Размер товара, указанный продавцом", alias="techSize")
     color: Optional[StrictStr] = Field(default=None, description="Цвет товара")
     supplier_box_amount: Optional[StrictInt] = Field(default=None, description="Указано в упаковке, шт", alias="supplierBoxAmount")
-    quantity: Optional[StrictInt] = Field(default=None, description="Указано в поставке/заказе, шт")
-    ready_for_sale_quantity: Optional[StrictInt] = Field(default=None, description="Поступило в продажу, шт", alias="readyForSaleQuantity")
-    accepted_quantity: Optional[StrictInt] = Field(default=None, description="Принято, шт", alias="acceptedQuantity")
-    unloading_quantity: Optional[StrictInt] = Field(default=None, description="Количество товара на раскладке, шт", alias="unloadingQuantity")
+    quantity: StrictInt = Field(description="Указано в поставке/заказе, шт")
+    ready_for_sale_quantity: Optional[StrictInt] = Field(description="Поступило в продажу, шт", alias="readyForSaleQuantity")
+    accepted_quantity: Optional[StrictInt] = Field(description="Принято, шт", alias="acceptedQuantity")
+    unloading_quantity: Optional[StrictInt] = Field(description="Количество товара на раскладке, шт", alias="unloadingQuantity")
     corrected_quantity: Optional[StrictInt] = Field(default=None, description="Количество товара по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если по товару есть расхождения, зафиксированные при приёмке ", alias="correctedQuantity")
     __properties: ClassVar[List[str]] = ["barcode", "vendorCode", "nmID", "needKiz", "tnved", "techSize", "color", "supplierBoxAmount", "quantity", "readyForSaleQuantity", "acceptedQuantity", "unloadingQuantity", "correctedQuantity"]
 

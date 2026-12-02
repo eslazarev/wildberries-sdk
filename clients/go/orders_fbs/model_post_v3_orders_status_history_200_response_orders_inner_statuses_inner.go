@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesI
 // PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner struct for PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner
 type PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner struct {
 	// Дата присвоения статуса
-	Date NullableString `json:"date,omitempty"`
+	Date NullableString `json:"date"`
 	// Статус-код сборочного задания/заказа:   - `dispatched_to_delivery_service` — Продавец передал заказ в службу доставки в своей стране   - `on_way_to_delivery_service` — Заказ едет на склад службы доставки в стране продавца   - `accepted_by_carrier` — Товар принят перевозчиком   - `assembling` — Отправлен на сборку   - `assembled` — Собран на складе   - `sorted` — Отсортирован   - `replaced_at_warehouse` — Замена на складе   - `prepared_for_shipment` — Подготовлен к отгрузке   - `in_search` — На поиске   - `arrived_at_dct` — Поступил в распределительный центр-транзит   - `arrived_at_sct` — Поступил в сортировочный центр-транзит   - `arrived_at_dc` — Поступил в распределительный центр   - `arrived_at_sc` — Поступил в сортировочный центр   - `prepared_for_shipment_at_sc` — Подготовлен к отгрузке в сортировочном центре   - `shipped_at_sc` — Отгружено сортировочным центром   - `shipped_at_dct` — Отгружен распределительным центром — транзит   - `shipped_at_dc` — Отгружен распределительным центром   - `delivered_at_sc` — Доставлен в сортировочный/распределительный центр (СЦ/РЦ)   - `on_way_to_sc` — В пути в сортировочный центр   - `on_way_to_dc` — В пути в распределительный центр   - `on_way_to_pp` — В пути на пункт выдачи   - `arrived_at_pp` — Прибыл на пункт выдачи   - `accepted_at_pp` — Приёмка в пункте выдачи   - `ready_for_pick_up` — Готов к выдаче   - `arrived_at_pp` — Поступил на пункт выдачи заказов (ПВЗ)   - `received_by_client` — Получен клиентом   - `delivered_at_parcel_locker` — Доставлен в постамат   - `canceled_by_client` — Покупатель отменил заказ при получении   - `cancel_after_expiration` — Отмена по сроку хранения   - `at_courier` — Передан курьеру   - `moved_to_return_box` — Перемещен в возвратную коробку   - `accepted_for_return` — Принят к возврату на ПВЗ   - `created` — Оформлен   - `canceled_by_seller` — Отменен продавцом   - `dispatched_by_seller` — Отгружено по данным продавца   - `delivered` — Заказ выдан   - `on_way` — В пути   - `arrived_at_wb_wh` — Поступил на склад WB   - `dispatched_from_wh` — Отправлен со склада   - `customs_clearance` — Таможенное оформление   - `customs_clearance_completed` — Выпущен таможней   - `departed_from_origin_country` — Отправлен из страны продавца   - `arrived_in_destination_country` — Прибытие в страну назначения   - `on_way_to_wb_sc` — Отправлен до сортировочного центра (СЦ) WB   - `accepted_at_wb_sc` — Принят СЦ WB   - `canceled` — Отмена   - `failed_to_reach_client` — Не дозвонились до клиента 
-	Code *string `json:"code,omitempty"`
+	Code string `json:"code"`
 }
+
+type _PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner
 
 // NewPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner instantiates a new PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner() *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner {
+func NewPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner(date NullableString, code string) *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner {
 	this := PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner{}
+	this.Date = date
+	this.Code = code
 	return &this
 }
 
@@ -42,16 +48,18 @@ func NewPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerWithDefaults
 	return &this
 }
 
-// GetDate returns the Date field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDate returns the Date field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) GetDate() string {
-	if o == nil || IsNil(o.Date.Get()) {
+	if o == nil || o.Date.Get() == nil {
 		var ret string
 		return ret
 	}
+
 	return *o.Date.Get()
 }
 
-// GetDateOk returns a tuple with the Date field value if set, nil otherwise
+// GetDateOk returns a tuple with the Date field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) GetDateOk() (*string, bool) {
@@ -61,59 +69,33 @@ func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) GetDateOk
 	return o.Date.Get(), o.Date.IsSet()
 }
 
-// HasDate returns a boolean if a field has been set.
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) HasDate() bool {
-	if o != nil && o.Date.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDate gets a reference to the given NullableString and assigns it to the Date field.
+// SetDate sets field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) SetDate(v string) {
 	o.Date.Set(&v)
 }
-// SetDateNil sets the value for Date to be an explicit nil
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) SetDateNil() {
-	o.Date.Set(nil)
-}
 
-// UnsetDate ensures that no value is present for Date, not even an explicit nil
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) UnsetDate() {
-	o.Date.Unset()
-}
-
-// GetCode returns the Code field value if set, zero value otherwise.
+// GetCode returns the Code field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) GetCode() string {
-	if o == nil || IsNil(o.Code) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Code
+
+	return o.Code
 }
 
-// GetCodeOk returns a tuple with the Code field value if set, nil otherwise
+// GetCodeOk returns a tuple with the Code field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) GetCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.Code) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Code, true
+	return &o.Code, true
 }
 
-// HasCode returns a boolean if a field has been set.
-func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) HasCode() bool {
-	if o != nil && !IsNil(o.Code) {
-		return true
-	}
-
-	return false
-}
-
-// SetCode gets a reference to the given string and assigns it to the Code field.
+// SetCode sets field value
 func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) SetCode(v string) {
-	o.Code = &v
+	o.Code = v
 }
 
 func (o PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) MarshalJSON() ([]byte, error) {
@@ -126,13 +108,47 @@ func (o PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) MarshalJSO
 
 func (o PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Date.IsSet() {
-		toSerialize["date"] = o.Date.Get()
-	}
-	if !IsNil(o.Code) {
-		toSerialize["code"] = o.Code
-	}
+	toSerialize["date"] = o.Date.Get()
+	toSerialize["code"] = o.Code
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"date",
+		"code",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner := _PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner(varPostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner)
+
+	return err
 }
 
 type NullablePostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner struct {

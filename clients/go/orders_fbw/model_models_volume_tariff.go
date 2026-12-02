@@ -12,6 +12,8 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsVolumeTariff type satisfies the MappedNullable interface at compile time
@@ -20,19 +22,24 @@ var _ MappedNullable = &ModelsVolumeTariff{}
 // ModelsVolumeTariff struct for ModelsVolumeTariff
 type ModelsVolumeTariff struct {
 	// Объём поставки от, литры
-	From *int32 `json:"from,omitempty"`
+	From int32 `json:"from"`
 	// Объём поставки до, литры
-	To *int32 `json:"to,omitempty"`
+	To int32 `json:"to"`
 	// Тариф, ₽ за литр
-	Value *float32 `json:"value,omitempty"`
+	Value float32 `json:"value"`
 }
+
+type _ModelsVolumeTariff ModelsVolumeTariff
 
 // NewModelsVolumeTariff instantiates a new ModelsVolumeTariff object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsVolumeTariff() *ModelsVolumeTariff {
+func NewModelsVolumeTariff(from int32, to int32, value float32) *ModelsVolumeTariff {
 	this := ModelsVolumeTariff{}
+	this.From = from
+	this.To = to
+	this.Value = value
 	return &this
 }
 
@@ -44,100 +51,76 @@ func NewModelsVolumeTariffWithDefaults() *ModelsVolumeTariff {
 	return &this
 }
 
-// GetFrom returns the From field value if set, zero value otherwise.
+// GetFrom returns the From field value
 func (o *ModelsVolumeTariff) GetFrom() int32 {
-	if o == nil || IsNil(o.From) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.From
+
+	return o.From
 }
 
-// GetFromOk returns a tuple with the From field value if set, nil otherwise
+// GetFromOk returns a tuple with the From field value
 // and a boolean to check if the value has been set.
 func (o *ModelsVolumeTariff) GetFromOk() (*int32, bool) {
-	if o == nil || IsNil(o.From) {
+	if o == nil {
 		return nil, false
 	}
-	return o.From, true
+	return &o.From, true
 }
 
-// HasFrom returns a boolean if a field has been set.
-func (o *ModelsVolumeTariff) HasFrom() bool {
-	if o != nil && !IsNil(o.From) {
-		return true
-	}
-
-	return false
-}
-
-// SetFrom gets a reference to the given int32 and assigns it to the From field.
+// SetFrom sets field value
 func (o *ModelsVolumeTariff) SetFrom(v int32) {
-	o.From = &v
+	o.From = v
 }
 
-// GetTo returns the To field value if set, zero value otherwise.
+// GetTo returns the To field value
 func (o *ModelsVolumeTariff) GetTo() int32 {
-	if o == nil || IsNil(o.To) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.To
+
+	return o.To
 }
 
-// GetToOk returns a tuple with the To field value if set, nil otherwise
+// GetToOk returns a tuple with the To field value
 // and a boolean to check if the value has been set.
 func (o *ModelsVolumeTariff) GetToOk() (*int32, bool) {
-	if o == nil || IsNil(o.To) {
+	if o == nil {
 		return nil, false
 	}
-	return o.To, true
+	return &o.To, true
 }
 
-// HasTo returns a boolean if a field has been set.
-func (o *ModelsVolumeTariff) HasTo() bool {
-	if o != nil && !IsNil(o.To) {
-		return true
-	}
-
-	return false
-}
-
-// SetTo gets a reference to the given int32 and assigns it to the To field.
+// SetTo sets field value
 func (o *ModelsVolumeTariff) SetTo(v int32) {
-	o.To = &v
+	o.To = v
 }
 
-// GetValue returns the Value field value if set, zero value otherwise.
+// GetValue returns the Value field value
 func (o *ModelsVolumeTariff) GetValue() float32 {
-	if o == nil || IsNil(o.Value) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Value
+
+	return o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
 func (o *ModelsVolumeTariff) GetValueOk() (*float32, bool) {
-	if o == nil || IsNil(o.Value) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Value, true
+	return &o.Value, true
 }
 
-// HasValue returns a boolean if a field has been set.
-func (o *ModelsVolumeTariff) HasValue() bool {
-	if o != nil && !IsNil(o.Value) {
-		return true
-	}
-
-	return false
-}
-
-// SetValue gets a reference to the given float32 and assigns it to the Value field.
+// SetValue sets field value
 func (o *ModelsVolumeTariff) SetValue(v float32) {
-	o.Value = &v
+	o.Value = v
 }
 
 func (o ModelsVolumeTariff) MarshalJSON() ([]byte, error) {
@@ -150,16 +133,49 @@ func (o ModelsVolumeTariff) MarshalJSON() ([]byte, error) {
 
 func (o ModelsVolumeTariff) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.From) {
-		toSerialize["from"] = o.From
-	}
-	if !IsNil(o.To) {
-		toSerialize["to"] = o.To
-	}
-	if !IsNil(o.Value) {
-		toSerialize["value"] = o.Value
-	}
+	toSerialize["from"] = o.From
+	toSerialize["to"] = o.To
+	toSerialize["value"] = o.Value
 	return toSerialize, nil
+}
+
+func (o *ModelsVolumeTariff) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"from",
+		"to",
+		"value",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsVolumeTariff := _ModelsVolumeTariff{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsVolumeTariff)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsVolumeTariff(varModelsVolumeTariff)
+
+	return err
 }
 
 type NullableModelsVolumeTariff struct {

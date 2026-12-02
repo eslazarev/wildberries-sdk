@@ -16,20 +16,20 @@ use serde_repr::{Serialize_repr,Deserialize_repr};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsSupplyDetails {
     /// Телефон пользователя, создавшего поставку
-    #[serde(rename = "phone", skip_serializing_if = "Option::is_none")]
-    pub phone: Option<String>,
+    #[serde(rename = "phone")]
+    pub phone: String,
     /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-    #[serde(rename = "statusID", skip_serializing_if = "Option::is_none")]
-    pub status_id: Option<StatusId>,
+    #[serde(rename = "statusID")]
+    pub status_id: StatusId,
     /// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка 
     #[serde(rename = "virtualTypeID", skip_serializing_if = "Option::is_none")]
     pub virtual_type_id: Option<i32>,
     /// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-    #[serde(rename = "boxTypeID", skip_serializing_if = "Option::is_none")]
-    pub box_type_id: Option<i32>,
+    #[serde(rename = "boxTypeID")]
+    pub box_type_id: i32,
     /// Дата и время создания поставки
-    #[serde(rename = "createDate", skip_serializing_if = "Option::is_none")]
-    pub create_date: Option<String>,
+    #[serde(rename = "createDate")]
+    pub create_date: String,
     /// Плановая дата отгрузки поставки
     #[serde(rename = "supplyDate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub supply_date: Option<Option<String>>,
@@ -40,23 +40,23 @@ pub struct ModelsSupplyDetails {
     #[serde(rename = "updatedDate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub updated_date: Option<Option<String>>,
     /// ID склада, на который планируется поставка
-    #[serde(rename = "warehouseID", skip_serializing_if = "Option::is_none")]
-    pub warehouse_id: Option<i32>,
+    #[serde(rename = "warehouseID")]
+    pub warehouse_id: i32,
     /// Название склада, на который планируется поставка
-    #[serde(rename = "warehouseName", skip_serializing_if = "Option::is_none")]
-    pub warehouse_name: Option<String>,
+    #[serde(rename = "warehouseName")]
+    pub warehouse_name: String,
     /// ID склада, на который поставка была привезена
     #[serde(rename = "actualWarehouseID", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub actual_warehouse_id: Option<Option<i32>>,
     /// Название склада, на который поставка привезена
-    #[serde(rename = "actualWarehouseName", skip_serializing_if = "Option::is_none")]
-    pub actual_warehouse_name: Option<String>,
+    #[serde(rename = "actualWarehouseName")]
+    pub actual_warehouse_name: String,
     /// ID транзитного склада
     #[serde(rename = "transitWarehouseID", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub transit_warehouse_id: Option<Option<i32>>,
     /// Название транзитного склада
-    #[serde(rename = "transitWarehouseName", skip_serializing_if = "Option::is_none")]
-    pub transit_warehouse_name: Option<String>,
+    #[serde(rename = "transitWarehouseName")]
+    pub transit_warehouse_name: String,
     /// Предварительная стоимость приёмки, ₽
     #[serde(rename = "acceptanceCost", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub acceptance_cost: Option<Option<f64>>,
@@ -76,20 +76,20 @@ pub struct ModelsSupplyDetails {
     #[serde(rename = "deliveryCoef", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub delivery_coef: Option<Option<String>>,
     /// Добавлено в поставку/заказ, шт
-    #[serde(rename = "quantity", skip_serializing_if = "Option::is_none")]
-    pub quantity: Option<i32>,
+    #[serde(rename = "quantity")]
+    pub quantity: i32,
     /// Поступило в продажу, шт
-    #[serde(rename = "readyForSaleQuantity", skip_serializing_if = "Option::is_none")]
-    pub ready_for_sale_quantity: Option<i32>,
+    #[serde(rename = "readyForSaleQuantity")]
+    pub ready_for_sale_quantity: i32,
     /// Принято, шт
-    #[serde(rename = "acceptedQuantity", skip_serializing_if = "Option::is_none")]
-    pub accepted_quantity: Option<i32>,
+    #[serde(rename = "acceptedQuantity")]
+    pub accepted_quantity: i32,
     /// Количество товара, находящегося на раскладке, шт
-    #[serde(rename = "unloadingQuantity", skip_serializing_if = "Option::is_none")]
-    pub unloading_quantity: Option<i32>,
+    #[serde(rename = "unloadingQuantity")]
+    pub unloading_quantity: i32,
     /// Количество обезличенного товара, шт
-    #[serde(rename = "depersonalizedQuantity", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub depersonalized_quantity: Option<Option<i32>>,
+    #[serde(rename = "depersonalizedQuantity", deserialize_with = "Option::deserialize")]
+    pub depersonalized_quantity: Option<i32>,
     /// Расхождения между заявленным и фактическим количеством товара в поставке. <br> Только при `\"statusID\":5` 
     #[serde(rename = "discrepancies", skip_serializing_if = "Option::is_none")]
     pub discrepancies: Option<i32>,
@@ -102,33 +102,33 @@ pub struct ModelsSupplyDetails {
 }
 
 impl ModelsSupplyDetails {
-    pub fn new() -> ModelsSupplyDetails {
+    pub fn new(phone: String, status_id: StatusId, box_type_id: i32, create_date: String, warehouse_id: i32, warehouse_name: String, actual_warehouse_name: String, transit_warehouse_name: String, quantity: i32, ready_for_sale_quantity: i32, accepted_quantity: i32, unloading_quantity: i32, depersonalized_quantity: Option<i32>) -> ModelsSupplyDetails {
         ModelsSupplyDetails {
-            phone: None,
-            status_id: None,
+            phone,
+            status_id,
             virtual_type_id: None,
-            box_type_id: None,
-            create_date: None,
+            box_type_id,
+            create_date,
             supply_date: None,
             fact_date: None,
             updated_date: None,
-            warehouse_id: None,
-            warehouse_name: None,
+            warehouse_id,
+            warehouse_name,
             actual_warehouse_id: None,
-            actual_warehouse_name: None,
+            actual_warehouse_name,
             transit_warehouse_id: None,
-            transit_warehouse_name: None,
+            transit_warehouse_name,
             acceptance_cost: None,
             paid_acceptance_coefficient: None,
             reject_reason: None,
             supplier_assign_name: None,
             storage_coef: None,
             delivery_coef: None,
-            quantity: None,
-            ready_for_sale_quantity: None,
-            accepted_quantity: None,
-            unloading_quantity: None,
-            depersonalized_quantity: None,
+            quantity,
+            ready_for_sale_quantity,
+            accepted_quantity,
+            unloading_quantity,
+            depersonalized_quantity,
             discrepancies: None,
             is_box_on_pallet: None,
             corrected_quantity: None,

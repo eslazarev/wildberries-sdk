@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
+<div class=\"api-block\">  С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры   - добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий   - управлять [поставками](/openapi/orders-fbs#tag/fbsSupplies)   - создавать, редактировать и удалять [пропуска](/openapi/orders-fbs#tag/fbsPasses) на склады WB  Протестировать методы FBS вы можете в [песочнице](/sandbox). Также в песочнице доступны [специальные методы](/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs\">инструкции</a> по работе с <strong>заказами FBS</strong> </div>   <div class=\"description_important\">   Узнать больше о заказах FBS можно в <a href=\"https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d\">справочном центре</a> </div> 
 
 API version: order
 */
@@ -12,6 +12,8 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3OrdersStickersCrossBorder200Response type satisfies the MappedNullable interface at compile time
@@ -19,15 +21,18 @@ var _ MappedNullable = &PostV3OrdersStickersCrossBorder200Response{}
 
 // PostV3OrdersStickersCrossBorder200Response struct for PostV3OrdersStickersCrossBorder200Response
 type PostV3OrdersStickersCrossBorder200Response struct {
-	Stickers []PostV3OrdersStickersCrossBorder200ResponseStickersInner `json:"stickers,omitempty"`
+	Stickers []PostV3OrdersStickersCrossBorder200ResponseStickersInner `json:"stickers"`
 }
+
+type _PostV3OrdersStickersCrossBorder200Response PostV3OrdersStickersCrossBorder200Response
 
 // NewPostV3OrdersStickersCrossBorder200Response instantiates a new PostV3OrdersStickersCrossBorder200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3OrdersStickersCrossBorder200Response() *PostV3OrdersStickersCrossBorder200Response {
+func NewPostV3OrdersStickersCrossBorder200Response(stickers []PostV3OrdersStickersCrossBorder200ResponseStickersInner) *PostV3OrdersStickersCrossBorder200Response {
 	this := PostV3OrdersStickersCrossBorder200Response{}
+	this.Stickers = stickers
 	return &this
 }
 
@@ -39,34 +44,26 @@ func NewPostV3OrdersStickersCrossBorder200ResponseWithDefaults() *PostV3OrdersSt
 	return &this
 }
 
-// GetStickers returns the Stickers field value if set, zero value otherwise.
+// GetStickers returns the Stickers field value
 func (o *PostV3OrdersStickersCrossBorder200Response) GetStickers() []PostV3OrdersStickersCrossBorder200ResponseStickersInner {
-	if o == nil || IsNil(o.Stickers) {
+	if o == nil {
 		var ret []PostV3OrdersStickersCrossBorder200ResponseStickersInner
 		return ret
 	}
+
 	return o.Stickers
 }
 
-// GetStickersOk returns a tuple with the Stickers field value if set, nil otherwise
+// GetStickersOk returns a tuple with the Stickers field value
 // and a boolean to check if the value has been set.
 func (o *PostV3OrdersStickersCrossBorder200Response) GetStickersOk() ([]PostV3OrdersStickersCrossBorder200ResponseStickersInner, bool) {
-	if o == nil || IsNil(o.Stickers) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Stickers, true
 }
 
-// HasStickers returns a boolean if a field has been set.
-func (o *PostV3OrdersStickersCrossBorder200Response) HasStickers() bool {
-	if o != nil && !IsNil(o.Stickers) {
-		return true
-	}
-
-	return false
-}
-
-// SetStickers gets a reference to the given []PostV3OrdersStickersCrossBorder200ResponseStickersInner and assigns it to the Stickers field.
+// SetStickers sets field value
 func (o *PostV3OrdersStickersCrossBorder200Response) SetStickers(v []PostV3OrdersStickersCrossBorder200ResponseStickersInner) {
 	o.Stickers = v
 }
@@ -81,10 +78,45 @@ func (o PostV3OrdersStickersCrossBorder200Response) MarshalJSON() ([]byte, error
 
 func (o PostV3OrdersStickersCrossBorder200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Stickers) {
-		toSerialize["stickers"] = o.Stickers
-	}
+	toSerialize["stickers"] = o.Stickers
 	return toSerialize, nil
+}
+
+func (o *PostV3OrdersStickersCrossBorder200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"stickers",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3OrdersStickersCrossBorder200Response := _PostV3OrdersStickersCrossBorder200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3OrdersStickersCrossBorder200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3OrdersStickersCrossBorder200Response(varPostV3OrdersStickersCrossBorder200Response)
+
+	return err
 }
 
 type NullablePostV3OrdersStickersCrossBorder200Response struct {
