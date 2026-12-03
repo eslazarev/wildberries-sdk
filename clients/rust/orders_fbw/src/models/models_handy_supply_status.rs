@@ -12,7 +12,6 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 use serde_repr::{Serialize_repr,Deserialize_repr};
-/// 
 #[repr(i64)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr)]
 pub enum ModelsHandySupplyStatus {

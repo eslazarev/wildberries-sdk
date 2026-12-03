@@ -3099,13 +3099,16 @@ components:
           description: Является ли пользователь владельцем профиля продавца
           type: boolean
         firstName:
-          description: Имя пользователя
+          deprecated: true
+          description: "Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
           type: string
         secondName:
-          description: Фамилия пользователя
+          deprecated: true
+          description: "Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
           type: string
         patronymic:
-          description: Отчество пользователя
+          deprecated: true
+          description: "Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
           type: string
         goodsReturn:
           description: Может ли пользователь одобрять возвраты товаров

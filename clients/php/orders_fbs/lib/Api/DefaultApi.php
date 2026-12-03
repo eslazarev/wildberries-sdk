@@ -507,9 +507,11 @@ class DefaultApi
             ? $this->config->getHost()
             : Configuration::getHostString($hostSettings, $hostIndex, $variables);
         $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
             $headers,
             $httpBody
         );
@@ -948,9 +950,11 @@ class DefaultApi
             ? $this->config->getHost()
             : Configuration::getHostString($hostSettings, $hostIndex, $variables);
         $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
             $headers,
             $httpBody
         );
@@ -1278,9 +1282,11 @@ class DefaultApi
             ? $this->config->getHost()
             : Configuration::getHostString($hostSettings, $hostIndex, $variables);
         $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
         return new Request(
             'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
             $headers,
             $httpBody
         );
@@ -1688,9 +1694,11 @@ class DefaultApi
             ? $this->config->getHost()
             : Configuration::getHostString($hostSettings, $hostIndex, $variables);
         $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
         return new Request(
             'PATCH',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
             $headers,
             $httpBody
         );
@@ -2098,9 +2106,11 @@ class DefaultApi
             ? $this->config->getHost()
             : Configuration::getHostString($hostSettings, $hostIndex, $variables);
         $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
         return new Request(
             'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
             $headers,
             $httpBody
         );

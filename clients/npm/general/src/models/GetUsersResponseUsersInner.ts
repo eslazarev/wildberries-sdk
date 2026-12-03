@@ -62,15 +62,18 @@ export interface GetUsersResponseUsersInner {
      */
     isOwner: boolean;
     /**
-     * Имя пользователя
+     * Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+     * @deprecated
      */
     firstName: string;
     /**
-     * Фамилия пользователя
+     * Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+     * @deprecated
      */
     secondName: string;
     /**
-     * Отчество пользователя
+     * Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+     * @deprecated
      */
     patronymic: string;
     /**

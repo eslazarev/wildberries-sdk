@@ -31,13 +31,13 @@ pub struct GetUsersResponseUsersInner {
     /// Является ли пользователь владельцем профиля продавца
     #[serde(rename = "isOwner")]
     pub is_owner: bool,
-    /// Имя пользователя
+    /// Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
     #[serde(rename = "firstName")]
     pub first_name: String,
-    /// Фамилия пользователя
+    /// Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
     #[serde(rename = "secondName")]
     pub second_name: String,
-    /// Отчество пользователя
+    /// Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
     #[serde(rename = "patronymic")]
     pub patronymic: String,
     /// Может ли пользователь одобрять возвраты товаров

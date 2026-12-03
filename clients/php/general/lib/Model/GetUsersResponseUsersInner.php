@@ -612,6 +612,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets first_name
      *
      * @return string
+     * @deprecated
      */
     public function getFirstName()
     {
@@ -621,9 +622,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets first_name
      *
-     * @param string $first_name Имя пользователя
+     * @param string $first_name Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setFirstName($first_name)
     {
@@ -639,6 +641,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets second_name
      *
      * @return string
+     * @deprecated
      */
     public function getSecondName()
     {
@@ -648,9 +651,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets second_name
      *
-     * @param string $second_name Фамилия пользователя
+     * @param string $second_name Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setSecondName($second_name)
     {
@@ -666,6 +670,7 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
      * Gets patronymic
      *
      * @return string
+     * @deprecated
      */
     public function getPatronymic()
     {
@@ -675,9 +680,10 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets patronymic
      *
-     * @param string $patronymic Отчество пользователя
+     * @param string $patronymic Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
      *
      * @return self
+     * @deprecated
      */
     public function setPatronymic($patronymic)
     {

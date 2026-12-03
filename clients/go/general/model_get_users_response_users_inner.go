@@ -33,11 +33,14 @@ type GetUsersResponseUsersInner struct {
 	Email string `json:"email"`
 	// Является ли пользователь владельцем профиля продавца
 	IsOwner bool `json:"isOwner"`
-	// Имя пользователя
+	// Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+	// Deprecated
 	FirstName string `json:"firstName"`
-	// Фамилия пользователя
+	// Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+	// Deprecated
 	SecondName string `json:"secondName"`
-	// Отчество пользователя
+	// Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
+	// Deprecated
 	Patronymic string `json:"patronymic"`
 	// Может ли пользователь одобрять возвраты товаров
 	GoodsReturn bool `json:"goodsReturn"`
@@ -225,6 +228,7 @@ func (o *GetUsersResponseUsersInner) SetIsOwner(v bool) {
 }
 
 // GetFirstName returns the FirstName field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetFirstName() string {
 	if o == nil {
 		var ret string
@@ -236,6 +240,7 @@ func (o *GetUsersResponseUsersInner) GetFirstName() string {
 
 // GetFirstNameOk returns a tuple with the FirstName field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetFirstNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -244,11 +249,13 @@ func (o *GetUsersResponseUsersInner) GetFirstNameOk() (*string, bool) {
 }
 
 // SetFirstName sets field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) SetFirstName(v string) {
 	o.FirstName = v
 }
 
 // GetSecondName returns the SecondName field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetSecondName() string {
 	if o == nil {
 		var ret string
@@ -260,6 +267,7 @@ func (o *GetUsersResponseUsersInner) GetSecondName() string {
 
 // GetSecondNameOk returns a tuple with the SecondName field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetSecondNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -268,11 +276,13 @@ func (o *GetUsersResponseUsersInner) GetSecondNameOk() (*string, bool) {
 }
 
 // SetSecondName sets field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) SetSecondName(v string) {
 	o.SecondName = v
 }
 
 // GetPatronymic returns the Patronymic field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetPatronymic() string {
 	if o == nil {
 		var ret string
@@ -284,6 +294,7 @@ func (o *GetUsersResponseUsersInner) GetPatronymic() string {
 
 // GetPatronymicOk returns a tuple with the Patronymic field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *GetUsersResponseUsersInner) GetPatronymicOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -292,6 +303,7 @@ func (o *GetUsersResponseUsersInner) GetPatronymicOk() (*string, bool) {
 }
 
 // SetPatronymic sets field value
+// Deprecated
 func (o *GetUsersResponseUsersInner) SetPatronymic(v string) {
 	o.Patronymic = v
 }
