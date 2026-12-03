@@ -2,6 +2,20 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-03",
+      "anchor": "changed-20261203",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261203",
+      "sections": [
+        "General"
+      ],
+      "changes": [
+        {
+          "section": "General",
+          "text": "поля `firstName`, `secondName`, `patronymic` помечены как `deprecated: true`; в описании указано, что будут отключены 21 декабря (release-notes id=619)."
+        }
+      ]
+    },
+    {
       "date": "2026-12-02",
       "anchor": "changed-20261202",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261202",
