@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.04)
+- Orders FBS / Поставки FBS: добавлен PATCH `/api/marketplace/v3/fbs/supplies/waybill` — установка `waybillUuid` (ID ЭТрН) для поставок; до 100 поставок за запрос, доступно только для продавцов из РФ; лимит 300 req/min (burst 20, интервал 200 мс), ответы 4XX считаются как 10 запросов; возможные ошибки включают `409 SupplyShippingRequired`, `409 UnsuitableShippingType`, `409 WaybillUUIDIsProcessing`, `409 WaybillUUIDAlreadyUsed(InSupply)`, `409 Logistics*` и др.
+- Orders FBS / Поставки FBS: добавлен POST `/api/marketplace/v3/fbs/supplies/waybill/status` — получение статусов обработки ЭТрН по `supplyIds` (до 100); статусы `processing|complete|error|inconsistentTareType`; доступно только для РФ; тот же лимит 300 req/min (в песочнице дополнительно: максимум 1 rps суммарно для методов Маркетплейса).
+- Orders FBS / Поставки FBS: обновлён сценарий и описание `patchV3FbsSuppliesShippingMethod` — для `"shippingType":"transportCompany"` требуется предварительно установить ЭТрН через новый метод; при смене `transportCompany -> selfShipping` ЭТрН сбрасывается и при возврате нужно задавать заново; уточнено, что после сканирования поставки или её грузомест метод возвращает `409`, а обработка ЭТрН проверяется отдельным методом статуса.
+- Orders FBS / Поставки FBS: в схемах доставки уточнена обязательность `waybillUuid` при `shippingType=transportCompany`; текст ошибки `409 SupplyAlreadyScanned` изменён с «короба» на «грузоместа».
+- Orders FBS / Поставки FBS: при удалении поставки (DELETE поставки) добавлено уточнение — привязанная к поставке ЭТрН удаляется вместе с поставкой.
+
 ### Changed (2026.12.03)
 - General: поля `firstName`, `secondName`, `patronymic` помечены как `deprecated: true`; в описании указано, что будут отключены 21 декабря (release-notes id=619).
 
