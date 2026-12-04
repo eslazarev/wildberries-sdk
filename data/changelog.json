@@ -2,6 +2,36 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-04",
+      "anchor": "changed-20261204",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261204",
+      "sections": [
+        "Orders FBS / Поставки FBS"
+      ],
+      "changes": [
+        {
+          "section": "Orders FBS / Поставки FBS",
+          "text": "добавлен PATCH `/api/marketplace/v3/fbs/supplies/waybill` — установка `waybillUuid` (ID ЭТрН) для поставок; до 100 поставок за запрос, доступно только для продавцов из РФ; лимит 300 req/min (burst 20, интервал 200 мс), ответы 4XX считаются как 10 запросов; возможные ошибки включают `409 SupplyShippingRequired`, `409 UnsuitableShippingType`, `409 WaybillUUIDIsProcessing`, `409 WaybillUUIDAlreadyUsed(InSupply)`, `409 Logistics*` и др."
+        },
+        {
+          "section": "Orders FBS / Поставки FBS",
+          "text": "добавлен POST `/api/marketplace/v3/fbs/supplies/waybill/status` — получение статусов обработки ЭТрН по `supplyIds` (до 100); статусы `processing|complete|error|inconsistentTareType`; доступно только для РФ; тот же лимит 300 req/min (в песочнице дополнительно: максимум 1 rps суммарно для методов Маркетплейса)."
+        },
+        {
+          "section": "Orders FBS / Поставки FBS",
+          "text": "обновлён сценарий и описание `patchV3FbsSuppliesShippingMethod` — для `\"shippingType\":\"transportCompany\"` требуется предварительно установить ЭТрН через новый метод; при смене `transportCompany -> selfShipping` ЭТрН сбрасывается и при возврате нужно задавать заново; уточнено, что после сканирования поставки или её грузомест метод возвращает `409`, а обработка ЭТрН проверяется отдельным методом статуса."
+        },
+        {
+          "section": "Orders FBS / Поставки FBS",
+          "text": "в схемах доставки уточнена обязательность `waybillUuid` при `shippingType=transportCompany`; текст ошибки `409 SupplyAlreadyScanned` изменён с «короба» на «грузоместа»."
+        },
+        {
+          "section": "Orders FBS / Поставки FBS",
+          "text": "при удалении поставки (DELETE поставки) добавлено уточнение — привязанная к поставке ЭТрН удаляется вместе с поставкой."
+        }
+      ]
+    },
+    {
       "date": "2026-12-03",
       "anchor": "changed-20261203",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261203",
