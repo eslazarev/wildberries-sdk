@@ -57,10 +57,10 @@ pub struct Supply {
     /// ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
     #[serde(rename = "shippingPointId", deserialize_with = "Option::deserialize")]
     pub shipping_point_id: Option<i32>,
-    /// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию 
+    /// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid` 
     #[serde(rename = "shippingType", deserialize_with = "Option::deserialize")]
     pub shipping_type: Option<ShippingType>,
-    /// ID ЭТрН — электронной транспортной накладной
+    /// ID ЭТрН — электронной транспортной накладной. Обязателен при `\"shippingType\":\"transportCompany\"`
     #[serde(rename = "waybillUuid", deserialize_with = "Option::deserialize")]
     pub waybill_uuid: Option<String>,
     /// Доступен ли СПОТ для этой поставки:   - `true` — да   - `false` — нет 
@@ -137,7 +137,7 @@ impl Default for CrossBorderType {
         Self::Variant0
     }
 }
-/// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию 
+/// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid` 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ShippingType {
     #[serde(rename = "selfShipping")]

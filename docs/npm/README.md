@@ -165,9 +165,11 @@ main().catch(console.error);
 - `orders_fbs.FBSApi.getV3SuppliesSupplyIdTrbx` — Получить список грузомест поставки
 - `orders_fbs.FBSApi.patchV3FbsSuppliesShippingMethod` — Установить параметры отгрузки поставок
 - `orders_fbs.FBSApi.patchV3FbsSuppliesSupplyIdOrdersTransfer` — Перевести сборочные задания из доставки на сборку
+- `orders_fbs.FBSApi.patchV3FbsSuppliesWaybill` — Установить ID ЭТрН поставок
 - `orders_fbs.FBSApi.patchV3OrdersOrderIdCancel` — Отменить сборочное задание
 - `orders_fbs.FBSApi.patchV3SuppliesSupplyIdDeliver` — Передать поставку в доставку
 - `orders_fbs.FBSApi.patchV3SuppliesSupplyIdOrders` — Добавить сборочные задания к поставке
+- `orders_fbs.FBSApi.postV3FbsSuppliesWaybillStatus` — Получить статусы обработки ЭТрН поставок
 - `orders_fbs.FBSApi.postV3OrdersClient` — Заказы с информацией по клиенту
 - `orders_fbs.FBSApi.postV3OrdersMeta` — Получить идентификаторы маркировки сборочных заданий
 - `orders_fbs.FBSApi.postV3OrdersStatus` — Получить статусы сборочных заданий

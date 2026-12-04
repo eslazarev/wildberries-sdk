@@ -35,7 +35,7 @@ use \Wildberries\Sdk\OrdersFbs\ObjectSerializer;
  * UpdatedSuppliesDispatchMethodError Class Doc Comment
  *
  * @category Class
- * @description Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - &#x60;400 IncorrectRequestBody&#x60;:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный &#x60;shippingType&#x60;     - дата не соответствует формату &#x60;YYYY-MM-DD&#x60;   - &#x60;400 FulfillmentRequired&#x60; — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - &#x60;404 NotFound&#x60; — поставка не найдена   - &#x60;409 SupplyAlreadyScanned&#x60; — поставка или её короба уже отсканированы в пункте отгрузки   - &#x60;409 InvalidShippingDt&#x60; — некорректная дата отгрузки поставки
+ * @description Ошибка обработки запроса для поставки. Возможные варианты ошибок:   - &#x60;400 IncorrectRequestBody&#x60;:     - некорректный ID поставки     - место отгрузки не найдено     - склад назначения находится не в РФ     - неизвестный &#x60;shippingType&#x60;     - дата не соответствует формату &#x60;YYYY-MM-DD&#x60;   - &#x60;400 FulfillmentRequired&#x60; — в месте отгрузки недоступна услуга **Фулфилмент в СЦ**   - &#x60;404 NotFound&#x60; — поставка не найдена   - &#x60;409 SupplyAlreadyScanned&#x60; — поставка или её грузоместа уже отсканированы в пункте отгрузки   - &#x60;409 InvalidShippingDt&#x60; — некорректная дата отгрузки поставки
  * @package  Wildberries\Sdk\OrdersFbs
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

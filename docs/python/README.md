@@ -177,10 +177,12 @@ print(feedbacks)
 - `orders_fbs.DefaultApi.patch_v3_fbs_settings_autoreturns_items` — `PATCH /api/marketplace/v3/fbs/settings/autoreturns/items` — Обновить настройки автовозврата товаров
 - `orders_fbs.DefaultApi.patch_v3_fbs_supplies_shipping_method` — `PATCH /api/marketplace/v3/fbs/supplies/shipping-method` — Установить параметры отгрузки поставок
 - `orders_fbs.DefaultApi.patch_v3_fbs_supplies_supply_id_orders_transfer` — `PATCH /api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer` — Перевести сборочные задания из доставки на сборку
+- `orders_fbs.DefaultApi.patch_v3_fbs_supplies_waybill` — `PATCH /api/marketplace/v3/fbs/supplies/waybill` — Установить ID ЭТрН поставок
 - `orders_fbs.DefaultApi.patch_v3_orders_order_id_cancel` — `PATCH /api/v3/orders/{orderId}/cancel` — Отменить сборочное задание
 - `orders_fbs.DefaultApi.patch_v3_supplies_supply_id_deliver` — `PATCH /api/v3/supplies/{supplyId}/deliver` — Передать поставку в доставку
 - `orders_fbs.DefaultApi.patch_v3_supplies_supply_id_orders` — `PATCH /api/marketplace/v3/supplies/{supplyId}/orders` — Добавить сборочные задания к поставке
 - `orders_fbs.DefaultApi.post_v3_fbs_settings_autoreturns_items` — `POST /api/marketplace/v3/fbs/settings/autoreturns/items` — Получить настройки автовозврата товаров
+- `orders_fbs.DefaultApi.post_v3_fbs_supplies_waybill_status` — `POST /api/marketplace/v3/fbs/supplies/waybill/status` — Получить статусы обработки ЭТрН поставок
 - `orders_fbs.DefaultApi.post_v3_orders_client` — `POST /api/v3/orders/client` — Заказы с информацией по клиенту
 - `orders_fbs.DefaultApi.post_v3_orders_meta` — `POST /api/marketplace/v3/orders/meta` — Получить идентификаторы маркировки сборочных заданий
 - `orders_fbs.DefaultApi.post_v3_orders_status` — `POST /api/v3/orders/status` — Получить статусы сборочных заданий

@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.198"
+__version__ = "0.1.199"
 
 # Define package exports
 __all__ = [
@@ -35,6 +35,8 @@ __all__ = [
     "CrossborderTurkeyClientInfoResp",
     "DeleteV3SuppliesSupplyIdTrbxRequest",
     "Error",
+    "GetSuppliesWaybillStatusRequest",
+    "GetSuppliesWaybillStatusResponse",
     "GetV3FbsOrdersArchive403Response",
     "GetV3FbsSettingsAutoreturns200Response",
     "GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response",
@@ -106,12 +108,19 @@ __all__ = [
     "SupplyDispatchPoint",
     "SupplyDispatchPointsResponse",
     "SupplyTrbx",
+    "SupplyWaybillStatus",
+    "SupplyWaybillStatusError",
     "TrbxStickers",
     "UpdateSuppliesDispatchMethodRequest",
     "UpdateSuppliesDispatchMethodResponse",
+    "UpdateSuppliesWaybill",
+    "UpdateSuppliesWaybillResponse",
     "UpdateSupplyShippingMethod",
+    "UpdateSupplyWaybill",
     "UpdatedSuppliesDispatchMethod",
     "UpdatedSuppliesDispatchMethodError",
+    "UpdatedSuppliesWaybill",
+    "UpdatedSuppliesWaybillError",
     "V3APIError",
     "V3ArchiveOrder",
     "V3ArchiveOrderCrossBorder",
@@ -151,6 +160,8 @@ from wildberries_sdk.orders_fbs.models.crossborder_turkey_client_info import Cro
 from wildberries_sdk.orders_fbs.models.crossborder_turkey_client_info_resp import CrossborderTurkeyClientInfoResp as CrossborderTurkeyClientInfoResp
 from wildberries_sdk.orders_fbs.models.delete_v3_supplies_supply_id_trbx_request import DeleteV3SuppliesSupplyIdTrbxRequest as DeleteV3SuppliesSupplyIdTrbxRequest
 from wildberries_sdk.orders_fbs.models.error import Error as Error
+from wildberries_sdk.orders_fbs.models.get_supplies_waybill_status_request import GetSuppliesWaybillStatusRequest as GetSuppliesWaybillStatusRequest
+from wildberries_sdk.orders_fbs.models.get_supplies_waybill_status_response import GetSuppliesWaybillStatusResponse as GetSuppliesWaybillStatusResponse
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_orders_archive403_response import GetV3FbsOrdersArchive403Response as GetV3FbsOrdersArchive403Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_settings_autoreturns200_response import GetV3FbsSettingsAutoreturns200Response as GetV3FbsSettingsAutoreturns200Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_settings_autoreturns_subcategories_restricted200_response import GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response as GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response
@@ -222,12 +233,19 @@ from wildberries_sdk.orders_fbs.models.supply import Supply as Supply
 from wildberries_sdk.orders_fbs.models.supply_dispatch_point import SupplyDispatchPoint as SupplyDispatchPoint
 from wildberries_sdk.orders_fbs.models.supply_dispatch_points_response import SupplyDispatchPointsResponse as SupplyDispatchPointsResponse
 from wildberries_sdk.orders_fbs.models.supply_trbx import SupplyTrbx as SupplyTrbx
+from wildberries_sdk.orders_fbs.models.supply_waybill_status import SupplyWaybillStatus as SupplyWaybillStatus
+from wildberries_sdk.orders_fbs.models.supply_waybill_status_error import SupplyWaybillStatusError as SupplyWaybillStatusError
 from wildberries_sdk.orders_fbs.models.trbx_stickers import TrbxStickers as TrbxStickers
 from wildberries_sdk.orders_fbs.models.update_supplies_dispatch_method_request import UpdateSuppliesDispatchMethodRequest as UpdateSuppliesDispatchMethodRequest
 from wildberries_sdk.orders_fbs.models.update_supplies_dispatch_method_response import UpdateSuppliesDispatchMethodResponse as UpdateSuppliesDispatchMethodResponse
+from wildberries_sdk.orders_fbs.models.update_supplies_waybill import UpdateSuppliesWaybill as UpdateSuppliesWaybill
+from wildberries_sdk.orders_fbs.models.update_supplies_waybill_response import UpdateSuppliesWaybillResponse as UpdateSuppliesWaybillResponse
 from wildberries_sdk.orders_fbs.models.update_supply_shipping_method import UpdateSupplyShippingMethod as UpdateSupplyShippingMethod
+from wildberries_sdk.orders_fbs.models.update_supply_waybill import UpdateSupplyWaybill as UpdateSupplyWaybill
 from wildberries_sdk.orders_fbs.models.updated_supplies_dispatch_method import UpdatedSuppliesDispatchMethod as UpdatedSuppliesDispatchMethod
 from wildberries_sdk.orders_fbs.models.updated_supplies_dispatch_method_error import UpdatedSuppliesDispatchMethodError as UpdatedSuppliesDispatchMethodError
+from wildberries_sdk.orders_fbs.models.updated_supplies_waybill import UpdatedSuppliesWaybill as UpdatedSuppliesWaybill
+from wildberries_sdk.orders_fbs.models.updated_supplies_waybill_error import UpdatedSuppliesWaybillError as UpdatedSuppliesWaybillError
 from wildberries_sdk.orders_fbs.models.v3_api_error import V3APIError as V3APIError
 from wildberries_sdk.orders_fbs.models.v3_archive_order import V3ArchiveOrder as V3ArchiveOrder
 from wildberries_sdk.orders_fbs.models.v3_archive_order_cross_border import V3ArchiveOrderCrossBorder as V3ArchiveOrderCrossBorder

@@ -29,6 +29,16 @@ import {
     DeleteV3SuppliesSupplyIdTrbxRequestToJSON,
 } from '../models/DeleteV3SuppliesSupplyIdTrbxRequest';
 import {
+    type GetSuppliesWaybillStatusRequest,
+    GetSuppliesWaybillStatusRequestFromJSON,
+    GetSuppliesWaybillStatusRequestToJSON,
+} from '../models/GetSuppliesWaybillStatusRequest';
+import {
+    type GetSuppliesWaybillStatusResponse,
+    GetSuppliesWaybillStatusResponseFromJSON,
+    GetSuppliesWaybillStatusResponseToJSON,
+} from '../models/GetSuppliesWaybillStatusResponse';
+import {
     type GetV3FbsOrdersArchive403Response,
     GetV3FbsOrdersArchive403ResponseFromJSON,
     GetV3FbsOrdersArchive403ResponseToJSON,
@@ -249,6 +259,16 @@ import {
     UpdateSuppliesDispatchMethodResponseToJSON,
 } from '../models/UpdateSuppliesDispatchMethodResponse';
 import {
+    type UpdateSuppliesWaybill,
+    UpdateSuppliesWaybillFromJSON,
+    UpdateSuppliesWaybillToJSON,
+} from '../models/UpdateSuppliesWaybill';
+import {
+    type UpdateSuppliesWaybillResponse,
+    UpdateSuppliesWaybillResponseFromJSON,
+    UpdateSuppliesWaybillResponseToJSON,
+} from '../models/UpdateSuppliesWaybillResponse';
+import {
     type V3APIError,
     V3APIErrorFromJSON,
     V3APIErrorToJSON,
@@ -443,6 +463,13 @@ export interface PatchV3FbsSuppliesSupplyIdOrdersTransferOperationRequest {
     patchV3FbsSuppliesSupplyIdOrdersTransferRequest: PatchV3FbsSuppliesSupplyIdOrdersTransferRequest;
 }
 
+export interface PatchV3FbsSuppliesWaybillRequest {
+    /**
+     * Данные ЭТрН
+     */
+    updateSuppliesWaybill: UpdateSuppliesWaybill;
+}
+
 export interface PatchV3OrdersOrderIdCancelRequest {
     /**
      * ID сборочного задания
@@ -466,6 +493,13 @@ export interface PatchV3SuppliesSupplyIdOrdersOperationRequest {
      * 
      */
     patchV3SuppliesSupplyIdOrdersRequest: PatchV3SuppliesSupplyIdOrdersRequest;
+}
+
+export interface PostV3FbsSuppliesWaybillStatusRequest {
+    /**
+     * 
+     */
+    getSuppliesWaybillStatusRequest: GetSuppliesWaybillStatusRequest;
 }
 
 export interface PostV3OrdersClientRequest {
@@ -787,7 +821,7 @@ export class FBSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод удаляет [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
+     * Метод удаляет [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).   <div class=\"description_important\">   Добавленная к поставке <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill\">ЭТрН</a> удаляется вместе с поставкой </div>   <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
      * Удалить поставку
      */
     async deleteV3SuppliesSupplyIdRaw(requestParameters: DeleteV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -798,7 +832,7 @@ export class FBSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод удаляет [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
+     * Метод удаляет [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId), если она активна и за ней не закреплено ни одно [сборочное задание](/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3Orders).   <div class=\"description_important\">   Добавленная к поставке <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill\">ЭТрН</a> удаляется вместе с поставкой </div>   <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
      * Удалить поставку
      */
     async deleteV3SuppliesSupplyId(requestParameters: DeleteV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -1581,7 +1615,7 @@ export class FBSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.<br><br>    Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
+     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.<br><br>  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).<br><br>  <div class=\"description_important\">   Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки <code>\"shippingType\":\"transportCompany\"</code> на <code>selfShipping</code>. Если вы хотите изменить способ доставки обратно на <code>transportCompany</code>, <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill\">добавьте ЭТрН</a> заново. </div>  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
      * Установить параметры отгрузки поставок
      */
     async patchV3FbsSuppliesShippingMethodRaw(requestParameters: PatchV3FbsSuppliesShippingMethodRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateSuppliesDispatchMethodResponse>> {
@@ -1592,7 +1626,7 @@ export class FBSApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.<br><br>    Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
+     * Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.<br><br>  Для доставки транспортной компанией `\"shippingType\":\"transportCompany\"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).<br><br>  <div class=\"description_important\">   Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки <code>\"shippingType\":\"transportCompany\"</code> на <code>selfShipping</code>. Если вы хотите изменить способ доставки обратно на <code>transportCompany</code>, <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill\">добавьте ЭТрН</a> заново. </div>  Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
      * Установить параметры отгрузки поставок
      */
     async patchV3FbsSuppliesShippingMethod(requestParameters: PatchV3FbsSuppliesShippingMethodRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateSuppliesDispatchMethodResponse> {
@@ -1658,6 +1692,59 @@ export class FBSApi extends runtime.BaseAPI {
      */
     async patchV3FbsSuppliesSupplyIdOrdersTransfer(requestParameters: PatchV3FbsSuppliesSupplyIdOrdersTransferOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V3TransferOrdersToAssemblyResponse> {
         const response = await this.patchV3FbsSuppliesSupplyIdOrdersTransferRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for patchV3FbsSuppliesWaybill without sending the request
+     */
+    async patchV3FbsSuppliesWaybillRequestOpts(requestParameters: PatchV3FbsSuppliesWaybillRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['updateSuppliesWaybill'] == null) {
+            throw new runtime.RequiredError(
+                'updateSuppliesWaybill',
+                'Required parameter "updateSuppliesWaybill" was null or undefined when calling patchV3FbsSuppliesWaybill().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/api/marketplace/v3/fbs/supplies/waybill`;
+
+        return {
+            path: urlPath,
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateSuppliesWaybillToJSON(requestParameters['updateSuppliesWaybill']),
+        };
+    }
+
+    /**
+     * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.<br><br>  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.<br><br>  Вы можете изменить ЭТрН:   - при ошибке обработки или подписания   - до подписания, <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus\">статус</a> `processing`   - до сканирования поставки или её грузомест в пункте отгрузки   <div class=\"description_important\">   Проверяйте <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus\">статус обработки ЭТрН</a> после установки </div>   В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
+     * Установить ID ЭТрН поставок
+     */
+    async patchV3FbsSuppliesWaybillRaw(requestParameters: PatchV3FbsSuppliesWaybillRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateSuppliesWaybillResponse>> {
+        const requestOptions = await this.patchV3FbsSuppliesWaybillRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => UpdateSuppliesWaybillResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Метод устанавливает ID ЭТрН — электронной транспортной накладной. Чтобы использовать метод, укажите [место отгрузки поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod) со способом доставки `\"shippingType\":\"transportCompany\"`.<br><br>  ID ЭТрН нужно указать до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.<br><br>  Вы можете изменить ЭТрН:   - при ошибке обработки или подписания   - до подписания, <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus\">статус</a> `processing`   - до сканирования поставки или её грузомест в пункте отгрузки   <div class=\"description_important\">   Проверяйте <a href=\"/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus\">статус обработки ЭТрН</a> после установки </div>   В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов  </div> 
+     * Установить ID ЭТрН поставок
+     */
+    async patchV3FbsSuppliesWaybill(requestParameters: PatchV3FbsSuppliesWaybillRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateSuppliesWaybillResponse> {
+        const response = await this.patchV3FbsSuppliesWaybillRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1819,6 +1906,59 @@ export class FBSApi extends runtime.BaseAPI {
      */
     async patchV3SuppliesSupplyIdOrders(requestParameters: PatchV3SuppliesSupplyIdOrdersOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.patchV3SuppliesSupplyIdOrdersRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for postV3FbsSuppliesWaybillStatus without sending the request
+     */
+    async postV3FbsSuppliesWaybillStatusRequestOpts(requestParameters: PostV3FbsSuppliesWaybillStatusRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['getSuppliesWaybillStatusRequest'] == null) {
+            throw new runtime.RequiredError(
+                'getSuppliesWaybillStatusRequest',
+                'Required parameter "getSuppliesWaybillStatusRequest" was null or undefined when calling postV3FbsSuppliesWaybillStatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/api/marketplace/v3/fbs/supplies/waybill/status`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GetSuppliesWaybillStatusRequestToJSON(requestParameters['getSuppliesWaybillStatusRequest']),
+        };
+    }
+
+    /**
+     * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
+     * Получить статусы обработки ЭТрН поставок
+     */
+    async postV3FbsSuppliesWaybillStatusRaw(requestParameters: PostV3FbsSuppliesWaybillStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetSuppliesWaybillStatusResponse>> {
+        const requestOptions = await this.postV3FbsSuppliesWaybillStatusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetSuppliesWaybillStatusResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Метод возвращает статусы обработки ЭТрН — электронной транспортной накладной. Чтобы использовать метод, установите [ID ЭТрН поставки](/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).<br><br>  В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.<br><br>  Доступно только для продавцов из РФ.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
+     * Получить статусы обработки ЭТрН поставок
+     */
+    async postV3FbsSuppliesWaybillStatus(requestParameters: PostV3FbsSuppliesWaybillStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSuppliesWaybillStatusResponse> {
+        const response = await this.postV3FbsSuppliesWaybillStatusRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**

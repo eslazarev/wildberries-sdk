@@ -179,9 +179,11 @@ var_dump($response);
 - `orders_fbs.FBSApi.getV3SuppliesSupplyIdTrbx` — `GET /api/v3/supplies/{supplyId}/trbx` — Получить список грузомест поставки
 - `orders_fbs.FBSApi.patchV3FbsSuppliesShippingMethod` — `PATCH /api/marketplace/v3/fbs/supplies/shipping-method` — Установить параметры отгрузки поставок
 - `orders_fbs.FBSApi.patchV3FbsSuppliesSupplyIdOrdersTransfer` — `PATCH /api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer` — Перевести сборочные задания из доставки на сборку
+- `orders_fbs.FBSApi.patchV3FbsSuppliesWaybill` — `PATCH /api/marketplace/v3/fbs/supplies/waybill` — Установить ID ЭТрН поставок
 - `orders_fbs.FBSApi.patchV3OrdersOrderIdCancel` — `PATCH /api/v3/orders/{orderId}/cancel` — Отменить сборочное задание
 - `orders_fbs.FBSApi.patchV3SuppliesSupplyIdDeliver` — `PATCH /api/v3/supplies/{supplyId}/deliver` — Передать поставку в доставку
 - `orders_fbs.FBSApi.patchV3SuppliesSupplyIdOrders` — `PATCH /api/marketplace/v3/supplies/{supplyId}/orders` — Добавить сборочные задания к поставке
+- `orders_fbs.FBSApi.postV3FbsSuppliesWaybillStatus` — `POST /api/marketplace/v3/fbs/supplies/waybill/status` — Получить статусы обработки ЭТрН поставок
 - `orders_fbs.FBSApi.postV3OrdersClient` — `POST /api/v3/orders/client` — Заказы с информацией по клиенту
 - `orders_fbs.FBSApi.postV3OrdersMeta` — `POST /api/marketplace/v3/orders/meta` — Получить идентификаторы маркировки сборочных заданий
 - `orders_fbs.FBSApi.postV3OrdersStatus` — `POST /api/v3/orders/status` — Получить статусы сборочных заданий

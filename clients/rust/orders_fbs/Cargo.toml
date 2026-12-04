@@ -1,6 +1,6 @@
 [package]
 name = "wildberries_sdk_orders_fbs"
-version = "0.1.198"
+version = "0.1.199"
 authors = ["Evgenii Lazarev <elazarev@gmail.com>"]
 description = "Wildberries API SDK for Rust, orders_fbs module: typed client for the Wildberries seller API, regenerated from the official OpenAPI spec."
 repository = "https://github.com/eslazarev/wildberries-sdk"
@@ -18,6 +18,7 @@ serde_with = { version = "^3.8", default-features = false, features = ["base64",
 serde_json = "^1.0"
 serde_repr = "^0.1"
 url = "^2.5"
+uuid = { version = "^1.8", features = ["serde", "v4"] }
 chrono = { version = "^0.4",  features = ["serde"] }
 percent-encoding = "^2.3"
 reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "query", "form"] }

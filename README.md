@@ -193,6 +193,8 @@ SDK поддерживает все опубликованные специфи�
 - `PATCH /api/marketplace/v3/fbs/settings/autoreturns/items` — Обновить настройки автовозврата товаров (patchV3FbsSettingsAutoreturnsItems)
 - `GET /api/marketplace/v3/fbs/settings/autoreturns/subcategories/restricted` — Получить предметы, которые не хранятся на складах WB (getV3FbsSettingsAutoreturnsSubcategoriesRestricted)
 - `PATCH /api/marketplace/v3/fbs/supplies/shipping-method` — Установить параметры отгрузки поставок (patchV3FbsSuppliesShippingMethod)
+- `PATCH /api/marketplace/v3/fbs/supplies/waybill` — Установить ID ЭТрН поставок (patchV3FbsSuppliesWaybill)
+- `POST /api/marketplace/v3/fbs/supplies/waybill/status` — Получить статусы обработки ЭТрН поставок (postV3FbsSuppliesWaybillStatus)
 - `PATCH /api/marketplace/v3/fbs/supplies/{supplyId}/orders/transfer` — Перевести сборочные задания из доставки на сборку (patchV3FbsSuppliesSupplyIdOrdersTransfer)
 - `GET /api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points` — Получить список пунктов отгрузки поставки (getV3FbsSuppliesSupplyIdShippingPoints)
 - `POST /api/marketplace/v3/orders/meta` — Получить идентификаторы маркировки сборочных заданий (postV3OrdersMeta)

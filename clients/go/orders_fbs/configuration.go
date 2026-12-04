@@ -89,7 +89,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/0.1.198/go",
+		UserAgent:        "OpenAPI-Generator/0.1.199/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
@@ -292,6 +292,12 @@ func NewConfiguration() *Configuration {
 					Description: "**Prod** ",
 				},
 			},
+			"FBSAPIService.PatchV3FbsSuppliesWaybill": {
+				{
+					URL: "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
 			"FBSAPIService.PatchV3OrdersOrderIdCancel": {
 				{
 					URL: "https://marketplace-api.wildberries.ru",
@@ -320,6 +326,12 @@ func NewConfiguration() *Configuration {
 				{
 					URL: "https://marketplace-api-sandbox.wildberries.ru",
 					Description: "**Sandbox** ",
+				},
+			},
+			"FBSAPIService.PostV3FbsSuppliesWaybillStatus": {
+				{
+					URL: "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
 				},
 			},
 			"FBSAPIService.PostV3OrdersClient": {
