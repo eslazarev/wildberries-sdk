@@ -2,6 +2,24 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-10",
+      "anchor": "changed-20261210",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261210",
+      "sections": [
+        "Finances"
+      ],
+      "changes": [
+        {
+          "section": "Finances",
+          "text": "для методов получения списка отчётов реализации и детализаций по ним добавлена поддержка типа токена `base-with-secret` (базовый токен с секретом) в `x-token-types` и описании авторизации."
+        },
+        {
+          "section": "Finances",
+          "text": "для методов получения списка отчётов по издержкам на приём платежей (acquiring) и детализаций по ним (по ID и за период) добавлена поддержка типа токена `base-with-secret` (базовый токен с секретом) в `x-token-types` и описании авторизации."
+        }
+      ]
+    },
+    {
       "date": "2026-12-04",
       "anchor": "changed-20261204",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261204",

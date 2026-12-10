@@ -134,6 +134,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -145,7 +146,8 @@ paths:
         <div class="description_token">
             Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
                 <strong>Персональному</strong> токену, 
-                <strong>Сервисному</strong> токену
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
         Метод возвращает список отчётов релизации по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements).
@@ -203,6 +205,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -214,7 +217,8 @@ paths:
         <div class="description_token">
             Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
                 <strong>Персональному</strong> токену, 
-                <strong>Сервисному</strong> токену
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
         Метод возвращает детализации к [отчётам реализации](https://seller.wildberries.ru/suppliers-mutual-settlements) по ID отчётов.
@@ -346,6 +350,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -357,7 +362,8 @@ paths:
         <div class="description_token">
             Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
                 <strong>Персональному</strong> токену, 
-                <strong>Сервисному</strong> токену
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
         Метод возвращает список отчётов об издержках на приём платежей по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
@@ -413,6 +419,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -424,7 +431,8 @@ paths:
         <div class="description_token">
             Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
                 <strong>Персональному</strong> токену, 
-                <strong>Сервисному</strong> токену
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
         Метод возвращает детализации к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) по ID отчётов.
@@ -492,6 +500,7 @@ paths:
       x-token-types:
         - personal
         - service
+        - base-with-secret
       security:
         - HeaderApiKey: []
       tags:
@@ -503,7 +512,8 @@ paths:
         <div class="description_token">
             Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
                 <strong>Персональному</strong> токену, 
-                <strong>Сервисному</strong> токену
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
         Метод возвращает детализации к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) за указанный период.
