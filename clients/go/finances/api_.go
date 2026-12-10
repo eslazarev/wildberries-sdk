@@ -890,7 +890,8 @@ PostV1AcquiringDetailed Детализации к отчётам об издер
 <div class="description_token">
     Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
         <strong>Персональному</strong> токену, 
-        <strong>Сервисному</strong> токену
+        <strong>Сервисному</strong> токену, 
+        <strong>Базовому</strong> токену <strong>с секретом</strong>
 </div>
 
 Метод возвращает детализации к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) за указанный период.
@@ -1085,7 +1086,8 @@ PostV1AcquiringDetailedReportId Детализации к отчётам об и
 <div class="description_token">
     Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
         <strong>Персональному</strong> токену, 
-        <strong>Сервисному</strong> токену
+        <strong>Сервисному</strong> токену, 
+        <strong>Базовому</strong> токену <strong>с секретом</strong>
 </div>
 
 Метод возвращает детализации к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) по ID отчётов.
@@ -1293,7 +1295,8 @@ PostV1AcquiringList Список отчётов об издержках на п�
 <div class="description_token">
     Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
         <strong>Персональному</strong> токену, 
-        <strong>Сервисному</strong> токену
+        <strong>Сервисному</strong> токену, 
+        <strong>Базовому</strong> токену <strong>с секретом</strong>
 </div>
 
 Метод возвращает список отчётов об издержках на приём платежей по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
@@ -1864,7 +1867,8 @@ PostV1SalesReportsDetailedReportId Детализации к отчётам ре
 <div class="description_token">
     Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
         <strong>Персональному</strong> токену, 
-        <strong>Сервисному</strong> токену
+        <strong>Сервисному</strong> токену, 
+        <strong>Базовому</strong> токену <strong>с секретом</strong>
 </div>
 
 Метод возвращает детализации к [отчётам реализации](https://seller.wildberries.ru/suppliers-mutual-settlements) по ID отчётов.
@@ -2074,7 +2078,8 @@ PostV1SalesReportsList Список отчётов реализации
 <div class="description_token">
     Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
         <strong>Персональному</strong> токену, 
-        <strong>Сервисному</strong> токену
+        <strong>Сервисному</strong> токену, 
+        <strong>Базовому</strong> токену <strong>с секретом</strong>
 </div>
 
 Метод возвращает список отчётов релизации по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements).

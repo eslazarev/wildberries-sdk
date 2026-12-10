@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.199"
+__version__ = "0.1.200"
 
 # Define package exports
 __all__ = [
@@ -28,6 +28,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "B2BWholesaleInner",
     "BrandsResponse",
     "BrandsResponseBrandsInner",
@@ -223,6 +230,13 @@ from wildberries_sdk.items.exceptions import ApiValueError as ApiValueError
 from wildberries_sdk.items.exceptions import ApiKeyError as ApiKeyError
 from wildberries_sdk.items.exceptions import ApiAttributeError as ApiAttributeError
 from wildberries_sdk.items.exceptions import ApiException as ApiException
+from wildberries_sdk.items.exceptions import BadRequestException as BadRequestException
+from wildberries_sdk.items.exceptions import NotFoundException as NotFoundException
+from wildberries_sdk.items.exceptions import UnauthorizedException as UnauthorizedException
+from wildberries_sdk.items.exceptions import ForbiddenException as ForbiddenException
+from wildberries_sdk.items.exceptions import ServiceException as ServiceException
+from wildberries_sdk.items.exceptions import ConflictException as ConflictException
+from wildberries_sdk.items.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from wildberries_sdk.items.models.b2_b_wholesale_inner import B2BWholesaleInner as B2BWholesaleInner

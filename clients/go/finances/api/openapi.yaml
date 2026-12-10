@@ -168,8 +168,9 @@ paths:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
-        \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает список о\
-        тчётов релизации по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements).\n\
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает список от\
+        чётов релизации по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements).\n\
         <br><br>\nДанные доступны с 29 января 2024 года.\n\n<div class=\"description_limit\"\
         >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
         имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
@@ -251,6 +252,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       x-tagKey: financialReports
     servers:
     - url: https://finance-api.wildberries.ru
@@ -258,8 +260,9 @@ paths:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
-        \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает детализа\
-        ции к [отчётам реализации](https://seller.wildberries.ru/suppliers-mutual-settlements)\
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает детализац\
+        ии к [отчётам реализации](https://seller.wildberries.ru/suppliers-mutual-settlements)\
         \ по ID отчётов.\n<br><br>\nДанные доступны с 29 января 2024 года.\n\n<div\
         \ class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
         >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
@@ -369,6 +372,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       x-tagKey: financialReports
     servers:
     - url: https://finance-api.wildberries.ru
@@ -492,8 +496,9 @@ paths:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
-        \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает список о\
-        тчётов об издержках на приём платежей по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).\n\
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает список от\
+        чётов об издержках на приём платежей по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).\n\
         \n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
         >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
         ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 1 запрос | 1 мин | 1\
@@ -574,6 +579,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       x-tagKey: financialReports
     servers:
     - url: https://finance-api.wildberries.ru
@@ -581,8 +587,9 @@ paths:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
-        \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает детализа\
-        ции к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)\
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает детализац\
+        ии к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)\
         \ по ID отчётов.\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
         >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
         ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 1 запрос | 1 мин | 1\
@@ -689,6 +696,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       x-tagKey: financialReports
     servers:
     - url: https://finance-api.wildberries.ru
@@ -696,8 +704,9 @@ paths:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
-        \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает детализа\
-        ции к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)\
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает детализац\
+        ии к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports)\
         \ за указанный период.\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
         >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
         ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 1 запрос | 1 мин | 1\
@@ -788,6 +797,7 @@ paths:
       x-token-types:
       - personal
       - service
+      - base-with-secret
       x-tagKey: financialReports
     servers:
     - url: https://finance-api.wildberries.ru

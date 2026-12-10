@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.199"
+__version__ = "0.1.200"
 
 # Define package exports
 __all__ = [
@@ -28,6 +28,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "AcquiringReportListReq",
     "AcquiringReportListRes",
     "AcquiringReportsDetailedReq",
@@ -74,6 +81,13 @@ from wildberries_sdk.finances.exceptions import ApiValueError as ApiValueError
 from wildberries_sdk.finances.exceptions import ApiKeyError as ApiKeyError
 from wildberries_sdk.finances.exceptions import ApiAttributeError as ApiAttributeError
 from wildberries_sdk.finances.exceptions import ApiException as ApiException
+from wildberries_sdk.finances.exceptions import BadRequestException as BadRequestException
+from wildberries_sdk.finances.exceptions import NotFoundException as NotFoundException
+from wildberries_sdk.finances.exceptions import UnauthorizedException as UnauthorizedException
+from wildberries_sdk.finances.exceptions import ForbiddenException as ForbiddenException
+from wildberries_sdk.finances.exceptions import ServiceException as ServiceException
+from wildberries_sdk.finances.exceptions import ConflictException as ConflictException
+from wildberries_sdk.finances.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from wildberries_sdk.finances.models.acquiring_report_list_req import AcquiringReportListReq as AcquiringReportListReq
