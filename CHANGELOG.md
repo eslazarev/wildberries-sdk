@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.10)
+- Finances: для методов получения списка отчётов реализации и детализаций по ним добавлена поддержка типа токена `base-with-secret` (базовый токен с секретом) в `x-token-types` и описании авторизации.
+- Finances: для методов получения списка отчётов по издержкам на приём платежей (acquiring) и детализаций по ним (по ID и за период) добавлена поддержка типа токена `base-with-secret` (базовый токен с секретом) в `x-token-types` и описании авторизации.
+
 ### Changed (2026.12.04)
 - Orders FBS / Поставки FBS: добавлен PATCH `/api/marketplace/v3/fbs/supplies/waybill` — установка `waybillUuid` (ID ЭТрН) для поставок; до 100 поставок за запрос, доступно только для продавцов из РФ; лимит 300 req/min (burst 20, интервал 200 мс), ответы 4XX считаются как 10 запросов; возможные ошибки включают `409 SupplyShippingRequired`, `409 UnsuitableShippingType`, `409 WaybillUUIDIsProcessing`, `409 WaybillUUIDAlreadyUsed(InSupply)`, `409 Logistics*` и др.
 - Orders FBS / Поставки FBS: добавлен POST `/api/marketplace/v3/fbs/supplies/waybill/status` — получение статусов обработки ЭТрН по `supplyIds` (до 100); статусы `processing|complete|error|inconsistentTareType`; доступно только для РФ; тот же лимит 300 req/min (в песочнице дополнительно: максимум 1 rps суммарно для методов Маркетплейса).
