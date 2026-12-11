@@ -2,6 +2,32 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-11",
+      "anchor": "changed-20261211",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261211",
+      "sections": [
+        "Orders FBS"
+      ],
+      "changes": [
+        {
+          "section": "Orders FBS",
+          "text": "в ответе со схемой `Supply` добавлены поля `rejectDt` (date-time, RFC3339) и `rejectReason` (string) — информация об отклонении поставки на складе"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "в схему заказа добавлено поле `isPickupPointShipmentAllowed` (boolean) с пометкой «Не используется»"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "в схему позиции/заказа добавлено поле `userId` (uint64, nullable) — ID для группировки заказов одного покупателя в одну посылку (возвращается при подключенной тарифной опции)"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "изменена схема `Trbx` — поле `orders` (array<int>) добавлено в `properties` и стало обязательным (`required`), содержит ID сборочных заданий грузоместа"
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "anchor": "changed-20261210",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261210",
