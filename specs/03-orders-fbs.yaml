@@ -3099,7 +3099,18 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Supply'
+                allOf:
+                  - $ref: '#/components/schemas/Supply'
+                  - type: object
+                    properties:
+                      rejectDt:
+                        type: string
+                        format: date-time
+                        description: Дата и время отклонения поставки на складе в формате RFC3339
+                      rejectReason:
+                        type: string
+                        description: Причина отклонения поставки на складе
+                        example: Вес короба более 25 кг
         '400':
           description: Неправильный запрос
           content:
@@ -6052,6 +6063,11 @@ components:
           description: |
             Трек-номер для трансграничной поставки
           example: NRU56565656
+        isPickupPointShipmentAllowed:
+          type: boolean
+          example: false
+          description: |
+            Не используется
         options:
           type: object
           description: Опции заказа
@@ -6404,6 +6420,14 @@ components:
           nullable: false
           description: ID размера товара в системе WB
           example: 987654321
+        userId:
+          type: integer
+          format: uint64
+          nullable: true
+          description: |
+            ID для группировки заказов одного покупателя в одну посылку.<br>
+            Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+          example: 1598765
         price:
           type: integer
           nullable: false
@@ -6490,11 +6514,20 @@ components:
       type: object
       required:
         - id
+        - orders
       properties:
         id:
           description: ID грузоместа
           type: string
           example: WB-TRBX-1234567
+        orders:
+          description: ID сборочных заданий грузоместа
+          type: array
+          items:
+            type: integer
+          example:
+            - 1234567
+            - 2345678
     TrbxStickers:
       type: object
       required:
