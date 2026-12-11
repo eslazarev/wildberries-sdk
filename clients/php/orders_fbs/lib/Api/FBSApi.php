@@ -5190,7 +5190,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\OrdersFbs\Model\Supply|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
+     * @return \Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
      */
     public function getV3SuppliesSupplyId($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
@@ -5215,7 +5215,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\OrdersFbs\Model\Supply|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3SuppliesSupplyIdWithHttpInfo($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
@@ -5248,7 +5248,7 @@ class FBSApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\Supply',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response',
                         $request,
                         $response,
                     );
@@ -5306,7 +5306,7 @@ class FBSApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Wildberries\Sdk\OrdersFbs\Model\Supply',
+                '\Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response',
                 $request,
                 $response,
             );
@@ -5315,7 +5315,7 @@ class FBSApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\Supply',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5423,7 +5423,7 @@ class FBSApi
      */
     public function getV3SuppliesSupplyIdAsyncWithHttpInfo($supply_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3SuppliesSupplyId'][0])
     {
-        $returnType = '\Wildberries\Sdk\OrdersFbs\Model\Supply';
+        $returnType = '\Wildberries\Sdk\OrdersFbs\Model\GetV3SuppliesSupplyId200Response';
         $request = $this->getV3SuppliesSupplyIdRequest($supply_id, $hostIndex, $variables, $contentType);
 
         return $this->client

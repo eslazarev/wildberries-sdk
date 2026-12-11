@@ -77,6 +77,9 @@ pub struct OrderNew {
     /// ID размера товара в системе WB
     #[serde(rename = "chrtId")]
     pub chrt_id: u64,
+    /// ID для группировки заказов одного покупателя в одну посылку.<br> Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor) 
+    #[serde(rename = "userId", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<Option<u64>>,
     /// Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях 
     #[serde(rename = "price")]
     pub price: i32,
@@ -135,6 +138,7 @@ impl OrderNew {
             office_id,
             nm_id,
             chrt_id,
+            user_id: None,
             price,
             final_price,
             converted_price,

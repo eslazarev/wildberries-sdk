@@ -28,6 +28,7 @@ from wildberries_sdk.orders_fbs.models.get_v3_orders200_response import GetV3Ord
 from wildberries_sdk.orders_fbs.models.get_v3_orders_new200_response import GetV3OrdersNew200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies200_response import GetV3Supplies200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_orders_reshipment200_response import GetV3SuppliesOrdersReshipment200Response
+from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id200_response import GetV3SuppliesSupplyId200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id_barcode200_response import GetV3SuppliesSupplyIdBarcode200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id_trbx200_response import GetV3SuppliesSupplyIdTrbx200Response
 from wildberries_sdk.orders_fbs.models.model_pass import ModelPass
@@ -63,7 +64,6 @@ from wildberries_sdk.orders_fbs.models.put_v3_orders_order_id_meta_imei_request 
 from wildberries_sdk.orders_fbs.models.put_v3_orders_order_id_meta_sgtin_request import PutV3OrdersOrderIdMetaSgtinRequest
 from wildberries_sdk.orders_fbs.models.put_v3_orders_order_id_meta_uin_request import PutV3OrdersOrderIdMetaUinRequest
 from wildberries_sdk.orders_fbs.models.put_v3_passes_pass_id_request import PutV3PassesPassIdRequest
-from wildberries_sdk.orders_fbs.models.supply import Supply
 from wildberries_sdk.orders_fbs.models.supply_dispatch_points_response import SupplyDispatchPointsResponse
 from wildberries_sdk.orders_fbs.models.update_supplies_dispatch_method_request import UpdateSuppliesDispatchMethodRequest
 from wildberries_sdk.orders_fbs.models.update_supplies_dispatch_method_response import UpdateSuppliesDispatchMethodResponse
@@ -4210,7 +4210,7 @@ class DefaultApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=2)] = 0,
-    ) -> Supply:
+    ) -> GetV3SuppliesSupplyId200Response:
         """Получить информацию о поставке
 
         Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
@@ -4248,7 +4248,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Supply",
+            '200': "GetV3SuppliesSupplyId200Response",
             '400': "Error",
             '401': "GetV3PassesOffices401Response",
             '402': "GetV3PassesOffices402Response",
@@ -4283,7 +4283,7 @@ class DefaultApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=2)] = 0,
-    ) -> ApiResponse[Supply]:
+    ) -> ApiResponse[GetV3SuppliesSupplyId200Response]:
         """Получить информацию о поставке
 
         Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
@@ -4321,7 +4321,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Supply",
+            '200': "GetV3SuppliesSupplyId200Response",
             '400': "Error",
             '401': "GetV3PassesOffices401Response",
             '402': "GetV3PassesOffices402Response",
@@ -4394,7 +4394,7 @@ class DefaultApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Supply",
+            '200': "GetV3SuppliesSupplyId200Response",
             '400': "Error",
             '401': "GetV3PassesOffices401Response",
             '402': "GetV3PassesOffices402Response",

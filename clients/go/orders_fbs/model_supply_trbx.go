@@ -23,6 +23,8 @@ var _ MappedNullable = &SupplyTrbx{}
 type SupplyTrbx struct {
 	// ID грузоместа
 	Id string `json:"id"`
+	// ID сборочных заданий грузоместа
+	Orders []int32 `json:"orders"`
 }
 
 type _SupplyTrbx SupplyTrbx
@@ -31,9 +33,10 @@ type _SupplyTrbx SupplyTrbx
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSupplyTrbx(id string) *SupplyTrbx {
+func NewSupplyTrbx(id string, orders []int32) *SupplyTrbx {
 	this := SupplyTrbx{}
 	this.Id = id
+	this.Orders = orders
 	return &this
 }
 
@@ -69,6 +72,30 @@ func (o *SupplyTrbx) SetId(v string) {
 	o.Id = v
 }
 
+// GetOrders returns the Orders field value
+func (o *SupplyTrbx) GetOrders() []int32 {
+	if o == nil {
+		var ret []int32
+		return ret
+	}
+
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value
+// and a boolean to check if the value has been set.
+func (o *SupplyTrbx) GetOrdersOk() ([]int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Orders, true
+}
+
+// SetOrders sets field value
+func (o *SupplyTrbx) SetOrders(v []int32) {
+	o.Orders = v
+}
+
 func (o SupplyTrbx) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -80,6 +107,7 @@ func (o SupplyTrbx) MarshalJSON() ([]byte, error) {
 func (o SupplyTrbx) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
+	toSerialize["orders"] = o.Orders
 	return toSerialize, nil
 }
 
@@ -89,6 +117,7 @@ func (o *SupplyTrbx) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
+		"orders",
 	}
 
 	allProperties := make(map[string]interface{})

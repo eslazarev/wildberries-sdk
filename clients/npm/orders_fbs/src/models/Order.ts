@@ -160,6 +160,11 @@ export interface Order {
      */
     trackNumber: string;
     /**
+     * Не используется
+     * 
+     */
+    isPickupPointShipmentAllowed?: boolean;
+    /**
      * 
      */
     options: OrderOptions;
@@ -264,6 +269,7 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
         'comment': json['comment'],
         'isZeroOrder': json['isZeroOrder'],
         'trackNumber': json['trackNumber'],
+        'isPickupPointShipmentAllowed': json['isPickupPointShipmentAllowed'] == null ? undefined : json['isPickupPointShipmentAllowed'],
         'options': OrderOptionsFromJSON(json['options']),
     };
 }
@@ -304,6 +310,7 @@ export function OrderToJSONTyped(value?: Order | null, ignoreDiscriminator: bool
         'comment': value['comment'],
         'isZeroOrder': value['isZeroOrder'],
         'trackNumber': value['trackNumber'],
+        'isPickupPointShipmentAllowed': value['isPickupPointShipmentAllowed'],
         'options': OrderOptionsToJSON(value['options']),
     };
 }

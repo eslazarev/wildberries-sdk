@@ -57,7 +57,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'id' => 'string'
+        'id' => 'string',
+        'orders' => 'int[]'
     ];
 
     /**
@@ -68,7 +69,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'id' => null
+        'id' => null,
+        'orders' => null
     ];
 
     /**
@@ -77,7 +79,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'id' => false
+        'id' => false,
+        'orders' => false
     ];
 
     /**
@@ -166,7 +169,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id'
+        'id' => 'id',
+        'orders' => 'orders'
     ];
 
     /**
@@ -175,7 +179,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId'
+        'id' => 'setId',
+        'orders' => 'setOrders'
     ];
 
     /**
@@ -184,7 +189,8 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId'
+        'id' => 'getId',
+        'orders' => 'getOrders'
     ];
 
     /**
@@ -245,6 +251,7 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('orders', $data ?? [], null);
     }
 
     /**
@@ -276,6 +283,9 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['orders'] === null) {
+            $invalidProperties[] = "'orders' can't be null";
         }
         return $invalidProperties;
     }
@@ -315,6 +325,33 @@ class SupplyTrbx implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets orders
+     *
+     * @return int[]
+     */
+    public function getOrders()
+    {
+        return $this->container['orders'];
+    }
+
+    /**
+     * Sets orders
+     *
+     * @param int[] $orders ID сборочных заданий грузоместа
+     *
+     * @return self
+     */
+    public function setOrders($orders)
+    {
+        if (is_null($orders)) {
+            throw new \InvalidArgumentException('non-nullable orders cannot be null');
+        }
+        $this->container['orders'] = $orders;
 
         return $this;
     }

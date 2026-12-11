@@ -2437,7 +2437,7 @@ type ApiGetV3SuppliesSupplyIdRequest struct {
 	supplyId string
 }
 
-func (r ApiGetV3SuppliesSupplyIdRequest) Execute() (*Supply, *http.Response, error) {
+func (r ApiGetV3SuppliesSupplyIdRequest) Execute() (*GetV3SuppliesSupplyId200Response, *http.Response, error) {
 	return r.ApiService.GetV3SuppliesSupplyIdExecute(r)
 }
 
@@ -2475,13 +2475,13 @@ func (a *FBSAPIService) GetV3SuppliesSupplyId(ctx context.Context, supplyId stri
 }
 
 // Execute executes the request
-//  @return Supply
-func (a *FBSAPIService) GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*Supply, *http.Response, error) {
+//  @return GetV3SuppliesSupplyId200Response
+func (a *FBSAPIService) GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*GetV3SuppliesSupplyId200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *Supply
+		localVarReturnValue  *GetV3SuppliesSupplyId200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FBSAPIService.GetV3SuppliesSupplyId")

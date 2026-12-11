@@ -20,6 +20,7 @@ export * from './GetV3PassesOffices402Response';
 export * from './GetV3Supplies200Response';
 export * from './GetV3SuppliesOrdersReshipment200Response';
 export * from './GetV3SuppliesOrdersReshipment200ResponseOrdersInner';
+export * from './GetV3SuppliesSupplyId200Response';
 export * from './GetV3SuppliesSupplyIdBarcode200Response';
 export * from './GetV3SuppliesSupplyIdTrbx200Response';
 export * from './MetaDetailsInner';

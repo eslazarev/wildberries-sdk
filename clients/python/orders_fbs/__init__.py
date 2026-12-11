@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.200"
+__version__ = "0.1.201"
 
 # Define package exports
 __all__ = [
@@ -56,6 +56,7 @@ __all__ = [
     "GetV3Supplies200Response",
     "GetV3SuppliesOrdersReshipment200Response",
     "GetV3SuppliesOrdersReshipment200ResponseOrdersInner",
+    "GetV3SuppliesSupplyId200Response",
     "GetV3SuppliesSupplyIdBarcode200Response",
     "GetV3SuppliesSupplyIdTrbx200Response",
     "MetaDetailsInner",
@@ -188,6 +189,7 @@ from wildberries_sdk.orders_fbs.models.get_v3_passes_offices402_response import 
 from wildberries_sdk.orders_fbs.models.get_v3_supplies200_response import GetV3Supplies200Response as GetV3Supplies200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_orders_reshipment200_response import GetV3SuppliesOrdersReshipment200Response as GetV3SuppliesOrdersReshipment200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_orders_reshipment200_response_orders_inner import GetV3SuppliesOrdersReshipment200ResponseOrdersInner as GetV3SuppliesOrdersReshipment200ResponseOrdersInner
+from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id200_response import GetV3SuppliesSupplyId200Response as GetV3SuppliesSupplyId200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id_barcode200_response import GetV3SuppliesSupplyIdBarcode200Response as GetV3SuppliesSupplyIdBarcode200Response
 from wildberries_sdk.orders_fbs.models.get_v3_supplies_supply_id_trbx200_response import GetV3SuppliesSupplyIdTrbx200Response as GetV3SuppliesSupplyIdTrbx200Response
 from wildberries_sdk.orders_fbs.models.meta_details_inner import MetaDetailsInner as MetaDetailsInner

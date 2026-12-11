@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,8 @@ class SupplyTrbx(BaseModel):
     SupplyTrbx
     """ # noqa: E501
     id: StrictStr = Field(description="ID грузоместа", json_schema_extra={"examples": ["WB-TRBX-1234567"]})
-    __properties: ClassVar[List[str]] = ["id"]
+    orders: List[StrictInt] = Field(description="ID сборочных заданий грузоместа", json_schema_extra={"examples": [[1234567, 2345678]]})
+    __properties: ClassVar[List[str]] = ["id", "orders"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,7 +82,8 @@ class SupplyTrbx(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id")
+            "id": obj.get("id"),
+            "orders": obj.get("orders")
         })
         return _obj
 

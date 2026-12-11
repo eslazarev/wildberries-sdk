@@ -82,6 +82,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => 'string',
         'is_zero_order' => 'bool',
         'track_number' => 'string',
+        'is_pickup_point_shipment_allowed' => 'bool',
         'options' => '\Wildberries\Sdk\OrdersFbs\Model\OrderOptions'
     ];
 
@@ -118,6 +119,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => null,
         'is_zero_order' => null,
         'track_number' => null,
+        'is_pickup_point_shipment_allowed' => null,
         'options' => null
     ];
 
@@ -152,6 +154,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => false,
         'is_zero_order' => false,
         'track_number' => false,
+        'is_pickup_point_shipment_allowed' => false,
         'options' => false
     ];
 
@@ -266,6 +269,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => 'comment',
         'is_zero_order' => 'isZeroOrder',
         'track_number' => 'trackNumber',
+        'is_pickup_point_shipment_allowed' => 'isPickupPointShipmentAllowed',
         'options' => 'options'
     ];
 
@@ -300,6 +304,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => 'setComment',
         'is_zero_order' => 'setIsZeroOrder',
         'track_number' => 'setTrackNumber',
+        'is_pickup_point_shipment_allowed' => 'setIsPickupPointShipmentAllowed',
         'options' => 'setOptions'
     ];
 
@@ -334,6 +339,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'comment' => 'getComment',
         'is_zero_order' => 'getIsZeroOrder',
         'track_number' => 'getTrackNumber',
+        'is_pickup_point_shipment_allowed' => 'getIsPickupPointShipmentAllowed',
         'options' => 'getOptions'
     ];
 
@@ -464,6 +470,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('comment', $data ?? [], null);
         $this->setIfExists('is_zero_order', $data ?? [], null);
         $this->setIfExists('track_number', $data ?? [], null);
+        $this->setIfExists('is_pickup_point_shipment_allowed', $data ?? [], null);
         $this->setIfExists('options', $data ?? [], null);
     }
 
@@ -1344,6 +1351,33 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable track_number cannot be null');
         }
         $this->container['track_number'] = $track_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_pickup_point_shipment_allowed
+     *
+     * @return bool|null
+     */
+    public function getIsPickupPointShipmentAllowed()
+    {
+        return $this->container['is_pickup_point_shipment_allowed'];
+    }
+
+    /**
+     * Sets is_pickup_point_shipment_allowed
+     *
+     * @param bool|null $is_pickup_point_shipment_allowed Не используется
+     *
+     * @return self
+     */
+    public function setIsPickupPointShipmentAllowed($is_pickup_point_shipment_allowed)
+    {
+        if (is_null($is_pickup_point_shipment_allowed)) {
+            throw new \InvalidArgumentException('non-nullable is_pickup_point_shipment_allowed cannot be null');
+        }
+        $this->container['is_pickup_point_shipment_allowed'] = $is_pickup_point_shipment_allowed;
 
         return $this;
     }

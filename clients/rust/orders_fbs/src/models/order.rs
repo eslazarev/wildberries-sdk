@@ -89,6 +89,9 @@ pub struct Order {
     /// Трек-номер для трансграничной поставки 
     #[serde(rename = "trackNumber")]
     pub track_number: String,
+    /// Не используется 
+    #[serde(rename = "isPickupPointShipmentAllowed", skip_serializing_if = "Option::is_none")]
+    pub is_pickup_point_shipment_allowed: Option<bool>,
     #[serde(rename = "options")]
     pub options: Box<models::OrderOptions>,
 }
@@ -121,6 +124,7 @@ impl Order {
             comment,
             is_zero_order,
             track_number,
+            is_pickup_point_shipment_allowed: None,
             options: Box::new(options),
         }
     }

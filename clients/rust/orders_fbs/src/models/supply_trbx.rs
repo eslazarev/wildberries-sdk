@@ -16,12 +16,16 @@ pub struct SupplyTrbx {
     /// ID грузоместа
     #[serde(rename = "id")]
     pub id: String,
+    /// ID сборочных заданий грузоместа
+    #[serde(rename = "orders")]
+    pub orders: Vec<i32>,
 }
 
 impl SupplyTrbx {
-    pub fn new(id: String) -> SupplyTrbx {
+    pub fn new(id: String, orders: Vec<i32>) -> SupplyTrbx {
         SupplyTrbx {
             id,
+            orders,
         }
     }
 }

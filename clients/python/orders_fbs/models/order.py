@@ -56,8 +56,9 @@ class Order(BaseModel):
     comment: Annotated[str, Field(strict=True, max_length=300)] = Field(description="Комментарий покупателя", json_schema_extra={"examples": ["Упакуйте в плёнку, пожалуйста"]})
     is_zero_order: StrictBool = Field(description="Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену ", alias="isZeroOrder", json_schema_extra={"examples": [False]})
     track_number: StrictStr = Field(description="Трек-номер для трансграничной поставки ", alias="trackNumber", json_schema_extra={"examples": ["NRU56565656"]})
+    is_pickup_point_shipment_allowed: Optional[StrictBool] = Field(default=None, description="Не используется ", alias="isPickupPointShipmentAllowed", json_schema_extra={"examples": [False]})
     options: OrderOptions
-    __properties: ClassVar[List[str]] = ["address", "scanPrice", "deliveryType", "supplyId", "orderUid", "article", "colorCode", "rid", "createdAt", "offices", "skus", "id", "warehouseId", "officeId", "nmId", "chrtId", "price", "convertedPrice", "currencyCode", "convertedCurrencyCode", "cargoType", "crossBorderType", "comment", "isZeroOrder", "trackNumber", "options"]
+    __properties: ClassVar[List[str]] = ["address", "scanPrice", "deliveryType", "supplyId", "orderUid", "article", "colorCode", "rid", "createdAt", "offices", "skus", "id", "warehouseId", "officeId", "nmId", "chrtId", "price", "convertedPrice", "currencyCode", "convertedCurrencyCode", "cargoType", "crossBorderType", "comment", "isZeroOrder", "trackNumber", "isPickupPointShipmentAllowed", "options"]
 
     @field_validator('delivery_type')
     def delivery_type_validate_enum(cls, value):
@@ -177,6 +178,7 @@ class Order(BaseModel):
             "comment": obj.get("comment"),
             "isZeroOrder": obj.get("isZeroOrder"),
             "trackNumber": obj.get("trackNumber"),
+            "isPickupPointShipmentAllowed": obj.get("isPickupPointShipmentAllowed"),
             "options": OrderOptions.from_dict(obj["options"]) if obj.get("options") is not None else None
         })
         return _obj

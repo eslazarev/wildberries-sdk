@@ -3863,7 +3863,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Supply"
+                $ref: "#/components/schemas/getV3SuppliesSupplyId_200_response"
           description: Успешно
         "400":
           content:
@@ -6856,6 +6856,7 @@ components:
         comment: "Упакуйте в плёнку, пожалуйста"
         isZeroOrder: false
         trackNumber: NRU56565656
+        isPickupPointShipmentAllowed: false
         options:
           isB2B: true
       properties:
@@ -7028,6 +7029,11 @@ components:
             Трек-номер для трансграничной поставки
           example: NRU56565656
           type: string
+        isPickupPointShipmentAllowed:
+          description: |
+            Не используется
+          example: false
+          type: boolean
         options:
           $ref: "#/components/schemas/Order_options"
       required:
@@ -7256,6 +7262,7 @@ components:
         officeId: 123
         nmId: 123456789
         chrtId: 987654321
+        userId: 1598765
         price: 1014
         finalPrice: 1014
         convertedPrice: 28322
@@ -7411,6 +7418,14 @@ components:
           format: uint64
           nullable: false
           type: integer
+        userId:
+          description: |
+            ID для группировки заказов одного покупателя в одну посылку.<br>
+            Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+          example: 1598765
+          format: uint64
+          nullable: true
+          type: integer
         price:
           description: |
             Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
@@ -7524,13 +7539,25 @@ components:
     SupplyTrbx:
       example:
         id: WB-TRBX-1234567
+        orders:
+        - 1234567
+        - 2345678
       properties:
         id:
           description: ID грузоместа
           example: WB-TRBX-1234567
           type: string
+        orders:
+          description: ID сборочных заданий грузоместа
+          example:
+          - 1234567
+          - 2345678
+          items:
+            type: integer
+          type: array
       required:
       - id
+      - orders
       type: object
     TrbxStickers:
       example:
@@ -8352,6 +8379,7 @@ components:
           officeId: 123
           nmId: 123456789
           chrtId: 987654321
+          userId: 1598765
           price: 1014
           finalPrice: 1014
           convertedPrice: 28322
@@ -8394,6 +8422,7 @@ components:
           officeId: 123
           nmId: 123456789
           chrtId: 987654321
+          userId: 1598765
           price: 1014
           finalPrice: 1014
           convertedPrice: 28322
@@ -8454,6 +8483,7 @@ components:
           comment: "Упакуйте в плёнку, пожалуйста"
           isZeroOrder: false
           trackNumber: NRU56565656
+          isPickupPointShipmentAllowed: false
           options:
             isB2B: true
         - address:
@@ -8489,6 +8519,7 @@ components:
           comment: "Упакуйте в плёнку, пожалуйста"
           isZeroOrder: false
           trackNumber: NRU56565656
+          isPickupPointShipmentAllowed: false
           options:
             isB2B: true
       nullable: false
@@ -9135,6 +9166,39 @@ components:
       - newSupplyId
       - orderIds
       type: object
+    getV3SuppliesSupplyId_200_response:
+      allOf:
+      - $ref: "#/components/schemas/Supply"
+      - properties:
+          rejectDt:
+            description: Дата и время отклонения поставки на складе в формате RFC3339
+            format: date-time
+            type: string
+          rejectReason:
+            description: Причина отклонения поставки на складе
+            example: Вес короба более 25 кг
+            type: string
+        type: object
+      example:
+        id: WB-GI-1234567
+        isB2b: true
+        isPickupPointShipmentAllowed: true
+        done: true
+        createdAt: 2022-05-04T07:56:29Z
+        closedAt: 2022-05-04T07:56:29Z
+        scanDt: 2022-05-04T07:56:29Z
+        name: Тестовая поставка
+        cargoType: 0
+        crossBorderType: 1
+        destinationOfficeId: 123
+        recommendedWhId: 123569
+        shippingDt: 2026-08-31
+        shippingPointId: 100
+        shippingType: selfShipping
+        waybillUuid: 550e8400-e29b-41d4-a716-384579387429
+        spotAvailable: true
+        rejectDt: 2000-01-23T04:56:07.000+00:00
+        rejectReason: Вес короба более 25 кг
     getV3FbsSuppliesSupplyIdShippingPoints_403_response:
       properties:
         title:
@@ -9189,7 +9253,13 @@ components:
       example:
         trbxes:
         - id: WB-TRBX-1234567
+          orders:
+          - 1234567
+          - 2345678
         - id: WB-TRBX-1234567
+          orders:
+          - 1234567
+          - 2345678
       properties:
         trbxes:
           items:

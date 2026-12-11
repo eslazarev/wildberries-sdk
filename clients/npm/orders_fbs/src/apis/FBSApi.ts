@@ -79,6 +79,11 @@ import {
     GetV3SuppliesOrdersReshipment200ResponseToJSON,
 } from '../models/GetV3SuppliesOrdersReshipment200Response';
 import {
+    type GetV3SuppliesSupplyId200Response,
+    GetV3SuppliesSupplyId200ResponseFromJSON,
+    GetV3SuppliesSupplyId200ResponseToJSON,
+} from '../models/GetV3SuppliesSupplyId200Response';
+import {
     type GetV3SuppliesSupplyIdBarcode200Response,
     GetV3SuppliesSupplyIdBarcode200ResponseFromJSON,
     GetV3SuppliesSupplyIdBarcode200ResponseToJSON,
@@ -238,11 +243,6 @@ import {
     Response4XXFromJSON,
     Response4XXToJSON,
 } from '../models/Response4XX';
-import {
-    type Supply,
-    SupplyFromJSON,
-    SupplyToJSON,
-} from '../models/Supply';
 import {
     type SupplyDispatchPointsResponse,
     SupplyDispatchPointsResponseFromJSON,
@@ -1401,18 +1401,18 @@ export class FBSApi extends runtime.BaseAPI {
      * Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
      * Получить информацию о поставке
      */
-    async getV3SuppliesSupplyIdRaw(requestParameters: GetV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Supply>> {
+    async getV3SuppliesSupplyIdRaw(requestParameters: GetV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetV3SuppliesSupplyId200Response>> {
         const requestOptions = await this.getV3SuppliesSupplyIdRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SupplyFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetV3SuppliesSupplyId200ResponseFromJSON(jsonValue));
     }
 
     /**
      * Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
      * Получить информацию о поставке
      */
-    async getV3SuppliesSupplyId(requestParameters: GetV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Supply> {
+    async getV3SuppliesSupplyId(requestParameters: GetV3SuppliesSupplyIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetV3SuppliesSupplyId200Response> {
         const response = await this.getV3SuppliesSupplyIdRaw(requestParameters, initOverrides);
         return await response.value();
     }

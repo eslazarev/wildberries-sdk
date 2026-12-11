@@ -23,6 +23,10 @@ export interface SupplyTrbx {
      * ID грузоместа
      */
     id: string;
+    /**
+     * ID сборочных заданий грузоместа
+     */
+    orders: Array<number>;
 }
 
 /**
@@ -30,6 +34,7 @@ export interface SupplyTrbx {
  */
 export function instanceOfSupplyTrbx(value: object): value is SupplyTrbx {
     if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('orders' in value) || value['orders'] === undefined) return false;
     return true;
 }
 
@@ -44,6 +49,7 @@ export function SupplyTrbxFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     return {
         
         'id': json['id'],
+        'orders': json['orders'],
     };
 }
 
@@ -59,6 +65,7 @@ export function SupplyTrbxToJSONTyped(value?: SupplyTrbx | null, ignoreDiscrimin
     return {
         
         'id': value['id'],
+        'orders': value['orders'],
     };
 }
 

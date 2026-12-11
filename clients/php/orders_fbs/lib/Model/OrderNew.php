@@ -78,6 +78,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => 'int',
         'nm_id' => 'int',
         'chrt_id' => 'int',
+        'user_id' => 'int',
         'price' => 'int',
         'final_price' => 'int',
         'converted_price' => 'int',
@@ -120,6 +121,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => 'int64',
         'nm_id' => null,
         'chrt_id' => 'uint64',
+        'user_id' => 'uint64',
         'price' => null,
         'final_price' => null,
         'converted_price' => null,
@@ -160,6 +162,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => false,
         'nm_id' => false,
         'chrt_id' => false,
+        'user_id' => true,
         'price' => false,
         'final_price' => false,
         'converted_price' => false,
@@ -280,6 +283,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => 'officeId',
         'nm_id' => 'nmId',
         'chrt_id' => 'chrtId',
+        'user_id' => 'userId',
         'price' => 'price',
         'final_price' => 'finalPrice',
         'converted_price' => 'convertedPrice',
@@ -320,6 +324,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => 'setOfficeId',
         'nm_id' => 'setNmId',
         'chrt_id' => 'setChrtId',
+        'user_id' => 'setUserId',
         'price' => 'setPrice',
         'final_price' => 'setFinalPrice',
         'converted_price' => 'setConvertedPrice',
@@ -360,6 +365,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         'office_id' => 'getOfficeId',
         'nm_id' => 'getNmId',
         'chrt_id' => 'getChrtId',
+        'user_id' => 'getUserId',
         'price' => 'getPrice',
         'final_price' => 'getFinalPrice',
         'converted_price' => 'getConvertedPrice',
@@ -496,6 +502,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('office_id', $data ?? [], null);
         $this->setIfExists('nm_id', $data ?? [], null);
         $this->setIfExists('chrt_id', $data ?? [], null);
+        $this->setIfExists('user_id', $data ?? [], null);
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('final_price', $data ?? [], null);
         $this->setIfExists('converted_price', $data ?? [], null);
@@ -1298,6 +1305,40 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable chrt_id cannot be null');
         }
         $this->container['chrt_id'] = $chrt_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets user_id
+     *
+     * @return int|null
+     */
+    public function getUserId()
+    {
+        return $this->container['user_id'];
+    }
+
+    /**
+     * Sets user_id
+     *
+     * @param int|null $user_id ID для группировки заказов одного покупателя в одну посылку.<br> Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+     *
+     * @return self
+     */
+    public function setUserId($user_id)
+    {
+        if (is_null($user_id)) {
+            array_push($this->openAPINullablesSetToNull, 'user_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('user_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['user_id'] = $user_id;
 
         return $this;
     }

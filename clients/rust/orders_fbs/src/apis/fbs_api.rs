@@ -1046,7 +1046,7 @@ pub async fn get_v3_supplies_orders_reshipment(configuration: &configuration::Co
 }
 
 /// Метод возвращает подробную информацию о поставке.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
-pub async fn get_v3_supplies_supply_id(configuration: &configuration::Configuration, supply_id: &str) -> Result<models::Supply, Error<GetV3SuppliesSupplyIdError>> {
+pub async fn get_v3_supplies_supply_id(configuration: &configuration::Configuration, supply_id: &str) -> Result<models::GetV3SuppliesSupplyId200Response, Error<GetV3SuppliesSupplyIdError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_supply_id = supply_id;
 
@@ -1080,8 +1080,8 @@ pub async fn get_v3_supplies_supply_id(configuration: &configuration::Configurat
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::Supply`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::Supply`")))),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetV3SuppliesSupplyId200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetV3SuppliesSupplyId200Response`")))),
         }
     } else {
         let content = resp.text().await?;

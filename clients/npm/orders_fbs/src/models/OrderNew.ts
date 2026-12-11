@@ -140,6 +140,12 @@ export interface OrderNew {
      */
     chrtId: number;
     /**
+     * ID для группировки заказов одного покупателя в одну посылку.<br>
+     * Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+     * 
+     */
+    userId?: number | null;
+    /**
      * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
      * 
      */
@@ -298,6 +304,7 @@ export function OrderNewFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'officeId': json['officeId'],
         'nmId': json['nmId'],
         'chrtId': json['chrtId'],
+        'userId': json['userId'] === undefined ? undefined : json['userId'] === null ? null : json['userId'],
         'price': json['price'],
         'finalPrice': json['finalPrice'],
         'convertedPrice': json['convertedPrice'],
@@ -344,6 +351,7 @@ export function OrderNewToJSONTyped(value?: OrderNew | null, ignoreDiscriminator
         'officeId': value['officeId'],
         'nmId': value['nmId'],
         'chrtId': value['chrtId'],
+        'userId': value['userId'],
         'price': value['price'],
         'finalPrice': value['finalPrice'],
         'convertedPrice': value['convertedPrice'],

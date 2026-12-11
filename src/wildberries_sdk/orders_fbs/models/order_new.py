@@ -52,6 +52,7 @@ class OrderNew(BaseModel):
     office_id: StrictInt = Field(description="ID склада WB, к которому привязан склад продавца", alias="officeId", json_schema_extra={"examples": [123]})
     nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [123456789]})
     chrt_id: StrictInt = Field(description="ID размера товара в системе WB", alias="chrtId", json_schema_extra={"examples": [987654321]})
+    user_id: Optional[StrictInt] = Field(default=None, description="ID для группировки заказов одного покупателя в одну посылку.<br> Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor) ", alias="userId", json_schema_extra={"examples": [1598765]})
     price: StrictInt = Field(description="Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях ", json_schema_extra={"examples": [1014]})
     final_price: StrictInt = Field(description="Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях", alias="finalPrice", json_schema_extra={"examples": [1014]})
     converted_price: StrictInt = Field(description="Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях", alias="convertedPrice", json_schema_extra={"examples": [28322]})
@@ -63,7 +64,7 @@ class OrderNew(BaseModel):
     is_zero_order: StrictBool = Field(description="Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену ", alias="isZeroOrder", json_schema_extra={"examples": [False]})
     is_pickup_point_shipment_allowed: StrictBool = Field(description="Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да ", alias="isPickupPointShipmentAllowed", json_schema_extra={"examples": [True]})
     options: OrderOptions
-    __properties: ClassVar[List[str]] = ["address", "ddate", "sellerDate", "salePrice", "requiredMeta", "optionalMeta", "deliveryType", "comment", "scanPrice", "orderUid", "article", "colorCode", "rid", "createdAt", "offices", "skus", "id", "warehouseId", "officeId", "nmId", "chrtId", "price", "finalPrice", "convertedPrice", "convertedFinalPrice", "currencyCode", "convertedCurrencyCode", "cargoType", "crossBorderType", "isZeroOrder", "isPickupPointShipmentAllowed", "options"]
+    __properties: ClassVar[List[str]] = ["address", "ddate", "sellerDate", "salePrice", "requiredMeta", "optionalMeta", "deliveryType", "comment", "scanPrice", "orderUid", "article", "colorCode", "rid", "createdAt", "offices", "skus", "id", "warehouseId", "officeId", "nmId", "chrtId", "userId", "price", "finalPrice", "convertedPrice", "convertedFinalPrice", "currencyCode", "convertedCurrencyCode", "cargoType", "crossBorderType", "isZeroOrder", "isPickupPointShipmentAllowed", "options"]
 
     @field_validator('delivery_type')
     def delivery_type_validate_enum(cls, value):
@@ -166,6 +167,11 @@ class OrderNew(BaseModel):
         if self.offices is None and "offices" in self.model_fields_set:
             _dict['offices'] = None
 
+        # set to None if user_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.user_id is None and "user_id" in self.model_fields_set:
+            _dict['userId'] = None
+
         return _dict
 
     @classmethod
@@ -199,6 +205,7 @@ class OrderNew(BaseModel):
             "officeId": obj.get("officeId"),
             "nmId": obj.get("nmId"),
             "chrtId": obj.get("chrtId"),
+            "userId": obj.get("userId"),
             "price": obj.get("price"),
             "finalPrice": obj.get("finalPrice"),
             "convertedPrice": obj.get("convertedPrice"),
