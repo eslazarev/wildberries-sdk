@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.12)
+- Авторизация: в JWT `payload` добавлено поле `c` (string) — страна регистрации продавца в формате ISO 3166-1 Alpha-2 (в нижнем регистре, пример: `cn`)
+- Новости (newsApi): в описании 403-ответов заменён пример `Response403TokenCategory` на `Response403TokenType` (ошибка «Неверный тип токена» вместо «Неверная категория токена»)
+
 ### Changed (2026.12.11)
 - Orders FBS: в ответе со схемой `Supply` добавлены поля `rejectDt` (date-time, RFC3339) и `rejectReason` (string) — информация об отклонении поставки на складе
 - Orders FBS: в схему заказа добавлено поле `isPickupPointShipmentAllowed` (boolean) с пометкой «Не используется»

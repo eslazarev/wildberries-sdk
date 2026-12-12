@@ -2,6 +2,25 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-12",
+      "anchor": "changed-20261212",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261212",
+      "sections": [
+        "Авторизация",
+        "Новости (newsApi)"
+      ],
+      "changes": [
+        {
+          "section": "Авторизация",
+          "text": "в JWT `payload` добавлено поле `c` (string) — страна регистрации продавца в формате ISO 3166-1 Alpha-2 (в нижнем регистре, пример: `cn`)"
+        },
+        {
+          "section": "Новости (newsApi)",
+          "text": "в описании 403-ответов заменён пример `Response403TokenCategory` на `Response403TokenType` (ошибка «Неверный тип токена» вместо «Неверная категория токена»)"
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "anchor": "changed-20261211",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261211",
