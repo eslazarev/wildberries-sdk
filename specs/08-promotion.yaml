@@ -145,10 +145,10 @@ tags:
       С помощью методов этого подраздела вы можете получить статистику:
         - [поисковых кластеров](./promotion#tag/statistics/operation/postV0NormqueryStats)
         - [кампаний WB Продвижение](./promotion#tag/statistics/operation/getV3Fullstats)
-        - [кампаний WB Медиа](./promotion#tag/statistics/operation/postV1Stats)
         - [поисковых кластеров с детализацией по дням](./promotion#tag/statistics/operation/postV1NormqueryStats)
         - [плоскую статистику кампаний](./promotion#tag/statistics/operation/getV4Fullstats)
         - [позиций карточек товаров в поисковой выдаче](./promotion#tag/statistics/operation/getV0Positions)
+        - [кампаний](./promotion#tag/statistics/operation/postV1MediaCampaignsStats), [групп объявлений](./promotion#tag/statistics/operation/postV1MediaGroupsStats) и [креативов](./promotion#tag/statistics/operation/postV1MediaCreativesStats) сервиса [WB Медиа](https://cmp.wildberries.ru/media)
   - name: Календарь акций
     x-displayName: Календарь акций
     description: ''
@@ -4050,11 +4050,12 @@ paths:
       operationId: postV1Stats
       x-readonly-method: true
       x-category: advert
+      deprecated: true
       security:
         - HeaderApiKey: []
       summary: Статистика медиакампаний
       description: |
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.
+        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -4850,6 +4851,546 @@ paths:
           $ref: '#/components/responses/401'
         '403':
           $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+  /advert/v1/media/campaigns/stats:
+    servers:
+      - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaCampaignsStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+        - personal
+        - service
+        - base-with-secret
+      security:
+        - HeaderApiKey: []
+      summary: Статистика медиакампаний
+      description: |
+
+        <div class="description_token">
+            Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
+                <strong>Персональному</strong> токену, 
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
+        </div>
+
+        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
+
+        | Период | Лимит | Интервал | Всплеск |
+        | --- | --- | --- | --- |
+        | 1 мин | 10 запросов | 6 сек | 10 запросов |
+        </div>
+      tags:
+        - Статистика
+      parameters:
+        - $ref: '#/components/parameters/nextStats'
+        - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaStatsBaseRequest'
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - next
+                properties:
+                  data:
+                    type: array
+                    description: Статистика кампаний за указанный период
+                    items:
+                      type: object
+                      required:
+                        - campaignId
+                        - views
+                        - clicks
+                        - ctr
+                        - reach
+                        - attribution
+                        - sum
+                        - currency
+                        - cpc
+                        - paymentType
+                        - campaignType
+                      properties:
+                        campaignId:
+                          type: integer
+                          format: int64
+                          description: ID медиакампании
+                        views:
+                          type: integer
+                          format: int64
+                          description: Количество показов
+                        clicks:
+                          type: integer
+                          format: int64
+                          description: Количество кликов
+                        ctr:
+                          type: number
+                          format: double
+                          description: Кликабельность — отношение числа кликов к количеству показов, %
+                        reach:
+                          type: integer
+                          format: int64
+                          description: Количество уникальных пользователей, увидевших рекламу
+                        sum:
+                          type: string
+                          description: Затраты, ₽
+                        currency:
+                          type: string
+                          description: Валюта
+                          format: ISO 4217
+                        cpc:
+                          type: string
+                          description: Стоимость клика, ₽
+                        cpm:
+                          type: string
+                          description: |
+                            Стоимость за 1000 показов, ₽. <br>
+                            Возвращается для кампаний с оплатой CPM
+                        paymentType:
+                          type: string
+                          description: |
+                            Тип оплаты:
+                              - `cpm` — за показы
+                              - `cpc` — за клик
+                        campaignType:
+                          type: string
+                          description: |
+                            Формат креатива кампании:
+                              - `banner` — баннер
+                              - `context_banner` — контекстный баннер
+                              - `push` — пуш-уведомление
+                              - `video` — видео
+                              - `brand_shelf` — брендовая полка
+                              - `pvz_banner` — баннер в пункте выдачи заказов (ПВЗ)
+                              - `product_banner` — товарный баннер
+                        attribution:
+                          $ref: '#/components/schemas/CampaignAttribution'
+                        video:
+                          $ref: '#/components/schemas/VideoStats'
+                  next:
+                    type: string
+                    maxLength: 512
+                    description: |
+                      Параметр пагинации. <br>
+                      Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `""` означает, что все данные получены
+              example:
+                data:
+                  - campaignId: 1001
+                    views: 10000
+                    clicks: 200
+                    ctr: 2
+                    reach: 8000
+                    cpc: '25.00'
+                    cpm: '500.00'
+                    sum: '5000.00'
+                    currency: RUB
+                    paymentType: cpm
+                    campaignType: video
+                    attribution:
+                      postClick:
+                        orders: 10
+                        atbs: 30
+                        drr: 12.5
+                      postView:
+                        orders: 0
+                        atbs: 0
+                        drr: 0
+                    video:
+                      videoStarted: 8000
+                      vp25: 6000
+                      vp50: 4000
+                      vp75: 3000
+                      vp100: 2000
+                      completionRate: 0.25
+                next: ''
+        '400':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Доступ запрещён
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/StatsError'
+                  - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+  /advert/v1/media/groups/stats:
+    servers:
+      - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaGroupsStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+        - personal
+        - service
+        - base-with-secret
+      security:
+        - HeaderApiKey: []
+      summary: Статистика групп объявлений
+      description: |
+
+        <div class="description_token">
+            Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
+                <strong>Персональному</strong> токену, 
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
+        </div>
+
+        Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
+
+        | Период | Лимит | Интервал | Всплеск |
+        | --- | --- | --- | --- |
+        | 1 мин | 10 запросов | 6 сек | 10 запросов |
+        </div>
+      tags:
+        - Статистика
+      parameters:
+        - $ref: '#/components/parameters/nextStats'
+        - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/MediaStatsBaseRequest'
+                - $ref: '#/components/schemas/MediaGroupStats'
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - next
+                properties:
+                  data:
+                    type: array
+                    description: Статистика групп объявлений за указанный период
+                    items:
+                      type: object
+                      required:
+                        - groupId
+                        - views
+                        - clicks
+                        - ctr
+                        - reach
+                        - attribution
+                        - campaignId
+                      properties:
+                        groupId:
+                          type: integer
+                          format: int64
+                          description: ID группы объявлений
+                        views:
+                          type: integer
+                          format: int64
+                          description: |
+                            Количество показов. <br>
+                            Возвращается для кампаний с оплатой CPM
+                        clicks:
+                          type: integer
+                          format: int64
+                          description: Количество кликов
+                        ctr:
+                          type: number
+                          format: double
+                          description: Кликабельность — отношение числа кликов к количеству показов, %
+                        reach:
+                          type: integer
+                          format: int64
+                          description: Количество уникальных пользователей, увидевших рекламу
+                        campaignId:
+                          type: integer
+                          format: int64
+                          description: ID медиакампании
+                        attribution:
+                          $ref: '#/components/schemas/Attribution'
+                        video:
+                          $ref: '#/components/schemas/VideoStats'
+                  next:
+                    type: string
+                    maxLength: 512
+                    description: |
+                      Параметр пагинации. <br>
+                      Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `""` означает, что все данные получены
+              example:
+                data:
+                  - groupId: 2001
+                    campaignId: 1002
+                    views: 5000
+                    clicks: 100
+                    ctr: 2
+                    reach: 4000
+                    attribution:
+                      postClick:
+                        orders: 5
+                        atbs: 15
+                      postView:
+                        orders: 2
+                        atbs: 7
+                next: ''
+        '400':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Доступ запрещён
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/StatsError'
+                  - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: statistics
+  /advert/v1/media/creatives/stats:
+    servers:
+      - url: https://advert-media-api.wildberries.ru
+    post:
+      operationId: postV1MediaCreativesStats
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+        - personal
+        - service
+        - base-with-secret
+      security:
+        - HeaderApiKey: []
+      summary: Статистика креативов медиакампаний
+      description: |
+
+        <div class="description_token">
+            Метод <a href="/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API">доступен</a> по
+                <strong>Персональному</strong> токену, 
+                <strong>Сервисному</strong> токену, 
+                <strong>Базовому</strong> токену <strong>с секретом</strong>
+        </div>
+
+        Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
+
+        | Период | Лимит | Интервал | Всплеск |
+        | --- | --- | --- | --- |
+        | 1 мин | 10 запросов | 6 сек | 10 запросов |
+        </div>
+      tags:
+        - Статистика
+      parameters:
+        - $ref: '#/components/parameters/nextStats'
+        - $ref: '#/components/parameters/limitStats'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/MediaStatsBaseRequest'
+                - $ref: '#/components/schemas/MediaCreativesStats'
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - next
+                properties:
+                  data:
+                    type: array
+                    description: Статистика креативов за указанный период
+                    items:
+                      type: object
+                      required:
+                        - creativeId
+                        - views
+                        - clicks
+                        - ctr
+                        - reach
+                        - attribution
+                        - campaignId
+                        - groupId
+                      properties:
+                        creativeId:
+                          type: integer
+                          format: int64
+                          description: ID креатива
+                        views:
+                          type: integer
+                          format: int64
+                          description: |
+                            Количество показов. <br>
+                            Возвращается для кампаний с оплатой CPM
+                        clicks:
+                          type: integer
+                          format: int64
+                          description: Количество кликов
+                        ctr:
+                          type: number
+                          format: double
+                          description: Кликабельность — отношение числа кликов к количеству показов, %
+                        reach:
+                          type: integer
+                          format: int64
+                          description: Количество уникальных пользователей, увидевших рекламу
+                        campaignId:
+                          type: integer
+                          format: int64
+                          description: ID медиакампании
+                        attribution:
+                          $ref: '#/components/schemas/Attribution'
+                        groupId:
+                          type: integer
+                          format: int64
+                          description: ID группы объявлений
+                        video:
+                          $ref: '#/components/schemas/VideoStats'
+                  next:
+                    type: string
+                    maxLength: 512
+                    description: |
+                      Параметр пагинации. <br>
+                      Укажите полученное значение в следующем запросе, чтобы получить следующий пакет данных. Пустая строка `""` означает, что все данные получены
+              example:
+                data:
+                  - creativeId: 1001
+                    views: 10000
+                    clicks: 200
+                    ctr: 2
+                    reach: 8000
+                    campaignId: 123456
+                    attribution:
+                      postClick:
+                        orders: 10
+                        atbs: 30
+                      postView:
+                        orders: 0
+                        atbs: 0
+                    groupId: 12345678
+                next: ''
+        '400':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                invalidBody:
+                  $ref: '#/components/examples/InvalidBody'
+                missingDates:
+                  $ref: '#/components/examples/MissingDates'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          description: Доступ запрещён
+          content:
+            application/problem+json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/StatsError'
+                  - $ref: '#/components/schemas/Response4XX'
+              examples:
+                supplierAccess:
+                  $ref: '#/components/examples/SupplierAccess'
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '422':
+          description: Неправильный запрос
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/StatsError'
+              examples:
+                multipleFields:
+                  $ref: '#/components/examples/MultipleFields'
+                invalidDates:
+                  $ref: '#/components/examples/InvalidDates'
+                invalidCursor:
+                  $ref: '#/components/examples/InvalidCursor'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: statistics
@@ -7228,6 +7769,196 @@ components:
         - request_id
         - status
         - origin
+    StatsError:
+      type: object
+      description: Неправильный запрос
+      required:
+        - title
+        - status
+        - detail
+        - origin
+        - requestId
+      properties:
+        title:
+          type: string
+          description: Заголовок ошибки
+        status:
+          type: integer
+          description: HTTP статус-код
+        detail:
+          type: string
+          description: Детали ошибки
+        origin:
+          type: string
+          description: ID внутреннего сервиса WB
+        requestId:
+          type: string
+          description: ID запроса
+        errors:
+          type: array
+          items:
+            type: object
+            required:
+              - location
+              - message
+            properties:
+              location:
+                type: string
+                description: Параметр, где произошла ошибка
+              message:
+                type: string
+                description: Текст ошибки
+              value:
+                description: Значение параметра, где произошла ошибка
+    VideoStats:
+      type: object
+      description: Метрики видео
+      required:
+        - videoStarted
+        - vp25
+        - vp50
+        - vp75
+        - vp100
+        - completionRate
+      properties:
+        videoStarted:
+          type: integer
+          format: int64
+          description: Количество стартов воспроизведения видео
+        vp25:
+          type: integer
+          format: int64
+          description: Количество досмотров до 25% длительности видео
+        vp50:
+          type: integer
+          format: int64
+          description: Количество досмотров до 50% длительности видео
+        vp75:
+          type: integer
+          format: int64
+          description: Количество досмотров до 75% длительности видео
+        vp100:
+          type: integer
+          format: int64
+          description: Количество досмотров видео до конца
+        completionRate:
+          type: number
+          format: double
+          description: |
+            Доля просмотров видео: отношение `vp100` к `videoStarted`.<br>
+            Если запусков видео не было, возвращается `0`
+    MediaStatsBaseRequest:
+      type: object
+      required:
+        - dateFrom
+        - dateTo
+      properties:
+        campaignIds:
+          type: array
+          description: ID кампаний
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+        dateFrom:
+          type: string
+          format: date
+          description: |
+            Дата начала периода, включительно. <br>
+            В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+        dateTo:
+          type: string
+          format: date
+          description: |
+            Дата окончания периода, включительно.
+            В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
+    MediaGroupStats:
+      type: object
+      properties:
+        groupIds:
+          description: ID групп объявлений
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+    MediaCreativesStats:
+      type: object
+      properties:
+        creativeIds:
+          description: ID креативов
+          type: array
+          items:
+            type: integer
+            format: int64
+            minimum: 1
+            maximum: 100
+    Attribution:
+      type: object
+      required:
+        - postClick
+        - postView
+      description: Метрики кампании
+      properties:
+        postClick:
+          description: Метрики по кликам
+          allOf:
+            - $ref: '#/components/schemas/AttributionMetrics'
+        postView:
+          description: Метрики по показам
+          allOf:
+            - $ref: '#/components/schemas/AttributionMetrics'
+    AttributionMetrics:
+      type: object
+      required:
+        - orders
+        - atbs
+      properties:
+        orders:
+          type: integer
+          format: int64
+          description: Количество заказов
+        atbs:
+          type: integer
+          format: int64
+          description: Сколько раз товар добавили в корзину
+    CampaignAttribution:
+      type: object
+      required:
+        - postClick
+        - postView
+      description: Метрики кампании
+      properties:
+        postClick:
+          description: Метрики кампании по кликам
+          allOf:
+            - $ref: '#/components/schemas/CampaignAttributionMetrics'
+        postView:
+          description: Метрики кампании по показам
+          allOf:
+            - $ref: '#/components/schemas/CampaignAttributionMetrics'
+    CampaignAttributionMetrics:
+      type: object
+      description: Данные по кампании
+      required:
+        - orders
+        - atbs
+        - drr
+      properties:
+        orders:
+          type: integer
+          format: int64
+          description: Количество заказов
+        atbs:
+          type: integer
+          format: int64
+          description: Сколько раз товар добавили в корзину
+        drr:
+          type: number
+          format: double
+          description: Доля рекламных расходов, %
     Response4XX:
       type: object
       required:
@@ -7359,6 +8090,30 @@ components:
         minimum: 1
         maximum: 1000
         example: 10
+    nextStats:
+      name: next
+      in: query
+      description: |
+        Параметр пагинации.<br>
+        Устанавливает значение, с которого нужно получить следующий пакет данных.
+        Чтобы получить полный список данных, не указывайте параметр или передайте `""` в первом запросе.
+        В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit`
+      schema:
+        type: string
+        default: ''
+        maxLength: 512
+    limitStats:
+      name: limit
+      in: query
+      description: |
+        Параметр пагинации.<br>
+        Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 50
+        default: 20
   requestBodies:
     PromoSupplierTaskRequest:
       required: true
@@ -8323,6 +9078,80 @@ components:
         request_id: 60aaf2bc6164e84a9399fae9565b568a
         status: 403
         title: request forbidden
+    InvalidBody:
+      summary: InvalidBody
+      description: Неверный формат тела запроса
+      value:
+        title: Bad Request
+        status: 400
+        detail: Invalid request body
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    MissingDates:
+      summary: MissingDates
+      description: Не указаны даты периода
+      value:
+        title: Bad Request
+        status: 400
+        detail: Required parameters are missing
+        errors:
+          - location: body.dateFrom
+            message: is required
+          - location: body.dateTo
+            message: is required
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    SupplierAccess:
+      summary: SupplierAccess
+      description: Не подтверждён доступ продавца
+      value:
+        title: Forbidden
+        status: 403
+        detail: Supplier access could not be verified
+        origin: self-service-public-api
+        requestId: 0582f92d-abb5-4e41-8f7a-c8cd447ba551
+    MultipleFields:
+      summary: MultipleFields
+      description: Несколько ошибок значений в одном запросе
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+          - location: body.campaignIds[1]
+            message: must be positive
+            value: -1
+          - location: query.limit
+            message: must be at most 50
+            value: 51
+        origin: self-service-public-api
+        requestId: 0582f92d-abb5-4e41-8f7a-c8cd447ba551
+    InvalidDates:
+      summary: InvalidDates
+      description: Дата начала периода позже даты окончания
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+          - location: body.dateFrom
+            message: must not be after dateTo
+            value: '2026-11-02'
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
+    InvalidCursor:
+      summary: InvalidCursor
+      description: Некорректный параметр пагинации
+      value:
+        title: Unprocessable Entity
+        status: 422
+        detail: Validation failed
+        errors:
+          - location: query.next
+            message: invalid next cursor
+            value: invalid-cursor
+        origin: self-service-public-api
+        requestId: 60aaf2bc6164e84a9399fae9565b568a
     Response403TokenCategory:
       value:
         status: 403

@@ -7,7 +7,7 @@ info:
 
     С помощью методов Заказы DBW (Деливери WB) вы можете:
       - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания
-      - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
+      - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
 
     </div>
 
@@ -30,8 +30,8 @@ tags:
       </div>
 
       Для работы со сборочными заданиями DBW:
-      1. Получите [новое] сборочное задание(./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
-      2. Переведите его [на сборку](./orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm).
+      1. Получите [новое сборочное задание](./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
+      2. Переведите его [на сборку](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCnfirm).
       3. Получите [информацию о курьере](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersCourier) (телефон, номер автомобиля).
       <br>Чтобы курьер мог связаться с вами [привяжите](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) свои контакты к складу. Вы так же можете [получить](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) текущий список своих контактов.
       4. [Получите](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStickers), распечатайте и прикрепите стикеры.
@@ -400,11 +400,11 @@ paths:
         | Статус   | Описание            | Как перевести сборочное задание в данный статус |
         | -------  | ---------           | --------------------------------------|
         | `new`      | **Новое сборочное задание** | |
-        | `confirm`  | **На сборке**      |  [Перевести сборочное задание на сборку](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
+        | `confirm`  | **На сборке**      |  [Перевести сборочные задания на сборку](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)
         | `complete` | **В доставке**  | [Перевести сборочное задание в доставку](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver) |
         | `receive`  | **Получено покупателем**|  Переводится курьером
         | `reject`   | **Отказ покупателя при получении**| Переводится курьером
-        | `cancel`   | **Отменено продавцом**   |  [Отменить сборочное задание](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)
+        | `cancel`   | **Отменено продавцом**   |  [Отменить сборочные задания](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)
         | `cancel_missed_call` | **Отмена по причине недозвона**<br> | Статус меняется автоматически |
 
         <br><br>
@@ -523,6 +523,81 @@ paths:
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: dbwAssemblyOrders
+  /api/marketplace/v3/dbw/orders/status/confirm:
+    servers:
+      - url: https://marketplace-api.wildberries.ru
+    post:
+      operationId: postV3DbwOrdersStatusConfirm
+      x-readonly-method: false
+      x-category: marketplace
+      tags:
+        - Сборочные задания DBW
+      summary: Перевести сборочные задания на сборку
+      description: |
+        Метод переводит [сборочные задания](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статуса](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `new` в статус `confirm` — на сборке.
+
+        <div class="description_important">
+        Проверяйте ответ метода. Сборочные задания, переведённые на сборку, вернутся с признаком <code>"isError":false</code>. Для остальных сборочных заданий смотрите причину ошибки в массиве <code>`errors`</code>.
+        </div>
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для следующих методов DBW:
+        <ul>
+            <li>получение и обновление списка контактов</li>
+            <li>получение и удаление идентификаторов маркировки</li>
+            <li>методы сборочных заданий</li>
+        </ul> 
+
+        | Период | Лимит | Интервал | Всплеск |
+        | --- | --- | --- | --- |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+        Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов
+        </div>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.OrdersRequestV2'
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.StatusSetResponses'
+        '400':
+          description: Неправильный запрос
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
+        '401':
+          $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
+        '403':
+          description: Доступ запрещён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: dbwAssemblyOrders
   /api/v3/dbw/orders/{orderId}/confirm:
     servers:
       - url: https://marketplace-api.wildberries.ru
@@ -530,13 +605,14 @@ paths:
       operationId: patchV3DbwOrdersOrderIdConfirm
       x-readonly-method: false
       x-category: marketplace
+      deprecated: true
       security:
         - HeaderApiKey: []
       tags:
         - Сборочные задания DBW
       summary: Перевести на сборку
       description: |
-        Метод переводит [сборочное задание](/openapi/orders-dbw#tag/dbwAssemblyOrders) в [статус](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` — на сборке.
+        Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для следующих методов DBW:
@@ -776,7 +852,7 @@ paths:
         Метод переводит [сборочные задания](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статуса](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` в статус `complete` — в доставке.
 
         <div class="description_important">
-        Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком `"isError":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `errors`
+        Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком <code>"isError":false</code>. Для остальных сборочных заданий смотрите причину ошибки в массиве <code>errors</code>.
         </div>
 
         <div class="description_limit">
@@ -805,7 +881,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/api.StatusSetResponses'
+                $ref: '#/components/schemas/api.StatusSetDeliverResponses'
               example:
                 requestId: 03615778-eb9e-4f55-b4Of-fd3ac0fad2сc
                 results:
@@ -825,14 +901,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/api.BatchError'
               examples:
-                IncorrectParameter:
-                  $ref: '#/components/examples/IncorrectParameter'
-                IncorrectRequestBody:
-                  $ref: '#/components/examples/IncorrectRequestBody'
-                IncorrectRequest:
-                  $ref: '#/components/examples/IncorrectRequest'
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -842,10 +914,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/api.BatchError'
               examples:
-                AccessDenied:
-                  $ref: '#/components/examples/AccessDenied'
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/Response4XX'
@@ -930,6 +1002,78 @@ paths:
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: dbwAssemblyOrders
+  /api/marketplace/v3/dbw/orders/status/cancel:
+    servers:
+      - url: https://marketplace-api.wildberries.ru
+    post:
+      operationId: postV3DbwOrdersStatusCancel
+      x-readonly-method: false
+      x-category: marketplace
+      tags:
+        - Сборочные задания DBW
+      summary: Отменить сборочные задания
+      description: |
+        Метод переводит [сборочные задания](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статусов](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `new` и `confirm` в статус `cancel` — отменено продавцом.<br>
+        Отменить сборочные задания в статусе `complete` невозможно.
+
+        <div class="description_limit">
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для следующих методов DBW:
+        <ul>
+            <li>получение и обновление списка контактов</li>
+            <li>получение и удаление идентификаторов маркировки</li>
+            <li>методы сборочных заданий</li>
+        </ul> 
+
+        | Период | Лимит | Интервал | Всплеск |
+        | --- | --- | --- | --- |
+        | 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+        Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов
+        </div>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/api.OrdersRequestV2'
+      responses:
+        '200':
+          description: Успешно
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.StatusSetResponses'
+        '400':
+          description: Неправильный запрос
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                IncorrectRequestBatch:
+                  $ref: '#/components/examples/IncorrectRequestBatch'
+        '401':
+          $ref: '#/components/responses/401'
+        '402':
+          $ref: '#/components/responses/402'
+        '403':
+          description: Доступ запрещён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.BatchError'
+              examples:
+                AccessDeniedBatch:
+                  $ref: '#/components/examples/AccessDeniedBatch'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Response4XX'
+              examples:
+                Response403TokenCategory:
+                  $ref: '#/components/examples/Response403TokenCategory'
+        '429':
+          $ref: '#/components/responses/429'
+      x-tagKey: dbwAssemblyOrders
   /api/v3/dbw/orders/{orderId}/cancel:
     servers:
       - url: https://marketplace-api.wildberries.ru
@@ -937,13 +1081,14 @@ paths:
       operationId: patchV3DbwOrdersOrderIdCancel
       x-readonly-method: false
       x-category: marketplace
+      deprecated: true
       security:
         - HeaderApiKey: []
       tags:
         - Сборочные задания DBW
       summary: Отменить сборочное задание
       description: |
-        Метод отменяет [сборочное задание](/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в [статус](/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `cancel` — отменено продавцом.
+        Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=623).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для методов DBW:
@@ -1067,7 +1212,7 @@ paths:
                 $ref: '#/components/schemas/api.BatchError'
               example:
                 detail: null
-                origin: dbs-public-api
+                origin: dbw-public-api
                 requestId: f1787bd2d1fdс35d6f537316514у4a05
                 title: IncorrectRequest
         '401':
@@ -1082,7 +1227,7 @@ paths:
                 $ref: '#/components/schemas/api.BatchError'
               example:
                 detail: null
-                origin: dbs-public-api
+                origin: dbw-public-api
                 requestId: f1787bd2d1fdс35d6f537316514у4a05
                 title: AccessDenied
             application/problem+json:
@@ -1593,7 +1738,7 @@ components:
     UploadDataLimit:
       description: Превышено количество ID заказов в запросе
       value:
-        origin: dbs-public-api
+        origin: dbw-public-api
         title: UploadDataLimit
         detail: Upload limit exceeded
         requestId: fd48ee9a-6ff6-446f-b238-5793a9189f1a
@@ -1606,6 +1751,18 @@ components:
       value:
         code: IncorrectRequest
         message: ''
+    AccessDeniedBatch:
+      value:
+        detail: {}
+        origin: dbw-public-api
+        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        title: AccessDenied
+    IncorrectRequestBatch:
+      value:
+        detail: {}
+        origin: dbw-public-api
+        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        title: IncorrectRequest
     IncorrectParameter:
       value:
         code: IncorrectParameter
@@ -1775,6 +1932,49 @@ components:
     api.StatusSetResponses:
       type: object
       required:
+        - requestId
+        - results
+      example:
+        requestId: 03615778-eb9e-4f55-b4Of-fd3ac0fad2сc
+        results:
+          - orderId: 4299281547
+            isError: true
+            errors:
+              - code: 404
+                detail: NotFound
+          - orderId: 4279781545
+            isError: false
+      properties:
+        requestId:
+          type: string
+          description: Уникальный ID запроса
+          example: f1787bd2d1fdс35d6f537316514у4a05
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/api.StatusSetResponse'
+    api.StatusSetResponse:
+      type: object
+      required:
+        - orderId
+        - isError
+      properties:
+        errors:
+          items:
+            $ref: '#/components/schemas/api.BatchErrorResponse'
+          type: array
+          description: Детали ошибки
+        isError:
+          type: boolean
+          description: Есть ли ошибки
+          example: true
+        orderId:
+          type: integer
+          description: ID сборочного задания
+          example: 123456
+    api.StatusSetDeliverResponses:
+      type: object
+      required:
         - results
         - requestId
       example:
@@ -1790,12 +1990,12 @@ components:
       properties:
         requestId:
           type: string
-          description: Уникальный ID запроса, содержащего ошибки.
+          description: Уникальный ID запроса
         results:
           type: array
           items:
-            $ref: '#/components/schemas/api.StatusSetResponse'
-    api.StatusSetResponse:
+            $ref: '#/components/schemas/api.StatusSetDeliverResponse'
+    api.StatusSetDeliverResponse:
       type: object
       required:
         - isError
@@ -1803,7 +2003,7 @@ components:
       properties:
         errors:
           items:
-            $ref: '#/components/schemas/api.BatchErrorResponse'
+            $ref: '#/components/schemas/api.BatchErrorDeliverResponse'
           type: array
           description: Детали ошибки
         isError:
@@ -1812,9 +2012,28 @@ components:
           example: true
         orderId:
           type: integer
-          description: ID сборочного задания с успешно обновлёнными данными
+          description: ID сборочного задания
           example: 123456
     api.BatchErrorResponse:
+      required:
+        - detail
+        - code
+      properties:
+        code:
+          type: integer
+          description: |
+            Код ошибки:
+              - `404`
+              - `409`
+          example: 404
+        detail:
+          type: string
+          description: |
+            - `NotFound` — сборочное задание не найдено
+            - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания
+          example: NotFound
+      type: object
+    api.BatchErrorDeliverResponse:
       required:
         - code
         - detail
@@ -1921,6 +2140,7 @@ components:
       properties:
         ordersIds:
           type: array
+          minItems: 1
           maxItems: 1000
           example:
             - 1234678898
@@ -2226,7 +2446,7 @@ components:
         origin:
           type: string
           description: ID внутреннего сервиса WB
-          example: dbs-public-api
+          example: dbw-public-api
         requestId:
           type: string
           description: Уникальный ID запроса
