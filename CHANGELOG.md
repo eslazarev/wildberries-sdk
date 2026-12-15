@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.15)
+- Заказы DBW: добавлены batch-эндпоинты перевода статусов — `POST /api/marketplace/v3/dbw/orders/status/confirm` (из `new` в `confirm`) и `POST /api/marketplace/v3/dbw/orders/status/cancel` (из `new`/`confirm` в `cancel`), тело `api.OrdersRequestV2`, ответ `api.StatusSetResponses`
+- Заказы DBW: помечены как deprecated и объявлены к отключению 8 февраля одиночные методы `PATCH /api/v3/dbw/orders/{orderId}/confirm` и `PATCH /api/v3/dbw/orders/{orderId}/cancel` (замена на batch-методы)
+- Заказы DBW: для `POST /api/v3/dbw/orders/status/deliver` изменён контракт — `200` теперь `api.StatusSetDeliverResponses` (вместо `api.StatusSetResponses`), ошибки `400/403` теперь `api.BatchError` с примерами `IncorrectRequestBatch`/`AccessDeniedBatch`
+- Заказы DBW: в `api.OrdersRequestV2.ordersIds` добавлено ограничение `minItems: 1` (по-прежнему `maxItems: 1000`)
+- Заказы DBW: добавлены схемы/структуры для ответов доставки и ошибок (`api.StatusSetDeliverResponses`, `api.StatusSetDeliverResponse`, `api.BatchErrorResponse`, `api.BatchErrorDeliverResponse`), уточнены описания/примеры `requestId` и `orderId` в `api.StatusSetResponses`/`api.StatusSetResponse`
+- Заказы DBW: унифицирован `origin` в примерах/схемах на `dbw-public-api` (вместо `dbs-public-api`)
+- Заказы DBW: обновлена терминология в описаниях — «метаданные» переименованы в «идентификаторы маркировки» для методов `dbwLabelIdentifiers`
+- Продвижение / Статистика (WB Медиа): метод `POST /advert/v1/stats` (`postV1Stats`) помечен как deprecated и будет отключён 15 февраля
+- Продвижение / Статистика (WB Медиа): добавлены новые эндпоинты статистики с пагинацией и отдельными срезами — `POST https://advert-media-api.wildberries.ru/advert/v1/media/campaigns/stats`, `/advert/v1/media/groups/stats`, `/advert/v1/media/creatives/stats`; поддержка токенов `personal`, `service`, `base-with-secret`
+- Продвижение / Статистика (WB Медиа): введены query-параметры пагинации `next` (cursor) и `limit` (1..50, default 20) для новых медиа-эндпоинтов
+- Продвижение / Статистика (WB Медиа): добавлены новые схемы для запросов/ответов и ошибок — `MediaStatsBaseRequest` (обязательные `dateFrom/dateTo`, опциональные `campaignIds`), `MediaGroupStats`, `MediaCreativesStats`, `Attribution*`, `CampaignAttribution*`, `VideoStats`, `StatsError` + примеры ошибок (`InvalidBody`, `MissingDates`, `MultipleFields`, `InvalidDates`, `InvalidCursor`, `SupplierAccess`)
+- Продвижение / Статистика (WB Медиа): для новых медиа-эндпоинтов установлен лимит 10 запросов/мин (интервал 6 сек, всплеск 10)
+
 ### Changed (2026.12.12)
 - Авторизация: в JWT `payload` добавлено поле `c` (string) — страна регистрации продавца в формате ISO 3166-1 Alpha-2 (в нижнем регистре, пример: `cn`)
 - Новости (newsApi): в описании 403-ответов заменён пример `Response403TokenCategory` на `Response403TokenType` (ошибка «Неверный тип токена» вместо «Неверная категория токена»)
