@@ -214,6 +214,8 @@ var_dump($response);
 - `orders_dbw.DBWApi.postV3DbwOrdersMetaDetails` — `POST /api/marketplace/v3/dbw/orders/meta/details` — Получить идентификаторы маркировки сборочных заданий
 - `orders_dbw.DBWApi.postV3DbwOrdersMetaSgtin` — `POST /api/marketplace/v3/dbw/orders/meta/sgtin` — Закрепить коды маркировки Честного знака за сборочными заданиями
 - `orders_dbw.DBWApi.postV3DbwOrdersStatus` — `POST /api/v3/dbw/orders/status` — Получить статусы сборочных заданий
+- `orders_dbw.DBWApi.postV3DbwOrdersStatusCancel` — `POST /api/marketplace/v3/dbw/orders/status/cancel` — Отменить сборочные задания
+- `orders_dbw.DBWApi.postV3DbwOrdersStatusConfirm` — `POST /api/marketplace/v3/dbw/orders/status/confirm` — Перевести сборочные задания на сборку
 - `orders_dbw.DBWApi.postV3DbwOrdersStatusDeliver` — `POST /api/marketplace/v3/dbw/orders/status/deliver` — Перевести сборочные задания в доставку
 - `orders_dbw.DBWApi.postV3DbwOrdersStickers` — `POST /api/v3/dbw/orders/stickers` — Получить стикеры сборочных заданий
 - `orders_dbw.DBWApi.putV3DbwOrdersOrderIdMetaGtin` — `PUT /api/v3/dbw/orders/{orderId}/meta/gtin` — Закрепить GTIN за сборочным заданием
@@ -316,6 +318,9 @@ var_dump($response);
 - `promotion.DefaultApi.postV1BidsMin` — `POST /api/advert/v1/bids/min` — Минимальные ставки для карточек товаров
 - `promotion.DefaultApi.postV1BudgetDeposit` — `POST /adv/v1/budget/deposit` — Пополнение бюджета кампании
 - `promotion.DefaultApi.postV1CalendarPromotionsUpload` — `POST /api/v1/calendar/promotions/upload` — Добавить товар в акцию
+- `promotion.DefaultApi.postV1MediaCampaignsStats` — `POST /advert/v1/media/campaigns/stats` — Статистика медиакампаний
+- `promotion.DefaultApi.postV1MediaCreativesStats` — `POST /advert/v1/media/creatives/stats` — Статистика креативов медиакампаний
+- `promotion.DefaultApi.postV1MediaGroupsStats` — `POST /advert/v1/media/groups/stats` — Статистика групп объявлений
 - `promotion.DefaultApi.postV1NormqueryBids` — `POST /api/advert/v1/normquery/bids` — Установить ставки для поисковых кластеров в валюте профиля продавца
 - `promotion.DefaultApi.postV1NormqueryStats` — `POST /adv/v1/normquery/stats` — Статистика по поисковым кластерам с детализацией по дням
 - `promotion.DefaultApi.postV1Stats` — `POST /adv/v1/stats` — Статистика медиакампаний

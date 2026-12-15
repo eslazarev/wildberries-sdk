@@ -204,8 +204,8 @@ print(feedbacks)
 ### orders_dbw (`orders_dbw`)
 - `orders_dbw.DefaultApi.get_v3_dbw_orders` — `GET /api/v3/dbw/orders` — Получить информацию о завершенных сборочных заданиях
 - `orders_dbw.DefaultApi.get_v3_dbw_orders_new` — `GET /api/v3/dbw/orders/new` — Получить список новых сборочных заданий
-- `orders_dbw.DefaultApi.patch_v3_dbw_orders_order_id_cancel` — `PATCH /api/v3/dbw/orders/{orderId}/cancel` — Отменить сборочное задание
-- `orders_dbw.DefaultApi.patch_v3_dbw_orders_order_id_confirm` — `PATCH /api/v3/dbw/orders/{orderId}/confirm` — Перевести на сборку
+- `orders_dbw.DefaultApi.patch_v3_dbw_orders_order_id_cancel` — `PATCH /api/v3/dbw/orders/{orderId}/cancel` — (Deprecated) Отменить сборочное задание
+- `orders_dbw.DefaultApi.patch_v3_dbw_orders_order_id_confirm` — `PATCH /api/v3/dbw/orders/{orderId}/confirm` — (Deprecated) Перевести на сборку
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_client` — `POST /api/marketplace/v3/dbw/orders/client` — Информация о покупателе
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_courier` — `POST /api/v3/dbw/orders/courier` — Информация о курьере
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_delivery_date` — `POST /api/v3/dbw/orders/delivery-date` — Получить дату и время доставки
@@ -213,6 +213,8 @@ print(feedbacks)
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_meta_details` — `POST /api/marketplace/v3/dbw/orders/meta/details` — Получить идентификаторы маркировки сборочных заданий
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_meta_sgtin` — `POST /api/marketplace/v3/dbw/orders/meta/sgtin` — Закрепить коды маркировки Честного знака за сборочными заданиями
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_status` — `POST /api/v3/dbw/orders/status` — Получить статусы сборочных заданий
+- `orders_dbw.DefaultApi.post_v3_dbw_orders_status_cancel` — `POST /api/marketplace/v3/dbw/orders/status/cancel` — Отменить сборочные задания
+- `orders_dbw.DefaultApi.post_v3_dbw_orders_status_confirm` — `POST /api/marketplace/v3/dbw/orders/status/confirm` — Перевести сборочные задания на сборку
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_status_deliver` — `POST /api/marketplace/v3/dbw/orders/status/deliver` — Перевести сборочные задания в доставку
 - `orders_dbw.DefaultApi.post_v3_dbw_orders_stickers` — `POST /api/v3/dbw/orders/stickers` — Получить стикеры сборочных заданий
 - `orders_dbw.DefaultApi.put_v3_dbw_orders_order_id_meta_gtin` — `PUT /api/v3/dbw/orders/{orderId}/meta/gtin` — Закрепить GTIN за сборочным заданием
@@ -315,9 +317,12 @@ print(feedbacks)
 - `promotion.DefaultApi.post_v1_bids_min` — `POST /api/advert/v1/bids/min` — Минимальные ставки для карточек товаров
 - `promotion.DefaultApi.post_v1_budget_deposit` — `POST /adv/v1/budget/deposit` — Пополнение бюджета кампании
 - `promotion.DefaultApi.post_v1_calendar_promotions_upload` — `POST /api/v1/calendar/promotions/upload` — Добавить товар в акцию
+- `promotion.DefaultApi.post_v1_media_campaigns_stats` — `POST /advert/v1/media/campaigns/stats` — Статистика медиакампаний
+- `promotion.DefaultApi.post_v1_media_creatives_stats` — `POST /advert/v1/media/creatives/stats` — Статистика креативов медиакампаний
+- `promotion.DefaultApi.post_v1_media_groups_stats` — `POST /advert/v1/media/groups/stats` — Статистика групп объявлений
 - `promotion.DefaultApi.post_v1_normquery_bids` — `POST /api/advert/v1/normquery/bids` — Установить ставки для поисковых кластеров в валюте профиля продавца
 - `promotion.DefaultApi.post_v1_normquery_stats` — `POST /adv/v1/normquery/stats` — Статистика по поисковым кластерам с детализацией по дням
-- `promotion.DefaultApi.post_v1_stats` — `POST /adv/v1/stats` — Статистика медиакампаний
+- `promotion.DefaultApi.post_v1_stats` — `POST /adv/v1/stats` — (Deprecated) Статистика медиакампаний
 - `promotion.DefaultApi.post_v2_budget` — `POST /api/advert/v2/budget` — Остатки бюджетов кампаний
 - `promotion.DefaultApi.post_v2_seacat_save_ad` — `POST /adv/v2/seacat/save-ad` — Создать кампанию
 - `promotion.DefaultApi.post_v2_supplier_nms` — `POST /adv/v2/supplier/nms` — Карточки товаров для кампаний

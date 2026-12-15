@@ -1,7 +1,7 @@
 /*
 Заказы DBW
 
-<div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
+<div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
 
 API version: ordersdbw
 */
@@ -23,10 +23,8 @@ var _ MappedNullable = &ApiBatchErrorResponse{}
 type ApiBatchErrorResponse struct {
 	// Код ошибки:   - `404`   - `409` 
 	Code int32 `json:"code"`
-	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `MetaValidationFail` — ошибки валидации идентификаторов маркировки 
+	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания 
 	Detail string `json:"detail"`
-	// Детали ошибки валидации идентификаторов маркировки
-	MetaDetails []ApiBatchErrorResponseMetaDetailsInner `json:"metaDetails,omitempty"`
 }
 
 type _ApiBatchErrorResponse ApiBatchErrorResponse
@@ -98,38 +96,6 @@ func (o *ApiBatchErrorResponse) SetDetail(v string) {
 	o.Detail = v
 }
 
-// GetMetaDetails returns the MetaDetails field value if set, zero value otherwise.
-func (o *ApiBatchErrorResponse) GetMetaDetails() []ApiBatchErrorResponseMetaDetailsInner {
-	if o == nil || IsNil(o.MetaDetails) {
-		var ret []ApiBatchErrorResponseMetaDetailsInner
-		return ret
-	}
-	return o.MetaDetails
-}
-
-// GetMetaDetailsOk returns a tuple with the MetaDetails field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApiBatchErrorResponse) GetMetaDetailsOk() ([]ApiBatchErrorResponseMetaDetailsInner, bool) {
-	if o == nil || IsNil(o.MetaDetails) {
-		return nil, false
-	}
-	return o.MetaDetails, true
-}
-
-// HasMetaDetails returns a boolean if a field has been set.
-func (o *ApiBatchErrorResponse) HasMetaDetails() bool {
-	if o != nil && !IsNil(o.MetaDetails) {
-		return true
-	}
-
-	return false
-}
-
-// SetMetaDetails gets a reference to the given []ApiBatchErrorResponseMetaDetailsInner and assigns it to the MetaDetails field.
-func (o *ApiBatchErrorResponse) SetMetaDetails(v []ApiBatchErrorResponseMetaDetailsInner) {
-	o.MetaDetails = v
-}
-
 func (o ApiBatchErrorResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -142,9 +108,6 @@ func (o ApiBatchErrorResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["code"] = o.Code
 	toSerialize["detail"] = o.Detail
-	if !IsNil(o.MetaDetails) {
-		toSerialize["metaDetails"] = o.MetaDetails
-	}
 	return toSerialize, nil
 }
 

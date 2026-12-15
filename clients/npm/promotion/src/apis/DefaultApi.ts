@@ -119,6 +119,11 @@ import {
     GetV1Upd200ResponseInnerToJSON,
 } from '../models/GetV1Upd200ResponseInner';
 import {
+    type MediaStatsBaseRequest,
+    MediaStatsBaseRequestFromJSON,
+    MediaStatsBaseRequestToJSON,
+} from '../models/MediaStatsBaseRequest';
+import {
     type Model400Response,
     Model400ResponseFromJSON,
     Model400ResponseToJSON,
@@ -184,6 +189,36 @@ import {
     PostV1CalendarPromotionsUploadRequestToJSON,
 } from '../models/PostV1CalendarPromotionsUploadRequest';
 import {
+    type PostV1MediaCampaignsStats200Response,
+    PostV1MediaCampaignsStats200ResponseFromJSON,
+    PostV1MediaCampaignsStats200ResponseToJSON,
+} from '../models/PostV1MediaCampaignsStats200Response';
+import {
+    type PostV1MediaCampaignsStats403Response,
+    PostV1MediaCampaignsStats403ResponseFromJSON,
+    PostV1MediaCampaignsStats403ResponseToJSON,
+} from '../models/PostV1MediaCampaignsStats403Response';
+import {
+    type PostV1MediaCreativesStats200Response,
+    PostV1MediaCreativesStats200ResponseFromJSON,
+    PostV1MediaCreativesStats200ResponseToJSON,
+} from '../models/PostV1MediaCreativesStats200Response';
+import {
+    type PostV1MediaCreativesStatsRequest,
+    PostV1MediaCreativesStatsRequestFromJSON,
+    PostV1MediaCreativesStatsRequestToJSON,
+} from '../models/PostV1MediaCreativesStatsRequest';
+import {
+    type PostV1MediaGroupsStats200Response,
+    PostV1MediaGroupsStats200ResponseFromJSON,
+    PostV1MediaGroupsStats200ResponseToJSON,
+} from '../models/PostV1MediaGroupsStats200Response';
+import {
+    type PostV1MediaGroupsStatsRequest,
+    PostV1MediaGroupsStatsRequestFromJSON,
+    PostV1MediaGroupsStatsRequestToJSON,
+} from '../models/PostV1MediaGroupsStatsRequest';
+import {
     type PostV1Stats200ResponseInner,
     PostV1Stats200ResponseInnerFromJSON,
     PostV1Stats200ResponseInnerToJSON,
@@ -233,6 +268,11 @@ import {
     StandardizedBatchErrorFromJSON,
     StandardizedBatchErrorToJSON,
 } from '../models/StandardizedBatchError';
+import {
+    type StatsError,
+    StatsErrorFromJSON,
+    StatsErrorToJSON,
+} from '../models/StatsError';
 import {
     type V0DeleteNormQueryBidsRequest,
     V0DeleteNormQueryBidsRequestFromJSON,
@@ -746,6 +786,69 @@ export interface PostV1CalendarPromotionsUploadOperationRequest {
      * 
      */
     postV1CalendarPromotionsUploadRequest: PostV1CalendarPromotionsUploadRequest;
+}
+
+export interface PostV1MediaCampaignsStatsRequest {
+    /**
+     * 
+     */
+    mediaStatsBaseRequest: MediaStatsBaseRequest;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает значение, с которого нужно получить следующий пакет данных.
+     * Чтобы получить полный список данных, не указывайте параметр или передайте `""` в первом запросе.
+     * В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit`
+     * 
+     */
+    next?: string;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * 
+     */
+    limit?: number;
+}
+
+export interface PostV1MediaCreativesStatsOperationRequest {
+    /**
+     * 
+     */
+    postV1MediaCreativesStatsRequest: PostV1MediaCreativesStatsRequest;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает значение, с которого нужно получить следующий пакет данных.
+     * Чтобы получить полный список данных, не указывайте параметр или передайте `""` в первом запросе.
+     * В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit`
+     * 
+     */
+    next?: string;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * 
+     */
+    limit?: number;
+}
+
+export interface PostV1MediaGroupsStatsOperationRequest {
+    /**
+     * 
+     */
+    postV1MediaGroupsStatsRequest: PostV1MediaGroupsStatsRequest;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает значение, с которого нужно получить следующий пакет данных.
+     * Чтобы получить полный список данных, не указывайте параметр или передайте `""` в первом запросе.
+     * В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit`
+     * 
+     */
+    next?: string;
+    /**
+     * Параметр пагинации.<br>
+     * Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+     * 
+     */
+    limit?: number;
 }
 
 export interface PostV1NormqueryBidsRequest {
@@ -2871,6 +2974,189 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for postV1MediaCampaignsStats without sending the request
+     */
+    async postV1MediaCampaignsStatsRequestOpts(requestParameters: PostV1MediaCampaignsStatsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mediaStatsBaseRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mediaStatsBaseRequest',
+                'Required parameter "mediaStatsBaseRequest" was null or undefined when calling postV1MediaCampaignsStats().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['next'] != null) {
+            queryParameters['next'] = requestParameters['next'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/advert/v1/media/campaigns/stats`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MediaStatsBaseRequestToJSON(requestParameters['mediaStatsBaseRequest']),
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика медиакампаний
+     */
+    async postV1MediaCampaignsStatsRaw(requestParameters: PostV1MediaCampaignsStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV1MediaCampaignsStats200Response>> {
+        const requestOptions = await this.postV1MediaCampaignsStatsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaCampaignsStats200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика медиакампаний
+     */
+    async postV1MediaCampaignsStats(requestParameters: PostV1MediaCampaignsStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV1MediaCampaignsStats200Response> {
+        const response = await this.postV1MediaCampaignsStatsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for postV1MediaCreativesStats without sending the request
+     */
+    async postV1MediaCreativesStatsRequestOpts(requestParameters: PostV1MediaCreativesStatsOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['postV1MediaCreativesStatsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postV1MediaCreativesStatsRequest',
+                'Required parameter "postV1MediaCreativesStatsRequest" was null or undefined when calling postV1MediaCreativesStats().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['next'] != null) {
+            queryParameters['next'] = requestParameters['next'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/advert/v1/media/creatives/stats`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostV1MediaCreativesStatsRequestToJSON(requestParameters['postV1MediaCreativesStatsRequest']),
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика креативов медиакампаний
+     */
+    async postV1MediaCreativesStatsRaw(requestParameters: PostV1MediaCreativesStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV1MediaCreativesStats200Response>> {
+        const requestOptions = await this.postV1MediaCreativesStatsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaCreativesStats200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика креативов медиакампаний
+     */
+    async postV1MediaCreativesStats(requestParameters: PostV1MediaCreativesStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV1MediaCreativesStats200Response> {
+        const response = await this.postV1MediaCreativesStatsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for postV1MediaGroupsStats without sending the request
+     */
+    async postV1MediaGroupsStatsRequestOpts(requestParameters: PostV1MediaGroupsStatsOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['postV1MediaGroupsStatsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postV1MediaGroupsStatsRequest',
+                'Required parameter "postV1MediaGroupsStatsRequest" was null or undefined when calling postV1MediaGroupsStats().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['next'] != null) {
+            queryParameters['next'] = requestParameters['next'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/advert/v1/media/groups/stats`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostV1MediaGroupsStatsRequestToJSON(requestParameters['postV1MediaGroupsStatsRequest']),
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика групп объявлений
+     */
+    async postV1MediaGroupsStatsRaw(requestParameters: PostV1MediaGroupsStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV1MediaGroupsStats200Response>> {
+        const requestOptions = await this.postV1MediaGroupsStatsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostV1MediaGroupsStats200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+     * Статистика групп объявлений
+     */
+    async postV1MediaGroupsStats(requestParameters: PostV1MediaGroupsStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV1MediaGroupsStats200Response> {
+        const response = await this.postV1MediaGroupsStatsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for postV1NormqueryBids without sending the request
      */
     async postV1NormqueryBidsRequestOpts(requestParameters: PostV1NormqueryBidsRequest): Promise<runtime.RequestOpts> {
@@ -2978,6 +3264,7 @@ export class DefaultApi extends runtime.BaseAPI {
 
     /**
      * Creates request options for postV1Stats without sending the request
+     * @deprecated
      */
     async postV1StatsRequestOpts(requestParameters: PostV1StatsRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['postV1StatsRequestInner'] == null) {
@@ -3010,8 +3297,9 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
      * Статистика медиакампаний
+     * @deprecated
      */
     async postV1StatsRaw(requestParameters: PostV1StatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PostV1Stats200ResponseInner>>> {
         const requestOptions = await this.postV1StatsRequestOpts(requestParameters);
@@ -3021,8 +3309,9 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+     * Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
      * Статистика медиакампаний
+     * @deprecated
      */
     async postV1Stats(requestParameters: PostV1StatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PostV1Stats200ResponseInner>> {
         const response = await this.postV1StatsRaw(requestParameters, initOverrides);

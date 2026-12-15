@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы DBW
- * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
+ * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
  *
  * The version of the OpenAPI document: ordersdbw
  * 
@@ -13,14 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ApiBatchErrorResponseMetaDetailsInner } from './ApiBatchErrorResponseMetaDetailsInner';
-import {
-    ApiBatchErrorResponseMetaDetailsInnerFromJSON,
-    ApiBatchErrorResponseMetaDetailsInnerFromJSONTyped,
-    ApiBatchErrorResponseMetaDetailsInnerToJSON,
-    ApiBatchErrorResponseMetaDetailsInnerToJSONTyped,
-} from './ApiBatchErrorResponseMetaDetailsInner';
-
 /**
  * 
  * @export
@@ -36,16 +28,10 @@ export interface ApiBatchErrorResponse {
     code: number;
     /**
      * - `NotFound` — сборочное задание не найдено
-     * - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
-     * - `ImeiIsNotFilled` — не заполнен IMEI
-     * - `MetaValidationFail` — ошибки валидации идентификаторов маркировки
+     * - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания
      * 
      */
     detail: string;
-    /**
-     * Детали ошибки валидации идентификаторов маркировки
-     */
-    metaDetails?: Array<ApiBatchErrorResponseMetaDetailsInner>;
 }
 
 /**
@@ -69,7 +55,6 @@ export function ApiBatchErrorResponseFromJSONTyped(json: any, ignoreDiscriminato
         
         'code': json['code'],
         'detail': json['detail'],
-        'metaDetails': json['metaDetails'] == null ? undefined : ((json['metaDetails'] as Array<any>).map(ApiBatchErrorResponseMetaDetailsInnerFromJSON)),
     };
 }
 
@@ -86,7 +71,6 @@ export function ApiBatchErrorResponseToJSONTyped(value?: ApiBatchErrorResponse |
         
         'code': value['code'],
         'detail': value['detail'],
-        'metaDetails': value['metaDetails'] == null ? undefined : ((value['metaDetails'] as Array<any>).map(ApiBatchErrorResponseMetaDetailsInnerToJSON)),
     };
 }
 

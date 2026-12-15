@@ -201,6 +201,8 @@ go get github.com/eslazarev/wildberries-sdk/clients/go/orders_fbs
 - `orders_dbw.DBWAPIService.PostV3DbwOrdersMetaDetails` — `POST /api/marketplace/v3/dbw/orders/meta/details` — Получить идентификаторы маркировки сборочных заданий
 - `orders_dbw.DBWAPIService.PostV3DbwOrdersMetaSgtin` — `POST /api/marketplace/v3/dbw/orders/meta/sgtin` — Закрепить коды маркировки Честного знака за сборочными заданиями
 - `orders_dbw.DBWAPIService.PostV3DbwOrdersStatus` — `POST /api/v3/dbw/orders/status` — Получить статусы сборочных заданий
+- `orders_dbw.DBWAPIService.PostV3DbwOrdersStatusCancel` — `POST /api/marketplace/v3/dbw/orders/status/cancel` — Отменить сборочные задания
+- `orders_dbw.DBWAPIService.PostV3DbwOrdersStatusConfirm` — `POST /api/marketplace/v3/dbw/orders/status/confirm` — Перевести сборочные задания на сборку
 - `orders_dbw.DBWAPIService.PostV3DbwOrdersStatusDeliver` — `POST /api/marketplace/v3/dbw/orders/status/deliver` — Перевести сборочные задания в доставку
 - `orders_dbw.DBWAPIService.PostV3DbwOrdersStickers` — `POST /api/v3/dbw/orders/stickers` — Получить стикеры сборочных заданий
 - `orders_dbw.DBWAPIService.PutV3DbwOrdersOrderIdMetaGtin` — `PUT /api/v3/dbw/orders/{orderId}/meta/gtin` — Закрепить GTIN за сборочным заданием
@@ -303,6 +305,9 @@ go get github.com/eslazarev/wildberries-sdk/clients/go/orders_fbs
 - `promotion.DefaultApiService.PostV1BidsMin` — `POST /api/advert/v1/bids/min` — Минимальные ставки для карточек товаров
 - `promotion.DefaultApiService.PostV1BudgetDeposit` — `POST /adv/v1/budget/deposit` — Пополнение бюджета кампании
 - `promotion.DefaultApiService.PostV1CalendarPromotionsUpload` — `POST /api/v1/calendar/promotions/upload` — Добавить товар в акцию
+- `promotion.DefaultApiService.PostV1MediaCampaignsStats` — `POST /advert/v1/media/campaigns/stats` — Статистика медиакампаний
+- `promotion.DefaultApiService.PostV1MediaCreativesStats` — `POST /advert/v1/media/creatives/stats` — Статистика креативов медиакампаний
+- `promotion.DefaultApiService.PostV1MediaGroupsStats` — `POST /advert/v1/media/groups/stats` — Статистика групп объявлений
 - `promotion.DefaultApiService.PostV1NormqueryBids` — `POST /api/advert/v1/normquery/bids` — Установить ставки для поисковых кластеров в валюте профиля продавца
 - `promotion.DefaultApiService.PostV1NormqueryStats` — `POST /adv/v1/normquery/stats` — Статистика по поисковым кластерам с детализацией по дням
 - `promotion.DefaultApiService.PostV1Stats` — `POST /adv/v1/stats` — Статистика медиакампаний

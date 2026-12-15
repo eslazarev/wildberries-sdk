@@ -1,7 +1,7 @@
 /*
 Заказы DBW
 
-<div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
+<div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
 
 API version: ordersdbw
 */
@@ -16,11 +16,11 @@ import (
 	"fmt"
 )
 
-// checks if the ApiBatchErrorResponseMetaDetailsInner type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &ApiBatchErrorResponseMetaDetailsInner{}
+// checks if the ApiBatchErrorDeliverResponseMetaDetailsInner type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &ApiBatchErrorDeliverResponseMetaDetailsInner{}
 
-// ApiBatchErrorResponseMetaDetailsInner struct for ApiBatchErrorResponseMetaDetailsInner
-type ApiBatchErrorResponseMetaDetailsInner struct {
+// ApiBatchErrorDeliverResponseMetaDetailsInner struct for ApiBatchErrorDeliverResponseMetaDetailsInner
+type ApiBatchErrorDeliverResponseMetaDetailsInner struct {
 	// Идентификатор маркировки
 	Key string `json:"key"`
 	// Значение идентификатора маркировки
@@ -29,29 +29,29 @@ type ApiBatchErrorResponseMetaDetailsInner struct {
 	Decision string `json:"decision"`
 }
 
-type _ApiBatchErrorResponseMetaDetailsInner ApiBatchErrorResponseMetaDetailsInner
+type _ApiBatchErrorDeliverResponseMetaDetailsInner ApiBatchErrorDeliverResponseMetaDetailsInner
 
-// NewApiBatchErrorResponseMetaDetailsInner instantiates a new ApiBatchErrorResponseMetaDetailsInner object
+// NewApiBatchErrorDeliverResponseMetaDetailsInner instantiates a new ApiBatchErrorDeliverResponseMetaDetailsInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiBatchErrorResponseMetaDetailsInner(key string, decision string) *ApiBatchErrorResponseMetaDetailsInner {
-	this := ApiBatchErrorResponseMetaDetailsInner{}
+func NewApiBatchErrorDeliverResponseMetaDetailsInner(key string, decision string) *ApiBatchErrorDeliverResponseMetaDetailsInner {
+	this := ApiBatchErrorDeliverResponseMetaDetailsInner{}
 	this.Key = key
 	this.Decision = decision
 	return &this
 }
 
-// NewApiBatchErrorResponseMetaDetailsInnerWithDefaults instantiates a new ApiBatchErrorResponseMetaDetailsInner object
+// NewApiBatchErrorDeliverResponseMetaDetailsInnerWithDefaults instantiates a new ApiBatchErrorDeliverResponseMetaDetailsInner object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewApiBatchErrorResponseMetaDetailsInnerWithDefaults() *ApiBatchErrorResponseMetaDetailsInner {
-	this := ApiBatchErrorResponseMetaDetailsInner{}
+func NewApiBatchErrorDeliverResponseMetaDetailsInnerWithDefaults() *ApiBatchErrorDeliverResponseMetaDetailsInner {
+	this := ApiBatchErrorDeliverResponseMetaDetailsInner{}
 	return &this
 }
 
 // GetKey returns the Key field value
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetKey() string {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetKey() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -62,7 +62,7 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetKey() string {
 
 // GetKeyOk returns a tuple with the Key field value
 // and a boolean to check if the value has been set.
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetKeyOk() (*string, bool) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetKeyOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,12 +70,12 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetKeyOk() (*string, bool) {
 }
 
 // SetKey sets field value
-func (o *ApiBatchErrorResponseMetaDetailsInner) SetKey(v string) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) SetKey(v string) {
 	o.Key = v
 }
 
 // GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetValue() string {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetValue() string {
 	if o == nil || IsNil(o.Value.Get()) {
 		var ret string
 		return ret
@@ -86,7 +86,7 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetValue() string {
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetValueOk() (*string, bool) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetValueOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -94,7 +94,7 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetValueOk() (*string, bool) {
 }
 
 // HasValue returns a boolean if a field has been set.
-func (o *ApiBatchErrorResponseMetaDetailsInner) HasValue() bool {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) HasValue() bool {
 	if o != nil && o.Value.IsSet() {
 		return true
 	}
@@ -103,21 +103,21 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) HasValue() bool {
 }
 
 // SetValue gets a reference to the given NullableString and assigns it to the Value field.
-func (o *ApiBatchErrorResponseMetaDetailsInner) SetValue(v string) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) SetValue(v string) {
 	o.Value.Set(&v)
 }
 // SetValueNil sets the value for Value to be an explicit nil
-func (o *ApiBatchErrorResponseMetaDetailsInner) SetValueNil() {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) SetValueNil() {
 	o.Value.Set(nil)
 }
 
 // UnsetValue ensures that no value is present for Value, not even an explicit nil
-func (o *ApiBatchErrorResponseMetaDetailsInner) UnsetValue() {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) UnsetValue() {
 	o.Value.Unset()
 }
 
 // GetDecision returns the Decision field value
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetDecision() string {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetDecision() string {
 	if o == nil {
 		var ret string
 		return ret
@@ -128,7 +128,7 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetDecision() string {
 
 // GetDecisionOk returns a tuple with the Decision field value
 // and a boolean to check if the value has been set.
-func (o *ApiBatchErrorResponseMetaDetailsInner) GetDecisionOk() (*string, bool) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) GetDecisionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -136,11 +136,11 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) GetDecisionOk() (*string, bool) 
 }
 
 // SetDecision sets field value
-func (o *ApiBatchErrorResponseMetaDetailsInner) SetDecision(v string) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) SetDecision(v string) {
 	o.Decision = v
 }
 
-func (o ApiBatchErrorResponseMetaDetailsInner) MarshalJSON() ([]byte, error) {
+func (o ApiBatchErrorDeliverResponseMetaDetailsInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -148,7 +148,7 @@ func (o ApiBatchErrorResponseMetaDetailsInner) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o ApiBatchErrorResponseMetaDetailsInner) ToMap() (map[string]interface{}, error) {
+func (o ApiBatchErrorDeliverResponseMetaDetailsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["key"] = o.Key
 	if o.Value.IsSet() {
@@ -158,7 +158,7 @@ func (o ApiBatchErrorResponseMetaDetailsInner) ToMap() (map[string]interface{}, 
 	return toSerialize, nil
 }
 
-func (o *ApiBatchErrorResponseMetaDetailsInner) UnmarshalJSON(data []byte) (err error) {
+func (o *ApiBatchErrorDeliverResponseMetaDetailsInner) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -181,53 +181,53 @@ func (o *ApiBatchErrorResponseMetaDetailsInner) UnmarshalJSON(data []byte) (err 
 		}
 	}
 
-	varApiBatchErrorResponseMetaDetailsInner := _ApiBatchErrorResponseMetaDetailsInner{}
+	varApiBatchErrorDeliverResponseMetaDetailsInner := _ApiBatchErrorDeliverResponseMetaDetailsInner{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiBatchErrorResponseMetaDetailsInner)
+	err = decoder.Decode(&varApiBatchErrorDeliverResponseMetaDetailsInner)
 
 	if err != nil {
 		return err
 	}
 
-	*o = ApiBatchErrorResponseMetaDetailsInner(varApiBatchErrorResponseMetaDetailsInner)
+	*o = ApiBatchErrorDeliverResponseMetaDetailsInner(varApiBatchErrorDeliverResponseMetaDetailsInner)
 
 	return err
 }
 
-type NullableApiBatchErrorResponseMetaDetailsInner struct {
-	value *ApiBatchErrorResponseMetaDetailsInner
+type NullableApiBatchErrorDeliverResponseMetaDetailsInner struct {
+	value *ApiBatchErrorDeliverResponseMetaDetailsInner
 	isSet bool
 }
 
-func (v NullableApiBatchErrorResponseMetaDetailsInner) Get() *ApiBatchErrorResponseMetaDetailsInner {
+func (v NullableApiBatchErrorDeliverResponseMetaDetailsInner) Get() *ApiBatchErrorDeliverResponseMetaDetailsInner {
 	return v.value
 }
 
-func (v *NullableApiBatchErrorResponseMetaDetailsInner) Set(val *ApiBatchErrorResponseMetaDetailsInner) {
+func (v *NullableApiBatchErrorDeliverResponseMetaDetailsInner) Set(val *ApiBatchErrorDeliverResponseMetaDetailsInner) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableApiBatchErrorResponseMetaDetailsInner) IsSet() bool {
+func (v NullableApiBatchErrorDeliverResponseMetaDetailsInner) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableApiBatchErrorResponseMetaDetailsInner) Unset() {
+func (v *NullableApiBatchErrorDeliverResponseMetaDetailsInner) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableApiBatchErrorResponseMetaDetailsInner(val *ApiBatchErrorResponseMetaDetailsInner) *NullableApiBatchErrorResponseMetaDetailsInner {
-	return &NullableApiBatchErrorResponseMetaDetailsInner{value: val, isSet: true}
+func NewNullableApiBatchErrorDeliverResponseMetaDetailsInner(val *ApiBatchErrorDeliverResponseMetaDetailsInner) *NullableApiBatchErrorDeliverResponseMetaDetailsInner {
+	return &NullableApiBatchErrorDeliverResponseMetaDetailsInner{value: val, isSet: true}
 }
 
-func (v NullableApiBatchErrorResponseMetaDetailsInner) MarshalJSON() ([]byte, error) {
+func (v NullableApiBatchErrorDeliverResponseMetaDetailsInner) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableApiBatchErrorResponseMetaDetailsInner) UnmarshalJSON(src []byte) error {
+func (v *NullableApiBatchErrorDeliverResponseMetaDetailsInner) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

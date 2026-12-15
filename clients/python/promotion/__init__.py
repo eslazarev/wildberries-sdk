@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.202"
+__version__ = "0.1.203"
 
 # Define package exports
 __all__ = [
@@ -39,7 +39,11 @@ __all__ = [
     "AdvertNMsSettings",
     "AdvertSettings",
     "AdvertSubcategory",
+    "Attribution",
+    "AttributionMetrics",
     "BoosterStatsV3Inner",
+    "CampaignAttribution",
+    "CampaignAttributionMetrics",
     "DailyStats1Inner",
     "DailyStats1InnerAppTypeStatsInner",
     "DailyStats2Inner",
@@ -84,6 +88,9 @@ __all__ = [
     "GetV1PromotionCount403Response",
     "GetV1SupplierSubjects200ResponseInner",
     "GetV1Upd200ResponseInner",
+    "MediaCreativesStats",
+    "MediaGroupStats",
+    "MediaStatsBaseRequest",
     "Model400Response",
     "NormQueryBidFailResponseItem",
     "PatchV0AuctionNms200Response",
@@ -111,6 +118,15 @@ __all__ = [
     "PostV1CalendarPromotionsUpload422Response",
     "PostV1CalendarPromotionsUploadRequest",
     "PostV1CalendarPromotionsUploadRequestData",
+    "PostV1MediaCampaignsStats200Response",
+    "PostV1MediaCampaignsStats200ResponseDataInner",
+    "PostV1MediaCampaignsStats403Response",
+    "PostV1MediaCreativesStats200Response",
+    "PostV1MediaCreativesStats200ResponseDataInner",
+    "PostV1MediaCreativesStatsRequest",
+    "PostV1MediaGroupsStats200Response",
+    "PostV1MediaGroupsStats200ResponseDataInner",
+    "PostV1MediaGroupsStatsRequest",
     "PostV1Stats200ResponseInner",
     "PostV1StatsRequestInner",
     "PostV2SeacatSaveAdRequest",
@@ -137,6 +153,8 @@ __all__ = [
     "Stats2Inner",
     "StatsBlok1",
     "StatsBlok2",
+    "StatsError",
+    "StatsErrorErrorsInner",
     "Timestamps",
     "TimestampsV2",
     "V0BidRecommendationBase",
@@ -208,6 +226,7 @@ __all__ = [
     "V4FullStatsPlacement",
     "V4FullStatsResponse",
     "V4FullStatsRow",
+    "VideoStats",
 ]
 
 # import apis into sdk package
@@ -236,7 +255,11 @@ from wildberries_sdk.promotion.models.advert_bids_kopecks import AdvertBidsKopec
 from wildberries_sdk.promotion.models.advert_nms_settings import AdvertNMsSettings as AdvertNMsSettings
 from wildberries_sdk.promotion.models.advert_settings import AdvertSettings as AdvertSettings
 from wildberries_sdk.promotion.models.advert_subcategory import AdvertSubcategory as AdvertSubcategory
+from wildberries_sdk.promotion.models.attribution import Attribution as Attribution
+from wildberries_sdk.promotion.models.attribution_metrics import AttributionMetrics as AttributionMetrics
 from wildberries_sdk.promotion.models.booster_stats_v3_inner import BoosterStatsV3Inner as BoosterStatsV3Inner
+from wildberries_sdk.promotion.models.campaign_attribution import CampaignAttribution as CampaignAttribution
+from wildberries_sdk.promotion.models.campaign_attribution_metrics import CampaignAttributionMetrics as CampaignAttributionMetrics
 from wildberries_sdk.promotion.models.daily_stats1_inner import DailyStats1Inner as DailyStats1Inner
 from wildberries_sdk.promotion.models.daily_stats1_inner_app_type_stats_inner import DailyStats1InnerAppTypeStatsInner as DailyStats1InnerAppTypeStatsInner
 from wildberries_sdk.promotion.models.daily_stats2_inner import DailyStats2Inner as DailyStats2Inner
@@ -281,6 +304,9 @@ from wildberries_sdk.promotion.models.get_v1_promotion_count401_response import 
 from wildberries_sdk.promotion.models.get_v1_promotion_count403_response import GetV1PromotionCount403Response as GetV1PromotionCount403Response
 from wildberries_sdk.promotion.models.get_v1_supplier_subjects200_response_inner import GetV1SupplierSubjects200ResponseInner as GetV1SupplierSubjects200ResponseInner
 from wildberries_sdk.promotion.models.get_v1_upd200_response_inner import GetV1Upd200ResponseInner as GetV1Upd200ResponseInner
+from wildberries_sdk.promotion.models.media_creatives_stats import MediaCreativesStats as MediaCreativesStats
+from wildberries_sdk.promotion.models.media_group_stats import MediaGroupStats as MediaGroupStats
+from wildberries_sdk.promotion.models.media_stats_base_request import MediaStatsBaseRequest as MediaStatsBaseRequest
 from wildberries_sdk.promotion.models.model400_response import Model400Response as Model400Response
 from wildberries_sdk.promotion.models.norm_query_bid_fail_response_item import NormQueryBidFailResponseItem as NormQueryBidFailResponseItem
 from wildberries_sdk.promotion.models.patch_v0_auction_nms200_response import PatchV0AuctionNms200Response as PatchV0AuctionNms200Response
@@ -308,6 +334,15 @@ from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload200_resp
 from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload422_response import PostV1CalendarPromotionsUpload422Response as PostV1CalendarPromotionsUpload422Response
 from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload_request import PostV1CalendarPromotionsUploadRequest as PostV1CalendarPromotionsUploadRequest
 from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload_request_data import PostV1CalendarPromotionsUploadRequestData as PostV1CalendarPromotionsUploadRequestData
+from wildberries_sdk.promotion.models.post_v1_media_campaigns_stats200_response import PostV1MediaCampaignsStats200Response as PostV1MediaCampaignsStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_campaigns_stats200_response_data_inner import PostV1MediaCampaignsStats200ResponseDataInner as PostV1MediaCampaignsStats200ResponseDataInner
+from wildberries_sdk.promotion.models.post_v1_media_campaigns_stats403_response import PostV1MediaCampaignsStats403Response as PostV1MediaCampaignsStats403Response
+from wildberries_sdk.promotion.models.post_v1_media_creatives_stats200_response import PostV1MediaCreativesStats200Response as PostV1MediaCreativesStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_creatives_stats200_response_data_inner import PostV1MediaCreativesStats200ResponseDataInner as PostV1MediaCreativesStats200ResponseDataInner
+from wildberries_sdk.promotion.models.post_v1_media_creatives_stats_request import PostV1MediaCreativesStatsRequest as PostV1MediaCreativesStatsRequest
+from wildberries_sdk.promotion.models.post_v1_media_groups_stats200_response import PostV1MediaGroupsStats200Response as PostV1MediaGroupsStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_groups_stats200_response_data_inner import PostV1MediaGroupsStats200ResponseDataInner as PostV1MediaGroupsStats200ResponseDataInner
+from wildberries_sdk.promotion.models.post_v1_media_groups_stats_request import PostV1MediaGroupsStatsRequest as PostV1MediaGroupsStatsRequest
 from wildberries_sdk.promotion.models.post_v1_stats200_response_inner import PostV1Stats200ResponseInner as PostV1Stats200ResponseInner
 from wildberries_sdk.promotion.models.post_v1_stats_request_inner import PostV1StatsRequestInner as PostV1StatsRequestInner
 from wildberries_sdk.promotion.models.post_v2_seacat_save_ad_request import PostV2SeacatSaveAdRequest as PostV2SeacatSaveAdRequest
@@ -334,6 +369,8 @@ from wildberries_sdk.promotion.models.stats1_inner import Stats1Inner as Stats1I
 from wildberries_sdk.promotion.models.stats2_inner import Stats2Inner as Stats2Inner
 from wildberries_sdk.promotion.models.stats_blok1 import StatsBlok1 as StatsBlok1
 from wildberries_sdk.promotion.models.stats_blok2 import StatsBlok2 as StatsBlok2
+from wildberries_sdk.promotion.models.stats_error import StatsError as StatsError
+from wildberries_sdk.promotion.models.stats_error_errors_inner import StatsErrorErrorsInner as StatsErrorErrorsInner
 from wildberries_sdk.promotion.models.timestamps import Timestamps as Timestamps
 from wildberries_sdk.promotion.models.timestamps_v2 import TimestampsV2 as TimestampsV2
 from wildberries_sdk.promotion.models.v0_bid_recommendation_base import V0BidRecommendationBase as V0BidRecommendationBase
@@ -405,4 +442,5 @@ from wildberries_sdk.promotion.models.v4_full_stats_conversion_type import V4Ful
 from wildberries_sdk.promotion.models.v4_full_stats_placement import V4FullStatsPlacement as V4FullStatsPlacement
 from wildberries_sdk.promotion.models.v4_full_stats_response import V4FullStatsResponse as V4FullStatsResponse
 from wildberries_sdk.promotion.models.v4_full_stats_row import V4FullStatsRow as V4FullStatsRow
+from wildberries_sdk.promotion.models.video_stats import VideoStats as VideoStats
 

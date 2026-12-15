@@ -184,8 +184,8 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 ### orders_dbw (`orders_dbw`)
 - `orders_dbw::dbw_api::get_v3_dbw_orders` — `GET /api/v3/dbw/orders` — Метод возвращает информацию о завершенных [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders).
 - `orders_dbw::dbw_api::get_v3_dbw_orders_new` — `GET /api/v3/dbw/orders/new` — Метод возвращает список всех новых [сборочных заданий](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), которые есть у продавца на момент запроса.
-- `orders_dbw::dbw_api::patch_v3_dbw_orders_order_id_cancel` — `PATCH /api/v3/dbw/orders/{orderId}/cancel` — Метод отменяет [сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) и переводит в…
-- `orders_dbw::dbw_api::patch_v3_dbw_orders_order_id_confirm` — `PATCH /api/v3/dbw/orders/{orderId}/confirm` — Метод переводит [сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) в…
+- `orders_dbw::dbw_api::patch_v3_dbw_orders_order_id_cancel` — `PATCH /api/v3/dbw/orders/{orderId}/cancel`
+- `orders_dbw::dbw_api::patch_v3_dbw_orders_order_id_confirm` — `PATCH /api/v3/dbw/orders/{orderId}/confirm`
 - `orders_dbw::dbw_api::post_v3_dbw_orders_client` — `POST /api/marketplace/v3/dbw/orders/client` — Метод возвращает информацию о покупателях по ID сборочных заданий.
 - `orders_dbw::dbw_api::post_v3_dbw_orders_courier` — `POST /api/v3/dbw/orders/courier` — Метод возвращает контактные данные и номер автомобиля курьера по ID сборочного задания.
 - `orders_dbw::dbw_api::post_v3_dbw_orders_delivery_date` — `POST /api/v3/dbw/orders/delivery-date` — Метод возвращает информацию о выбранных покупателем дате и времени доставки сборочных заданий.
@@ -193,6 +193,8 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `orders_dbw::dbw_api::post_v3_dbw_orders_meta_details` — `POST /api/marketplace/v3/dbw/orders/meta/details` — Метод возвращает идентификаторы маркировки [сборочных заданий](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) и статусы их проверки.
 - `orders_dbw::dbw_api::post_v3_dbw_orders_meta_sgtin` — `POST /api/marketplace/v3/dbw/orders/meta/sgtin` — Метод обновляет код маркировки [Честного знака](https://честныйзнак.рф/) в…
 - `orders_dbw::dbw_api::post_v3_dbw_orders_status` — `POST /api/v3/dbw/orders/status` — Метод возвращает статусы сборочных заданий по их ID.
+- `orders_dbw::dbw_api::post_v3_dbw_orders_status_cancel` — `POST /api/marketplace/v3/dbw/orders/status/cancel` — Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из…
+- `orders_dbw::dbw_api::post_v3_dbw_orders_status_confirm` — `POST /api/marketplace/v3/dbw/orders/status/confirm` — Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из…
 - `orders_dbw::dbw_api::post_v3_dbw_orders_status_deliver` — `POST /api/marketplace/v3/dbw/orders/status/deliver` — Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из…
 - `orders_dbw::dbw_api::post_v3_dbw_orders_stickers` — `POST /api/v3/dbw/orders/stickers` — Метод возвращает список стикеров для [сборочных заданий](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew) в…
 - `orders_dbw::dbw_api::put_v3_dbw_orders_order_id_meta_gtin` — `PUT /api/v3/dbw/orders/{orderId}/meta/gtin` — Метод обновляет GTIN, уникальный ID товара в Беларуси, в…
@@ -295,9 +297,12 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `promotion::default_api::post_v1_bids_min` — `POST /api/advert/v1/bids/min` — Метод возвращает минимальные ставки для карточек товаров в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) — по типу оплаты и местам…
 - `promotion::default_api::post_v1_budget_deposit` — `POST /adv/v1/budget/deposit` — Метод пополняет [бюджет](https://dev.wildberries.ru/openapi/promotion#tag/finances/operation/postV2Budget) кампании.
 - `promotion::default_api::post_v1_calendar_promotions_upload` — `POST /api/v1/calendar/promotions/upload` — Метод создаёт задание на загрузку товара в [акцию](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails).
+- `promotion::default_api::post_v1_media_campaigns_stats` — `POST /advert/v1/media/campaigns/stats` — Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+- `promotion::default_api::post_v1_media_creatives_stats` — `POST /advert/v1/media/creatives/stats` — Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+- `promotion::default_api::post_v1_media_groups_stats` — `POST /advert/v1/media/groups/stats` — Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 - `promotion::default_api::post_v1_normquery_bids` — `POST /api/advert/v1/normquery/bids` — Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
 - `promotion::default_api::post_v1_normquery_stats` — `POST /adv/v1/normquery/stats` — Метод формирует статистику по поисковым кластерам за указанный период с детализацией по дням.
-- `promotion::default_api::post_v1_stats` — `POST /adv/v1/stats` — Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics).
+- `promotion::default_api::post_v1_stats` — `POST /adv/v1/stats`
 - `promotion::default_api::post_v2_budget` — `POST /api/advert/v2/budget` — Метод возвращает информацию об остатках бюджетов [кампаний](https://dev.wildberries.ru/openapi/promotion#tag/campaigns/operation/getV3Adverts).
 - `promotion::default_api::post_v2_seacat_save_ad` — `POST /adv/v2/seacat/save-ad` — Метод создаёт кампанию с оплатой за клики — `cpc`.
 - `promotion::default_api::post_v2_supplier_nms` — `POST /adv/v2/supplier/nms` — Метод возвращает список [карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2GetCardsList), которые можно добавить в рекламную…

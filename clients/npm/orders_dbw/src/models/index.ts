@@ -1,8 +1,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export * from './ApiBatchError';
+export * from './ApiBatchErrorDeliverResponse';
+export * from './ApiBatchErrorDeliverResponseMetaDetailsInner';
 export * from './ApiBatchErrorResponse';
-export * from './ApiBatchErrorResponseMetaDetailsInner';
 export * from './ApiMetaDeleteResponses';
 export * from './ApiMetaDeleteResponsesResultsInner';
 export * from './ApiMetaDeleteResponsesResultsInnerErrorsInner';
@@ -14,6 +15,8 @@ export * from './ApiOrdersMetaDleteRequestV2';
 export * from './ApiOrdersRequestV2';
 export * from './ApiOrdersSGTINsSetRequest';
 export * from './ApiSGTINs';
+export * from './ApiStatusSetDeliverResponse';
+export * from './ApiStatusSetDeliverResponses';
 export * from './ApiStatusSetResponse';
 export * from './ApiStatusSetResponses';
 export * from './ClientInfo';

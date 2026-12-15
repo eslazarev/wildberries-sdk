@@ -200,6 +200,8 @@ main().catch(console.error);
 - `orders_dbw.DBWApi.postV3DbwOrdersMetaDetails` — Получить идентификаторы маркировки сборочных заданий
 - `orders_dbw.DBWApi.postV3DbwOrdersMetaSgtin` — Закрепить коды маркировки Честного знака за сборочными заданиями
 - `orders_dbw.DBWApi.postV3DbwOrdersStatus` — Получить статусы сборочных заданий
+- `orders_dbw.DBWApi.postV3DbwOrdersStatusCancel` — Отменить сборочные задания
+- `orders_dbw.DBWApi.postV3DbwOrdersStatusConfirm` — Перевести сборочные задания на сборку
 - `orders_dbw.DBWApi.postV3DbwOrdersStatusDeliver` — Перевести сборочные задания в доставку
 - `orders_dbw.DBWApi.postV3DbwOrdersStickers` — Получить стикеры сборочных заданий
 - `orders_dbw.DBWApi.putV3DbwOrdersOrderIdMetaGtin` — Закрепить GTIN за сборочным заданием
@@ -302,6 +304,9 @@ main().catch(console.error);
 - `promotion.DefaultApi.postV1BidsMin` — Минимальные ставки для карточек товаров
 - `promotion.DefaultApi.postV1BudgetDeposit` — Пополнение бюджета кампании
 - `promotion.DefaultApi.postV1CalendarPromotionsUpload` — Добавить товар в акцию
+- `promotion.DefaultApi.postV1MediaCampaignsStats` — Статистика медиакампаний
+- `promotion.DefaultApi.postV1MediaCreativesStats` — Статистика креативов медиакампаний
+- `promotion.DefaultApi.postV1MediaGroupsStats` — Статистика групп объявлений
 - `promotion.DefaultApi.postV1NormqueryBids` — Установить ставки для поисковых кластеров в валюте профиля продавца
 - `promotion.DefaultApi.postV1NormqueryStats` — Статистика по поисковым кластерам с детализацией по дням
 - `promotion.DefaultApi.postV1Stats` — Статистика медиакампаний

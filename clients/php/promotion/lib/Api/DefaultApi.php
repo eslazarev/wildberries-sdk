@@ -182,6 +182,15 @@ class DefaultApi
         'postV1CalendarPromotionsUpload' => [
             'application/json',
         ],
+        'postV1MediaCampaignsStats' => [
+            'application/json',
+        ],
+        'postV1MediaCreativesStats' => [
+            'application/json',
+        ],
+        'postV1MediaGroupsStats' => [
+            'application/json',
+        ],
         'postV1NormqueryBids' => [
             'application/json',
         ],
@@ -14624,6 +14633,1377 @@ class DefaultApi
     }
 
     /**
+     * Operation postV1MediaCampaignsStats
+     *
+     * Статистика медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request media_stats_base_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaCampaignsStats($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        list($response) = $this->postV1MediaCampaignsStatsWithHttpInfo($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsWithHttpInfo
+     *
+     * Статистика медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaCampaignsStatsWithHttpInfo($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        $request = $this->postV1MediaCampaignsStatsRequest($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsAsync
+     *
+     * Статистика медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCampaignsStatsAsync($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        return $this->postV1MediaCampaignsStatsAsyncWithHttpInfo($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaCampaignsStatsAsyncWithHttpInfo
+     *
+     * Статистика медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCampaignsStatsAsyncWithHttpInfo($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+        $returnType = '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats200Response';
+        $request = $this->postV1MediaCampaignsStatsRequest($media_stats_base_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaCampaignsStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\MediaStatsBaseRequest $media_stats_base_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCampaignsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaCampaignsStatsRequest($media_stats_base_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCampaignsStats'][0])
+    {
+
+        // verify the required parameter 'media_stats_base_request' is set
+        if ($media_stats_base_request === null || (is_array($media_stats_base_request) && count($media_stats_base_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $media_stats_base_request when calling postV1MediaCampaignsStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling DefaultApi.postV1MediaCampaignsStats, must be smaller than or equal to 512.');
+        }
+        
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaCampaignsStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaCampaignsStats, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/advert/v1/media/campaigns/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($media_stats_base_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($media_stats_base_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $media_stats_base_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaCampaignsStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaCampaignsStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaCampaignsStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation postV1MediaCreativesStats
+     *
+     * Статистика креативов медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request post_v1_media_creatives_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaCreativesStats($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        list($response) = $this->postV1MediaCreativesStatsWithHttpInfo($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsWithHttpInfo
+     *
+     * Статистика креативов медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaCreativesStatsWithHttpInfo($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        $request = $this->postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsAsync
+     *
+     * Статистика креативов медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCreativesStatsAsync($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        return $this->postV1MediaCreativesStatsAsyncWithHttpInfo($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaCreativesStatsAsyncWithHttpInfo
+     *
+     * Статистика креативов медиакампаний
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaCreativesStatsAsyncWithHttpInfo($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+        $returnType = '\Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStats200Response';
+        $request = $this->postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaCreativesStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaCreativesStatsRequest $post_v1_media_creatives_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaCreativesStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaCreativesStatsRequest($post_v1_media_creatives_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaCreativesStats'][0])
+    {
+
+        // verify the required parameter 'post_v1_media_creatives_stats_request' is set
+        if ($post_v1_media_creatives_stats_request === null || (is_array($post_v1_media_creatives_stats_request) && count($post_v1_media_creatives_stats_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_v1_media_creatives_stats_request when calling postV1MediaCreativesStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling DefaultApi.postV1MediaCreativesStats, must be smaller than or equal to 512.');
+        }
+        
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaCreativesStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaCreativesStats, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/advert/v1/media/creatives/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_v1_media_creatives_stats_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($post_v1_media_creatives_stats_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $post_v1_media_creatives_stats_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaCreativesStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaCreativesStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaCreativesStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation postV1MediaGroupsStats
+     *
+     * Статистика групп объявлений
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request post_v1_media_groups_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function postV1MediaGroupsStats($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        list($response) = $this->postV1MediaGroupsStatsWithHttpInfo($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsWithHttpInfo
+     *
+     * Статистика групп объявлений
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response|\Wildberries\Sdk\Promotion\Model\StatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function postV1MediaGroupsStatsWithHttpInfo($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        $request = $this->postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\PostV1MediaCampaignsStats403Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StatsError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsAsync
+     *
+     * Статистика групп объявлений
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaGroupsStatsAsync($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        return $this->postV1MediaGroupsStatsAsyncWithHttpInfo($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation postV1MediaGroupsStatsAsyncWithHttpInfo
+     *
+     * Статистика групп объявлений
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function postV1MediaGroupsStatsAsyncWithHttpInfo($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+        $returnType = '\Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStats200Response';
+        $request = $this->postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next, $limit, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'postV1MediaGroupsStats'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-media-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\PostV1MediaGroupsStatsRequest $post_v1_media_groups_stats_request (required)
+     * @param  string|null $next Параметр пагинации.&lt;br&gt; Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60; (optional, default to '')
+     * @param  int|null $limit Параметр пагинации.&lt;br&gt; Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе (optional, default to 20)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV1MediaGroupsStats'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function postV1MediaGroupsStatsRequest($post_v1_media_groups_stats_request, $next = '', $limit = 20, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1MediaGroupsStats'][0])
+    {
+
+        // verify the required parameter 'post_v1_media_groups_stats_request' is set
+        if ($post_v1_media_groups_stats_request === null || (is_array($post_v1_media_groups_stats_request) && count($post_v1_media_groups_stats_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_v1_media_groups_stats_request when calling postV1MediaGroupsStats'
+            );
+        }
+
+        if ($next !== null && strlen($next) > 512) {
+            throw new \InvalidArgumentException('invalid length for "$next" when calling DefaultApi.postV1MediaGroupsStats, must be smaller than or equal to 512.');
+        }
+        
+        if ($limit !== null && $limit > 50) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaGroupsStats, must be smaller than or equal to 50.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.postV1MediaGroupsStats, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/advert/v1/media/groups/stats';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $next,
+            'next', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($post_v1_media_groups_stats_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($post_v1_media_groups_stats_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $post_v1_media_groups_stats_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForpostV1MediaGroupsStats();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation postV1MediaGroupsStats
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForpostV1MediaGroupsStats(): array
+    {
+        return [
+            [
+                "url" => "https://advert-media-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
      * Operation postV1NormqueryBids
      *
      * Установить ставки для поисковых кластеров в валюте профиля продавца
@@ -15448,6 +16828,7 @@ class DefaultApi
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Wildberries\Sdk\Promotion\Model\PostV1Stats200ResponseInner[]|\Wildberries\Sdk\Promotion\Model\ResponseAdvError1|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     * @deprecated
      */
     public function postV1Stats($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -15472,6 +16853,7 @@ class DefaultApi
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Wildberries\Sdk\Promotion\Model\PostV1Stats200ResponseInner[]|\Wildberries\Sdk\Promotion\Model\ResponseAdvError1|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function postV1StatsWithHttpInfo($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -15619,6 +17001,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function postV1StatsAsync($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -15646,6 +17029,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function postV1StatsAsyncWithHttpInfo($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {
@@ -15710,6 +17094,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function postV1StatsRequest($post_v1_stats_request_inner, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1Stats'][0])
     {

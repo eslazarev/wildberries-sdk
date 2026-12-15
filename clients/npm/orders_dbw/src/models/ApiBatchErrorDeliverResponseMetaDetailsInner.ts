@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Заказы DBW
- * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [метаданные](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
+ * <div class=\"api-block\">  С помощью методов Заказы DBW (Деливери WB) вы можете:   - получать информацию о [сборочных заданиях](/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания   - получать, добавлять, редактировать и удалять [идентификаторы маркировки](/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий  </div>   <div class=\"description_ref\">   Узнать, как использовать методы в бизнес-кейсах, можно в <a href=\"/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw\">инструкции</a> по работе с <strong>заказами DBW</strong> </div>  
  *
  * The version of the OpenAPI document: ordersdbw
  * 
@@ -16,9 +16,9 @@ import { mapValues } from '../runtime';
 /**
  * 
  * @export
- * @interface ApiBatchErrorResponseMetaDetailsInner
+ * @interface ApiBatchErrorDeliverResponseMetaDetailsInner
  */
-export interface ApiBatchErrorResponseMetaDetailsInner {
+export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
     /**
      * Идентификатор маркировки
      */
@@ -47,19 +47,19 @@ export interface ApiBatchErrorResponseMetaDetailsInner {
 }
 
 /**
- * Check if a given object implements the ApiBatchErrorResponseMetaDetailsInner interface.
+ * Check if a given object implements the ApiBatchErrorDeliverResponseMetaDetailsInner interface.
  */
-export function instanceOfApiBatchErrorResponseMetaDetailsInner(value: object): value is ApiBatchErrorResponseMetaDetailsInner {
+export function instanceOfApiBatchErrorDeliverResponseMetaDetailsInner(value: object): value is ApiBatchErrorDeliverResponseMetaDetailsInner {
     if (!('key' in value) || value['key'] === undefined) return false;
     if (!('decision' in value) || value['decision'] === undefined) return false;
     return true;
 }
 
-export function ApiBatchErrorResponseMetaDetailsInnerFromJSON(json: any): ApiBatchErrorResponseMetaDetailsInner {
-    return ApiBatchErrorResponseMetaDetailsInnerFromJSONTyped(json, false);
+export function ApiBatchErrorDeliverResponseMetaDetailsInnerFromJSON(json: any): ApiBatchErrorDeliverResponseMetaDetailsInner {
+    return ApiBatchErrorDeliverResponseMetaDetailsInnerFromJSONTyped(json, false);
 }
 
-export function ApiBatchErrorResponseMetaDetailsInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiBatchErrorResponseMetaDetailsInner {
+export function ApiBatchErrorDeliverResponseMetaDetailsInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApiBatchErrorDeliverResponseMetaDetailsInner {
     if (json == null) {
         return json;
     }
@@ -71,11 +71,11 @@ export function ApiBatchErrorResponseMetaDetailsInnerFromJSONTyped(json: any, ig
     };
 }
 
-export function ApiBatchErrorResponseMetaDetailsInnerToJSON(json: any): ApiBatchErrorResponseMetaDetailsInner {
-    return ApiBatchErrorResponseMetaDetailsInnerToJSONTyped(json, false);
+export function ApiBatchErrorDeliverResponseMetaDetailsInnerToJSON(json: any): ApiBatchErrorDeliverResponseMetaDetailsInner {
+    return ApiBatchErrorDeliverResponseMetaDetailsInnerToJSONTyped(json, false);
 }
 
-export function ApiBatchErrorResponseMetaDetailsInnerToJSONTyped(value?: ApiBatchErrorResponseMetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {
+export function ApiBatchErrorDeliverResponseMetaDetailsInnerToJSONTyped(value?: ApiBatchErrorDeliverResponseMetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

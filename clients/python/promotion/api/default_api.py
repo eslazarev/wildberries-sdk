@@ -33,6 +33,7 @@ from wildberries_sdk.promotion.models.get_v1_payments200_response_inner import G
 from wildberries_sdk.promotion.models.get_v1_promotion_count200_response import GetV1PromotionCount200Response
 from wildberries_sdk.promotion.models.get_v1_supplier_subjects200_response_inner import GetV1SupplierSubjects200ResponseInner
 from wildberries_sdk.promotion.models.get_v1_upd200_response_inner import GetV1Upd200ResponseInner
+from wildberries_sdk.promotion.models.media_stats_base_request import MediaStatsBaseRequest
 from wildberries_sdk.promotion.models.patch_v0_auction_nms200_response import PatchV0AuctionNms200Response
 from wildberries_sdk.promotion.models.patch_v0_auction_nms_request import PatchV0AuctionNmsRequest
 from wildberries_sdk.promotion.models.patch_v1_bids200_response import PatchV1Bids200Response
@@ -43,6 +44,11 @@ from wildberries_sdk.promotion.models.post_v1_bids_min_request import PostV1Bids
 from wildberries_sdk.promotion.models.post_v1_budget_deposit_request import PostV1BudgetDepositRequest
 from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload200_response import PostV1CalendarPromotionsUpload200Response
 from wildberries_sdk.promotion.models.post_v1_calendar_promotions_upload_request import PostV1CalendarPromotionsUploadRequest
+from wildberries_sdk.promotion.models.post_v1_media_campaigns_stats200_response import PostV1MediaCampaignsStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_creatives_stats200_response import PostV1MediaCreativesStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_creatives_stats_request import PostV1MediaCreativesStatsRequest
+from wildberries_sdk.promotion.models.post_v1_media_groups_stats200_response import PostV1MediaGroupsStats200Response
+from wildberries_sdk.promotion.models.post_v1_media_groups_stats_request import PostV1MediaGroupsStatsRequest
 from wildberries_sdk.promotion.models.post_v1_stats200_response_inner import PostV1Stats200ResponseInner
 from wildberries_sdk.promotion.models.post_v1_stats_request_inner import PostV1StatsRequestInner
 from wildberries_sdk.promotion.models.post_v2_seacat_save_ad_request import PostV2SeacatSaveAdRequest
@@ -10850,6 +10856,987 @@ class DefaultApi:
 
 
     @validate_call
+    def post_v1_media_campaigns_stats(
+        self,
+        media_stats_base_request: MediaStatsBaseRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> PostV1MediaCampaignsStats200Response:
+        """Статистика медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param media_stats_base_request: (required)
+        :type media_stats_base_request: MediaStatsBaseRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_campaigns_stats_serialize(
+            media_stats_base_request=media_stats_base_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCampaignsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def post_v1_media_campaigns_stats_with_http_info(
+        self,
+        media_stats_base_request: MediaStatsBaseRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[PostV1MediaCampaignsStats200Response]:
+        """Статистика медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param media_stats_base_request: (required)
+        :type media_stats_base_request: MediaStatsBaseRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_campaigns_stats_serialize(
+            media_stats_base_request=media_stats_base_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCampaignsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def post_v1_media_campaigns_stats_without_preload_content(
+        self,
+        media_stats_base_request: MediaStatsBaseRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Статистика медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param media_stats_base_request: (required)
+        :type media_stats_base_request: MediaStatsBaseRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_campaigns_stats_serialize(
+            media_stats_base_request=media_stats_base_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCampaignsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _post_v1_media_campaigns_stats_serialize(
+        self,
+        media_stats_base_request,
+        next,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://advert-media-api.wildberries.ru'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if next is not None:
+            
+            _query_params.append(('next', next))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if media_stats_base_request is not None:
+            _body_params = media_stats_base_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json', 
+                    'application/problem+json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'HeaderApiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/advert/v1/media/campaigns/stats',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def post_v1_media_creatives_stats(
+        self,
+        post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> PostV1MediaCreativesStats200Response:
+        """Статистика креативов медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_creatives_stats_request: (required)
+        :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_creatives_stats_serialize(
+            post_v1_media_creatives_stats_request=post_v1_media_creatives_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCreativesStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def post_v1_media_creatives_stats_with_http_info(
+        self,
+        post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[PostV1MediaCreativesStats200Response]:
+        """Статистика креативов медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_creatives_stats_request: (required)
+        :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_creatives_stats_serialize(
+            post_v1_media_creatives_stats_request=post_v1_media_creatives_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCreativesStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def post_v1_media_creatives_stats_without_preload_content(
+        self,
+        post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Статистика креативов медиакампаний
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_creatives_stats_request: (required)
+        :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_creatives_stats_serialize(
+            post_v1_media_creatives_stats_request=post_v1_media_creatives_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaCreativesStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _post_v1_media_creatives_stats_serialize(
+        self,
+        post_v1_media_creatives_stats_request,
+        next,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://advert-media-api.wildberries.ru'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if next is not None:
+            
+            _query_params.append(('next', next))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if post_v1_media_creatives_stats_request is not None:
+            _body_params = post_v1_media_creatives_stats_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json', 
+                    'application/problem+json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'HeaderApiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/advert/v1/media/creatives/stats',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def post_v1_media_groups_stats(
+        self,
+        post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> PostV1MediaGroupsStats200Response:
+        """Статистика групп объявлений
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_groups_stats_request: (required)
+        :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_groups_stats_serialize(
+            post_v1_media_groups_stats_request=post_v1_media_groups_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaGroupsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def post_v1_media_groups_stats_with_http_info(
+        self,
+        post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> ApiResponse[PostV1MediaGroupsStats200Response]:
+        """Статистика групп объявлений
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_groups_stats_request: (required)
+        :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_groups_stats_serialize(
+            post_v1_media_groups_stats_request=post_v1_media_groups_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaGroupsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def post_v1_media_groups_stats_without_preload_content(
+        self,
+        post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest,
+        next: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` ")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=50, strict=True, ge=1)]], Field(description="Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе ")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
+    ) -> RESTResponseType:
+        """Статистика групп объявлений
+
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+
+        :param post_v1_media_groups_stats_request: (required)
+        :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
+        :param next: Параметр пагинации.<br> Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте `\"\"` в первом запросе. В следующих запросах передавайте значения из поля `next` в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра `limit` 
+        :type next: str
+        :param limit: Параметр пагинации.<br> Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе 
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._post_v1_media_groups_stats_serialize(
+            post_v1_media_groups_stats_request=post_v1_media_groups_stats_request,
+            next=next,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "PostV1MediaGroupsStats200Response",
+            '400': "StatsError",
+            '401': "GetV1PromotionCount401Response",
+            '403': "PostV1MediaCampaignsStats403Response",
+            '422': "StatsError",
+            '429': "GetV1PromotionCount401Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _post_v1_media_groups_stats_serialize(
+        self,
+        post_v1_media_groups_stats_request,
+        next,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _hosts = [
+            'https://advert-media-api.wildberries.ru'
+        ]
+        _host = _hosts[_host_index]
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if next is not None:
+            
+            _query_params.append(('next', next))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if post_v1_media_groups_stats_request is not None:
+            _body_params = post_v1_media_groups_stats_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json', 
+                    'application/problem+json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'HeaderApiKey'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/advert/v1/media/groups/stats',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def post_v1_normquery_bids(
         self,
         v1_set_norm_query_bids_request: V1SetNormQueryBidsRequest,
@@ -11446,9 +12433,9 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
     ) -> List[PostV1Stats200ResponseInner]:
-        """Статистика медиакампаний
+        """(Deprecated) Статистика медиакампаний
 
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -11473,6 +12460,7 @@ class DefaultApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /adv/v1/stats is deprecated.", DeprecationWarning)
 
         _param = self._post_v1_stats_serialize(
             post_v1_stats_request_inner=post_v1_stats_request_inner,
@@ -11517,9 +12505,9 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
     ) -> ApiResponse[List[PostV1Stats200ResponseInner]]:
-        """Статистика медиакампаний
+        """(Deprecated) Статистика медиакампаний
 
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -11544,6 +12532,7 @@ class DefaultApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /adv/v1/stats is deprecated.", DeprecationWarning)
 
         _param = self._post_v1_stats_serialize(
             post_v1_stats_request_inner=post_v1_stats_request_inner,
@@ -11588,9 +12577,9 @@ class DefaultApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=1)] = 0,
     ) -> RESTResponseType:
-        """Статистика медиакампаний
+        """(Deprecated) Статистика медиакампаний
 
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -11615,6 +12604,7 @@ class DefaultApi:
         :type _host_index: int, optional
         :return: Returns the result object.
         """ # noqa: E501
+        warnings.warn("POST /adv/v1/stats is deprecated.", DeprecationWarning)
 
         _param = self._post_v1_stats_serialize(
             post_v1_stats_request_inner=post_v1_stats_request_inner,
