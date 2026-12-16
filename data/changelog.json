@@ -2,6 +2,97 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-16",
+      "anchor": "changed-20261216",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261216",
+      "sections": [
+        "Orders FBS",
+        "Orders DBW",
+        "Promotion (Управление кампаниями)",
+        "Promotion (Кампании)",
+        "Promotion (Статистика)",
+        "Promotion (Конфиг)",
+        "Promotion (Ошибки/примеры)",
+        "Analytics",
+        "Reports (Возвраты)",
+        "Reports (Акцизный отчёт)"
+      ],
+      "changes": [
+        {
+          "section": "Orders FBS",
+          "text": "в методах работы с поставками добавлены новые примеры ошибок — `NoOrders` (409, нет заказов в поставке), `SupplyNeedBoxes` (ПВЗ не примет поставку без грузомест), `WaybillRequired` (не указан/не прошёл проверку ID ЭТрН)"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "уточнена логика добавления грузомест — теперь в одном грузоместе может быть только один заказ (ранее допускалось несколько)"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "в схеме `UpdateSupplyShippingMethod` поле `shippingDt` исключено из `required`; в описании уточнено, что дата отгрузки обязательна только для заказов МГТ (`cargoType: 1`) и КГТ+ (`cargoType: 3`)"
+        },
+        {
+          "section": "Orders DBW",
+          "text": "исправлена ссылка в описании процесса перевода задания «на сборку» (`postV3DbwOrdersStatusConfirm` вместо опечатки `...Cnfirm`)"
+        },
+        {
+          "section": "Orders DBW",
+          "text": "из ответов некоторых методов удалён статус `402` (ссылка на `#/components/responses/402`)"
+        },
+        {
+          "section": "Orders DBW",
+          "text": "изменён формат примеров batch-ошибок — поле `detail` теперь строка (`''`), а не объект (`{}`)"
+        },
+        {
+          "section": "Promotion (Управление кампаниями)",
+          "text": "добавлены новые эндпоинты автобиддера для CPC-кампаний — `GET /api/advert/v0/autobid` (получить настройки, лимит 5 rps) и `PUT /api/advert/v0/autobid` (включение/выключение и обновление настроек, лимит 1 rps)"
+        },
+        {
+          "section": "Promotion (Управление кампаниями)",
+          "text": "добавлены схемы автобиддера `V0GetAutobidResponse`, `V0PutAutobidRequest` и связанные структуры (`positionRange`, `maxBid`, `currency`); `positionRange` обязателен при `enabled=true` и допускает только диапазоны 1–2, 3–10, 11–34"
+        },
+        {
+          "section": "Promotion (Кампании)",
+          "text": "метод `GET /.../getV3Adverts` помечен как read-only (`x-readonly-method: true`) и получил явный ответ `403`"
+        },
+        {
+          "section": "Promotion (Статистика)",
+          "text": "`GET /.../getV3Fullstats` помечен как `deprecated` и будет отключён 8 февраля (ссылка на release notes)"
+        },
+        {
+          "section": "Promotion (Статистика)",
+          "text": "для `GET /.../getV4Fullstats` детализирован ответ `403` (problem+json с примерами `Response403TokenCategory/Type`); уточнено описание параметра `advertIds` («ID кампаний»)"
+        },
+        {
+          "section": "Promotion (Конфиг)",
+          "text": "в `V2GetConfigResponse` добавлены поля `cpcMaxBid`, `cpmMaxBid` и уточнены описания ставок/шагов как «в разменных единицах (0,01 базовой валюты)»; пример ответа вынесен в `components/examples/V2GetConfigResponseExmpl`"
+        },
+        {
+          "section": "Promotion (Ошибки/примеры)",
+          "text": "обновлён текст ошибки несовместимости параметров — `advertIds` теперь нельзя использовать вместе с `statuses`, `paymentType`, `next`, `limit`; в примере ставок изменён `bids[].type` с `search` на `combined`"
+        },
+        {
+          "section": "Analytics",
+          "text": "правки формулировок в описаниях полей («покупатель» вместо «пользователь/клиент»), а также обновлён пример `offset` на `0` (ранее `500000`)"
+        },
+        {
+          "section": "Reports (Возвраты)",
+          "text": "добавлен query-параметр `locale` для локализации полей ответа `returnType`, `returnStatus`, `subjectName`, `repaymentMethod` (ru/en/zh/hy/ka/kk/tg/tr/uz) с особыми правилами для `dstOfficeAddress`"
+        },
+        {
+          "section": "Reports (Возвраты)",
+          "text": "в модели элемента возврата добавлены поля `repaymentMethod` и `trackingNumber` (только для трансграничных возвратов); примеры значений обновлены, `kiz` перенесён ниже по списку полей (без изменения смысла)"
+        },
+        {
+          "section": "Reports (Возвраты)",
+          "text": "удалён пример ответа `ReportExample` из `components/examples` и из описания `200`-ответа метода"
+        },
+        {
+          "section": "Reports (Акцизный отчёт)",
+          "text": "для `models.ExciseReportResponseData` добавлены обязательные поля (`currency_name_short`, `excise_short`, `fiscal_dt`, `name`, `price`, `srid`) в `required` списка элементов массива"
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "anchor": "changed-20261215",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261215",

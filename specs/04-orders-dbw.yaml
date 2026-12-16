@@ -31,7 +31,7 @@ tags:
 
       Для работы со сборочными заданиями DBW:
       1. Получите [новое сборочное задание](./orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrdersNew).
-      2. Переведите его [на сборку](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCnfirm).
+      2. Переведите его [на сборку](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm).
       3. Получите [информацию о курьере](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersCourier) (телефон, номер автомобиля).
       <br>Чтобы курьер мог связаться с вами [привяжите](./item-management#tag/sellerWarehouses/operation/putV3DbwWarehousesWarehouseIdContacts) свои контакты к складу. Вы так же можете [получить](./item-management#tag/sellerWarehouses/operation/getV3DbwWarehousesWarehouseIdContacts) текущий список своих контактов.
       4. [Получите](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStickers), распечатайте и прикрепите стикеры.
@@ -578,8 +578,6 @@ paths:
                   $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
-        '402':
-          $ref: '#/components/responses/402'
         '403':
           description: Доступ запрещён
           content:
@@ -1054,8 +1052,6 @@ paths:
                   $ref: '#/components/examples/IncorrectRequestBatch'
         '401':
           $ref: '#/components/responses/401'
-        '402':
-          $ref: '#/components/responses/402'
         '403':
           description: Доступ запрещён
           content:
@@ -1753,13 +1749,13 @@ components:
         message: ''
     AccessDeniedBatch:
       value:
-        detail: {}
+        detail: ''
         origin: dbw-public-api
         requestId: f1787bd2d1fdс35d6f537316514у4a05
         title: AccessDenied
     IncorrectRequestBatch:
       value:
-        detail: {}
+        detail: ''
         origin: dbw-public-api
         requestId: f1787bd2d1fdс35d6f537316514у4a05
         title: IncorrectRequest

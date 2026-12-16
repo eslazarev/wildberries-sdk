@@ -3505,6 +3505,8 @@ paths:
               examples:
                 WaybillUUIDConflict:
                   $ref: '#/components/examples/WaybillUUIDConflict'
+                NoOrders:
+                  $ref: '#/components/examples/NoOrders'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: fbsSupplies
@@ -3772,6 +3774,10 @@ paths:
                   $ref: '#/components/examples/FulfillmentSupplyBoxesRequired'
                 SupplyDispatchRequired:
                   $ref: '#/components/examples/SupplyDispatchRequired'
+                SupplyNeedBoxes:
+                  $ref: '#/components/examples/SupplyNeedBoxes'
+                WaybillRequired:
+                  $ref: '#/components/examples/WaybillRequired'
         '429':
           $ref: '#/components/responses/429'
       x-tagKey: fbsSupplies
@@ -3988,13 +3994,12 @@ paths:
         - Поставки FBS
       summary: Добавить грузоместа к поставке
       description: |
-        Метод добавляет требуемое количество [грузомест](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
+        Метод добавляет требуемое количество [грузомест](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). В одном грузоместе может быть только один заказ.
         <br>
         <br>
         Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ.
         <br>
-        Грузоместа можно добавить только в открытую поставку. В одном грузоместе может быть несколько заказов. Например, если в поставке 10 заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20 заказов — не больше 10 грузомест, для 100 — не больше 50.
-
+        Грузоместа можно добавить только в открытую поставку.
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для методов <strong>сборочных заданий, поставок, пропусков и настроек автовозврата FBS</strong>:
 
@@ -5129,10 +5134,25 @@ components:
       value:
         code: WaybillUUIDConflict
         message: Waybill UUID is already used
+    NoOrders:
+      description: Добавьте заказы в поставку
+      value:
+        code: '409'
+        message: There are no orders in the supply
     SupplyDispatchRequired:
       value:
         code: SupplyShippingRequired
         message: Specify shipping point, type and date to close the supply
+    SupplyNeedBoxes:
+      description: Добавьте грузоместа в поставку на ПВЗ
+      value:
+        code: SupplyNeedBoxes
+        message: The pickup point won't accept the delivery without the cargo
+    WaybillRequired:
+      description: Поставка доставляется транспортной компанией, обязательный ID ЭТрН не добавлен или не прошёл проверку
+      value:
+        code: WaybillRequired
+        message: Specify the waybill
     AccessDenied:
       value:
         code: AccessDenied
@@ -6868,13 +6888,12 @@ components:
     UpdateSupplyShippingMethod:
       type: object
       required:
-        - shippingDt
         - shippingPointId
         - shippingType
         - supplyId
       properties:
         shippingDt:
-          description: Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+          description: Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)
           type: string
           example: '2026-08-31'
         shippingPointId:

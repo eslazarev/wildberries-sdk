@@ -772,11 +772,13 @@ paths:
                       quantity: 4
                     - warehouseName: Всего находится на складах
                       quantity: 267
-                    - warehouseName: Склад WB РФ
-                      quantity: 134
-                    - warehouseName: Склад WB СГТ РФ
-                      quantity: 10
-                    - warehouseName: Минск
+                    - warehouseName: Склад WB РФ ДФО СГТ
+                      quantity: 11
+                    - warehouseName: Склад ПФЦ РФ
+                      quantity: 14
+                    - warehouseName: Склад WB РФ СФО
+                      quantity: 119
+                    - warehouseName: СК Великий Камень
                       quantity: 123
         '204':
           description: Нет данных
@@ -2172,6 +2174,27 @@ paths:
             format: date
             example: 3
           description: Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
+        - name: locale
+          in: query
+          schema:
+            type: string
+            default: ru
+            example: en
+          description: |
+            Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:
+              - `ru` — русский
+              - `en` — английский
+              - `zh` — китайский
+              - `hy` — армянский
+              - `ka` — грузинский
+              - `kk` — казахский
+              - `tg` — таджикский
+              - `tr` — турецкий
+              - `uz` — узбекский
+
+            При этом в поле `dstOfficeAddress`:
+              - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`
+              - адреса в РФ всегда возвращаются на русском языке
       responses:
         '200':
           description: Успешно
@@ -2179,9 +2202,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ItemReturns200Response'
-              examples:
-                ReportExample:
-                  $ref: '#/components/examples/ReportExample'
         '204':
           description: Нет данных
         '400':
@@ -2248,52 +2268,52 @@ components:
             properties:
               sku:
                 type: string
-                example: '1680063403480'
+                example: '2045928210177'
                 description: Баркод
               brand:
                 type: string
-                example: dub
+                example: TESHAMOLAK
                 description: Бренд
               completedDt:
                 type: string
                 nullable: true
-                example: '2025-03-31T11:33:53'
+                example: '2026-08-14 14:42:36'
                 description: Дата и время выдачи возврата продавцу
               dstOfficeAddress:
                 type: string
-                example: Жуковский Улица Маяковского 19
+                example: Москва, Остаповский Проезд 5с2
                 description: Адрес ПВЗ для выдачи возврата продавцу
-              kiz:
-                nullable: true
-                type: string
-                example: "0102900000376311210G2CIS?ehge)S\x1D91002A\x1D92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-                description: Код маркировки [Честного знака](https://честныйзнак.рф/)
               dstOfficeId:
                 type: integer
-                example: 310105
+                example: 50100669
                 description: ID ПВЗ для выдачи возврата продавцу
               expiredDt:
                 type: string
                 nullable: true
-                example: '2025-03-31T11:33:53'
+                example: '2026-08-11 22:17:14'
                 description: Дата и время истечения срока хранения возврата
+              kiz:
+                nullable: true
+                type: string
+                example: 0104871647001288215KrIW!/.Tj:Ea
+                description: Код маркировки [Честного знака](https://честныйзнак.рф/)
               nmId:
                 type: integer
-                example: 12862181
+                example: 529427009
                 description: Артикул WB
               orderDt:
                 type: string
                 format: date
-                example: '2024-08-26'
+                example: '2026-09-06'
                 description: Дата заказа на возврат
               orderId:
                 type: integer
-                example: 2034240826
+                example: 5662461427
                 description: ID сборочного задания
               readyToReturnDt:
                 type: string
                 nullable: true
-                example: '2025-01-31T08:33:50'
+                example: '2026-09-08 09:14:04'
                 description: Дата и время готовности возврата к выдаче
               returnReason:
                 type: string
@@ -2301,15 +2321,15 @@ components:
                 description: Причина возврата.<br> Поле возвращается только при `"returnType":"Возврат неопознанного товара"`
               returnType:
                 type: string
-                example: Возврат заблокированного товара
+                example: Возврат товара, который приехал по МП, продавцу
                 description: Тип возврата
               shkId:
                 type: integer
-                example: 23411783472
+                example: 57583414023
                 description: Штрихкод
               srid:
                 type: string
-                example: mp.123130940efa4d67af77f901594c7d2c.r
+                example: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
                 description: ID заказа на возврат
               returnStatus:
                 type: string
@@ -2317,16 +2337,24 @@ components:
                 description: Статус возврата
               stickerId:
                 type: string
-                example: '33811984302'
+                example: '55393548680'
                 description: Стикер заказа на возврат
               subjectName:
                 type: string
-                example: Багажные бирки
+                example: Футболки
                 description: Предмет
               techSize:
                 type: string
-                example: '0'
+                example: S
                 description: Размер
+              repaymentMethod:
+                type: string
+                example: Заберу из ПВЗ в России
+                description: Способ возврата. Только для трансграничных возвратов
+              trackingNumber:
+                type: string
+                example: '94584095835'
+                description: Трек-номер. Только для трансграничных возвратов
     OrdersItem:
       required:
         - date
@@ -2642,6 +2670,13 @@ components:
     models.ExciseReportResponseData:
       type: array
       items:
+        required:
+          - currency_name_short
+          - excise_short
+          - fiscal_dt
+          - name
+          - price
+          - srid
         type: object
         properties:
           barcode:
@@ -3216,29 +3251,6 @@ components:
         example: '2024-04-30'
       required: true
   examples:
-    ReportExample:
-      description: Успешно
-      value:
-        count: 87
-        report:
-          - sku: '2045928210177'
-            brand: TESHAMOLAK
-            completedDt: '2026-08-14 14:42:36'
-            dstOfficeAddress: Москва, Остаповский Проезд 5с2
-            dstOfficeId: 50100669
-            expiredDt: '2026-08-11 22:17:14'
-            kiz: 0104871647001288215KrIW!/.Tj:Ea
-            nmId: 529427009
-            orderDt: '2026-09-06'
-            orderId: 5662461427
-            readyToReturnDt: '2026-09-08 09:14:04'
-            returnType: Возврат товара, который приехал по МП, продавцу
-            shkId: 57583414023
-            srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
-            returnStatus: В пути в пвз
-            stickerId: '55393548680'
-            subjectName: Футболки
-            techSize: S
     DateFromFieldRequired:
       description: Ошибка в запросе
       value:
