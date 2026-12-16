@@ -37,7 +37,7 @@ pub struct Item {
     /// Оценка карточки
     #[serde(rename = "productRating")]
     pub product_rating: f64,
-    /// Оценка пользователей
+    /// Оценка покупателей
     #[serde(rename = "feedbackRating")]
     pub feedback_rating: f64,
     #[serde(rename = "stocks")]

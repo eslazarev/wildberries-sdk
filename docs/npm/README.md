@@ -269,6 +269,7 @@ main().catch(console.error);
 
 ### promotion (`promotion`)
 - `promotion.DefaultApi.deleteV0NormqueryBids` — Удалить ставки поисковых кластеров
+- `promotion.DefaultApi.getV0Autobid` — Получить настройки автобиддера
 - `promotion.DefaultApi.getV0BidsRecommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров
 - `promotion.DefaultApi.getV0DailyLimits` — Получить настройки дневных лимитов кампаний
 - `promotion.DefaultApi.getV0Delete` — Удаление кампании
@@ -314,6 +315,7 @@ main().catch(console.error);
 - `promotion.DefaultApi.postV2SeacatSaveAd` — Создать кампанию
 - `promotion.DefaultApi.postV2SupplierNms` — Карточки товаров для кампаний
 - `promotion.DefaultApi.putV0AuctionPlacements` — Изменение мест размещения в кампаниях с ручной ставкой
+- `promotion.DefaultApi.putV0Autobid` — Управление автобиддером
 - `promotion.DefaultApi.putV0DailyLimits` — Настройка дневных лимитов кампаний
 
 ### communications (`communications`)

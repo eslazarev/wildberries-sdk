@@ -22,10 +22,10 @@ pub struct TableDispatchOfficeMetrics {
     pub stock_sum: u64,
     #[serde(rename = "saleRate")]
     pub sale_rate: Box<models::TableCommonMetricsSaleRate>,
-    /// В пути к клиенту, шт.
+    /// В пути к покупателю, шт.
     #[serde(rename = "toClientCount")]
     pub to_client_count: u64,
-    /// В пути от клиента, шт.
+    /// В пути от покупателя, шт.
     #[serde(rename = "fromClientCount")]
     pub from_client_count: u64,
 }

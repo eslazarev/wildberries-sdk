@@ -1148,8 +1148,8 @@ paths:
                   \ | Заказали товар из поиска в текущий период |\n| CartToOrder |\
                   \ integer | uint64 | Конверсия в заказ из поиска в текущий перио\
                   д |\n| Visibility | integer | uint64 | Видимость товара в поиске\
-                  \ в текущий период. Процент вероятности, что пользователь увидит\
-                  \ карточку товара. Зависит от средней позиции |\n| AveragePositionPast\
+                  \ в текущий период. Процент вероятности, что покупатель увидит к\
+                  арточку товара. Зависит от средней позиции |\n| AveragePositionPast\
                   \ | integer | uint64 | Средняя позиция в поиске в предыдущий пер\
                   иод (заполняется, если указан прошлый период) |\n| OpenCardPast\
                   \ | integer | uint64 | Количество переходов в карточку товара из\
@@ -1164,9 +1164,9 @@ paths:
                   \ | Конверсия в заказ из поиска в предыдущий период (заполняется\
                   , если указан прошлый период) |\n| VisibilityPast | integer | uint64\
                   \ | Видимость товара в поиске в предыдущий период. Процент вероя\
-                  тности, что пользователь увидит карточку товара. Зависит от сред\
-                  ней позиции (заполняется, если указан прошлый период), % |\n\n\n\
-                  **Отчёт по параметрам поиска. По артикулам WB** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\
+                  тности, что покупатель увидит карточку товара. Зависит от средне\
+                  й позиции (заполняется, если указан прошлый период), % |\n\n\n**О\
+                  тчёт по параметрам поиска. По артикулам WB** — `SEARCH_QUERIES_PREMIUM_REPORT_PRODUCT`\n\
                   \n| Имя | Поле | Формат | Описание |\n|-----------------| --- |\
                   \ --- | --- |\n| NmID | integer | int64 | Артикул WB |\n| VendorCode\
                   \ | string | string | Артикул продавца |\n| Name | string\t| string\
@@ -1189,12 +1189,12 @@ paths:
                   \ текущий период |\n| CartToOrder | integer | uint64 | Конверсия\
                   \ в заказ из поиска в текущий период |\n| Visibility | integer |\
                   \ uint64 | Видимость товара в поиске в текущий период. Процент в\
-                  ероятности, что пользователь увидит карточку товара. Зависит от\
-                  \ средней позиции |\n| AveragePositionPast | integer | uint64 |\
-                  \ Средняя позиция товара в поиске в предыдущий период (заполняет\
-                  ся, если указан прошлый период) |\n| OpenCardPast | integer | uint64\
-                  \ | Количество переходов в карточку товара из поиска в предыдущи\
-                  й период (заполняется, если указан прошлый период) |\n| AddToCartPast\
+                  ероятности, что покупатель увидит карточку товара. Зависит от ср\
+                  едней позиции |\n| AveragePositionPast | integer | uint64 | Сред\
+                  няя позиция товара в поиске в предыдущий период (заполняется, ес\
+                  ли указан прошлый период) |\n| OpenCardPast | integer | uint64 |\
+                  \ Количество переходов в карточку товара из поиска в предыдущий\
+                  \ период (заполняется, если указан прошлый период) |\n| AddToCartPast\
                   \ | integer | uint64 | Количество добавлений товара в корзину из\
                   \ поиска в предыдущий период (заполняется, если указан прошлый п\
                   ериод) |\n| OpenToCartPast | integer | uint64 | Конверсия в корз\
@@ -1205,8 +1205,8 @@ paths:
                   \ заказ из поиска в предыдущий период (заполняется, если указан\
                   \ прошлый период) |\n| VisibilityPast | integer | uint64 | Видим\
                   ость товара в поиске в предыдущий период. Процент вероятности, ч\
-                  то пользователь увидит карточку товара. Зависит от средней позиц\
-                  ии (заполняется, если указан прошлый период), % |\n| IsSubstitutedSKU\
+                  то покупатель увидит карточку товара. Зависит от средней позиции\
+                  \ (заполняется, если указан прошлый период), % |\n| IsSubstitutedSKU\
                   \ | boolean | bool | Искали ли товар по подменному артикулу. Буд\
                   ет в ответе при наличии в запросе `includeSubstitutedSKUs` и/или\
                   \ `includeSearchTexts` |\n| Currency | string | string | Валюта\
@@ -1227,27 +1227,27 @@ paths:
                   \ | uint64 | Количество обращений с поисковым запросом в текущий\
                   \ период |\n| MedianPosition | float | float64 | Медианная позиц\
                   ия товара в поиске в текущий период. Учитываются только те позиц\
-                  ии, из которых пользователи добавляли товар в корзину или перехо\
-                  дили в его карточку. Серединное значение позиции в поисковой выд\
-                  аче, которое исключает сильные отклонения данных от среднего зна\
-                  чения |\n| AveragePosition | integer | uint64 | Средняя позиция\
-                  \ товара в поиске в текущий период. Учитываются только те позици\
-                  и, из которых пользователи добавляли товар в корзину или переход\
-                  или в его карточку |\n| OpenCard | integer | uint64 | Количество\
-                  \ открытий карточки товара из поисковой выдачи в текущий период\
-                  \ |\n| AddToCart | integer | uint64 | Количество добавлений това\
-                  ра в корзину из поисковой выдачи в текущий период |\n| OpenToCart\
-                  \ | integer | uint64 | Конверсия в корзину из поиска в текущий п\
-                  ериод, % |\n| Orders | integer | uint64 | Заказали товар из поис\
-                  ка в текущий период |\n| CartToOrder | integer | uint64 | Конвер\
-                  сия в заказ из поиска в текущий период, % |\n| Visibility | integer\
+                  ии, из которых покупатели добавляли товар в корзину или переходи\
+                  ли в его карточку. Серединное значение позиции в поисковой выдач\
+                  е, которое исключает сильные отклонения данных от среднего значе\
+                  ния |\n| AveragePosition | integer | uint64 | Средняя позиция то\
+                  вара в поиске в текущий период. Учитываются только те позиции, и\
+                  з которых покупатели добавляли товар в корзину или переходили в\
+                  \ его карточку |\n| OpenCard | integer | uint64 | Количество отк\
+                  рытий карточки товара из поисковой выдачи в текущий период |\n|\
+                  \ AddToCart | integer | uint64 | Количество добавлений товара в\
+                  \ корзину из поисковой выдачи в текущий период |\n| OpenToCart |\
+                  \ integer | uint64 | Конверсия в корзину из поиска в текущий пер\
+                  иод, % |\n| Orders | integer | uint64 | Заказали товар из поиска\
+                  \ в текущий период |\n| CartToOrder | integer | uint64 | Конверс\
+                  ия в заказ из поиска в текущий период, % |\n| Visibility | integer\
                   \ | uint64 | Видимость товара в поиске в текущий период. Процент\
-                  \ вероятности, что пользователь увидит карточку товара. Зависит\
-                  \ от средней позиции |\n| FrequencyPast | integer | uint64 | Кол\
-                  ичество обращений с поисковым запросом за предыдущий период (зап\
-                  олняется, если указан прошлый период) |\n| MedianPositionPast |\
-                  \ float | float64 | Медианная позиция товара в поиске за предыду\
-                  щий период (заполняется, если указан прошлый период) |\n| AveragePositionPast\
+                  \ вероятности, что покупатель увидит карточку товара. Зависит от\
+                  \ средней позиции |\n| FrequencyPast | integer | uint64 | Количе\
+                  ство обращений с поисковым запросом за предыдущий период (заполн\
+                  яется, если указан прошлый период) |\n| MedianPositionPast | float\
+                  \ | float64 | Медианная позиция товара в поиске за предыдущий пе\
+                  риод (заполняется, если указан прошлый период) |\n| AveragePositionPast\
                   \ | integer | uint64 | Средняя позиция товара в поиске в предыду\
                   щий период (заполняется, если указан прошлый период) |\n| OpenCardPast\
                   \ | integer | uint64 | Количество открытий карточки товара из по\
@@ -1262,48 +1262,48 @@ paths:
                   \ | Конверсия в заказ из поиска в предыдущий период (заполняется\
                   , если указан прошлый период), % |\n| VisibilityPast | integer |\
                   \ uint64 | Видимость товара в поиске в предыдущий период. Процен\
-                  т вероятности, что пользователь увидит карточку товара. Зависит\
-                  \ от средней позиции (заполняется, если указан прошлый период),\
-                  \ % |\n| Currency | string | string | Валюта отчёта |\n\n\n**Отч\
-                  ёт по статистике остатков** — `STOCK_HISTORY_REPORT_CSV`\n\n| Им\
-                  я | Поле | Формат | Описание |\n|-----------------| --- | --- |\
-                  \ --- |\n| VendorCode | string | string | Артикул продавца |\n|\
-                  \ Name | string\t| string | Название товара |\n| NmID | integer\
-                  \ | int64 | Артикул WB |\n| SubjectName | string\t| string | Наз\
-                  вание предмета |\n| BrandName | string | string  | Бренд |\n| SizeName\
-                  \ | string\t| string | Название размера |\n| ChrtID | integer |\
-                  \ uint64 | ID размера |\n| RegionName | string\t| string | [Стра\
-                  на отгрузки](/release-notes?id=605) |\n| OfficeName | string\t|\
-                  \ string | [Название склада](/release-notes?id=605) |\n| Availability\
-                  \ | string\t| enum | Доступность товара |\n| OrdersCount | integer\t\
-                  | uint64 | Заказы, шт. |\n| OrdersSum | integer\t| uint64 | Зака\
-                  зы, сумма |\n| BuyoutCount | integer\t| uint64 | Выкупы, шт. |\n\
-                  | BuyoutSum | integer\t| uint64 | Выкупы, сумма |\n| BuyoutPercent\
-                  \ | integer\t| uint32 | Процент выкупа |\n| AvgOrders | number\t\
-                  | float64 | Среднее количество заказов в день |\n| StockCount |\
-                  \ integer\t| uint64 | Остатки на текущий день, шт. |\n| StockSum\
-                  \ | integer\t| uint64 | Стоимость остатков на текущий день |\n|\
-                  \ SaleRate | integer\t| int32 | Оборачиваемость текущих остатков\
-                  \ в часах |\n| AvgStockTurnover | integer\t| int32 | Оборачиваем\
-                  ость средних остатков в часах |\n| ToClientCount | integer\t| uint64\
-                  \ | В пути к клиенту, шт. |\n| FromClientCount | integer\t| uint64\
-                  \ | В пути от клиента, шт. |\n| Price | integer\t| uint64 | Теку\
-                  щая цена продавца со скидкой продавца (без учёта скидки WB Клуба\
-                  ) |\n| OfficeMissingTime | integer\t| int32 | Время отсутствия т\
-                  овара на складе в часах |\n| LostOrdersCount | number\t| float64\
-                  \ | Упущенные заказы, шт. |\n| LostOrdersSum | number\t| float64\
-                  \ | Упущенные заказы, сумма |\n| LostBuyoutsCount | number\t| float64\
-                  \ | Упущенные выкупы, шт. |\n| LostBuyoutsSum | number\t| float64\
-                  \ | Упущенные выкупы, сумма |\n| AvgOrdersByMonth_MM.YYYY | number\t\
-                  | float64 | Среднее количество заказов по месяцам. Столбцы форми\
-                  руются динамически в зависимости от переданного текущего периода\
-                  . Каждому месяцу текущего периода соответствует один столбец. В\
-                  \ случае, если товар не существовал на момент конкретного месяца\
-                  , то значение будет пропущено |\n| Currency | string | string |\
-                  \ Валюта отчёта |\n\n\n**Отчёт по истории остатков** — `STOCK_HISTORY_DAILY_CSV\
-                  \ `\n\n| Имя | Поле | Формат | Описание |\n|-----------------| ---\
-                  \ | --- | --- |\n| VendorCode | string | string | Артикул продав\
-                  ца |\n| Name | string\t| string | Название товара |\n| NmID | integer\
+                  т вероятности, что покупатель увидит карточку товара. Зависит от\
+                  \ средней позиции (заполняется, если указан прошлый период), % |\n\
+                  | Currency | string | string | Валюта отчёта |\n\n\n**Отчёт по с\
+                  татистике остатков** — `STOCK_HISTORY_REPORT_CSV`\n\n| Имя | Пол\
+                  е | Формат | Описание |\n|-----------------| --- | --- | --- |\n\
+                  | VendorCode | string | string | Артикул продавца |\n| Name | string\t\
+                  | string | Название товара |\n| NmID | integer | int64 | Артикул\
+                  \ WB |\n| SubjectName | string\t| string | Название предмета |\n\
+                  | BrandName | string | string  | Бренд |\n| SizeName | string\t\
+                  | string | Название размера |\n| ChrtID | integer | uint64 | ID\
+                  \ размера |\n| RegionName | string\t| string | [Страна отгрузки\
+                  ](/release-notes?id=605) |\n| OfficeName | string\t| string | [Н\
+                  азвание склада](/release-notes?id=605) |\n| Availability | string\t\
+                  | enum | Доступность товара |\n| OrdersCount | integer\t| uint64\
+                  \ | Заказы, шт. |\n| OrdersSum | integer\t| uint64 | Заказы, сум\
+                  ма |\n| BuyoutCount | integer\t| uint64 | Выкупы, шт. |\n| BuyoutSum\
+                  \ | integer\t| uint64 | Выкупы, сумма |\n| BuyoutPercent | integer\t\
+                  | uint32 | Процент выкупа |\n| AvgOrders | number\t| float64 | С\
+                  реднее количество заказов в день |\n| StockCount | integer\t| uint64\
+                  \ | Остатки на текущий день, шт. |\n| StockSum | integer\t| uint64\
+                  \ | Стоимость остатков на текущий день |\n| SaleRate | integer\t\
+                  | int32 | Оборачиваемость текущих остатков в часах |\n| AvgStockTurnover\
+                  \ | integer\t| int32 | Оборачиваемость средних остатков в часах\
+                  \ |\n| ToClientCount | integer\t| uint64 | В пути к покупателю,\
+                  \ шт. |\n| FromClientCount | integer\t| uint64 | В пути от покуп\
+                  ателя, шт. |\n| Price | integer\t| uint64 | Текущая цена продавц\
+                  а со скидкой продавца (без учёта скидки WB Клуба) |\n| OfficeMissingTime\
+                  \ | integer\t| int32 | Время отсутствия товара на складе в часах\
+                  \ |\n| LostOrdersCount | number\t| float64 | Упущенные заказы, ш\
+                  т. |\n| LostOrdersSum | number\t| float64 | Упущенные заказы, су\
+                  мма |\n| LostBuyoutsCount | number\t| float64 | Упущенные выкупы\
+                  , шт. |\n| LostBuyoutsSum | number\t| float64 | Упущенные выкупы\
+                  , сумма |\n| AvgOrdersByMonth_MM.YYYY | number\t| float64 | Сред\
+                  нее количество заказов по месяцам. Столбцы формируются динамичес\
+                  ки в зависимости от переданного текущего периода. Каждому месяцу\
+                  \ текущего периода соответствует один столбец. В случае, если то\
+                  вар не существовал на момент конкретного месяца, то значение буд\
+                  ет пропущено |\n| Currency | string | string | Валюта отчёта |\n\
+                  \n\n**Отчёт по истории остатков** — `STOCK_HISTORY_DAILY_CSV `\n\
+                  \n| Имя | Поле | Формат | Описание |\n|-----------------| --- |\
+                  \ --- | --- |\n| VendorCode | string | string | Артикул продавца\
+                  \ |\n| Name | string\t| string | Название товара |\n| NmID | integer\
                   \ | int64 | Артикул WB |\n| SubjectName | string\t| string | Наз\
                   вание предмета |\n| BrandName | string | string  | Бренд |\n| SizeName\
                   \ | string\t| string | Название размера |\n| ChrtID | integer |\
@@ -5422,8 +5422,8 @@ components:
           - `stockSum` — Стоимость остатков на текущий день
           - `saleRate` — Оборачиваемость текущих остатков
           - `avgStockTurnover` — Оборачиваемость средних остатков
-          - `toClientCount` — В пути к клиенту, шт.
-          - `fromClientCount` — В пути от клиента, шт.
+          - `toClientCount` — В пути к покупателю, шт.
+          - `fromClientCount` — В пути от покупателя, шт.
           - `minPrice` — Минимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)
           - `maxPrice` — Максимальная цена продавца со скидкой продавца (без учёта скидки WB Клуба)
           - `officeMissingTime` — Время отсутствия товара на складе
@@ -5862,12 +5862,12 @@ components:
         avgStockTurnover:
           $ref: "#/components/schemas/TableCommonMetrics_avgStockTurnover"
         toClientCount:
-          description: "В пути к клиенту, шт."
+          description: "В пути к покупателю, шт."
           example: 20
           format: uint64
           type: integer
         fromClientCount:
-          description: "В пути от клиента, шт."
+          description: "В пути от покупателя, шт."
           example: 30
           format: uint64
           type: integer
@@ -6613,12 +6613,12 @@ components:
         saleRate:
           $ref: "#/components/schemas/TableCommonMetrics_saleRate"
         toClientCount:
-          description: "В пути к клиенту, шт."
+          description: "В пути к покупателю, шт."
           example: 30
           format: uint64
           type: integer
         fromClientCount:
-          description: "В пути от клиента, шт."
+          description: "В пути от покупателя, шт."
           example: 40
           format: uint64
           type: integer
@@ -6870,7 +6870,7 @@ components:
           format: float32
           type: number
         feedbackRating:
-          description: Оценка пользователей
+          description: Оценка покупателей
           example: 4
           format: float32
           type: number
@@ -7484,7 +7484,7 @@ components:
         - 111222333
         - 91663228
         limit: 250000
-        offset: 500000
+        offset: 0
       properties:
         nmIds:
           description: Артикулы WB
@@ -7518,7 +7518,7 @@ components:
           default: 0
           description: "Сколько элементов пропустить. Например, для значения `10`\
             \ ответ начнётся с 11 элемента"
-          example: 500000
+          example: 0
           format: uint32
           type: integer
       type: object
@@ -10504,8 +10504,8 @@ components:
       - current
       type: object
     VisibilityInfo_visibility:
-      description: "Видимость — процент вероятности, что пользователь увидит карто\
-        чку товара. Зависит от средней позиции"
+      description: "Видимость — процент вероятности, что покупатель увидит карточк\
+        у товара. Зависит от средней позиции"
       example:
         current: 5
         dynamics: 50
@@ -10757,9 +10757,9 @@ components:
       type: object
     TableSearchTextItem_allOf_medianPosition:
       description: "Медианная позиция. Учитываются только те позиции, из которых п\
-        ользователи добавляли товар в корзину или переходили в его карточку. Серед\
-        инное значение позиции в поисковой выдаче, которое исключает сильные откло\
-        нения данных от среднего значения"
+        окупатели добавляли товар в корзину или переходили в его карточку. Середин\
+        ное значение позиции в поисковой выдаче, которое исключает сильные отклоне\
+        ния данных от среднего значения"
       example:
         current: 5
         dynamics: 50
@@ -12221,18 +12221,18 @@ components:
           example: Россия
           type: string
         quantity:
-          description: "Количество товара на складе, доступное клиентам для добавл\
-            ения в корзину"
+          description: "Количество товара на складе, доступное покупателям для доб\
+            авления в корзину"
           example: 43
           format: uint64
           type: integer
         inWayToClient:
-          description: В пути к клиенту
+          description: В пути к покупателю
           example: 14
           format: uint64
           type: integer
         inWayFromClient:
-          description: В пути от клиента
+          description: В пути от покупателя
           example: 11
           format: uint64
           type: integer
@@ -12279,8 +12279,8 @@ components:
           example: Дальневосточный и Сибирский
           type: string
         quantity:
-          description: "Количество товара на складе, доступное клиентам для добавл\
-            ения в корзину"
+          description: "Количество товара на складе, доступное покупателям для доб\
+            авления в корзину"
           example: 43
           format: uint64
           type: integer

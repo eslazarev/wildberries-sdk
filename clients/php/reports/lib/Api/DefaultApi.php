@@ -4597,6 +4597,7 @@ class DefaultApi
      * @param  string|null $status Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный (optional, default to 'archive')
      * @param  int|null $limit Количество возвратов в ответе (optional, default to 1000)
      * @param  int|null $offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)
+     * @param  string|null $locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке (optional, default to 'ru')
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV1ItemReturns'] to see the possible values for this operation
@@ -4605,9 +4606,9 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \Wildberries\Sdk\Reports\Model\ItemReturns200Response|\Wildberries\Sdk\Reports\Model\Model4XXResponse|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders401Response|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders402Response|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders401Response
      */
-    public function getV1ItemReturns($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
+    public function getV1ItemReturns($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, $locale = 'ru', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
     {
-        list($response) = $this->getV1ItemReturnsWithHttpInfo($date_from, $date_to, $status, $limit, $offset, $hostIndex, $variables, $contentType);
+        list($response) = $this->getV1ItemReturnsWithHttpInfo($date_from, $date_to, $status, $limit, $offset, $locale, $hostIndex, $variables, $contentType);
         return $response;
     }
 
@@ -4625,6 +4626,7 @@ class DefaultApi
      * @param  string|null $status Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный (optional, default to 'archive')
      * @param  int|null $limit Количество возвратов в ответе (optional, default to 1000)
      * @param  int|null $offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)
+     * @param  string|null $locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке (optional, default to 'ru')
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV1ItemReturns'] to see the possible values for this operation
@@ -4633,9 +4635,9 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return array of \Wildberries\Sdk\Reports\Model\ItemReturns200Response|\Wildberries\Sdk\Reports\Model\Model4XXResponse|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders401Response|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders402Response|\Wildberries\Sdk\Reports\Model\GetV1SupplierOrders401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getV1ItemReturnsWithHttpInfo($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
+    public function getV1ItemReturnsWithHttpInfo($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, $locale = 'ru', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
     {
-        $request = $this->getV1ItemReturnsRequest($date_from, $date_to, $status, $limit, $offset, $hostIndex, $variables, $contentType);
+        $request = $this->getV1ItemReturnsRequest($date_from, $date_to, $status, $limit, $offset, $locale, $hostIndex, $variables, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4777,6 +4779,7 @@ class DefaultApi
      * @param  string|null $status Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный (optional, default to 'archive')
      * @param  int|null $limit Количество возвратов в ответе (optional, default to 1000)
      * @param  int|null $offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)
+     * @param  string|null $locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке (optional, default to 'ru')
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV1ItemReturns'] to see the possible values for this operation
@@ -4784,9 +4787,9 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV1ItemReturnsAsync($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
+    public function getV1ItemReturnsAsync($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, $locale = 'ru', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
     {
-        return $this->getV1ItemReturnsAsyncWithHttpInfo($date_from, $date_to, $status, $limit, $offset, $hostIndex, $variables, $contentType)
+        return $this->getV1ItemReturnsAsyncWithHttpInfo($date_from, $date_to, $status, $limit, $offset, $locale, $hostIndex, $variables, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4808,6 +4811,7 @@ class DefaultApi
      * @param  string|null $status Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный (optional, default to 'archive')
      * @param  int|null $limit Количество возвратов в ответе (optional, default to 1000)
      * @param  int|null $offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)
+     * @param  string|null $locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке (optional, default to 'ru')
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV1ItemReturns'] to see the possible values for this operation
@@ -4815,10 +4819,10 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getV1ItemReturnsAsyncWithHttpInfo($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
+    public function getV1ItemReturnsAsyncWithHttpInfo($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, $locale = 'ru', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
     {
         $returnType = '\Wildberries\Sdk\Reports\Model\ItemReturns200Response';
-        $request = $this->getV1ItemReturnsRequest($date_from, $date_to, $status, $limit, $offset, $hostIndex, $variables, $contentType);
+        $request = $this->getV1ItemReturnsRequest($date_from, $date_to, $status, $limit, $offset, $locale, $hostIndex, $variables, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4876,6 +4880,7 @@ class DefaultApi
      * @param  string|null $status Статус возврата:   - &#x60;archive&#x60; — архивный   - &#x60;active&#x60; — активный (optional, default to 'archive')
      * @param  int|null $limit Количество возвратов в ответе (optional, default to 1000)
      * @param  int|null $offset Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента (optional, default to 0)
+     * @param  string|null $locale Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке (optional, default to 'ru')
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV1ItemReturns'] to see the possible values for this operation
@@ -4883,7 +4888,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getV1ItemReturnsRequest($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
+    public function getV1ItemReturnsRequest($date_from, $date_to, $status = 'archive', $limit = 1000, $offset = 0, $locale = 'ru', ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1ItemReturns'][0])
     {
 
         // verify the required parameter 'date_from' is set
@@ -4908,6 +4913,7 @@ class DefaultApi
             throw new \InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getV1ItemReturns, must be bigger than or equal to 0.');
         }
         
+
 
 
         $resourcePath = '/api/analytics/v1/item-returns';
@@ -4958,6 +4964,15 @@ class DefaultApi
             $offset,
             'offset', // param base name
             'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $locale,
+            'locale', // param base name
+            'string', // openApiType
             'form', // style
             true, // explode
             false // required

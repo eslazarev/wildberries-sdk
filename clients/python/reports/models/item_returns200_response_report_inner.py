@@ -28,26 +28,28 @@ class ItemReturns200ResponseReportInner(BaseModel):
     """
     ItemReturns200ResponseReportInner
     """ # noqa: E501
-    sku: StrictStr = Field(description="Баркод", json_schema_extra={"examples": ["1680063403480"]})
-    brand: StrictStr = Field(description="Бренд", json_schema_extra={"examples": ["dub"]})
-    completed_dt: Optional[StrictStr] = Field(description="Дата и время выдачи возврата продавцу", alias="completedDt", json_schema_extra={"examples": ["2025-03-31T11:33:53"]})
-    dst_office_address: StrictStr = Field(description="Адрес ПВЗ для выдачи возврата продавцу", alias="dstOfficeAddress", json_schema_extra={"examples": ["Жуковский Улица Маяковского 19"]})
-    kiz: Optional[StrictStr] = Field(description="Код маркировки [Честного знака](https://честныйзнак.рф/)", json_schema_extra={"examples": ["0102900000376311210G2CIS?ehge)S\u001D91002A\u001D92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="]})
-    dst_office_id: StrictInt = Field(description="ID ПВЗ для выдачи возврата продавцу", alias="dstOfficeId", json_schema_extra={"examples": [310105]})
-    expired_dt: Optional[StrictStr] = Field(description="Дата и время истечения срока хранения возврата", alias="expiredDt", json_schema_extra={"examples": ["2025-03-31T11:33:53"]})
-    nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [12862181]})
-    order_dt: date = Field(description="Дата заказа на возврат", alias="orderDt", json_schema_extra={"examples": ["2024-08-26"]})
-    order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId", json_schema_extra={"examples": [2034240826]})
-    ready_to_return_dt: Optional[StrictStr] = Field(description="Дата и время готовности возврата к выдаче", alias="readyToReturnDt", json_schema_extra={"examples": ["2025-01-31T08:33:50"]})
+    sku: StrictStr = Field(description="Баркод", json_schema_extra={"examples": ["2045928210177"]})
+    brand: StrictStr = Field(description="Бренд", json_schema_extra={"examples": ["TESHAMOLAK"]})
+    completed_dt: Optional[StrictStr] = Field(description="Дата и время выдачи возврата продавцу", alias="completedDt", json_schema_extra={"examples": ["2026-08-14 14:42:36"]})
+    dst_office_address: StrictStr = Field(description="Адрес ПВЗ для выдачи возврата продавцу", alias="dstOfficeAddress", json_schema_extra={"examples": ["Москва, Остаповский Проезд 5с2"]})
+    dst_office_id: StrictInt = Field(description="ID ПВЗ для выдачи возврата продавцу", alias="dstOfficeId", json_schema_extra={"examples": [50100669]})
+    expired_dt: Optional[StrictStr] = Field(description="Дата и время истечения срока хранения возврата", alias="expiredDt", json_schema_extra={"examples": ["2026-08-11 22:17:14"]})
+    kiz: Optional[StrictStr] = Field(description="Код маркировки [Честного знака](https://честныйзнак.рф/)", json_schema_extra={"examples": ["0104871647001288215KrIW!/.Tj:Ea"]})
+    nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [529427009]})
+    order_dt: date = Field(description="Дата заказа на возврат", alias="orderDt", json_schema_extra={"examples": ["2026-09-06"]})
+    order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId", json_schema_extra={"examples": [5662461427]})
+    ready_to_return_dt: Optional[StrictStr] = Field(description="Дата и время готовности возврата к выдаче", alias="readyToReturnDt", json_schema_extra={"examples": ["2026-09-08 09:14:04"]})
     return_reason: Optional[StrictStr] = Field(default=None, description="Причина возврата.<br> Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`", alias="returnReason", json_schema_extra={"examples": ["Цвет"]})
-    return_type: StrictStr = Field(description="Тип возврата", alias="returnType", json_schema_extra={"examples": ["Возврат заблокированного товара"]})
-    shk_id: StrictInt = Field(description="Штрихкод", alias="shkId", json_schema_extra={"examples": [23411783472]})
-    srid: StrictStr = Field(description="ID заказа на возврат", json_schema_extra={"examples": ["mp.123130940efa4d67af77f901594c7d2c.r"]})
+    return_type: StrictStr = Field(description="Тип возврата", alias="returnType", json_schema_extra={"examples": ["Возврат товара, который приехал по МП, продавцу"]})
+    shk_id: StrictInt = Field(description="Штрихкод", alias="shkId", json_schema_extra={"examples": [57583414023]})
+    srid: StrictStr = Field(description="ID заказа на возврат", json_schema_extra={"examples": ["mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r"]})
     return_status: StrictStr = Field(description="Статус возврата", alias="returnStatus", json_schema_extra={"examples": ["В пути в пвз"]})
-    sticker_id: StrictStr = Field(description="Стикер заказа на возврат", alias="stickerId", json_schema_extra={"examples": ["33811984302"]})
-    subject_name: StrictStr = Field(description="Предмет", alias="subjectName", json_schema_extra={"examples": ["Багажные бирки"]})
-    tech_size: StrictStr = Field(description="Размер", alias="techSize", json_schema_extra={"examples": ["0"]})
-    __properties: ClassVar[List[str]] = ["sku", "brand", "completedDt", "dstOfficeAddress", "kiz", "dstOfficeId", "expiredDt", "nmId", "orderDt", "orderId", "readyToReturnDt", "returnReason", "returnType", "shkId", "srid", "returnStatus", "stickerId", "subjectName", "techSize"]
+    sticker_id: StrictStr = Field(description="Стикер заказа на возврат", alias="stickerId", json_schema_extra={"examples": ["55393548680"]})
+    subject_name: StrictStr = Field(description="Предмет", alias="subjectName", json_schema_extra={"examples": ["Футболки"]})
+    tech_size: StrictStr = Field(description="Размер", alias="techSize", json_schema_extra={"examples": ["S"]})
+    repayment_method: Optional[StrictStr] = Field(default=None, description="Способ возврата. Только для трансграничных возвратов", alias="repaymentMethod", json_schema_extra={"examples": ["Заберу из ПВЗ в России"]})
+    tracking_number: Optional[StrictStr] = Field(default=None, description="Трек-номер. Только для трансграничных возвратов", alias="trackingNumber", json_schema_extra={"examples": ["94584095835"]})
+    __properties: ClassVar[List[str]] = ["sku", "brand", "completedDt", "dstOfficeAddress", "dstOfficeId", "expiredDt", "kiz", "nmId", "orderDt", "orderId", "readyToReturnDt", "returnReason", "returnType", "shkId", "srid", "returnStatus", "stickerId", "subjectName", "techSize", "repaymentMethod", "trackingNumber"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,15 +95,15 @@ class ItemReturns200ResponseReportInner(BaseModel):
         if self.completed_dt is None and "completed_dt" in self.model_fields_set:
             _dict['completedDt'] = None
 
-        # set to None if kiz (nullable) is None
-        # and model_fields_set contains the field
-        if self.kiz is None and "kiz" in self.model_fields_set:
-            _dict['kiz'] = None
-
         # set to None if expired_dt (nullable) is None
         # and model_fields_set contains the field
         if self.expired_dt is None and "expired_dt" in self.model_fields_set:
             _dict['expiredDt'] = None
+
+        # set to None if kiz (nullable) is None
+        # and model_fields_set contains the field
+        if self.kiz is None and "kiz" in self.model_fields_set:
+            _dict['kiz'] = None
 
         # set to None if ready_to_return_dt (nullable) is None
         # and model_fields_set contains the field
@@ -124,9 +126,9 @@ class ItemReturns200ResponseReportInner(BaseModel):
             "brand": obj.get("brand"),
             "completedDt": obj.get("completedDt"),
             "dstOfficeAddress": obj.get("dstOfficeAddress"),
-            "kiz": obj.get("kiz"),
             "dstOfficeId": obj.get("dstOfficeId"),
             "expiredDt": obj.get("expiredDt"),
+            "kiz": obj.get("kiz"),
             "nmId": obj.get("nmId"),
             "orderDt": obj.get("orderDt"),
             "orderId": obj.get("orderId"),
@@ -138,7 +140,9 @@ class ItemReturns200ResponseReportInner(BaseModel):
             "returnStatus": obj.get("returnStatus"),
             "stickerId": obj.get("stickerId"),
             "subjectName": obj.get("subjectName"),
-            "techSize": obj.get("techSize")
+            "techSize": obj.get("techSize"),
+            "repaymentMethod": obj.get("repaymentMethod"),
+            "trackingNumber": obj.get("trackingNumber")
         })
         return _obj
 

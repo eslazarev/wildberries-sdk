@@ -282,6 +282,7 @@ print(feedbacks)
 
 ### promotion (`promotion`)
 - `promotion.DefaultApi.delete_v0_normquery_bids` — `DELETE /adv/v0/normquery/bids` — Удалить ставки поисковых кластеров
+- `promotion.DefaultApi.get_v0_autobid` — `GET /api/advert/v0/autobid` — Получить настройки автобиддера
 - `promotion.DefaultApi.get_v0_bids_recommendations` — `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров
 - `promotion.DefaultApi.get_v0_daily_limits` — `GET /api/advert/v0/daily-limits` — Получить настройки дневных лимитов кампаний
 - `promotion.DefaultApi.get_v0_delete` — `GET /adv/v0/delete` — Удаление кампании
@@ -303,7 +304,7 @@ print(feedbacks)
 - `promotion.DefaultApi.get_v1_upd` — `GET /adv/v1/upd` — Получение истории затрат
 - `promotion.DefaultApi.get_v2_adverts` — `GET /api/advert/v2/adverts` — (Deprecated) Информация о кампаниях
 - `promotion.DefaultApi.get_v3_adverts` — `GET /api/advert/v3/adverts` — Информация о кампаниях
-- `promotion.DefaultApi.get_v3_fullstats` — `GET /adv/v3/fullstats` — Статистика кампаний
+- `promotion.DefaultApi.get_v3_fullstats` — `GET /adv/v3/fullstats` — (Deprecated) Статистика кампаний
 - `promotion.DefaultApi.get_v4_fullstats` — `GET /api/advert/v4/fullstats` — Плоская статистика кампаний
 - `promotion.DefaultApi.patch_v0_auction_nms` — `PATCH /adv/v0/auction/nms` — Изменение списка карточек товаров в кампаниях
 - `promotion.DefaultApi.patch_v1_bids` — `PATCH /api/advert/v1/bids` — Изменение ставок в кампаниях
@@ -327,6 +328,7 @@ print(feedbacks)
 - `promotion.DefaultApi.post_v2_seacat_save_ad` — `POST /adv/v2/seacat/save-ad` — Создать кампанию
 - `promotion.DefaultApi.post_v2_supplier_nms` — `POST /adv/v2/supplier/nms` — Карточки товаров для кампаний
 - `promotion.DefaultApi.put_v0_auction_placements` — `PUT /adv/v0/auction/placements` — Изменение мест размещения в кампаниях с ручной ставкой
+- `promotion.DefaultApi.put_v0_autobid` — `PUT /api/advert/v0/autobid` — Управление автобиддером
 - `promotion.DefaultApi.put_v0_daily_limits` — `PUT /api/advert/v0/daily-limits` — Настройка дневных лимитов кампаний
 
 ### communications (`communications`)

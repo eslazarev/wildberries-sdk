@@ -351,6 +351,24 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['currency_name_short'] === null) {
+            $invalidProperties[] = "'currency_name_short' can't be null";
+        }
+        if ($this->container['excise_short'] === null) {
+            $invalidProperties[] = "'excise_short' can't be null";
+        }
+        if ($this->container['fiscal_dt'] === null) {
+            $invalidProperties[] = "'fiscal_dt' can't be null";
+        }
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['price'] === null) {
+            $invalidProperties[] = "'price' can't be null";
+        }
+        if ($this->container['srid'] === null) {
+            $invalidProperties[] = "'srid' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -396,7 +414,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets currency_name_short
      *
-     * @return string|null
+     * @return string
      */
     public function getCurrencyNameShort()
     {
@@ -406,7 +424,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets currency_name_short
      *
-     * @param string|null $currency_name_short Валюта
+     * @param string $currency_name_short Валюта
      *
      * @return self
      */
@@ -423,7 +441,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets excise_short
      *
-     * @return string|null
+     * @return string
      */
     public function getExciseShort()
     {
@@ -433,7 +451,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets excise_short
      *
-     * @param string|null $excise_short Код маркировки
+     * @param string $excise_short Код маркировки
      *
      * @return self
      */
@@ -504,7 +522,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets fiscal_dt
      *
-     * @return string|null
+     * @return string
      */
     public function getFiscalDt()
     {
@@ -514,7 +532,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets fiscal_dt
      *
-     * @param string|null $fiscal_dt Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
+     * @param string $fiscal_dt Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
      *
      * @return self
      */
@@ -531,7 +549,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets name
      *
-     * @return string|null
+     * @return string
      */
     public function getName()
     {
@@ -541,7 +559,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets name
      *
-     * @param string|null $name Страна покупателя
+     * @param string $name Страна покупателя
      *
      * @return self
      */
@@ -612,7 +630,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets price
      *
-     * @return float|null
+     * @return float
      */
     public function getPrice()
     {
@@ -622,7 +640,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets price
      *
-     * @param float|null $price Цена товара, с НДС
+     * @param float $price Цена товара, с НДС
      *
      * @return self
      */
@@ -666,7 +684,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets srid
      *
-     * @return string|null
+     * @return string
      */
     public function getSrid()
     {
@@ -676,7 +694,7 @@ class ModelsExciseReportResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets srid
      *
-     * @param string|null $srid `Srid`
+     * @param string $srid `Srid`
      *
      * @return self
      */

@@ -36,10 +36,6 @@ export interface ItemReturns200ResponseReportInner {
      */
     dstOfficeAddress: string;
     /**
-     * Код маркировки [Честного знака](https://честныйзнак.рф/)
-     */
-    kiz: string | null;
-    /**
      * ID ПВЗ для выдачи возврата продавцу
      */
     dstOfficeId: number;
@@ -47,6 +43,10 @@ export interface ItemReturns200ResponseReportInner {
      * Дата и время истечения срока хранения возврата
      */
     expiredDt: string | null;
+    /**
+     * Код маркировки [Честного знака](https://честныйзнак.рф/)
+     */
+    kiz: string | null;
     /**
      * Артикул WB
      */
@@ -95,6 +95,14 @@ export interface ItemReturns200ResponseReportInner {
      * Размер
      */
     techSize: string;
+    /**
+     * Способ возврата. Только для трансграничных возвратов
+     */
+    repaymentMethod?: string;
+    /**
+     * Трек-номер. Только для трансграничных возвратов
+     */
+    trackingNumber?: string;
 }
 
 /**
@@ -105,9 +113,9 @@ export function instanceOfItemReturns200ResponseReportInner(value: object): valu
     if (!('brand' in value) || value['brand'] === undefined) return false;
     if (!('completedDt' in value) || value['completedDt'] === undefined) return false;
     if (!('dstOfficeAddress' in value) || value['dstOfficeAddress'] === undefined) return false;
-    if (!('kiz' in value) || value['kiz'] === undefined) return false;
     if (!('dstOfficeId' in value) || value['dstOfficeId'] === undefined) return false;
     if (!('expiredDt' in value) || value['expiredDt'] === undefined) return false;
+    if (!('kiz' in value) || value['kiz'] === undefined) return false;
     if (!('nmId' in value) || value['nmId'] === undefined) return false;
     if (!('orderDt' in value) || value['orderDt'] === undefined) return false;
     if (!('orderId' in value) || value['orderId'] === undefined) return false;
@@ -136,9 +144,9 @@ export function ItemReturns200ResponseReportInnerFromJSONTyped(json: any, ignore
         'brand': json['brand'],
         'completedDt': json['completedDt'],
         'dstOfficeAddress': json['dstOfficeAddress'],
-        'kiz': json['kiz'],
         'dstOfficeId': json['dstOfficeId'],
         'expiredDt': json['expiredDt'],
+        'kiz': json['kiz'],
         'nmId': json['nmId'],
         'orderDt': (json['orderDt'] == null ? json['orderDt'] : parseDate(json['orderDt'])),
         'orderId': json['orderId'],
@@ -151,6 +159,8 @@ export function ItemReturns200ResponseReportInnerFromJSONTyped(json: any, ignore
         'stickerId': json['stickerId'],
         'subjectName': json['subjectName'],
         'techSize': json['techSize'],
+        'repaymentMethod': json['repaymentMethod'] == null ? undefined : json['repaymentMethod'],
+        'trackingNumber': json['trackingNumber'] == null ? undefined : json['trackingNumber'],
     };
 }
 
@@ -169,9 +179,9 @@ export function ItemReturns200ResponseReportInnerToJSONTyped(value?: ItemReturns
         'brand': value['brand'],
         'completedDt': value['completedDt'],
         'dstOfficeAddress': value['dstOfficeAddress'],
-        'kiz': value['kiz'],
         'dstOfficeId': value['dstOfficeId'],
         'expiredDt': value['expiredDt'],
+        'kiz': value['kiz'],
         'nmId': value['nmId'],
         'orderDt': value['orderDt'] == null ? value['orderDt'] : serializeDate(value['orderDt']),
         'orderId': value['orderId'],
@@ -184,6 +194,8 @@ export function ItemReturns200ResponseReportInnerToJSONTyped(value?: ItemReturns
         'stickerId': value['stickerId'],
         'subjectName': value['subjectName'],
         'techSize': value['techSize'],
+        'repaymentMethod': value['repaymentMethod'],
+        'trackingNumber': value['trackingNumber'],
     };
 }
 

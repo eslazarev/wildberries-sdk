@@ -25,15 +25,15 @@ pub struct ItemReturns200ResponseReportInner {
     /// Адрес ПВЗ для выдачи возврата продавцу
     #[serde(rename = "dstOfficeAddress")]
     pub dst_office_address: String,
-    /// Код маркировки [Честного знака](https://честныйзнак.рф/)
-    #[serde(rename = "kiz", deserialize_with = "Option::deserialize")]
-    pub kiz: Option<String>,
     /// ID ПВЗ для выдачи возврата продавцу
     #[serde(rename = "dstOfficeId")]
     pub dst_office_id: i32,
     /// Дата и время истечения срока хранения возврата
     #[serde(rename = "expiredDt", deserialize_with = "Option::deserialize")]
     pub expired_dt: Option<String>,
+    /// Код маркировки [Честного знака](https://честныйзнак.рф/)
+    #[serde(rename = "kiz", deserialize_with = "Option::deserialize")]
+    pub kiz: Option<String>,
     /// Артикул WB
     #[serde(rename = "nmId")]
     pub nm_id: i32,
@@ -70,18 +70,24 @@ pub struct ItemReturns200ResponseReportInner {
     /// Размер
     #[serde(rename = "techSize")]
     pub tech_size: String,
+    /// Способ возврата. Только для трансграничных возвратов
+    #[serde(rename = "repaymentMethod", skip_serializing_if = "Option::is_none")]
+    pub repayment_method: Option<String>,
+    /// Трек-номер. Только для трансграничных возвратов
+    #[serde(rename = "trackingNumber", skip_serializing_if = "Option::is_none")]
+    pub tracking_number: Option<String>,
 }
 
 impl ItemReturns200ResponseReportInner {
-    pub fn new(sku: String, brand: String, completed_dt: Option<String>, dst_office_address: String, kiz: Option<String>, dst_office_id: i32, expired_dt: Option<String>, nm_id: i32, order_dt: chrono::NaiveDate, order_id: i32, ready_to_return_dt: Option<String>, return_type: String, shk_id: i32, srid: String, return_status: String, sticker_id: String, subject_name: String, tech_size: String) -> ItemReturns200ResponseReportInner {
+    pub fn new(sku: String, brand: String, completed_dt: Option<String>, dst_office_address: String, dst_office_id: i32, expired_dt: Option<String>, kiz: Option<String>, nm_id: i32, order_dt: chrono::NaiveDate, order_id: i32, ready_to_return_dt: Option<String>, return_type: String, shk_id: i32, srid: String, return_status: String, sticker_id: String, subject_name: String, tech_size: String) -> ItemReturns200ResponseReportInner {
         ItemReturns200ResponseReportInner {
             sku,
             brand,
             completed_dt,
             dst_office_address,
-            kiz,
             dst_office_id,
             expired_dt,
+            kiz,
             nm_id,
             order_dt,
             order_id,
@@ -94,6 +100,8 @@ impl ItemReturns200ResponseReportInner {
             sticker_id,
             subject_name,
             tech_size,
+            repayment_method: None,
+            tracking_number: None,
         }
     }
 }

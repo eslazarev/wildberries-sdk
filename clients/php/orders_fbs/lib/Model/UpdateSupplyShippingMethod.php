@@ -310,9 +310,6 @@ class UpdateSupplyShippingMethod implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
-        if ($this->container['shipping_dt'] === null) {
-            $invalidProperties[] = "'shipping_dt' can't be null";
-        }
         if ($this->container['shipping_point_id'] === null) {
             $invalidProperties[] = "'shipping_point_id' can't be null";
         }
@@ -349,7 +346,7 @@ class UpdateSupplyShippingMethod implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets shipping_dt
      *
-     * @return string
+     * @return string|null
      */
     public function getShippingDt()
     {
@@ -359,7 +356,7 @@ class UpdateSupplyShippingMethod implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets shipping_dt
      *
-     * @param string $shipping_dt Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+     * @param string|null $shipping_dt Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ (\"cargoType\":1) и КГТ+ (\"cargoType\":3)
      *
      * @return self
      */

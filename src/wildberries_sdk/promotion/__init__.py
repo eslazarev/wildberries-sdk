@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.203"
+__version__ = "0.1.204"
 
 # Define package exports
 __all__ = [
@@ -157,6 +157,9 @@ __all__ = [
     "StatsErrorErrorsInner",
     "Timestamps",
     "TimestampsV2",
+    "V0AutobidPositionRangeRequest",
+    "V0AutobidPositionRangeResponse",
+    "V0AutobidSetting",
     "V0BidRecommendationBase",
     "V0BidRecommendationBaseBid",
     "V0BidRecommendationBaseBidCompetitiveBid",
@@ -172,6 +175,7 @@ __all__ = [
     "V0DailyLimitAdvert",
     "V0DeleteNormQueryBidsRequest",
     "V0DeleteNormQueryBidsRequestItem",
+    "V0GetAutobidResponse",
     "V0GetDailyLimitsResponse",
     "V0GetNormQueryBidsItem",
     "V0GetNormQueryBidsRequest",
@@ -194,6 +198,8 @@ __all__ = [
     "V0PositionsRange",
     "V0PositionsResponse",
     "V0PositionsRow",
+    "V0PutAutobidRequest",
+    "V0PutAutobidSetting",
     "V0PutDailyLimitsAdvertResult",
     "V0PutDailyLimitsRequest",
     "V0PutDailyLimitsResponse",
@@ -373,6 +379,9 @@ from wildberries_sdk.promotion.models.stats_error import StatsError as StatsErro
 from wildberries_sdk.promotion.models.stats_error_errors_inner import StatsErrorErrorsInner as StatsErrorErrorsInner
 from wildberries_sdk.promotion.models.timestamps import Timestamps as Timestamps
 from wildberries_sdk.promotion.models.timestamps_v2 import TimestampsV2 as TimestampsV2
+from wildberries_sdk.promotion.models.v0_autobid_position_range_request import V0AutobidPositionRangeRequest as V0AutobidPositionRangeRequest
+from wildberries_sdk.promotion.models.v0_autobid_position_range_response import V0AutobidPositionRangeResponse as V0AutobidPositionRangeResponse
+from wildberries_sdk.promotion.models.v0_autobid_setting import V0AutobidSetting as V0AutobidSetting
 from wildberries_sdk.promotion.models.v0_bid_recommendation_base import V0BidRecommendationBase as V0BidRecommendationBase
 from wildberries_sdk.promotion.models.v0_bid_recommendation_base_bid import V0BidRecommendationBaseBid as V0BidRecommendationBaseBid
 from wildberries_sdk.promotion.models.v0_bid_recommendation_base_bid_competitive_bid import V0BidRecommendationBaseBidCompetitiveBid as V0BidRecommendationBaseBidCompetitiveBid
@@ -388,6 +397,7 @@ from wildberries_sdk.promotion.models.v0_bids_recommendations_cpm_response1 impo
 from wildberries_sdk.promotion.models.v0_daily_limit_advert import V0DailyLimitAdvert as V0DailyLimitAdvert
 from wildberries_sdk.promotion.models.v0_delete_norm_query_bids_request import V0DeleteNormQueryBidsRequest as V0DeleteNormQueryBidsRequest
 from wildberries_sdk.promotion.models.v0_delete_norm_query_bids_request_item import V0DeleteNormQueryBidsRequestItem as V0DeleteNormQueryBidsRequestItem
+from wildberries_sdk.promotion.models.v0_get_autobid_response import V0GetAutobidResponse as V0GetAutobidResponse
 from wildberries_sdk.promotion.models.v0_get_daily_limits_response import V0GetDailyLimitsResponse as V0GetDailyLimitsResponse
 from wildberries_sdk.promotion.models.v0_get_norm_query_bids_item import V0GetNormQueryBidsItem as V0GetNormQueryBidsItem
 from wildberries_sdk.promotion.models.v0_get_norm_query_bids_request import V0GetNormQueryBidsRequest as V0GetNormQueryBidsRequest
@@ -410,6 +420,8 @@ from wildberries_sdk.promotion.models.v0_get_norm_query_stats_response import V0
 from wildberries_sdk.promotion.models.v0_positions_range import V0PositionsRange as V0PositionsRange
 from wildberries_sdk.promotion.models.v0_positions_response import V0PositionsResponse as V0PositionsResponse
 from wildberries_sdk.promotion.models.v0_positions_row import V0PositionsRow as V0PositionsRow
+from wildberries_sdk.promotion.models.v0_put_autobid_request import V0PutAutobidRequest as V0PutAutobidRequest
+from wildberries_sdk.promotion.models.v0_put_autobid_setting import V0PutAutobidSetting as V0PutAutobidSetting
 from wildberries_sdk.promotion.models.v0_put_daily_limits_advert_result import V0PutDailyLimitsAdvertResult as V0PutDailyLimitsAdvertResult
 from wildberries_sdk.promotion.models.v0_put_daily_limits_request import V0PutDailyLimitsRequest as V0PutDailyLimitsRequest
 from wildberries_sdk.promotion.models.v0_put_daily_limits_response import V0PutDailyLimitsResponse as V0PutDailyLimitsResponse

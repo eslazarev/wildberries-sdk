@@ -26,6 +26,17 @@ pub enum DeleteV0NormqueryBidsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_v0_autobid`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetV0AutobidError {
+    Status400(models::StandardizedBatchError),
+    Status401(models::GetV1PromotionCount401Response),
+    Status403(models::Response4Xx),
+    Status429(models::GetV1PromotionCount401Response),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`get_v0_bids_recommendations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -77,7 +88,7 @@ pub enum GetV0PauseError {
 pub enum GetV0PositionsError {
     Status400(models::StandardizedBatchError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::Response4Xx),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -255,6 +266,7 @@ pub enum GetV2AdvertsError {
 pub enum GetV3AdvertsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
+    Status403(models::GetV1PromotionCount403Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -529,6 +541,17 @@ pub enum PutV0AuctionPlacementsError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`put_v0_autobid`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PutV0AutobidError {
+    Status400(models::StandardizedBatchError),
+    Status401(models::GetV1PromotionCount401Response),
+    Status403(models::Response4Xx),
+    Status429(models::GetV1PromotionCount401Response),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`put_v0_daily_limits`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -572,6 +595,52 @@ pub async fn delete_v0_normquery_bids(configuration: &configuration::Configurati
     } else {
         let content = resp.text().await?;
         let entity: Option<DeleteV0NormqueryBidsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос | </div> 
+pub async fn get_v0_autobid(configuration: &configuration::Configuration, advert_ids: &str) -> Result<models::V0GetAutobidResponse, Error<GetV0AutobidError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_advert_ids = advert_ids;
+
+    let uri_str = format!("{}/api/advert/v0/autobid", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    req_builder = req_builder.query(&[("advertIds", &p_query_advert_ids.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::V0GetAutobidResponse`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::V0GetAutobidResponse`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetV0AutobidError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -1588,7 +1657,8 @@ pub async fn get_v3_adverts(configuration: &configuration::Configuration, advert
     }
 }
 
-/// Метод формирует статистику для кампаний независимо от типа. <br><br> Максимальный период в запросе — 31 день. <br><br> Для кампаний в статусах `7`, `9` и `11`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+/// Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+#[deprecated]
 pub async fn get_v3_fullstats(configuration: &configuration::Configuration, ids: &str, begin_date: chrono::NaiveDate, end_date: chrono::NaiveDate) -> Result<Vec<models::FullStatsItem>, Error<GetV3FullstatsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_ids = ids;
@@ -2682,6 +2752,41 @@ pub async fn put_v0_auction_placements(configuration: &configuration::Configurat
     } else {
         let content = resp.text().await?;
         let entity: Option<PutV0AuctionPlacementsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики. <br> <br> Для кампаний в статусах `4`, `9` и `11`. <br> <br> Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос | </div> 
+pub async fn put_v0_autobid(configuration: &configuration::Configuration, v0_put_autobid_request: models::V0PutAutobidRequest) -> Result<(), Error<PutV0AutobidError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_v0_put_autobid_request = v0_put_autobid_request;
+
+    let uri_str = format!("{}/api/advert/v0/autobid", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+    req_builder = req_builder.json(&p_body_v0_put_autobid_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PutV0AutobidError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

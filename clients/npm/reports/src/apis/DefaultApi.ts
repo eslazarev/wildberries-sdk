@@ -309,6 +309,24 @@ export interface GetV1ItemReturnsRequest {
      * Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
      */
     offset?: number;
+    /**
+     * Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:
+     *   - `ru` — русский
+     *   - `en` — английский
+     *   - `zh` — китайский
+     *   - `hy` — армянский
+     *   - `ka` — грузинский
+     *   - `kk` — казахский
+     *   - `tg` — таджикский
+     *   - `tr` — турецкий
+     *   - `uz` — узбекский
+     * 
+     * При этом в поле `dstOfficeAddress`:
+     *   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`
+     *   - адреса в РФ всегда возвращаются на русском языке
+     * 
+     */
+    locale?: string;
 }
 
 export interface GetV1MeasurementPenaltiesRequest {
@@ -1180,6 +1198,10 @@ export class DefaultApi extends runtime.BaseAPI {
 
         if (requestParameters['offset'] != null) {
             queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};

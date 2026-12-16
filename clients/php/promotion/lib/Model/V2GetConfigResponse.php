@@ -57,12 +57,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $openAPITypes = [
+        'cpc_max_bid' => 'int',
+        'cpc_step' => 'int',
+        'cpm_max_bid' => 'int',
+        'cpm_step' => 'int',
         'currency' => 'string',
         'currency_code' => 'int',
-        'cpm_step' => 'int',
-        'cpc_step' => 'int',
-        'min_top_up' => 'int',
-        'min_daily_limit' => 'int'
+        'min_daily_limit' => 'int',
+        'min_top_up' => 'int'
     ];
 
     /**
@@ -73,12 +75,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
+        'cpc_max_bid' => 'int64',
+        'cpc_step' => 'int64',
+        'cpm_max_bid' => 'int64',
+        'cpm_step' => 'int64',
         'currency' => 'ISO 4217',
         'currency_code' => null,
-        'cpm_step' => 'int64',
-        'cpc_step' => 'int64',
-        'min_top_up' => 'int64',
-        'min_daily_limit' => 'int64'
+        'min_daily_limit' => 'int64',
+        'min_top_up' => 'int64'
     ];
 
     /**
@@ -87,12 +91,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var boolean[]
      */
     protected static array $openAPINullables = [
+        'cpc_max_bid' => false,
+        'cpc_step' => false,
+        'cpm_max_bid' => false,
+        'cpm_step' => false,
         'currency' => false,
         'currency_code' => false,
-        'cpm_step' => false,
-        'cpc_step' => false,
-        'min_top_up' => false,
-        'min_daily_limit' => false
+        'min_daily_limit' => false,
+        'min_top_up' => false
     ];
 
     /**
@@ -181,12 +187,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
+        'cpc_max_bid' => 'cpcMaxBid',
+        'cpc_step' => 'cpcStep',
+        'cpm_max_bid' => 'cpmMaxBid',
+        'cpm_step' => 'cpmStep',
         'currency' => 'currency',
         'currency_code' => 'currencyCode',
-        'cpm_step' => 'cpmStep',
-        'cpc_step' => 'cpcStep',
-        'min_top_up' => 'minTopUp',
-        'min_daily_limit' => 'minDailyLimit'
+        'min_daily_limit' => 'minDailyLimit',
+        'min_top_up' => 'minTopUp'
     ];
 
     /**
@@ -195,12 +203,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
+        'cpc_max_bid' => 'setCpcMaxBid',
+        'cpc_step' => 'setCpcStep',
+        'cpm_max_bid' => 'setCpmMaxBid',
+        'cpm_step' => 'setCpmStep',
         'currency' => 'setCurrency',
         'currency_code' => 'setCurrencyCode',
-        'cpm_step' => 'setCpmStep',
-        'cpc_step' => 'setCpcStep',
-        'min_top_up' => 'setMinTopUp',
-        'min_daily_limit' => 'setMinDailyLimit'
+        'min_daily_limit' => 'setMinDailyLimit',
+        'min_top_up' => 'setMinTopUp'
     ];
 
     /**
@@ -209,12 +219,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
+        'cpc_max_bid' => 'getCpcMaxBid',
+        'cpc_step' => 'getCpcStep',
+        'cpm_max_bid' => 'getCpmMaxBid',
+        'cpm_step' => 'getCpmStep',
         'currency' => 'getCurrency',
         'currency_code' => 'getCurrencyCode',
-        'cpm_step' => 'getCpmStep',
-        'cpc_step' => 'getCpcStep',
-        'min_top_up' => 'getMinTopUp',
-        'min_daily_limit' => 'getMinDailyLimit'
+        'min_daily_limit' => 'getMinDailyLimit',
+        'min_top_up' => 'getMinTopUp'
     ];
 
     /**
@@ -274,12 +286,14 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('cpc_max_bid', $data ?? [], null);
+        $this->setIfExists('cpc_step', $data ?? [], null);
+        $this->setIfExists('cpm_max_bid', $data ?? [], null);
+        $this->setIfExists('cpm_step', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('currency_code', $data ?? [], null);
-        $this->setIfExists('cpm_step', $data ?? [], null);
-        $this->setIfExists('cpc_step', $data ?? [], null);
-        $this->setIfExists('min_top_up', $data ?? [], null);
         $this->setIfExists('min_daily_limit', $data ?? [], null);
+        $this->setIfExists('min_top_up', $data ?? [], null);
     }
 
     /**
@@ -309,23 +323,23 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['cpc_step'] === null) {
+            $invalidProperties[] = "'cpc_step' can't be null";
+        }
+        if ($this->container['cpm_step'] === null) {
+            $invalidProperties[] = "'cpm_step' can't be null";
+        }
         if ($this->container['currency'] === null) {
             $invalidProperties[] = "'currency' can't be null";
         }
         if ($this->container['currency_code'] === null) {
             $invalidProperties[] = "'currency_code' can't be null";
         }
-        if ($this->container['cpm_step'] === null) {
-            $invalidProperties[] = "'cpm_step' can't be null";
-        }
-        if ($this->container['cpc_step'] === null) {
-            $invalidProperties[] = "'cpc_step' can't be null";
+        if ($this->container['min_daily_limit'] === null) {
+            $invalidProperties[] = "'min_daily_limit' can't be null";
         }
         if ($this->container['min_top_up'] === null) {
             $invalidProperties[] = "'min_top_up' can't be null";
-        }
-        if ($this->container['min_daily_limit'] === null) {
-            $invalidProperties[] = "'min_daily_limit' can't be null";
         }
         return $invalidProperties;
     }
@@ -341,6 +355,114 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets cpc_max_bid
+     *
+     * @return int|null
+     */
+    public function getCpcMaxBid()
+    {
+        return $this->container['cpc_max_bid'];
+    }
+
+    /**
+     * Sets cpc_max_bid
+     *
+     * @param int|null $cpc_max_bid Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     *
+     * @return self
+     */
+    public function setCpcMaxBid($cpc_max_bid)
+    {
+        if (is_null($cpc_max_bid)) {
+            throw new \InvalidArgumentException('non-nullable cpc_max_bid cannot be null');
+        }
+        $this->container['cpc_max_bid'] = $cpc_max_bid;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpc_step
+     *
+     * @return int
+     */
+    public function getCpcStep()
+    {
+        return $this->container['cpc_step'];
+    }
+
+    /**
+     * Sets cpc_step
+     *
+     * @param int $cpc_step Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+     *
+     * @return self
+     */
+    public function setCpcStep($cpc_step)
+    {
+        if (is_null($cpc_step)) {
+            throw new \InvalidArgumentException('non-nullable cpc_step cannot be null');
+        }
+        $this->container['cpc_step'] = $cpc_step;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpm_max_bid
+     *
+     * @return int|null
+     */
+    public function getCpmMaxBid()
+    {
+        return $this->container['cpm_max_bid'];
+    }
+
+    /**
+     * Sets cpm_max_bid
+     *
+     * @param int|null $cpm_max_bid Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     *
+     * @return self
+     */
+    public function setCpmMaxBid($cpm_max_bid)
+    {
+        if (is_null($cpm_max_bid)) {
+            throw new \InvalidArgumentException('non-nullable cpm_max_bid cannot be null');
+        }
+        $this->container['cpm_max_bid'] = $cpm_max_bid;
+
+        return $this;
+    }
+
+    /**
+     * Gets cpm_step
+     *
+     * @return int
+     */
+    public function getCpmStep()
+    {
+        return $this->container['cpm_step'];
+    }
+
+    /**
+     * Sets cpm_step
+     *
+     * @param int $cpm_step Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     *
+     * @return self
+     */
+    public function setCpmStep($cpm_step)
+    {
+        if (is_null($cpm_step)) {
+            throw new \InvalidArgumentException('non-nullable cpm_step cannot be null');
+        }
+        $this->container['cpm_step'] = $cpm_step;
+
+        return $this;
+    }
 
     /**
      * Gets currency
@@ -397,55 +519,28 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-     * Gets cpm_step
+     * Gets min_daily_limit
      *
      * @return int
      */
-    public function getCpmStep()
+    public function getMinDailyLimit()
     {
-        return $this->container['cpm_step'];
+        return $this->container['min_daily_limit'];
     }
 
     /**
-     * Sets cpm_step
+     * Sets min_daily_limit
      *
-     * @param int $cpm_step Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     * @param int $min_daily_limit Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      *
      * @return self
      */
-    public function setCpmStep($cpm_step)
+    public function setMinDailyLimit($min_daily_limit)
     {
-        if (is_null($cpm_step)) {
-            throw new \InvalidArgumentException('non-nullable cpm_step cannot be null');
+        if (is_null($min_daily_limit)) {
+            throw new \InvalidArgumentException('non-nullable min_daily_limit cannot be null');
         }
-        $this->container['cpm_step'] = $cpm_step;
-
-        return $this;
-    }
-
-    /**
-     * Gets cpc_step
-     *
-     * @return int
-     */
-    public function getCpcStep()
-    {
-        return $this->container['cpc_step'];
-    }
-
-    /**
-     * Sets cpc_step
-     *
-     * @param int $cpc_step Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-     *
-     * @return self
-     */
-    public function setCpcStep($cpc_step)
-    {
-        if (is_null($cpc_step)) {
-            throw new \InvalidArgumentException('non-nullable cpc_step cannot be null');
-        }
-        $this->container['cpc_step'] = $cpc_step;
+        $this->container['min_daily_limit'] = $min_daily_limit;
 
         return $this;
     }
@@ -473,33 +568,6 @@ class V2GetConfigResponse implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable min_top_up cannot be null');
         }
         $this->container['min_top_up'] = $min_top_up;
-
-        return $this;
-    }
-
-    /**
-     * Gets min_daily_limit
-     *
-     * @return int
-     */
-    public function getMinDailyLimit()
-    {
-        return $this->container['min_daily_limit'];
-    }
-
-    /**
-     * Sets min_daily_limit
-     *
-     * @param int $min_daily_limit Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-     *
-     * @return self
-     */
-    public function setMinDailyLimit($min_daily_limit)
-    {
-        if (is_null($min_daily_limit)) {
-            throw new \InvalidArgumentException('non-nullable min_daily_limit cannot be null');
-        }
-        $this->container['min_daily_limit'] = $min_daily_limit;
 
         return $this;
     }

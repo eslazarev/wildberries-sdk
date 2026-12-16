@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class VisibilityInfoVisibility(BaseModel):
     """
-    Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+    Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
     """ # noqa: E501
     current: StrictInt = Field(description="Видимость в текущий период", json_schema_extra={"examples": [5]})
     dynamics: Optional[StrictInt] = Field(default=None, description="Динамика по сравнению с предыдущим периодом, %", json_schema_extra={"examples": [50]})

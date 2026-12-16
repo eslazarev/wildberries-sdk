@@ -28,7 +28,7 @@ pub struct InventorySellerResponseItemsInner {
     /// Регион отгрузки
     #[serde(rename = "regionName")]
     pub region_name: String,
-    /// Количество товара на складе, доступное клиентам для добавления в корзину
+    /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity")]
     pub quantity: u64,
 }

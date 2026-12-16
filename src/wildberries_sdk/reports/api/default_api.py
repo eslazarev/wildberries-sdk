@@ -3141,6 +3141,7 @@ class DefaultApi:
         status: Annotated[Optional[StrictStr], Field(description="Статус возврата:   - `archive` — архивный   - `active` — активный ")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Количество возвратов в ответе")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента")] = None,
+        locale: Annotated[Optional[StrictStr], Field(description="Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3168,6 +3169,8 @@ class DefaultApi:
         :type limit: int
         :param offset: Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
         :type offset: int
+        :param locale: Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке 
+        :type locale: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3196,6 +3199,7 @@ class DefaultApi:
             status=status,
             limit=limit,
             offset=offset,
+            locale=locale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3229,6 +3233,7 @@ class DefaultApi:
         status: Annotated[Optional[StrictStr], Field(description="Статус возврата:   - `archive` — архивный   - `active` — активный ")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Количество возвратов в ответе")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента")] = None,
+        locale: Annotated[Optional[StrictStr], Field(description="Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3256,6 +3261,8 @@ class DefaultApi:
         :type limit: int
         :param offset: Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
         :type offset: int
+        :param locale: Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке 
+        :type locale: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3284,6 +3291,7 @@ class DefaultApi:
             status=status,
             limit=limit,
             offset=offset,
+            locale=locale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3317,6 +3325,7 @@ class DefaultApi:
         status: Annotated[Optional[StrictStr], Field(description="Статус возврата:   - `archive` — архивный   - `active` — активный ")] = None,
         limit: Annotated[Optional[Annotated[int, Field(le=1000, strict=True, ge=0)]], Field(description="Количество возвратов в ответе")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента")] = None,
+        locale: Annotated[Optional[StrictStr], Field(description="Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке ")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3344,6 +3353,8 @@ class DefaultApi:
         :type limit: int
         :param offset: Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
         :type offset: int
+        :param locale: Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:   - `ru` — русский   - `en` — английский   - `zh` — китайский   - `hy` — армянский   - `ka` — грузинский   - `kk` — казахский   - `tg` — таджикский   - `tr` — турецкий   - `uz` — узбекский  При этом в поле `dstOfficeAddress`:   - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`   - адреса в РФ всегда возвращаются на русском языке 
+        :type locale: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3372,6 +3383,7 @@ class DefaultApi:
             status=status,
             limit=limit,
             offset=offset,
+            locale=locale,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3400,6 +3412,7 @@ class DefaultApi:
         status,
         limit,
         offset,
+        locale,
         _request_auth,
         _content_type,
         _headers,
@@ -3462,6 +3475,10 @@ class DefaultApi:
         if offset is not None:
             
             _query_params.append(('offset', offset))
+            
+        if locale is not None:
+            
+            _query_params.append(('locale', locale))
             
         # process the header parameters
         # process the form parameters

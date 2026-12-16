@@ -41,9 +41,9 @@ type TableItemStMetrics struct {
 	StockSum int32 `json:"stockSum"`
 	SaleRate TableCommonMetricsSaleRate `json:"saleRate"`
 	AvgStockTurnover TableCommonMetricsAvgStockTurnover `json:"avgStockTurnover"`
-	// В пути к клиенту, шт.
+	// В пути к покупателю, шт.
 	ToClientCount int32 `json:"toClientCount"`
-	// В пути от клиента, шт.
+	// В пути от покупателя, шт.
 	FromClientCount int32 `json:"fromClientCount"`
 	OfficeMissingTime TableCommonMetricsOfficeMissingTime `json:"officeMissingTime"`
 	// Упущенные заказы, шт. Особые случаи:   1. Значение меньше `0` и не равно `-2` — значение не рассчитано   2. Значение `-2` — нулевое значение 

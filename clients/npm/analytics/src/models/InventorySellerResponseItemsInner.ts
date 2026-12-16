@@ -40,7 +40,7 @@ export interface InventorySellerResponseItemsInner {
      */
     regionName: string;
     /**
-     * Количество товара на складе, доступное клиентам для добавления в корзину
+     * Количество товара на складе, доступное покупателям для добавления в корзину
      */
     quantity: number;
 }

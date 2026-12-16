@@ -21,18 +21,22 @@ var _ MappedNullable = &V2GetConfigResponse{}
 
 // V2GetConfigResponse struct for V2GetConfigResponse
 type V2GetConfigResponse struct {
+	// Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+	CpcMaxBid *int64 `json:"cpcMaxBid,omitempty"`
+	// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+	CpcStep int64 `json:"cpcStep"`
+	// Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+	CpmMaxBid *int64 `json:"cpmMaxBid,omitempty"`
+	// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+	CpmStep int64 `json:"cpmStep"`
 	// Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
 	Currency string `json:"currency"`
 	// Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
 	CurrencyCode int32 `json:"currencyCode"`
-	// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
-	CpmStep int64 `json:"cpmStep"`
-	// Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-	CpcStep int64 `json:"cpcStep"`
-	// Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `\"minTopUp\": 10000` и `\"currency\": \"UZS\"` — 100 узбекских сум 
-	MinTopUp int64 `json:"minTopUp"`
 	// Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) 
 	MinDailyLimit int64 `json:"minDailyLimit"`
+	// Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).  Например, минимальная сумма пополнения бюджета при `\"minTopUp\": 10000` и `\"currency\": \"UZS\"` — 100 узбекских сум 
+	MinTopUp int64 `json:"minTopUp"`
 }
 
 type _V2GetConfigResponse V2GetConfigResponse
@@ -41,14 +45,14 @@ type _V2GetConfigResponse V2GetConfigResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV2GetConfigResponse(currency string, currencyCode int32, cpmStep int64, cpcStep int64, minTopUp int64, minDailyLimit int64) *V2GetConfigResponse {
+func NewV2GetConfigResponse(cpcStep int64, cpmStep int64, currency string, currencyCode int32, minDailyLimit int64, minTopUp int64) *V2GetConfigResponse {
 	this := V2GetConfigResponse{}
+	this.CpcStep = cpcStep
+	this.CpmStep = cpmStep
 	this.Currency = currency
 	this.CurrencyCode = currencyCode
-	this.CpmStep = cpmStep
-	this.CpcStep = cpcStep
-	this.MinTopUp = minTopUp
 	this.MinDailyLimit = minDailyLimit
+	this.MinTopUp = minTopUp
 	return &this
 }
 
@@ -58,6 +62,118 @@ func NewV2GetConfigResponse(currency string, currencyCode int32, cpmStep int64, 
 func NewV2GetConfigResponseWithDefaults() *V2GetConfigResponse {
 	this := V2GetConfigResponse{}
 	return &this
+}
+
+// GetCpcMaxBid returns the CpcMaxBid field value if set, zero value otherwise.
+func (o *V2GetConfigResponse) GetCpcMaxBid() int64 {
+	if o == nil || IsNil(o.CpcMaxBid) {
+		var ret int64
+		return ret
+	}
+	return *o.CpcMaxBid
+}
+
+// GetCpcMaxBidOk returns a tuple with the CpcMaxBid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2GetConfigResponse) GetCpcMaxBidOk() (*int64, bool) {
+	if o == nil || IsNil(o.CpcMaxBid) {
+		return nil, false
+	}
+	return o.CpcMaxBid, true
+}
+
+// HasCpcMaxBid returns a boolean if a field has been set.
+func (o *V2GetConfigResponse) HasCpcMaxBid() bool {
+	if o != nil && !IsNil(o.CpcMaxBid) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpcMaxBid gets a reference to the given int64 and assigns it to the CpcMaxBid field.
+func (o *V2GetConfigResponse) SetCpcMaxBid(v int64) {
+	o.CpcMaxBid = &v
+}
+
+// GetCpcStep returns the CpcStep field value
+func (o *V2GetConfigResponse) GetCpcStep() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.CpcStep
+}
+
+// GetCpcStepOk returns a tuple with the CpcStep field value
+// and a boolean to check if the value has been set.
+func (o *V2GetConfigResponse) GetCpcStepOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CpcStep, true
+}
+
+// SetCpcStep sets field value
+func (o *V2GetConfigResponse) SetCpcStep(v int64) {
+	o.CpcStep = v
+}
+
+// GetCpmMaxBid returns the CpmMaxBid field value if set, zero value otherwise.
+func (o *V2GetConfigResponse) GetCpmMaxBid() int64 {
+	if o == nil || IsNil(o.CpmMaxBid) {
+		var ret int64
+		return ret
+	}
+	return *o.CpmMaxBid
+}
+
+// GetCpmMaxBidOk returns a tuple with the CpmMaxBid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *V2GetConfigResponse) GetCpmMaxBidOk() (*int64, bool) {
+	if o == nil || IsNil(o.CpmMaxBid) {
+		return nil, false
+	}
+	return o.CpmMaxBid, true
+}
+
+// HasCpmMaxBid returns a boolean if a field has been set.
+func (o *V2GetConfigResponse) HasCpmMaxBid() bool {
+	if o != nil && !IsNil(o.CpmMaxBid) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpmMaxBid gets a reference to the given int64 and assigns it to the CpmMaxBid field.
+func (o *V2GetConfigResponse) SetCpmMaxBid(v int64) {
+	o.CpmMaxBid = &v
+}
+
+// GetCpmStep returns the CpmStep field value
+func (o *V2GetConfigResponse) GetCpmStep() int64 {
+	if o == nil {
+		var ret int64
+		return ret
+	}
+
+	return o.CpmStep
+}
+
+// GetCpmStepOk returns a tuple with the CpmStep field value
+// and a boolean to check if the value has been set.
+func (o *V2GetConfigResponse) GetCpmStepOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CpmStep, true
+}
+
+// SetCpmStep sets field value
+func (o *V2GetConfigResponse) SetCpmStep(v int64) {
+	o.CpmStep = v
 }
 
 // GetCurrency returns the Currency field value
@@ -108,52 +224,28 @@ func (o *V2GetConfigResponse) SetCurrencyCode(v int32) {
 	o.CurrencyCode = v
 }
 
-// GetCpmStep returns the CpmStep field value
-func (o *V2GetConfigResponse) GetCpmStep() int64 {
+// GetMinDailyLimit returns the MinDailyLimit field value
+func (o *V2GetConfigResponse) GetMinDailyLimit() int64 {
 	if o == nil {
 		var ret int64
 		return ret
 	}
 
-	return o.CpmStep
+	return o.MinDailyLimit
 }
 
-// GetCpmStepOk returns a tuple with the CpmStep field value
+// GetMinDailyLimitOk returns a tuple with the MinDailyLimit field value
 // and a boolean to check if the value has been set.
-func (o *V2GetConfigResponse) GetCpmStepOk() (*int64, bool) {
+func (o *V2GetConfigResponse) GetMinDailyLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CpmStep, true
+	return &o.MinDailyLimit, true
 }
 
-// SetCpmStep sets field value
-func (o *V2GetConfigResponse) SetCpmStep(v int64) {
-	o.CpmStep = v
-}
-
-// GetCpcStep returns the CpcStep field value
-func (o *V2GetConfigResponse) GetCpcStep() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.CpcStep
-}
-
-// GetCpcStepOk returns a tuple with the CpcStep field value
-// and a boolean to check if the value has been set.
-func (o *V2GetConfigResponse) GetCpcStepOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.CpcStep, true
-}
-
-// SetCpcStep sets field value
-func (o *V2GetConfigResponse) SetCpcStep(v int64) {
-	o.CpcStep = v
+// SetMinDailyLimit sets field value
+func (o *V2GetConfigResponse) SetMinDailyLimit(v int64) {
+	o.MinDailyLimit = v
 }
 
 // GetMinTopUp returns the MinTopUp field value
@@ -180,30 +272,6 @@ func (o *V2GetConfigResponse) SetMinTopUp(v int64) {
 	o.MinTopUp = v
 }
 
-// GetMinDailyLimit returns the MinDailyLimit field value
-func (o *V2GetConfigResponse) GetMinDailyLimit() int64 {
-	if o == nil {
-		var ret int64
-		return ret
-	}
-
-	return o.MinDailyLimit
-}
-
-// GetMinDailyLimitOk returns a tuple with the MinDailyLimit field value
-// and a boolean to check if the value has been set.
-func (o *V2GetConfigResponse) GetMinDailyLimitOk() (*int64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.MinDailyLimit, true
-}
-
-// SetMinDailyLimit sets field value
-func (o *V2GetConfigResponse) SetMinDailyLimit(v int64) {
-	o.MinDailyLimit = v
-}
-
 func (o V2GetConfigResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -214,12 +282,18 @@ func (o V2GetConfigResponse) MarshalJSON() ([]byte, error) {
 
 func (o V2GetConfigResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CpcMaxBid) {
+		toSerialize["cpcMaxBid"] = o.CpcMaxBid
+	}
+	toSerialize["cpcStep"] = o.CpcStep
+	if !IsNil(o.CpmMaxBid) {
+		toSerialize["cpmMaxBid"] = o.CpmMaxBid
+	}
+	toSerialize["cpmStep"] = o.CpmStep
 	toSerialize["currency"] = o.Currency
 	toSerialize["currencyCode"] = o.CurrencyCode
-	toSerialize["cpmStep"] = o.CpmStep
-	toSerialize["cpcStep"] = o.CpcStep
-	toSerialize["minTopUp"] = o.MinTopUp
 	toSerialize["minDailyLimit"] = o.MinDailyLimit
+	toSerialize["minTopUp"] = o.MinTopUp
 	return toSerialize, nil
 }
 
@@ -228,12 +302,12 @@ func (o *V2GetConfigResponse) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"cpcStep",
+		"cpmStep",
 		"currency",
 		"currencyCode",
-		"cpmStep",
-		"cpcStep",
-		"minTopUp",
 		"minDailyLimit",
+		"minTopUp",
 	}
 
 	allProperties := make(map[string]interface{})

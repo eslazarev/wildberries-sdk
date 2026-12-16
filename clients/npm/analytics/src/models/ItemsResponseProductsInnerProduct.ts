@@ -67,7 +67,7 @@ export interface ItemsResponseProductsInnerProduct {
      */
     productRating: number;
     /**
-     * Оценка пользователей
+     * Оценка покупателей
      */
     feedbackRating: number;
     /**

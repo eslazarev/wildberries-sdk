@@ -490,7 +490,7 @@ class InventorySellerResponseItemsInner implements ModelInterface, ArrayAccess, 
     /**
      * Sets quantity
      *
-     * @param int $quantity Количество товара на складе, доступное клиентам для добавления в корзину
+     * @param int $quantity Количество товара на складе, доступное покупателям для добавления в корзину
      *
      * @return self
      */

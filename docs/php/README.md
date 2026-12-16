@@ -283,6 +283,7 @@ var_dump($response);
 
 ### promotion (`promotion`)
 - `promotion.DefaultApi.deleteV0NormqueryBids` — `DELETE /adv/v0/normquery/bids` — Удалить ставки поисковых кластеров
+- `promotion.DefaultApi.getV0Autobid` — `GET /api/advert/v0/autobid` — Получить настройки автобиддера
 - `promotion.DefaultApi.getV0BidsRecommendations` — `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров
 - `promotion.DefaultApi.getV0DailyLimits` — `GET /api/advert/v0/daily-limits` — Получить настройки дневных лимитов кампаний
 - `promotion.DefaultApi.getV0Delete` — `GET /adv/v0/delete` — Удаление кампании
@@ -328,6 +329,7 @@ var_dump($response);
 - `promotion.DefaultApi.postV2SeacatSaveAd` — `POST /adv/v2/seacat/save-ad` — Создать кампанию
 - `promotion.DefaultApi.postV2SupplierNms` — `POST /adv/v2/supplier/nms` — Карточки товаров для кампаний
 - `promotion.DefaultApi.putV0AuctionPlacements` — `PUT /adv/v0/auction/placements` — Изменение мест размещения в кампаниях с ручной ставкой
+- `promotion.DefaultApi.putV0Autobid` — `PUT /api/advert/v0/autobid` — Управление автобиддером
 - `promotion.DefaultApi.putV0DailyLimits` — `PUT /api/advert/v0/daily-limits` — Настройка дневных лимитов кампаний
 
 ### communications (`communications`)

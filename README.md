@@ -343,6 +343,8 @@ SDK поддерживает все опубликованные специфи�
 - `POST /advert/v1/media/campaigns/stats` — Статистика медиакампаний (postV1MediaCampaignsStats)
 - `POST /advert/v1/media/creatives/stats` — Статистика креативов медиакампаний (postV1MediaCreativesStats)
 - `POST /advert/v1/media/groups/stats` — Статистика групп объявлений (postV1MediaGroupsStats)
+- `GET /api/advert/v0/autobid` — Получить настройки автобиддера (getV0Autobid)
+- `PUT /api/advert/v0/autobid` — Управление автобиддером (putV0Autobid)
 - `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров (getV0BidsRecommendations)
 - `GET /api/advert/v0/daily-limits` — Получить настройки дневных лимитов кампаний (getV0DailyLimits)
 - `PUT /api/advert/v0/daily-limits` — Настройка дневных лимитов кампаний (putV0DailyLimits)

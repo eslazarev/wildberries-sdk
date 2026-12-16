@@ -765,13 +765,14 @@ pub async fn get_v1_deductions(configuration: &configuration::Configuration, dat
 }
 
 /// Метод возвращает отчёт о [возвратах товаров продавцу](https://seller.wildberries.ru/return-transfer-reports).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Сервисный | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый с секретом | 1 мин | 1 запрос | 1 мин | 10 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос | </div> 
-pub async fn get_v1_item_returns(configuration: &configuration::Configuration, date_from: chrono::NaiveDate, date_to: chrono::NaiveDate, status: Option<&str>, limit: Option<i32>, offset: Option<i32>) -> Result<models::ItemReturns200Response, Error<GetV1ItemReturnsError>> {
+pub async fn get_v1_item_returns(configuration: &configuration::Configuration, date_from: chrono::NaiveDate, date_to: chrono::NaiveDate, status: Option<&str>, limit: Option<i32>, offset: Option<i32>, locale: Option<&str>) -> Result<models::ItemReturns200Response, Error<GetV1ItemReturnsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_date_from = date_from;
     let p_query_date_to = date_to;
     let p_query_status = status;
     let p_query_limit = limit;
     let p_query_offset = offset;
+    let p_query_locale = locale;
 
     let uri_str = format!("{}/api/analytics/v1/item-returns", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -786,6 +787,9 @@ pub async fn get_v1_item_returns(configuration: &configuration::Configuration, d
     }
     if let Some(ref param_value) = p_query_offset {
         req_builder = req_builder.query(&[("offset", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_locale {
+        req_builder = req_builder.query(&[("locale", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

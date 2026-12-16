@@ -32,7 +32,7 @@ class InventorySellerResponseItemsInner(BaseModel):
     warehouse_id: StrictInt = Field(description="ID склада", alias="warehouseId", json_schema_extra={"examples": [123456]})
     warehouse_name: StrictStr = Field(description="Название склада", alias="warehouseName", json_schema_extra={"examples": ["склад продавца Иркутск"]})
     region_name: StrictStr = Field(description="Регион отгрузки", alias="regionName", json_schema_extra={"examples": ["Дальневосточный и Сибирский"]})
-    quantity: StrictInt = Field(description="Количество товара на складе, доступное клиентам для добавления в корзину", json_schema_extra={"examples": [43]})
+    quantity: StrictInt = Field(description="Количество товара на складе, доступное покупателям для добавления в корзину", json_schema_extra={"examples": [43]})
     __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "quantity"]
 
     model_config = ConfigDict(

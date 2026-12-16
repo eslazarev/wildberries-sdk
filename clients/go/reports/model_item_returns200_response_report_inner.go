@@ -29,12 +29,12 @@ type ItemReturns200ResponseReportInner struct {
 	CompletedDt NullableString `json:"completedDt"`
 	// Адрес ПВЗ для выдачи возврата продавцу
 	DstOfficeAddress string `json:"dstOfficeAddress"`
-	// Код маркировки [Честного знака](https://честныйзнак.рф/)
-	Kiz NullableString `json:"kiz"`
 	// ID ПВЗ для выдачи возврата продавцу
 	DstOfficeId int32 `json:"dstOfficeId"`
 	// Дата и время истечения срока хранения возврата
 	ExpiredDt NullableString `json:"expiredDt"`
+	// Код маркировки [Честного знака](https://честныйзнак.рф/)
+	Kiz NullableString `json:"kiz"`
 	// Артикул WB
 	NmId int32 `json:"nmId"`
 	// Дата заказа на возврат
@@ -59,6 +59,10 @@ type ItemReturns200ResponseReportInner struct {
 	SubjectName string `json:"subjectName"`
 	// Размер
 	TechSize string `json:"techSize"`
+	// Способ возврата. Только для трансграничных возвратов
+	RepaymentMethod *string `json:"repaymentMethod,omitempty"`
+	// Трек-номер. Только для трансграничных возвратов
+	TrackingNumber *string `json:"trackingNumber,omitempty"`
 }
 
 type _ItemReturns200ResponseReportInner ItemReturns200ResponseReportInner
@@ -67,15 +71,15 @@ type _ItemReturns200ResponseReportInner ItemReturns200ResponseReportInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewItemReturns200ResponseReportInner(sku string, brand string, completedDt NullableString, dstOfficeAddress string, kiz NullableString, dstOfficeId int32, expiredDt NullableString, nmId int32, orderDt string, orderId int32, readyToReturnDt NullableString, returnType string, shkId int32, srid string, returnStatus string, stickerId string, subjectName string, techSize string) *ItemReturns200ResponseReportInner {
+func NewItemReturns200ResponseReportInner(sku string, brand string, completedDt NullableString, dstOfficeAddress string, dstOfficeId int32, expiredDt NullableString, kiz NullableString, nmId int32, orderDt string, orderId int32, readyToReturnDt NullableString, returnType string, shkId int32, srid string, returnStatus string, stickerId string, subjectName string, techSize string) *ItemReturns200ResponseReportInner {
 	this := ItemReturns200ResponseReportInner{}
 	this.Sku = sku
 	this.Brand = brand
 	this.CompletedDt = completedDt
 	this.DstOfficeAddress = dstOfficeAddress
-	this.Kiz = kiz
 	this.DstOfficeId = dstOfficeId
 	this.ExpiredDt = expiredDt
+	this.Kiz = kiz
 	this.NmId = nmId
 	this.OrderDt = orderDt
 	this.OrderId = orderId
@@ -196,32 +200,6 @@ func (o *ItemReturns200ResponseReportInner) SetDstOfficeAddress(v string) {
 	o.DstOfficeAddress = v
 }
 
-// GetKiz returns the Kiz field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *ItemReturns200ResponseReportInner) GetKiz() string {
-	if o == nil || o.Kiz.Get() == nil {
-		var ret string
-		return ret
-	}
-
-	return *o.Kiz.Get()
-}
-
-// GetKizOk returns a tuple with the Kiz field value
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ItemReturns200ResponseReportInner) GetKizOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Kiz.Get(), o.Kiz.IsSet()
-}
-
-// SetKiz sets field value
-func (o *ItemReturns200ResponseReportInner) SetKiz(v string) {
-	o.Kiz.Set(&v)
-}
-
 // GetDstOfficeId returns the DstOfficeId field value
 func (o *ItemReturns200ResponseReportInner) GetDstOfficeId() int32 {
 	if o == nil {
@@ -270,6 +248,32 @@ func (o *ItemReturns200ResponseReportInner) GetExpiredDtOk() (*string, bool) {
 // SetExpiredDt sets field value
 func (o *ItemReturns200ResponseReportInner) SetExpiredDt(v string) {
 	o.ExpiredDt.Set(&v)
+}
+
+// GetKiz returns the Kiz field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ItemReturns200ResponseReportInner) GetKiz() string {
+	if o == nil || o.Kiz.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Kiz.Get()
+}
+
+// GetKizOk returns a tuple with the Kiz field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ItemReturns200ResponseReportInner) GetKizOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Kiz.Get(), o.Kiz.IsSet()
+}
+
+// SetKiz sets field value
+func (o *ItemReturns200ResponseReportInner) SetKiz(v string) {
+	o.Kiz.Set(&v)
 }
 
 // GetNmId returns the NmId field value
@@ -570,6 +574,70 @@ func (o *ItemReturns200ResponseReportInner) SetTechSize(v string) {
 	o.TechSize = v
 }
 
+// GetRepaymentMethod returns the RepaymentMethod field value if set, zero value otherwise.
+func (o *ItemReturns200ResponseReportInner) GetRepaymentMethod() string {
+	if o == nil || IsNil(o.RepaymentMethod) {
+		var ret string
+		return ret
+	}
+	return *o.RepaymentMethod
+}
+
+// GetRepaymentMethodOk returns a tuple with the RepaymentMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemReturns200ResponseReportInner) GetRepaymentMethodOk() (*string, bool) {
+	if o == nil || IsNil(o.RepaymentMethod) {
+		return nil, false
+	}
+	return o.RepaymentMethod, true
+}
+
+// HasRepaymentMethod returns a boolean if a field has been set.
+func (o *ItemReturns200ResponseReportInner) HasRepaymentMethod() bool {
+	if o != nil && !IsNil(o.RepaymentMethod) {
+		return true
+	}
+
+	return false
+}
+
+// SetRepaymentMethod gets a reference to the given string and assigns it to the RepaymentMethod field.
+func (o *ItemReturns200ResponseReportInner) SetRepaymentMethod(v string) {
+	o.RepaymentMethod = &v
+}
+
+// GetTrackingNumber returns the TrackingNumber field value if set, zero value otherwise.
+func (o *ItemReturns200ResponseReportInner) GetTrackingNumber() string {
+	if o == nil || IsNil(o.TrackingNumber) {
+		var ret string
+		return ret
+	}
+	return *o.TrackingNumber
+}
+
+// GetTrackingNumberOk returns a tuple with the TrackingNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemReturns200ResponseReportInner) GetTrackingNumberOk() (*string, bool) {
+	if o == nil || IsNil(o.TrackingNumber) {
+		return nil, false
+	}
+	return o.TrackingNumber, true
+}
+
+// HasTrackingNumber returns a boolean if a field has been set.
+func (o *ItemReturns200ResponseReportInner) HasTrackingNumber() bool {
+	if o != nil && !IsNil(o.TrackingNumber) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrackingNumber gets a reference to the given string and assigns it to the TrackingNumber field.
+func (o *ItemReturns200ResponseReportInner) SetTrackingNumber(v string) {
+	o.TrackingNumber = &v
+}
+
 func (o ItemReturns200ResponseReportInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -584,9 +652,9 @@ func (o ItemReturns200ResponseReportInner) ToMap() (map[string]interface{}, erro
 	toSerialize["brand"] = o.Brand
 	toSerialize["completedDt"] = o.CompletedDt.Get()
 	toSerialize["dstOfficeAddress"] = o.DstOfficeAddress
-	toSerialize["kiz"] = o.Kiz.Get()
 	toSerialize["dstOfficeId"] = o.DstOfficeId
 	toSerialize["expiredDt"] = o.ExpiredDt.Get()
+	toSerialize["kiz"] = o.Kiz.Get()
 	toSerialize["nmId"] = o.NmId
 	toSerialize["orderDt"] = o.OrderDt
 	toSerialize["orderId"] = o.OrderId
@@ -601,6 +669,12 @@ func (o ItemReturns200ResponseReportInner) ToMap() (map[string]interface{}, erro
 	toSerialize["stickerId"] = o.StickerId
 	toSerialize["subjectName"] = o.SubjectName
 	toSerialize["techSize"] = o.TechSize
+	if !IsNil(o.RepaymentMethod) {
+		toSerialize["repaymentMethod"] = o.RepaymentMethod
+	}
+	if !IsNil(o.TrackingNumber) {
+		toSerialize["trackingNumber"] = o.TrackingNumber
+	}
 	return toSerialize, nil
 }
 
@@ -613,9 +687,9 @@ func (o *ItemReturns200ResponseReportInner) UnmarshalJSON(data []byte) (err erro
 		"brand",
 		"completedDt",
 		"dstOfficeAddress",
-		"kiz",
 		"dstOfficeId",
 		"expiredDt",
+		"kiz",
 		"nmId",
 		"orderDt",
 		"orderId",

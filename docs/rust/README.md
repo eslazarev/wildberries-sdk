@@ -262,6 +262,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 
 ### promotion (`promotion`)
 - `promotion::default_api::delete_v0_normquery_bids` — `DELETE /adv/v0/normquery/bids` — Метод удаляет ставки с поисковых кластеров.
+- `promotion::default_api::get_v0_autobid` — `GET /api/advert/v0/autobid` — Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.
 - `promotion::default_api::get_v0_bids_recommendations` — `GET /api/advert/v0/bids/recommendations` — Метод возвращает рекомендуемые ставки для карточек товаров и поисковых кластеров кампании.
 - `promotion::default_api::get_v0_daily_limits` — `GET /api/advert/v0/daily-limits` — Метод возвращает текущие настройки…
 - `promotion::default_api::get_v0_delete` — `GET /adv/v0/delete` — Метод удаляет [кампании](https://dev.wildberries.ru/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусе `4` — готова к запуску.
@@ -283,7 +284,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `promotion::default_api::get_v1_upd` — `GET /adv/v1/upd` — Метод формирует список фактических затрат на рекламные кампании за заданный период.
 - `promotion::default_api::get_v2_adverts` — `GET /api/advert/v2/adverts`
 - `promotion::default_api::get_v3_adverts` — `GET /api/advert/v3/adverts` — Метод возвращает информацию о кампаниях с единой или ручной ставкой по их статусам, типам оплаты или списку ID.
-- `promotion::default_api::get_v3_fullstats` — `GET /adv/v3/fullstats` — Метод формирует статистику для кампаний независимо от типа.
+- `promotion::default_api::get_v3_fullstats` — `GET /adv/v3/fullstats`
 - `promotion::default_api::get_v4_fullstats` — `GET /api/advert/v4/fullstats` — Метод формирует статистику кампаний в плоском формате (без вложенной иерархии) с разделением по зонам показов и типам конверсии.
 - `promotion::default_api::patch_v0_auction_nms` — `PATCH /adv/v0/auction/nms` — Метод добавляет и удаляет карточки товаров в кампаниях.
 - `promotion::default_api::patch_v1_bids` — `PATCH /api/advert/v1/bids` — Метод меняет ставки карточек товаров по артикулам WB в кампаниях: - с единой ставкой - с ручной ставкой - с моделью оплаты `cpc` — за клики Для кампаний в статусах `4`, `9` и `11`.
@@ -307,6 +308,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `promotion::default_api::post_v2_seacat_save_ad` — `POST /adv/v2/seacat/save-ad` — Метод создаёт кампанию с оплатой за клики — `cpc`.
 - `promotion::default_api::post_v2_supplier_nms` — `POST /adv/v2/supplier/nms` — Метод возвращает список [карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2GetCardsList), которые можно добавить в рекламную…
 - `promotion::default_api::put_v0_auction_placements` — `PUT /adv/v0/auction/placements` — Метод меняет места размещения в кампаниях с ручной ставкой и моделями оплаты за показы — `cpm` и за клики — `cpc`.
+- `promotion::default_api::put_v0_autobid` — `PUT /api/advert/v0/autobid` — Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики.
 - `promotion::default_api::put_v0_daily_limits` — `PUT /api/advert/v0/daily-limits` — Метод включает, выключает и обновляет дневной лимит кампаний.
 
 ### communications (`communications`)

@@ -279,6 +279,11 @@ import {
     V0DeleteNormQueryBidsRequestToJSON,
 } from '../models/V0DeleteNormQueryBidsRequest';
 import {
+    type V0GetAutobidResponse,
+    V0GetAutobidResponseFromJSON,
+    V0GetAutobidResponseToJSON,
+} from '../models/V0GetAutobidResponse';
+import {
     type V0GetDailyLimitsResponse,
     V0GetDailyLimitsResponseFromJSON,
     V0GetDailyLimitsResponseToJSON,
@@ -328,6 +333,11 @@ import {
     V0PositionsResponseFromJSON,
     V0PositionsResponseToJSON,
 } from '../models/V0PositionsResponse';
+import {
+    type V0PutAutobidRequest,
+    V0PutAutobidRequestFromJSON,
+    V0PutAutobidRequestToJSON,
+} from '../models/V0PutAutobidRequest';
 import {
     type V0PutDailyLimitsRequest,
     V0PutDailyLimitsRequestFromJSON,
@@ -399,6 +409,13 @@ export interface DeleteV0NormqueryBidsRequest {
      * 
      */
     v0DeleteNormQueryBidsRequest: V0DeleteNormQueryBidsRequest;
+}
+
+export interface GetV0AutobidRequest {
+    /**
+     * ID кампаний
+     */
+    advertIds: string;
 }
 
 export interface GetV0BidsRecommendationsRequest {
@@ -687,7 +704,7 @@ export interface GetV3FullstatsRequest {
 
 export interface GetV4FullstatsRequest {
     /**
-     * Список ID рекламных кампаний
+     * Список ID кампаний
      */
     advertIds: Array<number>;
     /**
@@ -900,6 +917,13 @@ export interface PutV0AuctionPlacementsOperationRequest {
     putV0AuctionPlacementsRequest: PutV0AuctionPlacementsRequest;
 }
 
+export interface PutV0AutobidRequest {
+    /**
+     * 
+     */
+    v0PutAutobidRequest: V0PutAutobidRequest;
+}
+
 export interface PutV0DailyLimitsRequest {
     /**
      * 
@@ -962,6 +986,60 @@ export class DefaultApi extends runtime.BaseAPI {
      */
     async deleteV0NormqueryBids(requestParameters: DeleteV0NormqueryBidsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteV0NormqueryBidsRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for getV0Autobid without sending the request
+     */
+    async getV0AutobidRequestOpts(requestParameters: GetV0AutobidRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['advertIds'] == null) {
+            throw new runtime.RequiredError(
+                'advertIds',
+                'Required parameter "advertIds" was null or undefined when calling getV0Autobid().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['advertIds'] != null) {
+            queryParameters['advertIds'] = requestParameters['advertIds'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/api/advert/v0/autobid`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос | </div> 
+     * Получить настройки автобиддера
+     */
+    async getV0AutobidRaw(requestParameters: GetV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<V0GetAutobidResponse>> {
+        const requestOptions = await this.getV0AutobidRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => V0GetAutobidResponseFromJSON(jsonValue));
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает настройки автобиддера по ID кампаний с оплатой за клики — `cpc`.  Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 5 запросов | 200 мс | 1 запрос | </div> 
+     * Получить настройки автобиддера
+     */
+    async getV0Autobid(requestParameters: GetV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<V0GetAutobidResponse> {
+        const response = await this.getV0AutobidRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -2186,6 +2264,7 @@ export class DefaultApi extends runtime.BaseAPI {
 
     /**
      * Creates request options for getV3Fullstats without sending the request
+     * @deprecated
      */
     async getV3FullstatsRequestOpts(requestParameters: GetV3FullstatsRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['ids'] == null) {
@@ -2241,8 +2320,9 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод формирует статистику для кампаний независимо от типа. <br><br> Максимальный период в запросе — 31 день. <br><br> Для кампаний в статусах `7`, `9` и `11`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+     * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
      * Статистика кампаний
+     * @deprecated
      */
     async getV3FullstatsRaw(requestParameters: GetV3FullstatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<FullStatsItem>>> {
         const requestOptions = await this.getV3FullstatsRequestOpts(requestParameters);
@@ -2252,8 +2332,9 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод формирует статистику для кампаний независимо от типа. <br><br> Максимальный период в запросе — 31 день. <br><br> Для кампаний в статусах `7`, `9` и `11`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+     * Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Сервисный | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый с секретом | 1 мин | 3 запроса | 20 сек | 1 запрос | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
      * Статистика кампаний
+     * @deprecated
      */
     async getV3Fullstats(requestParameters: GetV3FullstatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<FullStatsItem>> {
         const response = await this.getV3FullstatsRaw(requestParameters, initOverrides);
@@ -3517,6 +3598,58 @@ export class DefaultApi extends runtime.BaseAPI {
      */
     async putV0AuctionPlacements(requestParameters: PutV0AuctionPlacementsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.putV0AuctionPlacementsRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for putV0Autobid without sending the request
+     */
+    async putV0AutobidRequestOpts(requestParameters: PutV0AutobidRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['v0PutAutobidRequest'] == null) {
+            throw new runtime.RequiredError(
+                'v0PutAutobidRequest',
+                'Required parameter "v0PutAutobidRequest" was null or undefined when calling putV0Autobid().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/api/advert/v0/autobid`;
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: V0PutAutobidRequestToJSON(requestParameters['v0PutAutobidRequest']),
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики. <br> <br> Для кампаний в статусах `4`, `9` и `11`. <br> <br> Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос | </div> 
+     * Управление автобиддером
+     */
+    async putV0AutobidRaw(requestParameters: PutV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.putV0AutobidRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод включает или выключает автобиддер, а также обновляет его настройки для кампаний с типом оплаты `cpc` — за клики. <br> <br> Для кампаний в статусах `4`, `9` и `11`. <br> <br> Автобиддер автоматически регулирует ставки, чтобы карточка товара занимала выбранные позиции в поисковой выдаче.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 сек | 1 запрос | 1 сек | 1 запрос | </div> 
+     * Управление автобиддером
+     */
+    async putV0Autobid(requestParameters: PutV0AutobidRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.putV0AutobidRaw(requestParameters, initOverrides);
     }
 
     /**

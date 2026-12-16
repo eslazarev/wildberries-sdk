@@ -35,7 +35,7 @@ use \Wildberries\Sdk\Analytics\ObjectSerializer;
  * VisibilityInfoVisibility Class Doc Comment
  *
  * @category Class
- * @description Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+ * @description Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
  * @package  Wildberries\Sdk\Analytics
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

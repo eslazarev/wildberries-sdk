@@ -21,8 +21,8 @@ var _ MappedNullable = &UpdateSupplyShippingMethod{}
 
 // UpdateSupplyShippingMethod struct for UpdateSupplyShippingMethod
 type UpdateSupplyShippingMethod struct {
-	// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
-	ShippingDt string `json:"shippingDt"`
+	// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ (\"cargoType\":1) и КГТ+ (\"cargoType\":3)
+	ShippingDt *string `json:"shippingDt,omitempty"`
 	// ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
 	ShippingPointId int32 `json:"shippingPointId"`
 	// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле `waybillUuid` 
@@ -37,9 +37,8 @@ type _UpdateSupplyShippingMethod UpdateSupplyShippingMethod
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateSupplyShippingMethod(shippingDt string, shippingPointId int32, shippingType string, supplyId string) *UpdateSupplyShippingMethod {
+func NewUpdateSupplyShippingMethod(shippingPointId int32, shippingType string, supplyId string) *UpdateSupplyShippingMethod {
 	this := UpdateSupplyShippingMethod{}
-	this.ShippingDt = shippingDt
 	this.ShippingPointId = shippingPointId
 	this.ShippingType = shippingType
 	this.SupplyId = supplyId
@@ -54,28 +53,36 @@ func NewUpdateSupplyShippingMethodWithDefaults() *UpdateSupplyShippingMethod {
 	return &this
 }
 
-// GetShippingDt returns the ShippingDt field value
+// GetShippingDt returns the ShippingDt field value if set, zero value otherwise.
 func (o *UpdateSupplyShippingMethod) GetShippingDt() string {
-	if o == nil {
+	if o == nil || IsNil(o.ShippingDt) {
 		var ret string
 		return ret
 	}
-
-	return o.ShippingDt
+	return *o.ShippingDt
 }
 
-// GetShippingDtOk returns a tuple with the ShippingDt field value
+// GetShippingDtOk returns a tuple with the ShippingDt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *UpdateSupplyShippingMethod) GetShippingDtOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ShippingDt) {
 		return nil, false
 	}
-	return &o.ShippingDt, true
+	return o.ShippingDt, true
 }
 
-// SetShippingDt sets field value
+// HasShippingDt returns a boolean if a field has been set.
+func (o *UpdateSupplyShippingMethod) HasShippingDt() bool {
+	if o != nil && !IsNil(o.ShippingDt) {
+		return true
+	}
+
+	return false
+}
+
+// SetShippingDt gets a reference to the given string and assigns it to the ShippingDt field.
 func (o *UpdateSupplyShippingMethod) SetShippingDt(v string) {
-	o.ShippingDt = v
+	o.ShippingDt = &v
 }
 
 // GetShippingPointId returns the ShippingPointId field value
@@ -160,7 +167,9 @@ func (o UpdateSupplyShippingMethod) MarshalJSON() ([]byte, error) {
 
 func (o UpdateSupplyShippingMethod) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["shippingDt"] = o.ShippingDt
+	if !IsNil(o.ShippingDt) {
+		toSerialize["shippingDt"] = o.ShippingDt
+	}
 	toSerialize["shippingPointId"] = o.ShippingPointId
 	toSerialize["shippingType"] = o.ShippingType
 	toSerialize["supplyId"] = o.SupplyId
@@ -172,7 +181,6 @@ func (o *UpdateSupplyShippingMethod) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"shippingDt",
 		"shippingPointId",
 		"shippingType",
 		"supplyId",

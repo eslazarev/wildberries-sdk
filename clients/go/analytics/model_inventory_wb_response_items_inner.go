@@ -31,11 +31,11 @@ type InventoryWbResponseItemsInner struct {
 	WarehouseName string `json:"warehouseName"`
 	// [Страна отгрузки](/release-notes?id=605) 
 	RegionName string `json:"regionName"`
-	// Количество товара на складе, доступное клиентам для добавления в корзину
+	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity int32 `json:"quantity"`
-	// В пути к клиенту
+	// В пути к покупателю
 	InWayToClient int32 `json:"inWayToClient"`
-	// В пути от клиента
+	// В пути от покупателя
 	InWayFromClient int32 `json:"inWayFromClient"`
 }
 

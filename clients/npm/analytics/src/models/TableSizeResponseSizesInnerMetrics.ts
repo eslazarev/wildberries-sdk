@@ -100,11 +100,11 @@ export interface TableSizeResponseSizesInnerMetrics {
      */
     avgStockTurnover: TableCommonMetricsAvgStockTurnover;
     /**
-     * В пути к клиенту, шт.
+     * В пути к покупателю, шт.
      */
     toClientCount: number;
     /**
-     * В пути от клиента, шт.
+     * В пути от покупателя, шт.
      */
     fromClientCount: number;
     /**

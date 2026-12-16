@@ -29,7 +29,7 @@ class V3AdvertBidsKopecks(BaseModel):
     V3AdvertBidsKopecks
     """ # noqa: E501
     type: V3Placements
-    value: StrictInt = Field(description="Ставка")
+    value: StrictInt = Field(description="Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)")
     __properties: ClassVar[List[str]] = ["type", "value"]
 
     model_config = ConfigDict(

@@ -73,6 +73,8 @@ tags:
       - настраивать [места размещения в кампаниях с ручной ставкой](./promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
       - получать [настройки дневных лимитов](./promotion#tag/campaignManagement/operation/getV0DailyLimits) кампаний
       - настраивать [дневные лимиты](./promotion#tag/campaignManagement/operation/putV0DailyLimits) кампаний
+      - получать [настройки автобиддера](./promotion#tag/campaignManagement/operation/getV0Autobid)
+      - настраивать [автобиддер](./promotion#tag/campaignManagement/operation/putV0Autobid)
 - description: ""
   name: Поисковые кластеры
   x-displayName: Поисковые кластеры
@@ -146,9 +148,8 @@ tags:
 
     С помощью методов этого подраздела вы можете получить статистику:
       - [поисковых кластеров](./promotion#tag/statistics/operation/postV0NormqueryStats)
-      - [кампаний WB Продвижение](./promotion#tag/statistics/operation/getV3Fullstats)
       - [поисковых кластеров с детализацией по дням](./promotion#tag/statistics/operation/postV1NormqueryStats)
-      - [плоскую статистику кампаний](./promotion#tag/statistics/operation/getV4Fullstats)
+      - [плоскую статистику кампаний WB Продвижение](./promotion#tag/statistics/operation/getV4Fullstats)
       - [позиций карточек товаров в поисковой выдаче](./promotion#tag/statistics/operation/getV0Positions)
       - [кампаний](./promotion#tag/statistics/operation/postV1MediaCampaignsStats), [групп объявлений](./promotion#tag/statistics/operation/postV1MediaGroupsStats) и [креативов](./promotion#tag/statistics/operation/postV1MediaCreativesStats) сервиса [WB Медиа](https://cmp.wildberries.ru/media)
 - description: ""
@@ -389,6 +390,23 @@ paths:
               schema:
                 $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Не авторизован
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                Response403TokenCategory:
+                  description: Неверная категория токена
+                  value:
+                    status: 403
+                    statusText: Forbidden
+                    title: Forbidden
+                    detail: scope is not allowed for this resource
+                    requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+                    origin: ag-marketplace
+                    timestamp: 2026-09-03T13:55:15Z
+              schema:
+                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+          description: Доступ запрещён
         "429":
           content:
             application/problem+json:
@@ -407,6 +425,7 @@ paths:
       summary: Информация о кампаниях
       tags:
       - Кампании
+      x-readonly-method: true
       x-category: advert
       x-tagKey: campaigns
     servers:
@@ -3106,13 +3125,9 @@ paths:
         "200":
           content:
             application/json:
-              example:
-                cpcStep: 500
-                cpmStep: 100000
-                currency: UZS
-                currencyCode: 860
-                minDailyLimit: 100000
-                minTopUp: 10000
+              examples:
+                V2GetConfigResponseExmpl:
+                  $ref: "#/components/examples/V2GetConfigResponseExmpl"
               schema:
                 $ref: "#/components/schemas/V2GetConfigResponse"
           description: Успешно
@@ -4042,12 +4057,9 @@ paths:
     - url: https://advert-media-api.wildberries.ru
   /adv/v3/fullstats:
     get:
+      deprecated: true
       description: |
-        Метод формирует статистику для кампаний независимо от типа.
-        <br><br>
-        Максимальный период в запросе — 31 день.
-        <br><br>
-        Для кампаний в статусах `7`, `9` и `11`.
+        Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5663,7 +5675,7 @@ paths:
         </div>
       operationId: getV4Fullstats
       parameters:
-      - description: Список ID рекламных кампаний
+      - description: Список ID кампаний
         example:
         - 13456789
         - 987654321
@@ -5887,17 +5899,11 @@ paths:
             application/problem+json:
               examples:
                 Response403TokenCategory:
-                  description: Неверная категория токена
-                  value:
-                    status: 403
-                    statusText: Forbidden
-                    title: Forbidden
-                    detail: scope is not allowed for this resource
-                    requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
-                    origin: ag-marketplace
-                    timestamp: 2026-09-03T13:55:15Z
+                  $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/Response4XX"
           description: Доступ запрещён
         "429":
           content:
@@ -5925,6 +5931,202 @@ paths:
       - personal
       - service
       x-tagKey: statistics
+    servers:
+    - url: https://advert-api.wildberries.ru
+  /api/advert/v0/autobid:
+    get:
+      description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
+        >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает настройки\
+        \ автобиддера по ID кампаний с оплатой за клики — `cpc`.\n\nАвтобиддер авт\
+        оматически регулирует ставки, чтобы карточка товара занимала выбранные поз\
+        иции в поисковой выдаче.\n\n<div class=\"description_limit\">\n<a href=\"\
+        /openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов\
+        </a> на один профиль продавца:\n\n| Период | Лимит | Интервал | Всплеск |\n\
+        | --- | --- | --- | --- |\n| 1 сек | 5 запросов | 200 мс | 1 запрос |\n</div>\n"
+      operationId: getV0Autobid
+      parameters:
+      - description: ID кампаний
+        explode: true
+        in: query
+        name: advertIds
+        required: true
+        schema:
+          example: "123456789,9876543231"
+          maxItems: 100
+          minItems: 1
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                V0AutobidPositionRange:
+                  $ref: "#/components/examples/V0AutobidPositionRange"
+              schema:
+                $ref: "#/components/schemas/V0GetAutobidResponse"
+          description: Успешно
+        "400":
+          content:
+            application/json:
+              examples:
+                InvalidAdvertId:
+                  $ref: "#/components/examples/InvalidAdvertIdsFormatAutobid"
+              schema:
+                $ref: "#/components/schemas/StandardizedBatchError"
+          description: Неправильный запрос
+        "401":
+          content:
+            application/problem+json:
+              example:
+                title: unauthorized
+                detail: "token problem; token is malformed: could not base64 decode\
+                  \ signature: illegal base64 data at input byte 84"
+                code: "07e4668e--a53a3d31f8b0-[UK-oWaVDUqNrKG]; 03bce=277; 84bd353bf-75"
+                requestId: 7b80742415072fe8b6b7f7761f1d1211
+                origin: ag-marketplace
+                status: 401
+                statusText: Unauthorized
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
+          description: Не авторизован
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                Response403TokenCategory:
+                  $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
+              schema:
+                $ref: "#/components/schemas/Response4XX"
+          description: Доступ запрещён
+        "429":
+          content:
+            application/problem+json:
+              example:
+                title: too many requests
+                detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
+                code: "07e4668e-ac2242c5c8c5-[UK-4dx7JUdskGZ]"
+                requestId: 9d3c02cc698f8b041c661a7c28bed293
+                origin: ag-marketplace
+                status: 429
+                statusText: Too Many Requests
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
+          description: Слишком много запросов
+      security:
+      - HeaderApiKey: []
+      summary: Получить настройки автобиддера
+      tags:
+      - Управление кампаниями
+      x-readonly-method: true
+      x-category: advert
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      x-tagKey: campaignManagement
+    put:
+      description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
+        >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод включает или выключа\
+        ет автобиддер, а также обновляет его настройки для кампаний с типом оплаты\
+        \ `cpc` — за клики.\n<br>\n<br>\nДля кампаний в статусах `4`, `9` и `11`.\n\
+        <br>\n<br>\nАвтобиддер автоматически регулирует ставки, чтобы карточка тов\
+        ара занимала выбранные позиции в поисковой выдаче.\n\n<div class=\"description_limit\"\
+        >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
+        имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
+        \ | Всплеск |\n| --- | --- | --- | --- |\n| 1 сек | 1 запрос | 1 сек | 1 з\
+        апрос |\n</div>\n"
+      operationId: putV0Autobid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/V0PutAutobidRequest"
+        required: true
+      responses:
+        "200":
+          description: Успешно
+        "400":
+          content:
+            application/json:
+              examples:
+                InvalidPositionRange:
+                  $ref: "#/components/examples/InvalidPositionRange"
+                InvalidRequestBody:
+                  $ref: "#/components/examples/InvalidRequestBody"
+                InvalidNmId0:
+                  $ref: "#/components/examples/InvalidNmId0"
+                InvalidMaxBid:
+                  $ref: "#/components/examples/InvalidMaxBid"
+                AdvertNotFound1:
+                  $ref: "#/components/examples/AdvertNotFound1"
+                InvalidAdvertId:
+                  $ref: "#/components/examples/InvalidAdvertId"
+              schema:
+                $ref: "#/components/schemas/StandardizedBatchError"
+          description: Неправильный запрос
+        "401":
+          content:
+            application/problem+json:
+              example:
+                title: unauthorized
+                detail: "token problem; token is malformed: could not base64 decode\
+                  \ signature: illegal base64 data at input byte 84"
+                code: "07e4668e--a53a3d31f8b0-[UK-oWaVDUqNrKG]; 03bce=277; 84bd353bf-75"
+                requestId: 7b80742415072fe8b6b7f7761f1d1211
+                origin: ag-marketplace
+                status: 401
+                statusText: Unauthorized
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
+          description: Не авторизован
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                Response403TokenCategory:
+                  $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
+              schema:
+                $ref: "#/components/schemas/Response4XX"
+          description: Доступ запрещён
+        "429":
+          content:
+            application/problem+json:
+              example:
+                title: too many requests
+                detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
+                code: "07e4668e-ac2242c5c8c5-[UK-4dx7JUdskGZ]"
+                requestId: 9d3c02cc698f8b041c661a7c28bed293
+                origin: ag-marketplace
+                status: 429
+                statusText: Too Many Requests
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
+          description: Слишком много запросов
+      security:
+      - HeaderApiKey: []
+      summary: Управление автобиддером
+      tags:
+      - Управление кампаниями
+      x-readonly-method: false
+      x-category: advert
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      x-tagKey: campaignManagement
     servers:
     - url: https://advert-api.wildberries.ru
   /advert/v1/media/campaigns/stats:
@@ -6394,6 +6596,77 @@ paths:
     - url: https://advert-media-api.wildberries.ru
 components:
   examples:
+    V2GetConfigResponseExmpl:
+      value:
+        cpcMaxBid: 15000
+        cpcStep: 1
+        cpmMaxBid: 2999900
+        cpmStep: 100
+        currency: RUB
+        currencyCode: 643
+        minDailyLimit: 100000
+        minTopUp: 100000
+    InvalidAdvertId:
+      value:
+        detail: advertId must be > 0
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    AdvertNotFound1:
+      value:
+        detail: advert not found
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    InvalidAdvertIdsFormatAutobid:
+      value:
+        detail: "code=400, message=Invalid format for parameter advertIds: query parameter\
+          \ 'advertIds' is required"
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    InvalidMaxBid:
+      value:
+        detail: maxBid must be at least 96 for nmId 123456789
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    InvalidNmId0:
+      value:
+        detail: nmId must be > 0
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    InvalidRequestBody:
+      value:
+        detail: invalid request body
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    InvalidPositionRange:
+      value:
+        detail: "positionRange must be one of: 1-2, 3-10, 11-34"
+        origin: camp-api-public-cache
+        request_id: 6dca9599bce5dc8b382e89d55a89ad77
+        status: 400
+        title: bad request
+    V0AutobidPositionRange:
+      value:
+        settings:
+        - advertId: 1234567
+          nmId: 987654321
+          enabled: true
+          positionRange:
+            from: 1
+            to: 2
+          maxBid: 1200
+          currency: RUB
     InvalidAdvertIdsFormat:
       value:
         detail: "code=400, message=Invalid format for parameter advertIds: error setting\
@@ -6479,7 +6752,8 @@ components:
         параметрами
       value:
         title: invalid payload
-        detail: "advertIds cannot be used together with statuses, next or limit"
+        detail: "advertIds cannot be used together with statuses, paymentType, next\
+          \ or limit"
         request_id: c948568b2849bdeed5b49e96873c1155
         status: 400
         origin: camp-api-public-cache
@@ -6499,7 +6773,7 @@ components:
               id: 270
               name: Парашюты
             bids:
-            - type: search
+            - type: combined
               value: 65000
           timestamps:
             created: 2024-01-01T10:00:00+03:00
@@ -7302,6 +7576,197 @@ components:
             $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
       description: Неправильный запрос
   schemas:
+    V0GetAutobidResponse:
+      example:
+        settings:
+        - advertId: 0
+          nmId: 6
+          enabled: true
+          positionRange:
+            from: 1
+            to: 5
+          maxBid: 5
+          currency: currency
+        - advertId: 0
+          nmId: 6
+          enabled: true
+          positionRange:
+            from: 1
+            to: 5
+          maxBid: 5
+          currency: currency
+      properties:
+        settings:
+          description: Настройки автобиддера
+          items:
+            $ref: "#/components/schemas/V0AutobidSetting"
+          type: array
+      required:
+      - settings
+      type: object
+    V0AutobidSetting:
+      example:
+        advertId: 0
+        nmId: 6
+        enabled: true
+        positionRange:
+          from: 1
+          to: 5
+        maxBid: 5
+        currency: currency
+      properties:
+        advertId:
+          description: ID кампании
+          format: int64
+          type: integer
+        nmId:
+          description: Артикул WB
+          format: int64
+          type: integer
+        enabled:
+          description: |
+            Статус автобиддера:
+              - `true` — включен
+              - `false` — выключен
+          example: true
+          type: boolean
+        positionRange:
+          $ref: "#/components/schemas/V0AutobidPositionRangeResponse"
+        maxBid:
+          description: "Максимальная ставка за клик в разменных единицах — 0,01 от\
+            \ базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
+          format: int64
+          type: integer
+        currency:
+          description: Код валюты
+          format: ISO 4217
+          type: string
+      required:
+      - advertId
+      - currency
+      - enabled
+      - maxBid
+      - nmId
+      type: object
+    V0AutobidPositionRangeResponse:
+      description: |
+        Диапазон позиций в поиске, который удерживает автобиддер
+      example:
+        from: 1
+        to: 5
+      properties:
+        from:
+          description: Начало диапазона
+          format: int32
+          type: integer
+        to:
+          description: Конец диапазона
+          format: int32
+          type: integer
+      required:
+      - from
+      - to
+      type: object
+    V0AutobidPositionRangeRequest:
+      description: |
+        Диапазон позиций в поиске, который удерживает автобиддер.
+        Параметр обязателен при `"enabled":true`.<br>
+        Допустимые диапазоны:
+          - `"from": 1,"to": 2`
+          - `"from": 3,"to": 10`
+          - `"from": 11,"to": 34`
+      example:
+        from: 1
+        to: 2
+      properties:
+        from:
+          description: Начало диапазона
+          example: 1
+          format: int32
+          type: integer
+        to:
+          description: Конец диапазона
+          example: 2
+          format: int32
+          type: integer
+      required:
+      - from
+      - to
+      type: object
+    V0PutAutobidRequest:
+      example:
+        advertId: 1234567
+        settings:
+        - nmId: 987654321
+          enabled: true
+          positionRange:
+            from: 1
+            to: 2
+          maxBid: 1200
+        - nmId: 987654321
+          enabled: true
+          positionRange:
+            from: 1
+            to: 2
+          maxBid: 1200
+      properties:
+        advertId:
+          description: ID кампании
+          example: 1234567
+          format: int64
+          type: integer
+        settings:
+          description: Настройки автобиддера
+          items:
+            $ref: "#/components/schemas/V0PutAutobidSetting"
+          minItems: 1
+          type: array
+      required:
+      - advertId
+      - settings
+      type: object
+    V0PutAutobidSetting:
+      example:
+        nmId: 987654321
+        enabled: true
+        positionRange:
+          from: 1
+          to: 2
+        maxBid: 1200
+      properties:
+        nmId:
+          description: Артикул WB
+          example: 987654321
+          format: int64
+          type: integer
+        enabled:
+          description: |
+            Установить статус автобиддера:
+            - `true` — включен
+            - `false` — выключен. При выключении автобиддера его текущие настройки сохраняются и применяются при повторном запуске
+          type: boolean
+        positionRange:
+          $ref: "#/components/schemas/V0AutobidPositionRangeRequest"
+        maxBid:
+          description: |
+            Максимальная ставка за клик в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
+
+            Параметр обязателен при `"enabled":true` и должен быть кратным шагу ставки.
+
+
+            Чтобы получить максимально допустимое значение ставки и её шаг, используйте метод получения [конфигурационных значений продвижения](./docs/openapi/promotion#tag/campaignManagement/operation/getV1Config):
+             - `cpcMaxBid` — максимальная ставка
+             - `cpcStep` — шаг ставки
+
+
+            Чтобы получить минимально допустимое значение ставки, используйте метод получения [минимальных ставок для карточек товаров](./docs/openapi/promotion#tag/creatingCampaigns/operation/postV1BidsMin). В запросе укажите `"type":"search"`
+          example: 1200
+          format: int64
+          type: integer
+      required:
+      - enabled
+      - nmId
+      type: object
     V3GetAdvertsResponse:
       example:
         adverts:
@@ -7546,7 +8011,8 @@ components:
         type:
           $ref: "#/components/schemas/V3Placements"
         value:
-          description: Ставка
+          description: "Ставка в разменных единицах — 0,01 от базовой валюты [проф\
+            иля продавца](https://cmp.wildberries.ru/campaigns/finances)"
           format: int64
           type: integer
       required:
@@ -8363,24 +8829,18 @@ components:
       type: object
     V2GetConfigResponse:
       example:
+        cpcMaxBid: 0
+        cpcStep: 6
+        cpmMaxBid: 1
+        cpmStep: 5
         currency: currency
-        currencyCode: 0
-        cpmStep: 6
-        cpcStep: 1
-        minTopUp: 5
-        minDailyLimit: 5
+        currencyCode: 5
+        minDailyLimit: 2
+        minTopUp: 7
       properties:
-        currency:
-          description: "Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
-          format: ISO 4217
-          type: string
-        currencyCode:
-          description: "Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
-          type: integer
-        cpmStep:
-          description: "Шаг ставки в разменных единицах — 0,01 от базовой валюты [п\
-            рофиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-к\
-            ампаний"
+        cpcMaxBid:
+          description: "Максимальная ставка для кампаний CPC в разменных единицах\
+            \ — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
           format: int64
           type: integer
         cpcStep:
@@ -8389,15 +8849,33 @@ components:
             мпаний CPC"
           format: int64
           type: integer
-        minTopUp:
-          description: |
-            Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
-             Например, минимальная сумма пополнения бюджета при `"minTopUp": 10000` и `"currency": "UZS"` — 100 узбекских сум
+        cpmMaxBid:
+          description: "Максимальная ставка для кампаний CPM в разменных единицах\
+            \ — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
           format: int64
+          type: integer
+        cpmStep:
+          description: "Шаг ставки в разменных единицах — 0,01 от базовой валюты [п\
+            рофиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-к\
+            ампаний"
+          format: int64
+          type: integer
+        currency:
+          description: "Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
+          format: ISO 4217
+          type: string
+        currencyCode:
+          description: "Код валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)"
           type: integer
         minDailyLimit:
           description: |
             Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+          format: int64
+          type: integer
+        minTopUp:
+          description: |
+            Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
+             Например, минимальная сумма пополнения бюджета при `"minTopUp": 10000` и `"currency": "UZS"` — 100 узбекских сум
           format: int64
           type: integer
       required:
@@ -10813,7 +11291,7 @@ components:
           description: |
             Тип кампании:
               - `8` — кампания с единой ставкой (**устаревший тип**)
-              - `9` — кампания с единой или ручной ставкой. Тип ставки вы можете получить с помощью метода [Информация о кампаниях](./promotion#tag/campaigns/operation/getV3Adverts), поле `bid_type`
+              - `9` — кампания с единой или ручной ставкой
           type: integer
         status:
           description: Статус кампании

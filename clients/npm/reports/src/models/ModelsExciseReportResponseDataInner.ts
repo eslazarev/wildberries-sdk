@@ -26,11 +26,11 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Валюта
      */
-    currencyNameShort?: string;
+    currencyNameShort: string;
     /**
      * Код маркировки
      */
-    exciseShort?: string;
+    exciseShort: string;
     /**
      * Номер фискального документа (чека полного расчёта), если есть
      */
@@ -42,11 +42,11 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
      */
-    fiscalDt?: string;
+    fiscalDt: string;
     /**
      * Страна покупателя
      */
-    name?: string;
+    name: string;
     /**
      * Артикул WB
      */
@@ -62,7 +62,7 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Цена товара, с НДС
      */
-    price?: number;
+    price: number;
     /**
      * `Rid`
      * 
@@ -72,13 +72,19 @@ export interface ModelsExciseReportResponseDataInner {
      * `Srid`
      * 
      */
-    srid?: string;
+    srid: string;
 }
 
 /**
  * Check if a given object implements the ModelsExciseReportResponseDataInner interface.
  */
 export function instanceOfModelsExciseReportResponseDataInner(value: object): value is ModelsExciseReportResponseDataInner {
+    if ((!('currencyNameShort' in (value as Record<string, any>)) && !('currency_name_short' in (value as Record<string, any>))) || ((value as Record<string, any>)['currencyNameShort'] === undefined && (value as Record<string, any>)['currency_name_short'] === undefined)) return false;
+    if ((!('exciseShort' in (value as Record<string, any>)) && !('excise_short' in (value as Record<string, any>))) || ((value as Record<string, any>)['exciseShort'] === undefined && (value as Record<string, any>)['excise_short'] === undefined)) return false;
+    if ((!('fiscalDt' in (value as Record<string, any>)) && !('fiscal_dt' in (value as Record<string, any>))) || ((value as Record<string, any>)['fiscalDt'] === undefined && (value as Record<string, any>)['fiscal_dt'] === undefined)) return false;
+    if (!('name' in value) || value['name'] === undefined) return false;
+    if (!('price' in value) || value['price'] === undefined) return false;
+    if (!('srid' in value) || value['srid'] === undefined) return false;
     return true;
 }
 
@@ -93,17 +99,17 @@ export function ModelsExciseReportResponseDataInnerFromJSONTyped(json: any, igno
     return {
         
         'barcode': json['barcode'] == null ? undefined : json['barcode'],
-        'currencyNameShort': json['currency_name_short'] == null ? undefined : json['currency_name_short'],
-        'exciseShort': json['excise_short'] == null ? undefined : json['excise_short'],
+        'currencyNameShort': json['currency_name_short'],
+        'exciseShort': json['excise_short'],
         'fiscalDocNumber': json['fiscal_doc_number'] == null ? undefined : json['fiscal_doc_number'],
         'fiscalDriveNumber': json['fiscal_drive_number'] == null ? undefined : json['fiscal_drive_number'],
-        'fiscalDt': json['fiscal_dt'] == null ? undefined : json['fiscal_dt'],
-        'name': json['name'] == null ? undefined : json['name'],
+        'fiscalDt': json['fiscal_dt'],
+        'name': json['name'],
         'nmId': json['nm_id'] == null ? undefined : json['nm_id'],
         'operationTypeId': json['operation_type_id'] == null ? undefined : json['operation_type_id'],
-        'price': json['price'] == null ? undefined : json['price'],
+        'price': json['price'],
         'rid': json['rid'] == null ? undefined : json['rid'],
-        'srid': json['srid'] == null ? undefined : json['srid'],
+        'srid': json['srid'],
     };
 }
 

@@ -89,7 +89,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/0.1.203/go",
+		UserAgent:        "OpenAPI-Generator/0.1.204/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
@@ -99,6 +99,12 @@ func NewConfiguration() *Configuration {
 		},
 		OperationServers: map[string]ServerConfigurations{
 			"DefaultApiService.DeleteV0NormqueryBids": {
+				{
+					URL: "https://advert-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"DefaultApiService.GetV0Autobid": {
 				{
 					URL: "https://advert-api.wildberries.ru",
 					Description: "No description provided",
@@ -369,6 +375,12 @@ func NewConfiguration() *Configuration {
 				},
 			},
 			"DefaultApiService.PutV0AuctionPlacements": {
+				{
+					URL: "https://advert-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"DefaultApiService.PutV0Autobid": {
 				{
 					URL: "https://advert-api.wildberries.ru",
 					Description: "No description provided",

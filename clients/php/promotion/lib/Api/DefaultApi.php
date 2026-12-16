@@ -77,6 +77,9 @@ class DefaultApi
         'deleteV0NormqueryBids' => [
             'application/json',
         ],
+        'getV0Autobid' => [
+            'application/json',
+        ],
         'getV0BidsRecommendations' => [
             'application/json',
         ],
@@ -210,6 +213,9 @@ class DefaultApi
             'application/json',
         ],
         'putV0AuctionPlacements' => [
+            'application/json',
+        ],
+        'putV0Autobid' => [
             'application/json',
         ],
         'putV0DailyLimits' => [
@@ -584,6 +590,408 @@ class DefaultApi
      * @return array an array of host settings
      */
     protected function getHostSettingsFordeleteV0NormqueryBids(): array
+    {
+        return [
+            [
+                "url" => "https://advert-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation getV0Autobid
+     *
+     * Получить настройки автобиддера
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  string $advert_ids ID кампаний (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\Response4XX|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     */
+    public function getV0Autobid($advert_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Autobid'][0])
+    {
+        list($response) = $this->getV0AutobidWithHttpInfo($advert_ids, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV0AutobidWithHttpInfo
+     *
+     * Получить настройки автобиддера
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  string $advert_ids ID кампаний (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\Response4XX|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV0AutobidWithHttpInfo($advert_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Autobid'][0])
+    {
+        $request = $this->getV0AutobidRequest($advert_ids, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\StandardizedBatchError',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\Response4XX',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StandardizedBatchError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\Response4XX',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV0AutobidAsync
+     *
+     * Получить настройки автобиддера
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  string $advert_ids ID кампаний (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV0AutobidAsync($advert_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Autobid'][0])
+    {
+        return $this->getV0AutobidAsyncWithHttpInfo($advert_ids, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV0AutobidAsyncWithHttpInfo
+     *
+     * Получить настройки автобиддера
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  string $advert_ids ID кампаний (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV0AutobidAsyncWithHttpInfo($advert_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Autobid'][0])
+    {
+        $returnType = '\Wildberries\Sdk\Promotion\Model\V0GetAutobidResponse';
+        $request = $this->getV0AutobidRequest($advert_ids, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV0Autobid'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  string $advert_ids ID кампаний (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV0AutobidRequest($advert_ids, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Autobid'][0])
+    {
+
+        // verify the required parameter 'advert_ids' is set
+        if ($advert_ids === null || (is_array($advert_ids) && count($advert_ids) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $advert_ids when calling getV0Autobid'
+            );
+        }
+        
+
+        $resourcePath = '/api/advert/v0/autobid';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $advert_ids,
+            'advertIds', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForgetV0Autobid();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation getV0Autobid
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForgetV0Autobid(): array
     {
         return [
             [
@@ -2101,7 +2509,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Promotion\Model\V0PositionsResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     * @return \Wildberries\Sdk\Promotion\Model\V0PositionsResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\Response4XX|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV0Positions($advert_ids, $begin_date, $end_date, $nm_ids = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Positions'][0])
     {
@@ -2128,7 +2536,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Promotion\Model\V0PositionsResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Promotion\Model\V0PositionsResponse|\Wildberries\Sdk\Promotion\Model\StandardizedBatchError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\Response4XX|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV0PositionsWithHttpInfo($advert_ids, $begin_date, $end_date, $nm_ids = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV0Positions'][0])
     {
@@ -2179,7 +2587,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response',
+                        '\Wildberries\Sdk\Promotion\Model\Response4XX',
                         $request,
                         $response,
                     );
@@ -2240,7 +2648,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response',
+                        '\Wildberries\Sdk\Promotion\Model\Response4XX',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8633,7 +9041,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Promotion\Model\V3GetAdvertsResponse|\Wildberries\Sdk\Promotion\Model\Response400|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     * @return \Wildberries\Sdk\Promotion\Model\V3GetAdvertsResponse|\Wildberries\Sdk\Promotion\Model\Response400|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
      */
     public function getV3Adverts($advert_ids = null, $statuses = null, $next = '', $limit = 50, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Adverts'][0])
     {
@@ -8661,7 +9069,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Promotion\Model\V3GetAdvertsResponse|\Wildberries\Sdk\Promotion\Model\Response400|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Promotion\Model\V3GetAdvertsResponse|\Wildberries\Sdk\Promotion\Model\Response400|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3AdvertsWithHttpInfo($advert_ids = null, $statuses = null, $next = '', $limit = 50, $payment_type = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Adverts'][0])
     {
@@ -8707,6 +9115,12 @@ class DefaultApi
                 case 401:
                     return $this->handleResponseWithDataType(
                         '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response',
                         $request,
                         $response,
                     );
@@ -8760,6 +9174,14 @@ class DefaultApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9080,6 +9502,7 @@ class DefaultApi
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Wildberries\Sdk\Promotion\Model\FullStatsItem[]|\Wildberries\Sdk\Promotion\Model\FullStatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response
+     * @deprecated
      */
     public function getV3Fullstats($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
     {
@@ -9106,6 +9529,7 @@ class DefaultApi
      * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Wildberries\Sdk\Promotion\Model\FullStatsItem[]|\Wildberries\Sdk\Promotion\Model\FullStatsError|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount403Response|\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getV3FullstatsWithHttpInfo($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
     {
@@ -9255,6 +9679,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getV3FullstatsAsync($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
     {
@@ -9284,6 +9709,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getV3FullstatsAsyncWithHttpInfo($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
     {
@@ -9350,6 +9776,7 @@ class DefaultApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getV3FullstatsRequest($ids, $begin_date, $end_date, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3Fullstats'][0])
     {
@@ -9514,7 +9941,7 @@ class DefaultApi
      * if needed, use the 'variables' parameter to pass variables to the host.
      * URL: https://advert-api.wildberries.ru
      *
-     * @param  int[] $advert_ids Список ID рекламных кампаний (required)
+     * @param  int[] $advert_ids Список ID кампаний (required)
      * @param  \DateTime $begin_date Дата начала интервала (required)
      * @param  \DateTime $end_date Дата окончания интервала (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
@@ -9540,7 +9967,7 @@ class DefaultApi
      * if needed, use the 'variables' parameter to pass variables to the host.
      * URL: https://advert-api.wildberries.ru
      *
-     * @param  int[] $advert_ids Список ID рекламных кампаний (required)
+     * @param  int[] $advert_ids Список ID кампаний (required)
      * @param  \DateTime $begin_date Дата начала интервала (required)
      * @param  \DateTime $end_date Дата окончания интервала (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
@@ -9690,7 +10117,7 @@ class DefaultApi
      * if needed, use the 'variables' parameter to pass variables to the host.
      * URL: https://advert-api.wildberries.ru
      *
-     * @param  int[] $advert_ids Список ID рекламных кампаний (required)
+     * @param  int[] $advert_ids Список ID кампаний (required)
      * @param  \DateTime $begin_date Дата начала интервала (required)
      * @param  \DateTime $end_date Дата окончания интервала (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
@@ -9719,7 +10146,7 @@ class DefaultApi
      * if needed, use the 'variables' parameter to pass variables to the host.
      * URL: https://advert-api.wildberries.ru
      *
-     * @param  int[] $advert_ids Список ID рекламных кампаний (required)
+     * @param  int[] $advert_ids Список ID кампаний (required)
      * @param  \DateTime $begin_date Дата начала интервала (required)
      * @param  \DateTime $end_date Дата окончания интервала (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
@@ -9785,7 +10212,7 @@ class DefaultApi
     * if needed, use the 'variables' parameter to pass variables to the host.
      * URL: https://advert-api.wildberries.ru
      *
-     * @param  int[] $advert_ids Список ID рекламных кампаний (required)
+     * @param  int[] $advert_ids Список ID кампаний (required)
      * @param  \DateTime $begin_date Дата начала интервала (required)
      * @param  \DateTime $end_date Дата окончания интервала (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
@@ -18747,6 +19174,336 @@ class DefaultApi
      * @return array an array of host settings
      */
     protected function getHostSettingsForputV0AuctionPlacements(): array
+    {
+        return [
+            [
+                "url" => "https://advert-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation putV0Autobid
+     *
+     * Управление автобиддером
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\V0PutAutobidRequest $v0_put_autobid_request v0_put_autobid_request (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function putV0Autobid($v0_put_autobid_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['putV0Autobid'][0])
+    {
+        $this->putV0AutobidWithHttpInfo($v0_put_autobid_request, $hostIndex, $variables, $contentType);
+    }
+
+    /**
+     * Operation putV0AutobidWithHttpInfo
+     *
+     * Управление автобиддером
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\V0PutAutobidRequest $v0_put_autobid_request (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Promotion\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function putV0AutobidWithHttpInfo($v0_put_autobid_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['putV0Autobid'][0])
+    {
+        $request = $this->putV0AutobidRequest($v0_put_autobid_request, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\StandardizedBatchError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\Response4XX',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Promotion\Model\GetV1PromotionCount401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation putV0AutobidAsync
+     *
+     * Управление автобиддером
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\V0PutAutobidRequest $v0_put_autobid_request (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function putV0AutobidAsync($v0_put_autobid_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['putV0Autobid'][0])
+    {
+        return $this->putV0AutobidAsyncWithHttpInfo($v0_put_autobid_request, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation putV0AutobidAsyncWithHttpInfo
+     *
+     * Управление автобиддером
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\V0PutAutobidRequest $v0_put_autobid_request (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function putV0AutobidAsyncWithHttpInfo($v0_put_autobid_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['putV0Autobid'][0])
+    {
+        $returnType = '';
+        $request = $this->putV0AutobidRequest($v0_put_autobid_request, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'putV0Autobid'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://advert-api.wildberries.ru
+     *
+     * @param  \Wildberries\Sdk\Promotion\Model\V0PutAutobidRequest $v0_put_autobid_request (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['putV0Autobid'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function putV0AutobidRequest($v0_put_autobid_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['putV0Autobid'][0])
+    {
+
+        // verify the required parameter 'v0_put_autobid_request' is set
+        if ($v0_put_autobid_request === null || (is_array($v0_put_autobid_request) && count($v0_put_autobid_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $v0_put_autobid_request when calling putV0Autobid'
+            );
+        }
+
+
+        $resourcePath = '/api/advert/v0/autobid';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($v0_put_autobid_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($v0_put_autobid_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $v0_put_autobid_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForputV0Autobid();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'PUT',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation putV0Autobid
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForputV0Autobid(): array
     {
         return [
             [

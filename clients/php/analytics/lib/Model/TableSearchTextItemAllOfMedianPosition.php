@@ -35,7 +35,7 @@ use \Wildberries\Sdk\Analytics\ObjectSerializer;
  * TableSearchTextItemAllOfMedianPosition Class Doc Comment
  *
  * @category Class
- * @description Медианная позиция. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
+ * @description Медианная позиция. Учитываются только те позиции, из которых покупатели добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
  * @package  Wildberries\Sdk\Analytics
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

@@ -156,7 +156,6 @@ pub enum PostV3DbwOrdersStatusError {
 pub enum PostV3DbwOrdersStatusCancelError {
     Status400(models::ApiBatchError),
     Status401(models::GetV3DbwOrdersNew401Response),
-    Status402(models::GetV3DbwOrdersNew402Response),
     Status403(models::ApiBatchError),
     Status429(models::GetV3DbwOrdersNew401Response),
     UnknownValue(serde_json::Value),
@@ -168,7 +167,6 @@ pub enum PostV3DbwOrdersStatusCancelError {
 pub enum PostV3DbwOrdersStatusConfirmError {
     Status400(models::ApiBatchError),
     Status401(models::GetV3DbwOrdersNew401Response),
-    Status402(models::GetV3DbwOrdersNew402Response),
     Status403(models::ApiBatchError),
     Status429(models::GetV3DbwOrdersNew401Response),
     UnknownValue(serde_json::Value),

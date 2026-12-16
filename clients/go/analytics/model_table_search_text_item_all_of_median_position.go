@@ -19,7 +19,7 @@ import (
 // checks if the TableSearchTextItemAllOfMedianPosition type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TableSearchTextItemAllOfMedianPosition{}
 
-// TableSearchTextItemAllOfMedianPosition Медианная позиция. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
+// TableSearchTextItemAllOfMedianPosition Медианная позиция. Учитываются только те позиции, из которых покупатели добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
 type TableSearchTextItemAllOfMedianPosition struct {
 	// Текущая медианная позиция
 	Current int32 `json:"current"`

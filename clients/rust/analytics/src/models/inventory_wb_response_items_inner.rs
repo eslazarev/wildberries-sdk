@@ -28,13 +28,13 @@ pub struct InventoryWbResponseItemsInner {
     /// [Страна отгрузки](/release-notes?id=605) 
     #[serde(rename = "regionName")]
     pub region_name: String,
-    /// Количество товара на складе, доступное клиентам для добавления в корзину
+    /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity")]
     pub quantity: u64,
-    /// В пути к клиенту
+    /// В пути к покупателю
     #[serde(rename = "inWayToClient")]
     pub in_way_to_client: u64,
-    /// В пути от клиента
+    /// В пути от покупателя
     #[serde(rename = "inWayFromClient")]
     pub in_way_from_client: u64,
 }

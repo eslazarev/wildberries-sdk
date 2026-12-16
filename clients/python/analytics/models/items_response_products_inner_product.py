@@ -37,7 +37,7 @@ class ItemsResponseProductsInnerProduct(BaseModel):
     subject_name: StrictStr = Field(description="Название предмета", alias="subjectName", json_schema_extra={"examples": ["Кроссовки"]})
     tags: List[Tag] = Field(description="Ярлыки")
     product_rating: Union[StrictFloat, StrictInt] = Field(description="Оценка карточки", alias="productRating", json_schema_extra={"examples": [4.5]})
-    feedback_rating: Union[StrictFloat, StrictInt] = Field(description="Оценка пользователей", alias="feedbackRating", json_schema_extra={"examples": [4]})
+    feedback_rating: Union[StrictFloat, StrictInt] = Field(description="Оценка покупателей", alias="feedbackRating", json_schema_extra={"examples": [4]})
     stocks: ItemStocks
     __properties: ClassVar[List[str]] = ["nmId", "title", "vendorCode", "brandName", "subjectId", "subjectName", "tags", "productRating", "feedbackRating", "stocks"]
 

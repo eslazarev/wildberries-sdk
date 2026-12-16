@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// VisibilityInfoVisibility : Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+/// VisibilityInfoVisibility : Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VisibilityInfoVisibility {
     /// Видимость в текущий период
@@ -23,7 +23,7 @@ pub struct VisibilityInfoVisibility {
 }
 
 impl VisibilityInfoVisibility {
-    /// Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+    /// Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
     pub fn new(current: i32) -> VisibilityInfoVisibility {
         VisibilityInfoVisibility {
             current,

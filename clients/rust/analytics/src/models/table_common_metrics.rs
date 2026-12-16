@@ -45,10 +45,10 @@ pub struct TableCommonMetrics {
     pub sale_rate: Box<models::TableCommonMetricsSaleRate>,
     #[serde(rename = "avgStockTurnover")]
     pub avg_stock_turnover: Box<models::TableCommonMetricsAvgStockTurnover>,
-    /// В пути к клиенту, шт.
+    /// В пути к покупателю, шт.
     #[serde(rename = "toClientCount")]
     pub to_client_count: u64,
-    /// В пути от клиента, шт.
+    /// В пути от покупателя, шт.
     #[serde(rename = "fromClientCount")]
     pub from_client_count: u64,
     #[serde(rename = "officeMissingTime")]

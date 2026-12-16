@@ -19,7 +19,7 @@ import (
 // checks if the VisibilityInfoVisibility type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VisibilityInfoVisibility{}
 
-// VisibilityInfoVisibility Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+// VisibilityInfoVisibility Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
 type VisibilityInfoVisibility struct {
 	// Видимость в текущий период
 	Current int32 `json:"current"`

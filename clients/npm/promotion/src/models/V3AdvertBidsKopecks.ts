@@ -32,7 +32,7 @@ export interface V3AdvertBidsKopecks {
      */
     type: V3Placements;
     /**
-     * Ставка
+     * Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
     value: number;
 }

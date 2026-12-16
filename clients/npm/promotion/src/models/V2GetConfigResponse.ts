@@ -20,6 +20,22 @@ import { mapValues } from '../runtime';
  */
 export interface V2GetConfigResponse {
     /**
+     * Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     */
+    cpcMaxBid?: number;
+    /**
+     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
+     */
+    cpcStep: number;
+    /**
+     * Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     */
+    cpmMaxBid?: number;
+    /**
+     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     */
+    cpmStep: number;
+    /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
     currency: string;
@@ -28,36 +44,28 @@ export interface V2GetConfigResponse {
      */
     currencyCode: number;
     /**
-     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
+     * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
+     * 
      */
-    cpmStep: number;
-    /**
-     * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
-     */
-    cpcStep: number;
+    minDailyLimit: number;
     /**
      * Минимальная сумма пополнения бюджета кампании в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      *  Например, минимальная сумма пополнения бюджета при `"minTopUp": 10000` и `"currency": "UZS"` — 100 узбекских сум
      * 
      */
     minTopUp: number;
-    /**
-     * Минимально допустимый размер дневного лимита, вне зависимости от ставок кампании. Указывается в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-     * 
-     */
-    minDailyLimit: number;
 }
 
 /**
  * Check if a given object implements the V2GetConfigResponse interface.
  */
 export function instanceOfV2GetConfigResponse(value: object): value is V2GetConfigResponse {
+    if (!('cpcStep' in value) || value['cpcStep'] === undefined) return false;
+    if (!('cpmStep' in value) || value['cpmStep'] === undefined) return false;
     if (!('currency' in value) || value['currency'] === undefined) return false;
     if (!('currencyCode' in value) || value['currencyCode'] === undefined) return false;
-    if (!('cpmStep' in value) || value['cpmStep'] === undefined) return false;
-    if (!('cpcStep' in value) || value['cpcStep'] === undefined) return false;
-    if (!('minTopUp' in value) || value['minTopUp'] === undefined) return false;
     if (!('minDailyLimit' in value) || value['minDailyLimit'] === undefined) return false;
+    if (!('minTopUp' in value) || value['minTopUp'] === undefined) return false;
     return true;
 }
 
@@ -71,12 +79,14 @@ export function V2GetConfigResponseFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+        'cpcMaxBid': json['cpcMaxBid'] == null ? undefined : json['cpcMaxBid'],
+        'cpcStep': json['cpcStep'],
+        'cpmMaxBid': json['cpmMaxBid'] == null ? undefined : json['cpmMaxBid'],
+        'cpmStep': json['cpmStep'],
         'currency': json['currency'],
         'currencyCode': json['currencyCode'],
-        'cpmStep': json['cpmStep'],
-        'cpcStep': json['cpcStep'],
-        'minTopUp': json['minTopUp'],
         'minDailyLimit': json['minDailyLimit'],
+        'minTopUp': json['minTopUp'],
     };
 }
 
@@ -91,12 +101,14 @@ export function V2GetConfigResponseToJSONTyped(value?: V2GetConfigResponse | nul
 
     return {
         
+        'cpcMaxBid': value['cpcMaxBid'],
+        'cpcStep': value['cpcStep'],
+        'cpmMaxBid': value['cpmMaxBid'],
+        'cpmStep': value['cpmStep'],
         'currency': value['currency'],
         'currencyCode': value['currencyCode'],
-        'cpmStep': value['cpmStep'],
-        'cpcStep': value['cpcStep'],
-        'minTopUp': value['minTopUp'],
         'minDailyLimit': value['minDailyLimit'],
+        'minTopUp': value['minTopUp'],
     };
 }
 

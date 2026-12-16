@@ -61,9 +61,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => 'string',
         'completed_dt' => 'string',
         'dst_office_address' => 'string',
-        'kiz' => 'string',
         'dst_office_id' => 'int',
         'expired_dt' => 'string',
+        'kiz' => 'string',
         'nm_id' => 'int',
         'order_dt' => '\DateTime',
         'order_id' => 'int',
@@ -75,7 +75,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => 'string',
         'sticker_id' => 'string',
         'subject_name' => 'string',
-        'tech_size' => 'string'
+        'tech_size' => 'string',
+        'repayment_method' => 'string',
+        'tracking_number' => 'string'
     ];
 
     /**
@@ -90,9 +92,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => null,
         'completed_dt' => null,
         'dst_office_address' => null,
-        'kiz' => null,
         'dst_office_id' => null,
         'expired_dt' => null,
+        'kiz' => null,
         'nm_id' => null,
         'order_dt' => 'date',
         'order_id' => null,
@@ -104,7 +106,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => null,
         'sticker_id' => null,
         'subject_name' => null,
-        'tech_size' => null
+        'tech_size' => null,
+        'repayment_method' => null,
+        'tracking_number' => null
     ];
 
     /**
@@ -117,9 +121,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => false,
         'completed_dt' => true,
         'dst_office_address' => false,
-        'kiz' => true,
         'dst_office_id' => false,
         'expired_dt' => true,
+        'kiz' => true,
         'nm_id' => false,
         'order_dt' => false,
         'order_id' => false,
@@ -131,7 +135,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => false,
         'sticker_id' => false,
         'subject_name' => false,
-        'tech_size' => false
+        'tech_size' => false,
+        'repayment_method' => false,
+        'tracking_number' => false
     ];
 
     /**
@@ -224,9 +230,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => 'brand',
         'completed_dt' => 'completedDt',
         'dst_office_address' => 'dstOfficeAddress',
-        'kiz' => 'kiz',
         'dst_office_id' => 'dstOfficeId',
         'expired_dt' => 'expiredDt',
+        'kiz' => 'kiz',
         'nm_id' => 'nmId',
         'order_dt' => 'orderDt',
         'order_id' => 'orderId',
@@ -238,7 +244,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => 'returnStatus',
         'sticker_id' => 'stickerId',
         'subject_name' => 'subjectName',
-        'tech_size' => 'techSize'
+        'tech_size' => 'techSize',
+        'repayment_method' => 'repaymentMethod',
+        'tracking_number' => 'trackingNumber'
     ];
 
     /**
@@ -251,9 +259,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => 'setBrand',
         'completed_dt' => 'setCompletedDt',
         'dst_office_address' => 'setDstOfficeAddress',
-        'kiz' => 'setKiz',
         'dst_office_id' => 'setDstOfficeId',
         'expired_dt' => 'setExpiredDt',
+        'kiz' => 'setKiz',
         'nm_id' => 'setNmId',
         'order_dt' => 'setOrderDt',
         'order_id' => 'setOrderId',
@@ -265,7 +273,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => 'setReturnStatus',
         'sticker_id' => 'setStickerId',
         'subject_name' => 'setSubjectName',
-        'tech_size' => 'setTechSize'
+        'tech_size' => 'setTechSize',
+        'repayment_method' => 'setRepaymentMethod',
+        'tracking_number' => 'setTrackingNumber'
     ];
 
     /**
@@ -278,9 +288,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'brand' => 'getBrand',
         'completed_dt' => 'getCompletedDt',
         'dst_office_address' => 'getDstOfficeAddress',
-        'kiz' => 'getKiz',
         'dst_office_id' => 'getDstOfficeId',
         'expired_dt' => 'getExpiredDt',
+        'kiz' => 'getKiz',
         'nm_id' => 'getNmId',
         'order_dt' => 'getOrderDt',
         'order_id' => 'getOrderId',
@@ -292,7 +302,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         'return_status' => 'getReturnStatus',
         'sticker_id' => 'getStickerId',
         'subject_name' => 'getSubjectName',
-        'tech_size' => 'getTechSize'
+        'tech_size' => 'getTechSize',
+        'repayment_method' => 'getRepaymentMethod',
+        'tracking_number' => 'getTrackingNumber'
     ];
 
     /**
@@ -356,9 +368,9 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         $this->setIfExists('brand', $data ?? [], null);
         $this->setIfExists('completed_dt', $data ?? [], null);
         $this->setIfExists('dst_office_address', $data ?? [], null);
-        $this->setIfExists('kiz', $data ?? [], null);
         $this->setIfExists('dst_office_id', $data ?? [], null);
         $this->setIfExists('expired_dt', $data ?? [], null);
+        $this->setIfExists('kiz', $data ?? [], null);
         $this->setIfExists('nm_id', $data ?? [], null);
         $this->setIfExists('order_dt', $data ?? [], null);
         $this->setIfExists('order_id', $data ?? [], null);
@@ -371,6 +383,8 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         $this->setIfExists('sticker_id', $data ?? [], null);
         $this->setIfExists('subject_name', $data ?? [], null);
         $this->setIfExists('tech_size', $data ?? [], null);
+        $this->setIfExists('repayment_method', $data ?? [], null);
+        $this->setIfExists('tracking_number', $data ?? [], null);
     }
 
     /**
@@ -412,14 +426,14 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
         if ($this->container['dst_office_address'] === null) {
             $invalidProperties[] = "'dst_office_address' can't be null";
         }
-        if ($this->container['kiz'] === null && !$this->isNullableSetToNull('kiz')) {
-            $invalidProperties[] = "'kiz' is required";
-        }
         if ($this->container['dst_office_id'] === null) {
             $invalidProperties[] = "'dst_office_id' can't be null";
         }
         if ($this->container['expired_dt'] === null && !$this->isNullableSetToNull('expired_dt')) {
             $invalidProperties[] = "'expired_dt' is required";
+        }
+        if ($this->container['kiz'] === null && !$this->isNullableSetToNull('kiz')) {
+            $invalidProperties[] = "'kiz' is required";
         }
         if ($this->container['nm_id'] === null) {
             $invalidProperties[] = "'nm_id' can't be null";
@@ -585,40 +599,6 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
     }
 
     /**
-     * Gets kiz
-     *
-     * @return string|null
-     */
-    public function getKiz()
-    {
-        return $this->container['kiz'];
-    }
-
-    /**
-     * Sets kiz
-     *
-     * @param string|null $kiz Код маркировки [Честного знака](https://честныйзнак.рф/)
-     *
-     * @return self
-     */
-    public function setKiz($kiz)
-    {
-        if (is_null($kiz)) {
-            array_push($this->openAPINullablesSetToNull, 'kiz');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('kiz', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['kiz'] = $kiz;
-
-        return $this;
-    }
-
-    /**
      * Gets dst_office_id
      *
      * @return int
@@ -675,6 +655,40 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
             }
         }
         $this->container['expired_dt'] = $expired_dt;
+
+        return $this;
+    }
+
+    /**
+     * Gets kiz
+     *
+     * @return string|null
+     */
+    public function getKiz()
+    {
+        return $this->container['kiz'];
+    }
+
+    /**
+     * Sets kiz
+     *
+     * @param string|null $kiz Код маркировки [Честного знака](https://честныйзнак.рф/)
+     *
+     * @return self
+     */
+    public function setKiz($kiz)
+    {
+        if (is_null($kiz)) {
+            array_push($this->openAPINullablesSetToNull, 'kiz');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('kiz', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['kiz'] = $kiz;
 
         return $this;
     }
@@ -1006,6 +1020,60 @@ class ItemReturns200ResponseReportInner implements ModelInterface, ArrayAccess, 
             throw new \InvalidArgumentException('non-nullable tech_size cannot be null');
         }
         $this->container['tech_size'] = $tech_size;
+
+        return $this;
+    }
+
+    /**
+     * Gets repayment_method
+     *
+     * @return string|null
+     */
+    public function getRepaymentMethod()
+    {
+        return $this->container['repayment_method'];
+    }
+
+    /**
+     * Sets repayment_method
+     *
+     * @param string|null $repayment_method Способ возврата. Только для трансграничных возвратов
+     *
+     * @return self
+     */
+    public function setRepaymentMethod($repayment_method)
+    {
+        if (is_null($repayment_method)) {
+            throw new \InvalidArgumentException('non-nullable repayment_method cannot be null');
+        }
+        $this->container['repayment_method'] = $repayment_method;
+
+        return $this;
+    }
+
+    /**
+     * Gets tracking_number
+     *
+     * @return string|null
+     */
+    public function getTrackingNumber()
+    {
+        return $this->container['tracking_number'];
+    }
+
+    /**
+     * Sets tracking_number
+     *
+     * @param string|null $tracking_number Трек-номер. Только для трансграничных возвратов
+     *
+     * @return self
+     */
+    public function setTrackingNumber($tracking_number)
+    {
+        if (is_null($tracking_number)) {
+            throw new \InvalidArgumentException('non-nullable tracking_number cannot be null');
+        }
+        $this->container['tracking_number'] = $tracking_number;
 
         return $this;
     }

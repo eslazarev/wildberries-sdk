@@ -1035,11 +1035,13 @@ paths:
                   quantity: 4
                 - warehouseName: Всего находится на складах
                   quantity: 267
-                - warehouseName: Склад WB РФ
-                  quantity: 134
-                - warehouseName: Склад WB СГТ РФ
-                  quantity: 10
-                - warehouseName: Минск
+                - warehouseName: Склад WB РФ ДФО СГТ
+                  quantity: 11
+                - warehouseName: Склад ПФЦ РФ
+                  quantity: 14
+                - warehouseName: Склад WB РФ СФО
+                  quantity: 119
+                - warehouseName: СК Великий Камень
                   quantity: 123
               schema:
                 items:
@@ -3320,13 +3322,34 @@ paths:
           format: date
           type: integer
         style: form
+      - description: |
+          Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:
+            - `ru` — русский
+            - `en` — английский
+            - `zh` — китайский
+            - `hy` — армянский
+            - `ka` — грузинский
+            - `kk` — казахский
+            - `tg` — таджикский
+            - `tr` — турецкий
+            - `uz` — узбекский
+
+          При этом в поле `dstOfficeAddress`:
+            - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru`
+            - адреса в РФ всегда возвращаются на русском языке
+        explode: true
+        in: query
+        name: locale
+        required: false
+        schema:
+          default: ru
+          example: en
+          type: string
+        style: form
       responses:
         "200":
           content:
             application/json:
-              examples:
-                ReportExample:
-                  $ref: "#/components/examples/ReportExample"
               schema:
                 $ref: "#/components/schemas/ItemReturns200Response"
           description: Успешно
@@ -3404,29 +3427,6 @@ paths:
     - url: https://seller-analytics-api.wildberries.ru
 components:
   examples:
-    ReportExample:
-      description: Успешно
-      value:
-        count: 87
-        report:
-        - sku: "2045928210177"
-          brand: TESHAMOLAK
-          completedDt: 2026-08-14 14:42:36
-          dstOfficeAddress: "Москва, Остаповский Проезд 5с2"
-          dstOfficeId: 50100669
-          expiredDt: 2026-08-11 22:17:14
-          kiz: 0104871647001288215KrIW!/.Tj:Ea
-          nmId: 529427009
-          orderDt: 2026-09-06
-          orderId: 5662461427
-          readyToReturnDt: 2026-09-08 09:14:04
-          returnType: "Возврат товара, который приехал по МП, продавцу"
-          shkId: 57583414023
-          srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
-          returnStatus: В пути в пвз
-          stickerId: "55393548680"
-          subjectName: Футболки
-          techSize: S
     DateFromFieldRequired:
       description: Ошибка в запросе
       value:
@@ -3877,44 +3877,48 @@ components:
       example:
         count: 0
         report:
-        - sku: "1680063403480"
-          brand: dub
-          completedDt: 2025-03-31T11:33:53
-          dstOfficeAddress: Жуковский Улица Маяковского 19
-          kiz: "0102900000376311210G2CIS?ehge)S\x1d91002A\x1d92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-          dstOfficeId: 310105
-          expiredDt: 2025-03-31T11:33:53
-          nmId: 12862181
-          orderDt: 2024-08-26
-          orderId: 2034240826
-          readyToReturnDt: 2025-01-31T08:33:50
+        - sku: "2045928210177"
+          brand: TESHAMOLAK
+          completedDt: 2026-08-14 14:42:36
+          dstOfficeAddress: "Москва, Остаповский Проезд 5с2"
+          dstOfficeId: 50100669
+          expiredDt: 2026-08-11 22:17:14
+          kiz: 0104871647001288215KrIW!/.Tj:Ea
+          nmId: 529427009
+          orderDt: 2026-09-06
+          orderId: 5662461427
+          readyToReturnDt: 2026-09-08 09:14:04
           returnReason: Цвет
-          returnType: Возврат заблокированного товара
-          shkId: 23411783472
-          srid: mp.123130940efa4d67af77f901594c7d2c.r
+          returnType: "Возврат товара, который приехал по МП, продавцу"
+          shkId: 57583414023
+          srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
           returnStatus: В пути в пвз
-          stickerId: "33811984302"
-          subjectName: Багажные бирки
-          techSize: "0"
-        - sku: "1680063403480"
-          brand: dub
-          completedDt: 2025-03-31T11:33:53
-          dstOfficeAddress: Жуковский Улица Маяковского 19
-          kiz: "0102900000376311210G2CIS?ehge)S\x1d91002A\x1d92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-          dstOfficeId: 310105
-          expiredDt: 2025-03-31T11:33:53
-          nmId: 12862181
-          orderDt: 2024-08-26
-          orderId: 2034240826
-          readyToReturnDt: 2025-01-31T08:33:50
+          stickerId: "55393548680"
+          subjectName: Футболки
+          techSize: S
+          repaymentMethod: Заберу из ПВЗ в России
+          trackingNumber: "94584095835"
+        - sku: "2045928210177"
+          brand: TESHAMOLAK
+          completedDt: 2026-08-14 14:42:36
+          dstOfficeAddress: "Москва, Остаповский Проезд 5с2"
+          dstOfficeId: 50100669
+          expiredDt: 2026-08-11 22:17:14
+          kiz: 0104871647001288215KrIW!/.Tj:Ea
+          nmId: 529427009
+          orderDt: 2026-09-06
+          orderId: 5662461427
+          readyToReturnDt: 2026-09-08 09:14:04
           returnReason: Цвет
-          returnType: Возврат заблокированного товара
-          shkId: 23411783472
-          srid: mp.123130940efa4d67af77f901594c7d2c.r
+          returnType: "Возврат товара, который приехал по МП, продавцу"
+          shkId: 57583414023
+          srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
           returnStatus: В пути в пвз
-          stickerId: "33811984302"
-          subjectName: Багажные бирки
-          techSize: "0"
+          stickerId: "55393548680"
+          subjectName: Футболки
+          techSize: S
+          repaymentMethod: Заберу из ПВЗ в России
+          trackingNumber: "94584095835"
       properties:
         count:
           description: Общее количество возвратов за запрашиваемый период
@@ -5390,73 +5394,75 @@ components:
       type: object
     ItemReturns200Response_report_inner:
       example:
-        sku: "1680063403480"
-        brand: dub
-        completedDt: 2025-03-31T11:33:53
-        dstOfficeAddress: Жуковский Улица Маяковского 19
-        kiz: "0102900000376311210G2CIS?ehge)S\x1d91002A\x1d92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-        dstOfficeId: 310105
-        expiredDt: 2025-03-31T11:33:53
-        nmId: 12862181
-        orderDt: 2024-08-26
-        orderId: 2034240826
-        readyToReturnDt: 2025-01-31T08:33:50
+        sku: "2045928210177"
+        brand: TESHAMOLAK
+        completedDt: 2026-08-14 14:42:36
+        dstOfficeAddress: "Москва, Остаповский Проезд 5с2"
+        dstOfficeId: 50100669
+        expiredDt: 2026-08-11 22:17:14
+        kiz: 0104871647001288215KrIW!/.Tj:Ea
+        nmId: 529427009
+        orderDt: 2026-09-06
+        orderId: 5662461427
+        readyToReturnDt: 2026-09-08 09:14:04
         returnReason: Цвет
-        returnType: Возврат заблокированного товара
-        shkId: 23411783472
-        srid: mp.123130940efa4d67af77f901594c7d2c.r
+        returnType: "Возврат товара, который приехал по МП, продавцу"
+        shkId: 57583414023
+        srid: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
         returnStatus: В пути в пвз
-        stickerId: "33811984302"
-        subjectName: Багажные бирки
-        techSize: "0"
+        stickerId: "55393548680"
+        subjectName: Футболки
+        techSize: S
+        repaymentMethod: Заберу из ПВЗ в России
+        trackingNumber: "94584095835"
       properties:
         sku:
           description: Баркод
-          example: "1680063403480"
+          example: "2045928210177"
           type: string
         brand:
           description: Бренд
-          example: dub
+          example: TESHAMOLAK
           type: string
         completedDt:
           description: Дата и время выдачи возврата продавцу
-          example: 2025-03-31T11:33:53
+          example: 2026-08-14 14:42:36
           nullable: true
           type: string
         dstOfficeAddress:
           description: Адрес ПВЗ для выдачи возврата продавцу
-          example: Жуковский Улица Маяковского 19
-          type: string
-        kiz:
-          description: "Код маркировки [Честного знака](https://честныйзнак.рф/)"
-          example: "0102900000376311210G2CIS?ehge)S\x1d91002A\x1d92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="
-          nullable: true
+          example: "Москва, Остаповский Проезд 5с2"
           type: string
         dstOfficeId:
           description: ID ПВЗ для выдачи возврата продавцу
-          example: 310105
+          example: 50100669
           type: integer
         expiredDt:
           description: Дата и время истечения срока хранения возврата
-          example: 2025-03-31T11:33:53
+          example: 2026-08-11 22:17:14
+          nullable: true
+          type: string
+        kiz:
+          description: "Код маркировки [Честного знака](https://честныйзнак.рф/)"
+          example: 0104871647001288215KrIW!/.Tj:Ea
           nullable: true
           type: string
         nmId:
           description: Артикул WB
-          example: 12862181
+          example: 529427009
           type: integer
         orderDt:
           description: Дата заказа на возврат
-          example: 2024-08-26
+          example: 2026-09-06
           format: date
           type: string
         orderId:
           description: ID сборочного задания
-          example: 2034240826
+          example: 5662461427
           type: integer
         readyToReturnDt:
           description: Дата и время готовности возврата к выдаче
-          example: 2025-01-31T08:33:50
+          example: 2026-09-08 09:14:04
           nullable: true
           type: string
         returnReason:
@@ -5466,15 +5472,15 @@ components:
           type: string
         returnType:
           description: Тип возврата
-          example: Возврат заблокированного товара
+          example: "Возврат товара, который приехал по МП, продавцу"
           type: string
         shkId:
           description: Штрихкод
-          example: 23411783472
+          example: 57583414023
           type: integer
         srid:
           description: ID заказа на возврат
-          example: mp.123130940efa4d67af77f901594c7d2c.r
+          example: mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r
           type: string
         returnStatus:
           description: Статус возврата
@@ -5482,15 +5488,23 @@ components:
           type: string
         stickerId:
           description: Стикер заказа на возврат
-          example: "33811984302"
+          example: "55393548680"
           type: string
         subjectName:
           description: Предмет
-          example: Багажные бирки
+          example: Футболки
           type: string
         techSize:
           description: Размер
-          example: "0"
+          example: S
+          type: string
+        repaymentMethod:
+          description: Способ возврата. Только для трансграничных возвратов
+          example: Заберу из ПВЗ в России
+          type: string
+        trackingNumber:
+          description: Трек-номер. Только для трансграничных возвратов
+          example: "94584095835"
           type: string
       required:
       - brand
@@ -5581,6 +5595,13 @@ components:
             `Srid`
           example: 7513432034713632943.1.0
           type: string
+      required:
+      - currency_name_short
+      - excise_short
+      - fiscal_dt
+      - name
+      - price
+      - srid
       type: object
     MeasurementPenalties_data_reports_inner:
       example:

@@ -22,7 +22,7 @@ var _ MappedNullable = &V3AdvertBidsKopecks{}
 // V3AdvertBidsKopecks struct for V3AdvertBidsKopecks
 type V3AdvertBidsKopecks struct {
 	Type V3Placements `json:"type"`
-	// Ставка
+	// Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
 	Value int64 `json:"value"`
 }
 

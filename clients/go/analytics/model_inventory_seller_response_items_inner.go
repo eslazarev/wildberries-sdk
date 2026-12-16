@@ -31,7 +31,7 @@ type InventorySellerResponseItemsInner struct {
 	WarehouseName string `json:"warehouseName"`
 	// Регион отгрузки
 	RegionName string `json:"regionName"`
-	// Количество товара на складе, доступное клиентам для добавления в корзину
+	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity int32 `json:"quantity"`
 }
 

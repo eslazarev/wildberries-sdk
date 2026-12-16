@@ -17,11 +17,11 @@ pub struct ModelsExciseReportResponseDataInner {
     #[serde(rename = "barcode", skip_serializing_if = "Option::is_none")]
     pub barcode: Option<String>,
     /// Валюта
-    #[serde(rename = "currency_name_short", skip_serializing_if = "Option::is_none")]
-    pub currency_name_short: Option<String>,
+    #[serde(rename = "currency_name_short")]
+    pub currency_name_short: String,
     /// Код маркировки
-    #[serde(rename = "excise_short", skip_serializing_if = "Option::is_none")]
-    pub excise_short: Option<String>,
+    #[serde(rename = "excise_short")]
+    pub excise_short: String,
     /// Номер фискального документа (чека полного расчёта), если есть
     #[serde(rename = "fiscal_doc_number", skip_serializing_if = "Option::is_none")]
     pub fiscal_doc_number: Option<i32>,
@@ -29,11 +29,11 @@ pub struct ModelsExciseReportResponseDataInner {
     #[serde(rename = "fiscal_drive_number", skip_serializing_if = "Option::is_none")]
     pub fiscal_drive_number: Option<String>,
     /// Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
-    #[serde(rename = "fiscal_dt", skip_serializing_if = "Option::is_none")]
-    pub fiscal_dt: Option<String>,
+    #[serde(rename = "fiscal_dt")]
+    pub fiscal_dt: String,
     /// Страна покупателя
-    #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+    #[serde(rename = "name")]
+    pub name: String,
     /// Артикул WB
     #[serde(rename = "nm_id", skip_serializing_if = "Option::is_none")]
     pub nm_id: Option<i32>,
@@ -41,31 +41,31 @@ pub struct ModelsExciseReportResponseDataInner {
     #[serde(rename = "operation_type_id", skip_serializing_if = "Option::is_none")]
     pub operation_type_id: Option<i32>,
     /// Цена товара, с НДС
-    #[serde(rename = "price", skip_serializing_if = "Option::is_none")]
-    pub price: Option<f64>,
+    #[serde(rename = "price")]
+    pub price: f64,
     /// `Rid` 
     #[serde(rename = "rid", skip_serializing_if = "Option::is_none")]
     pub rid: Option<i32>,
     /// `Srid` 
-    #[serde(rename = "srid", skip_serializing_if = "Option::is_none")]
-    pub srid: Option<String>,
+    #[serde(rename = "srid")]
+    pub srid: String,
 }
 
 impl ModelsExciseReportResponseDataInner {
-    pub fn new() -> ModelsExciseReportResponseDataInner {
+    pub fn new(currency_name_short: String, excise_short: String, fiscal_dt: String, name: String, price: f64, srid: String) -> ModelsExciseReportResponseDataInner {
         ModelsExciseReportResponseDataInner {
             barcode: None,
-            currency_name_short: None,
-            excise_short: None,
+            currency_name_short,
+            excise_short,
             fiscal_doc_number: None,
             fiscal_drive_number: None,
-            fiscal_dt: None,
-            name: None,
+            fiscal_dt,
+            name,
             nm_id: None,
             operation_type_id: None,
-            price: None,
+            price,
             rid: None,
-            srid: None,
+            srid,
         }
     }
 }

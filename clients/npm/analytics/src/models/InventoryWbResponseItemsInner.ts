@@ -43,15 +43,15 @@ export interface InventoryWbResponseItemsInner {
      */
     regionName: string;
     /**
-     * Количество товара на складе, доступное клиентам для добавления в корзину
+     * Количество товара на складе, доступное покупателям для добавления в корзину
      */
     quantity: number;
     /**
-     * В пути к клиенту
+     * В пути к покупателю
      */
     inWayToClient: number;
     /**
-     * В пути от клиента
+     * В пути от покупателя
      */
     inWayFromClient: number;
 }

@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UpdateSupplyShippingMethod {
-    /// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
-    #[serde(rename = "shippingDt")]
-    pub shipping_dt: String,
+    /// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ (\"cargoType\":1) и КГТ+ (\"cargoType\":3)
+    #[serde(rename = "shippingDt", skip_serializing_if = "Option::is_none")]
+    pub shipping_dt: Option<String>,
     /// ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
     #[serde(rename = "shippingPointId")]
     pub shipping_point_id: i32,
@@ -28,9 +28,9 @@ pub struct UpdateSupplyShippingMethod {
 }
 
 impl UpdateSupplyShippingMethod {
-    pub fn new(shipping_dt: String, shipping_point_id: i32, shipping_type: ShippingType, supply_id: String) -> UpdateSupplyShippingMethod {
+    pub fn new(shipping_point_id: i32, shipping_type: ShippingType, supply_id: String) -> UpdateSupplyShippingMethod {
         UpdateSupplyShippingMethod {
-            shipping_dt,
+            shipping_dt: None,
             shipping_point_id,
             shipping_type,
             supply_id,

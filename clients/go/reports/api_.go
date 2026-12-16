@@ -2102,6 +2102,7 @@ type ApiGetV1ItemReturnsRequest struct {
 	status *string
 	limit *int32
 	offset *int32
+	locale *string
 }
 
 // Дата начала отчётного периода
@@ -2131,6 +2132,12 @@ func (r ApiGetV1ItemReturnsRequest) Limit(limit int32) ApiGetV1ItemReturnsReques
 // Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
 func (r ApiGetV1ItemReturnsRequest) Offset(offset int32) ApiGetV1ItemReturnsRequest {
 	r.offset = &offset
+	return r
+}
+
+// Язык полей ответа &#x60;returnType&#x60;, &#x60;returnStatus&#x60;, &#x60;subjectName&#x60; и &#x60;repaymentMethod&#x60;:   - &#x60;ru&#x60; — русский   - &#x60;en&#x60; — английский   - &#x60;zh&#x60; — китайский   - &#x60;hy&#x60; — армянский   - &#x60;ka&#x60; — грузинский   - &#x60;kk&#x60; — казахский   - &#x60;tg&#x60; — таджикский   - &#x60;tr&#x60; — турецкий   - &#x60;uz&#x60; — узбекский  При этом в поле &#x60;dstOfficeAddress&#x60;:   - адреса за пределами РФ возвращаются на английском языке при любом &#x60;locale&#x60;, кроме &#x60;ru&#x60;   - адреса в РФ всегда возвращаются на русском языке 
+func (r ApiGetV1ItemReturnsRequest) Locale(locale string) ApiGetV1ItemReturnsRequest {
+	r.locale = &locale
 	return r
 }
 
@@ -2215,6 +2222,13 @@ func (a *DefaultApiService) GetV1ItemReturnsExecute(r ApiGetV1ItemReturnsRequest
 		var defaultValue int32 = 0
 		parameterAddToHeaderOrQuery(localVarQueryParams, "offset", defaultValue, "form", "")
 		r.offset = &defaultValue
+	}
+	if r.locale != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "locale", r.locale, "form", "")
+	} else {
+		var defaultValue string = "ru"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "locale", defaultValue, "form", "")
+		r.locale = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface UpdateSupplyShippingMethod {
     /**
-     * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+     * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)
      */
-    shippingDt: string;
+    shippingDt?: string;
     /**
      * ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
      */
@@ -55,7 +55,6 @@ export type UpdateSupplyShippingMethodShippingTypeEnum = typeof UpdateSupplyShip
  * Check if a given object implements the UpdateSupplyShippingMethod interface.
  */
 export function instanceOfUpdateSupplyShippingMethod(value: object): value is UpdateSupplyShippingMethod {
-    if (!('shippingDt' in value) || value['shippingDt'] === undefined) return false;
     if (!('shippingPointId' in value) || value['shippingPointId'] === undefined) return false;
     if (!('shippingType' in value) || value['shippingType'] === undefined) return false;
     if (!('supplyId' in value) || value['supplyId'] === undefined) return false;
@@ -72,7 +71,7 @@ export function UpdateSupplyShippingMethodFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'shippingDt': json['shippingDt'],
+        'shippingDt': json['shippingDt'] == null ? undefined : json['shippingDt'],
         'shippingPointId': json['shippingPointId'],
         'shippingType': json['shippingType'],
         'supplyId': json['supplyId'],

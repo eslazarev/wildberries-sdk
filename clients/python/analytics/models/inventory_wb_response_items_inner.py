@@ -32,9 +32,9 @@ class InventoryWbResponseItemsInner(BaseModel):
     warehouse_id: StrictInt = Field(description="[ID склада](/release-notes?id=605) ", alias="warehouseId", json_schema_extra={"examples": [-999999]})
     warehouse_name: StrictStr = Field(description="[Название склада](/release-notes?id=605) ", alias="warehouseName", json_schema_extra={"examples": ["Склад WB РФ"]})
     region_name: StrictStr = Field(description="[Страна отгрузки](/release-notes?id=605) ", alias="regionName", json_schema_extra={"examples": ["Россия"]})
-    quantity: StrictInt = Field(description="Количество товара на складе, доступное клиентам для добавления в корзину", json_schema_extra={"examples": [43]})
-    in_way_to_client: StrictInt = Field(description="В пути к клиенту", alias="inWayToClient", json_schema_extra={"examples": [14]})
-    in_way_from_client: StrictInt = Field(description="В пути от клиента", alias="inWayFromClient", json_schema_extra={"examples": [11]})
+    quantity: StrictInt = Field(description="Количество товара на складе, доступное покупателям для добавления в корзину", json_schema_extra={"examples": [43]})
+    in_way_to_client: StrictInt = Field(description="В пути к покупателю", alias="inWayToClient", json_schema_extra={"examples": [14]})
+    in_way_from_client: StrictInt = Field(description="В пути от покупателя", alias="inWayFromClient", json_schema_extra={"examples": [11]})
     __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "quantity", "inWayToClient", "inWayFromClient"]
 
     model_config = ConfigDict(

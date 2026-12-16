@@ -12,6 +12,8 @@ package reports
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ModelsExciseReportResponseDataInner type satisfies the MappedNullable interface at compile time
@@ -22,35 +24,43 @@ type ModelsExciseReportResponseDataInner struct {
 	// Баркод
 	Barcode *string `json:"barcode,omitempty"`
 	// Валюта
-	CurrencyNameShort *string `json:"currency_name_short,omitempty"`
+	CurrencyNameShort string `json:"currency_name_short"`
 	// Код маркировки
-	ExciseShort *string `json:"excise_short,omitempty"`
+	ExciseShort string `json:"excise_short"`
 	// Номер фискального документа (чека полного расчёта), если есть
 	FiscalDocNumber *int32 `json:"fiscal_doc_number,omitempty"`
 	// Номер фискального накопителя, если есть
 	FiscalDriveNumber *string `json:"fiscal_drive_number,omitempty"`
 	// Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
-	FiscalDt *string `json:"fiscal_dt,omitempty"`
+	FiscalDt string `json:"fiscal_dt"`
 	// Страна покупателя
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 	// Артикул WB
 	NmId *int32 `json:"nm_id,omitempty"`
 	// Тип операции, если есть:    * `1` — вывод из оборота   * `2` — возврат в оборот 
 	OperationTypeId *int32 `json:"operation_type_id,omitempty"`
 	// Цена товара, с НДС
-	Price *float32 `json:"price,omitempty"`
+	Price float32 `json:"price"`
 	// `Rid` 
 	Rid *int32 `json:"rid,omitempty"`
 	// `Srid` 
-	Srid *string `json:"srid,omitempty"`
+	Srid string `json:"srid"`
 }
+
+type _ModelsExciseReportResponseDataInner ModelsExciseReportResponseDataInner
 
 // NewModelsExciseReportResponseDataInner instantiates a new ModelsExciseReportResponseDataInner object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsExciseReportResponseDataInner() *ModelsExciseReportResponseDataInner {
+func NewModelsExciseReportResponseDataInner(currencyNameShort string, exciseShort string, fiscalDt string, name string, price float32, srid string) *ModelsExciseReportResponseDataInner {
 	this := ModelsExciseReportResponseDataInner{}
+	this.CurrencyNameShort = currencyNameShort
+	this.ExciseShort = exciseShort
+	this.FiscalDt = fiscalDt
+	this.Name = name
+	this.Price = price
+	this.Srid = srid
 	return &this
 }
 
@@ -94,68 +104,52 @@ func (o *ModelsExciseReportResponseDataInner) SetBarcode(v string) {
 	o.Barcode = &v
 }
 
-// GetCurrencyNameShort returns the CurrencyNameShort field value if set, zero value otherwise.
+// GetCurrencyNameShort returns the CurrencyNameShort field value
 func (o *ModelsExciseReportResponseDataInner) GetCurrencyNameShort() string {
-	if o == nil || IsNil(o.CurrencyNameShort) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.CurrencyNameShort
+
+	return o.CurrencyNameShort
 }
 
-// GetCurrencyNameShortOk returns a tuple with the CurrencyNameShort field value if set, nil otherwise
+// GetCurrencyNameShortOk returns a tuple with the CurrencyNameShort field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetCurrencyNameShortOk() (*string, bool) {
-	if o == nil || IsNil(o.CurrencyNameShort) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CurrencyNameShort, true
+	return &o.CurrencyNameShort, true
 }
 
-// HasCurrencyNameShort returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasCurrencyNameShort() bool {
-	if o != nil && !IsNil(o.CurrencyNameShort) {
-		return true
-	}
-
-	return false
-}
-
-// SetCurrencyNameShort gets a reference to the given string and assigns it to the CurrencyNameShort field.
+// SetCurrencyNameShort sets field value
 func (o *ModelsExciseReportResponseDataInner) SetCurrencyNameShort(v string) {
-	o.CurrencyNameShort = &v
+	o.CurrencyNameShort = v
 }
 
-// GetExciseShort returns the ExciseShort field value if set, zero value otherwise.
+// GetExciseShort returns the ExciseShort field value
 func (o *ModelsExciseReportResponseDataInner) GetExciseShort() string {
-	if o == nil || IsNil(o.ExciseShort) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ExciseShort
+
+	return o.ExciseShort
 }
 
-// GetExciseShortOk returns a tuple with the ExciseShort field value if set, nil otherwise
+// GetExciseShortOk returns a tuple with the ExciseShort field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetExciseShortOk() (*string, bool) {
-	if o == nil || IsNil(o.ExciseShort) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ExciseShort, true
+	return &o.ExciseShort, true
 }
 
-// HasExciseShort returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasExciseShort() bool {
-	if o != nil && !IsNil(o.ExciseShort) {
-		return true
-	}
-
-	return false
-}
-
-// SetExciseShort gets a reference to the given string and assigns it to the ExciseShort field.
+// SetExciseShort sets field value
 func (o *ModelsExciseReportResponseDataInner) SetExciseShort(v string) {
-	o.ExciseShort = &v
+	o.ExciseShort = v
 }
 
 // GetFiscalDocNumber returns the FiscalDocNumber field value if set, zero value otherwise.
@@ -222,68 +216,52 @@ func (o *ModelsExciseReportResponseDataInner) SetFiscalDriveNumber(v string) {
 	o.FiscalDriveNumber = &v
 }
 
-// GetFiscalDt returns the FiscalDt field value if set, zero value otherwise.
+// GetFiscalDt returns the FiscalDt field value
 func (o *ModelsExciseReportResponseDataInner) GetFiscalDt() string {
-	if o == nil || IsNil(o.FiscalDt) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.FiscalDt
+
+	return o.FiscalDt
 }
 
-// GetFiscalDtOk returns a tuple with the FiscalDt field value if set, nil otherwise
+// GetFiscalDtOk returns a tuple with the FiscalDt field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetFiscalDtOk() (*string, bool) {
-	if o == nil || IsNil(o.FiscalDt) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FiscalDt, true
+	return &o.FiscalDt, true
 }
 
-// HasFiscalDt returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasFiscalDt() bool {
-	if o != nil && !IsNil(o.FiscalDt) {
-		return true
-	}
-
-	return false
-}
-
-// SetFiscalDt gets a reference to the given string and assigns it to the FiscalDt field.
+// SetFiscalDt sets field value
 func (o *ModelsExciseReportResponseDataInner) SetFiscalDt(v string) {
-	o.FiscalDt = &v
+	o.FiscalDt = v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *ModelsExciseReportResponseDataInner) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *ModelsExciseReportResponseDataInner) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
 // GetNmId returns the NmId field value if set, zero value otherwise.
@@ -350,36 +328,28 @@ func (o *ModelsExciseReportResponseDataInner) SetOperationTypeId(v int32) {
 	o.OperationTypeId = &v
 }
 
-// GetPrice returns the Price field value if set, zero value otherwise.
+// GetPrice returns the Price field value
 func (o *ModelsExciseReportResponseDataInner) GetPrice() float32 {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		var ret float32
 		return ret
 	}
-	return *o.Price
+
+	return o.Price
 }
 
-// GetPriceOk returns a tuple with the Price field value if set, nil otherwise
+// GetPriceOk returns a tuple with the Price field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetPriceOk() (*float32, bool) {
-	if o == nil || IsNil(o.Price) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Price, true
+	return &o.Price, true
 }
 
-// HasPrice returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasPrice() bool {
-	if o != nil && !IsNil(o.Price) {
-		return true
-	}
-
-	return false
-}
-
-// SetPrice gets a reference to the given float32 and assigns it to the Price field.
+// SetPrice sets field value
 func (o *ModelsExciseReportResponseDataInner) SetPrice(v float32) {
-	o.Price = &v
+	o.Price = v
 }
 
 // GetRid returns the Rid field value if set, zero value otherwise.
@@ -414,36 +384,28 @@ func (o *ModelsExciseReportResponseDataInner) SetRid(v int32) {
 	o.Rid = &v
 }
 
-// GetSrid returns the Srid field value if set, zero value otherwise.
+// GetSrid returns the Srid field value
 func (o *ModelsExciseReportResponseDataInner) GetSrid() string {
-	if o == nil || IsNil(o.Srid) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Srid
+
+	return o.Srid
 }
 
-// GetSridOk returns a tuple with the Srid field value if set, nil otherwise
+// GetSridOk returns a tuple with the Srid field value
 // and a boolean to check if the value has been set.
 func (o *ModelsExciseReportResponseDataInner) GetSridOk() (*string, bool) {
-	if o == nil || IsNil(o.Srid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Srid, true
+	return &o.Srid, true
 }
 
-// HasSrid returns a boolean if a field has been set.
-func (o *ModelsExciseReportResponseDataInner) HasSrid() bool {
-	if o != nil && !IsNil(o.Srid) {
-		return true
-	}
-
-	return false
-}
-
-// SetSrid gets a reference to the given string and assigns it to the Srid field.
+// SetSrid sets field value
 func (o *ModelsExciseReportResponseDataInner) SetSrid(v string) {
-	o.Srid = &v
+	o.Srid = v
 }
 
 func (o ModelsExciseReportResponseDataInner) MarshalJSON() ([]byte, error) {
@@ -459,40 +421,70 @@ func (o ModelsExciseReportResponseDataInner) ToMap() (map[string]interface{}, er
 	if !IsNil(o.Barcode) {
 		toSerialize["barcode"] = o.Barcode
 	}
-	if !IsNil(o.CurrencyNameShort) {
-		toSerialize["currency_name_short"] = o.CurrencyNameShort
-	}
-	if !IsNil(o.ExciseShort) {
-		toSerialize["excise_short"] = o.ExciseShort
-	}
+	toSerialize["currency_name_short"] = o.CurrencyNameShort
+	toSerialize["excise_short"] = o.ExciseShort
 	if !IsNil(o.FiscalDocNumber) {
 		toSerialize["fiscal_doc_number"] = o.FiscalDocNumber
 	}
 	if !IsNil(o.FiscalDriveNumber) {
 		toSerialize["fiscal_drive_number"] = o.FiscalDriveNumber
 	}
-	if !IsNil(o.FiscalDt) {
-		toSerialize["fiscal_dt"] = o.FiscalDt
-	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
+	toSerialize["fiscal_dt"] = o.FiscalDt
+	toSerialize["name"] = o.Name
 	if !IsNil(o.NmId) {
 		toSerialize["nm_id"] = o.NmId
 	}
 	if !IsNil(o.OperationTypeId) {
 		toSerialize["operation_type_id"] = o.OperationTypeId
 	}
-	if !IsNil(o.Price) {
-		toSerialize["price"] = o.Price
-	}
+	toSerialize["price"] = o.Price
 	if !IsNil(o.Rid) {
 		toSerialize["rid"] = o.Rid
 	}
-	if !IsNil(o.Srid) {
-		toSerialize["srid"] = o.Srid
-	}
+	toSerialize["srid"] = o.Srid
 	return toSerialize, nil
+}
+
+func (o *ModelsExciseReportResponseDataInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"currency_name_short",
+		"excise_short",
+		"fiscal_dt",
+		"name",
+		"price",
+		"srid",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varModelsExciseReportResponseDataInner := _ModelsExciseReportResponseDataInner{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varModelsExciseReportResponseDataInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ModelsExciseReportResponseDataInner(varModelsExciseReportResponseDataInner)
+
+	return err
 }
 
 type NullableModelsExciseReportResponseDataInner struct {

@@ -270,6 +270,7 @@ go get github.com/eslazarev/wildberries-sdk/clients/go/orders_fbs
 
 ### promotion (`promotion`)
 - `promotion.DefaultApiService.DeleteV0NormqueryBids` — `DELETE /adv/v0/normquery/bids` — Удалить ставки поисковых кластеров
+- `promotion.DefaultApiService.GetV0Autobid` — `GET /api/advert/v0/autobid` — Получить настройки автобиддера
 - `promotion.DefaultApiService.GetV0BidsRecommendations` — `GET /api/advert/v0/bids/recommendations` — Рекомендуемые ставки для карточек товаров и поисковых кластеров
 - `promotion.DefaultApiService.GetV0DailyLimits` — `GET /api/advert/v0/daily-limits` — Получить настройки дневных лимитов кампаний
 - `promotion.DefaultApiService.GetV0Delete` — `GET /adv/v0/delete` — Удаление кампании
@@ -315,6 +316,7 @@ go get github.com/eslazarev/wildberries-sdk/clients/go/orders_fbs
 - `promotion.DefaultApiService.PostV2SeacatSaveAd` — `POST /adv/v2/seacat/save-ad` — Создать кампанию
 - `promotion.DefaultApiService.PostV2SupplierNms` — `POST /adv/v2/supplier/nms` — Карточки товаров для кампаний
 - `promotion.DefaultApiService.PutV0AuctionPlacements` — `PUT /adv/v0/auction/placements` — Изменение мест размещения в кампаниях с ручной ставкой
+- `promotion.DefaultApiService.PutV0Autobid` — `PUT /api/advert/v0/autobid` — Управление автобиддером
 - `promotion.DefaultApiService.PutV0DailyLimits` — `PUT /api/advert/v0/daily-limits` — Настройка дневных лимитов кампаний
 
 ### communications (`communications`)
