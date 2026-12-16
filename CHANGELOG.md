@@ -1,6 +1,26 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.16)
+- Orders FBS: в методах работы с поставками добавлены новые примеры ошибок — `NoOrders` (409, нет заказов в поставке), `SupplyNeedBoxes` (ПВЗ не примет поставку без грузомест), `WaybillRequired` (не указан/не прошёл проверку ID ЭТрН)
+- Orders FBS: уточнена логика добавления грузомест — теперь в одном грузоместе может быть только один заказ (ранее допускалось несколько)
+- Orders FBS: в схеме `UpdateSupplyShippingMethod` поле `shippingDt` исключено из `required`; в описании уточнено, что дата отгрузки обязательна только для заказов МГТ (`cargoType: 1`) и КГТ+ (`cargoType: 3`)
+- Orders DBW: исправлена ссылка в описании процесса перевода задания «на сборку» (`postV3DbwOrdersStatusConfirm` вместо опечатки `...Cnfirm`)
+- Orders DBW: из ответов некоторых методов удалён статус `402` (ссылка на `#/components/responses/402`)
+- Orders DBW: изменён формат примеров batch-ошибок — поле `detail` теперь строка (`''`), а не объект (`{}`)
+- Promotion (Управление кампаниями): добавлены новые эндпоинты автобиддера для CPC-кампаний — `GET /api/advert/v0/autobid` (получить настройки, лимит 5 rps) и `PUT /api/advert/v0/autobid` (включение/выключение и обновление настроек, лимит 1 rps)
+- Promotion (Управление кампаниями): добавлены схемы автобиддера `V0GetAutobidResponse`, `V0PutAutobidRequest` и связанные структуры (`positionRange`, `maxBid`, `currency`); `positionRange` обязателен при `enabled=true` и допускает только диапазоны 1–2, 3–10, 11–34
+- Promotion (Кампании): метод `GET /.../getV3Adverts` помечен как read-only (`x-readonly-method: true`) и получил явный ответ `403`
+- Promotion (Статистика): `GET /.../getV3Fullstats` помечен как `deprecated` и будет отключён 8 февраля (ссылка на release notes)
+- Promotion (Статистика): для `GET /.../getV4Fullstats` детализирован ответ `403` (problem+json с примерами `Response403TokenCategory/Type`); уточнено описание параметра `advertIds` («ID кампаний»)
+- Promotion (Конфиг): в `V2GetConfigResponse` добавлены поля `cpcMaxBid`, `cpmMaxBid` и уточнены описания ставок/шагов как «в разменных единицах (0,01 базовой валюты)»; пример ответа вынесен в `components/examples/V2GetConfigResponseExmpl`
+- Promotion (Ошибки/примеры): обновлён текст ошибки несовместимости параметров — `advertIds` теперь нельзя использовать вместе с `statuses`, `paymentType`, `next`, `limit`; в примере ставок изменён `bids[].type` с `search` на `combined`
+- Analytics: правки формулировок в описаниях полей («покупатель» вместо «пользователь/клиент»), а также обновлён пример `offset` на `0` (ранее `500000`)
+- Reports (Возвраты): добавлен query-параметр `locale` для локализации полей ответа `returnType`, `returnStatus`, `subjectName`, `repaymentMethod` (ru/en/zh/hy/ka/kk/tg/tr/uz) с особыми правилами для `dstOfficeAddress`
+- Reports (Возвраты): в модели элемента возврата добавлены поля `repaymentMethod` и `trackingNumber` (только для трансграничных возвратов); примеры значений обновлены, `kiz` перенесён ниже по списку полей (без изменения смысла)
+- Reports (Возвраты): удалён пример ответа `ReportExample` из `components/examples` и из описания `200`-ответа метода
+- Reports (Акцизный отчёт): для `models.ExciseReportResponseData` добавлены обязательные поля (`currency_name_short`, `excise_short`, `fiscal_dt`, `name`, `price`, `srid`) в `required` списка элементов массива
+
 ### Changed (2026.12.15)
 - Заказы DBW: добавлены batch-эндпоинты перевода статусов — `POST /api/marketplace/v3/dbw/orders/status/confirm` (из `new` в `confirm`) и `POST /api/marketplace/v3/dbw/orders/status/cancel` (из `new`/`confirm` в `cancel`), тело `api.OrdersRequestV2`, ответ `api.StatusSetResponses`
 - Заказы DBW: помечены как deprecated и объявлены к отключению 8 февраля одиночные методы `PATCH /api/v3/dbw/orders/{orderId}/confirm` и `PATCH /api/v3/dbw/orders/{orderId}/cancel` (замена на batch-методы)
