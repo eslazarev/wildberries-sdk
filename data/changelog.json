@@ -2,6 +2,24 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-17",
+      "anchor": "changed-20261217",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261217",
+      "sections": [
+        "Orders FBS"
+      ],
+      "changes": [
+        {
+          "section": "Orders FBS",
+          "text": "обновлён набор примеров ошибок для одного из методов — удалён пример `WarehouseNameInvalid`, добавлены `IncorrectRequest`, `IncorrectParameter`, `PassValidationError`."
+        },
+        {
+          "section": "Orders FBS",
+          "text": "добавлен пример ошибки `PassValidationError` (код `PassValidationError`) — валидация данных пропуска не пройдена (например, истёк срок действия; сообщение: `the pass is expired, incorrect pass_date_valid_to`)."
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "anchor": "changed-20261216",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261216",
