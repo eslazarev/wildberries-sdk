@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.17)
+- Orders FBS: обновлён набор примеров ошибок для одного из методов — удалён пример `WarehouseNameInvalid`, добавлены `IncorrectRequest`, `IncorrectParameter`, `PassValidationError`.
+- Orders FBS: добавлен пример ошибки `PassValidationError` (код `PassValidationError`) — валидация данных пропуска не пройдена (например, истёк срок действия; сообщение: `the pass is expired, incorrect pass_date_valid_to`).
+
 ### Changed (2026.12.16)
 - Orders FBS: в методах работы с поставками добавлены новые примеры ошибок — `NoOrders` (409, нет заказов в поставке), `SupplyNeedBoxes` (ПВЗ не примет поставку без грузомест), `WaybillRequired` (не указан/не прошёл проверку ID ЭТрН)
 - Orders FBS: уточнена логика добавления грузомест — теперь в одном грузоместе может быть только один заказ (ранее допускалось несколько)

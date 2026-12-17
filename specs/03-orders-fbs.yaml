@@ -491,8 +491,12 @@ paths:
               examples:
                 IncorrectRequestBody:
                   $ref: '#/components/examples/IncorrectRequestBody'
-                WarehouseNameInvalid:
-                  $ref: '#/components/examples/WarehouseNameInvalid'
+                IncorrectRequest:
+                  $ref: '#/components/examples/IncorrectRequest'
+                IncorrectParameter:
+                  $ref: '#/components/examples/IncorrectParameter'
+                PassValidationError:
+                  $ref: '#/components/examples/PassValidationError'
         '401':
           $ref: '#/components/responses/401'
         '402':
@@ -4941,10 +4945,11 @@ components:
       value:
         code: IncorrectRequestBody
         message: Некорректное тело запроса
-    WarehouseNameInvalid:
+    PassValidationError:
+      description: Данные пропуска не прошли проверку. Например, истёк срок действия пропуска
       value:
-        code: WarehouseNameInvalid
-        message: Некорректное имя склада
+        code: PassValidationError
+        message: the pass is expired, incorrect pass_date_valid_to
     IncorrectRequest:
       value:
         code: IncorrectRequest
