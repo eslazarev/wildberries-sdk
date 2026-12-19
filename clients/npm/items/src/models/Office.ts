@@ -123,8 +123,8 @@ export function OfficeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Of
     };
 }
 
-export function OfficeToJSON(json: any): Office {
-    return OfficeToJSONTyped(json, false);
+export function OfficeToJSON(value?: Office | null): any {
+    return OfficeToJSONTyped(value, false);
 }
 
 export function OfficeToJSONTyped(value?: Office | null, ignoreDiscriminator: boolean = false): any {

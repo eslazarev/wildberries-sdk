@@ -54,8 +54,8 @@ export function GetV1FeedbacksArchive200ResponseDataFromJSONTyped(json: any, ign
     };
 }
 
-export function GetV1FeedbacksArchive200ResponseDataToJSON(json: any): GetV1FeedbacksArchive200ResponseData {
-    return GetV1FeedbacksArchive200ResponseDataToJSONTyped(json, false);
+export function GetV1FeedbacksArchive200ResponseDataToJSON(value?: GetV1FeedbacksArchive200ResponseData | null): any {
+    return GetV1FeedbacksArchive200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1FeedbacksArchive200ResponseDataToJSONTyped(value?: GetV1FeedbacksArchive200ResponseData | null, ignoreDiscriminator: boolean = false): any {

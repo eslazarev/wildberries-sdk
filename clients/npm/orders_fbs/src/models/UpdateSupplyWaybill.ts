@@ -53,8 +53,8 @@ export function UpdateSupplyWaybillFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function UpdateSupplyWaybillToJSON(json: any): UpdateSupplyWaybill {
-    return UpdateSupplyWaybillToJSONTyped(json, false);
+export function UpdateSupplyWaybillToJSON(value?: UpdateSupplyWaybill | null): any {
+    return UpdateSupplyWaybillToJSONTyped(value, false);
 }
 
 export function UpdateSupplyWaybillToJSONTyped(value?: UpdateSupplyWaybill | null, ignoreDiscriminator: boolean = false): any {

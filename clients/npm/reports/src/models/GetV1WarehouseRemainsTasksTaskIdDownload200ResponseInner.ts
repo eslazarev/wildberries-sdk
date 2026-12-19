@@ -90,8 +90,8 @@ export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerFromJSON
     };
 }
 
-export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSON(json: any): GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInner {
-    return GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSONTyped(json, false);
+export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSON(value?: GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInner | null): any {
+    return GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSONTyped(value?: GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

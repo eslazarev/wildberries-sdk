@@ -67,8 +67,8 @@ export function V0BidRecommendationCPCLevelsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function V0BidRecommendationCPCLevelsToJSON(json: any): V0BidRecommendationCPCLevels {
-    return V0BidRecommendationCPCLevelsToJSONTyped(json, false);
+export function V0BidRecommendationCPCLevelsToJSON(value?: V0BidRecommendationCPCLevels | null): any {
+    return V0BidRecommendationCPCLevelsToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationCPCLevelsToJSONTyped(value?: V0BidRecommendationCPCLevels | null, ignoreDiscriminator: boolean = false): any {

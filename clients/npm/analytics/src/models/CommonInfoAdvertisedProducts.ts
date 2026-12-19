@@ -52,8 +52,8 @@ export function CommonInfoAdvertisedProductsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function CommonInfoAdvertisedProductsToJSON(json: any): CommonInfoAdvertisedProducts {
-    return CommonInfoAdvertisedProductsToJSONTyped(json, false);
+export function CommonInfoAdvertisedProductsToJSON(value?: CommonInfoAdvertisedProducts | null): any {
+    return CommonInfoAdvertisedProductsToJSONTyped(value, false);
 }
 
 export function CommonInfoAdvertisedProductsToJSONTyped(value?: CommonInfoAdvertisedProducts | null, ignoreDiscriminator: boolean = false): any {

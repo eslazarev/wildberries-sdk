@@ -53,8 +53,8 @@ export function PostV0RenameRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PostV0RenameRequestToJSON(json: any): PostV0RenameRequest {
-    return PostV0RenameRequestToJSONTyped(json, false);
+export function PostV0RenameRequestToJSON(value?: PostV0RenameRequest | null): any {
+    return PostV0RenameRequestToJSONTyped(value, false);
 }
 
 export function PostV0RenameRequestToJSONTyped(value?: PostV0RenameRequest | null, ignoreDiscriminator: boolean = false): any {

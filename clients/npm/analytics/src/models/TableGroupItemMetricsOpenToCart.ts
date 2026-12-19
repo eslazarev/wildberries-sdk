@@ -52,8 +52,8 @@ export function TableGroupItemMetricsOpenToCartFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function TableGroupItemMetricsOpenToCartToJSON(json: any): TableGroupItemMetricsOpenToCart {
-    return TableGroupItemMetricsOpenToCartToJSONTyped(json, false);
+export function TableGroupItemMetricsOpenToCartToJSON(value?: TableGroupItemMetricsOpenToCart | null): any {
+    return TableGroupItemMetricsOpenToCartToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsOpenToCartToJSONTyped(value?: TableGroupItemMetricsOpenToCart | null, ignoreDiscriminator: boolean = false): any {

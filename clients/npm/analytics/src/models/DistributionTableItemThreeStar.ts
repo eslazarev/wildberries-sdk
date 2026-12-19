@@ -52,8 +52,8 @@ export function DistributionTableItemThreeStarFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function DistributionTableItemThreeStarToJSON(json: any): DistributionTableItemThreeStar {
-    return DistributionTableItemThreeStarToJSONTyped(json, false);
+export function DistributionTableItemThreeStarToJSON(value?: DistributionTableItemThreeStar | null): any {
+    return DistributionTableItemThreeStarToJSONTyped(value, false);
 }
 
 export function DistributionTableItemThreeStarToJSONTyped(value?: DistributionTableItemThreeStar | null, ignoreDiscriminator: boolean = false): any {

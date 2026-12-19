@@ -71,7 +71,7 @@ type OrderNewDBS struct {
 	// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену 
 	IsZeroOrder bool `json:"isZeroOrder"`
 	// ID стикера. Отображается только для заказов в ПВЗ
-	WbStickerId int32 `json:"wbStickerId"`
+	WbStickerId NullableInt32 `json:"wbStickerId"`
 }
 
 type _OrderNewDBS OrderNewDBS
@@ -80,7 +80,7 @@ type _OrderNewDBS OrderNewDBS
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderNewDBS(salePrice NullableInt32, requiredMeta []string, comment string, options OrderNewDBSOptions, address OrderNewDBSAddress, orderUid string, groupId string, article string, colorCode string, rid interface{}, createdAt time.Time, deliveryType string, skus []string, id int64, warehouseId int32, nmId int32, chrtId int32, price int32, finalPrice int32, convertedFinalPrice int32, convertedPrice int32, currencyCode int32, convertedCurrencyCode int32, cargoType int32, isZeroOrder bool, wbStickerId int32) *OrderNewDBS {
+func NewOrderNewDBS(salePrice NullableInt32, requiredMeta []string, comment string, options OrderNewDBSOptions, address OrderNewDBSAddress, orderUid string, groupId string, article string, colorCode string, rid interface{}, createdAt time.Time, deliveryType string, skus []string, id int64, warehouseId int32, nmId int32, chrtId int32, price int32, finalPrice int32, convertedFinalPrice int32, convertedPrice int32, currencyCode int32, convertedCurrencyCode int32, cargoType int32, isZeroOrder bool, wbStickerId NullableInt32) *OrderNewDBS {
 	this := OrderNewDBS{}
 	this.SalePrice = salePrice
 	this.RequiredMeta = requiredMeta
@@ -726,27 +726,29 @@ func (o *OrderNewDBS) SetIsZeroOrder(v bool) {
 }
 
 // GetWbStickerId returns the WbStickerId field value
+// If the value is explicit nil, the zero value for int32 will be returned
 func (o *OrderNewDBS) GetWbStickerId() int32 {
-	if o == nil {
+	if o == nil || o.WbStickerId.Get() == nil {
 		var ret int32
 		return ret
 	}
 
-	return o.WbStickerId
+	return *o.WbStickerId.Get()
 }
 
 // GetWbStickerIdOk returns a tuple with the WbStickerId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OrderNewDBS) GetWbStickerIdOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.WbStickerId, true
+	return o.WbStickerId.Get(), o.WbStickerId.IsSet()
 }
 
 // SetWbStickerId sets field value
 func (o *OrderNewDBS) SetWbStickerId(v int32) {
-	o.WbStickerId = v
+	o.WbStickerId.Set(&v)
 }
 
 func (o OrderNewDBS) MarshalJSON() ([]byte, error) {
@@ -788,7 +790,7 @@ func (o OrderNewDBS) ToMap() (map[string]interface{}, error) {
 	toSerialize["convertedCurrencyCode"] = o.ConvertedCurrencyCode
 	toSerialize["cargoType"] = o.CargoType
 	toSerialize["isZeroOrder"] = o.IsZeroOrder
-	toSerialize["wbStickerId"] = o.WbStickerId
+	toSerialize["wbStickerId"] = o.WbStickerId.Get()
 	return toSerialize, nil
 }
 

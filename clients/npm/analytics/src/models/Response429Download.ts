@@ -81,8 +81,8 @@ export function Response429DownloadFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function Response429DownloadToJSON(json: any): Response429Download {
-    return Response429DownloadToJSONTyped(json, false);
+export function Response429DownloadToJSON(value?: Response429Download | null): any {
+    return Response429DownloadToJSONTyped(value, false);
 }
 
 export function Response429DownloadToJSONTyped(value?: Response429Download | null, ignoreDiscriminator: boolean = false): any {

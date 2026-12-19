@@ -79,8 +79,8 @@ export function ApiOrdersMetaDetailsResponseOrdersInnerFromJSONTyped(json: any, 
     };
 }
 
-export function ApiOrdersMetaDetailsResponseOrdersInnerToJSON(json: any): ApiOrdersMetaDetailsResponseOrdersInner {
-    return ApiOrdersMetaDetailsResponseOrdersInnerToJSONTyped(json, false);
+export function ApiOrdersMetaDetailsResponseOrdersInnerToJSON(value?: ApiOrdersMetaDetailsResponseOrdersInner | null): any {
+    return ApiOrdersMetaDetailsResponseOrdersInnerToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDetailsResponseOrdersInnerToJSONTyped(value?: ApiOrdersMetaDetailsResponseOrdersInner | null, ignoreDiscriminator: boolean = false): any {

@@ -88,8 +88,8 @@ export function SalesFunnelGroupReqParamsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function SalesFunnelGroupReqParamsToJSON(json: any): SalesFunnelGroupReqParams {
-    return SalesFunnelGroupReqParamsToJSONTyped(json, false);
+export function SalesFunnelGroupReqParamsToJSON(value?: SalesFunnelGroupReqParams | null): any {
+    return SalesFunnelGroupReqParamsToJSONTyped(value, false);
 }
 
 export function SalesFunnelGroupReqParamsToJSONTyped(value?: SalesFunnelGroupReqParams | null, ignoreDiscriminator: boolean = false): any {

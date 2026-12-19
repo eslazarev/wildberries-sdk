@@ -55,8 +55,8 @@ export function V0GetNormQueryListResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function V0GetNormQueryListResponseToJSON(json: any): V0GetNormQueryListResponse {
-    return V0GetNormQueryListResponseToJSONTyped(json, false);
+export function V0GetNormQueryListResponseToJSON(value?: V0GetNormQueryListResponse | null): any {
+    return V0GetNormQueryListResponseToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryListResponseToJSONTyped(value?: V0GetNormQueryListResponse | null, ignoreDiscriminator: boolean = false): any {

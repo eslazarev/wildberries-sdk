@@ -71,8 +71,8 @@ export function GetV1SellerEvents400ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV1SellerEvents400ResponseToJSON(json: any): GetV1SellerEvents400Response {
-    return GetV1SellerEvents400ResponseToJSONTyped(json, false);
+export function GetV1SellerEvents400ResponseToJSON(value?: GetV1SellerEvents400Response | null): any {
+    return GetV1SellerEvents400ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SellerEvents400ResponseToJSONTyped(value?: GetV1SellerEvents400Response | null, ignoreDiscriminator: boolean = false): any {

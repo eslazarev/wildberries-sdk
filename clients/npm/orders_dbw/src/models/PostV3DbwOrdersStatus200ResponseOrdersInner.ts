@@ -59,8 +59,8 @@ export function PostV3DbwOrdersStatus200ResponseOrdersInnerFromJSONTyped(json: a
     };
 }
 
-export function PostV3DbwOrdersStatus200ResponseOrdersInnerToJSON(json: any): PostV3DbwOrdersStatus200ResponseOrdersInner {
-    return PostV3DbwOrdersStatus200ResponseOrdersInnerToJSONTyped(json, false);
+export function PostV3DbwOrdersStatus200ResponseOrdersInnerToJSON(value?: PostV3DbwOrdersStatus200ResponseOrdersInner | null): any {
+    return PostV3DbwOrdersStatus200ResponseOrdersInnerToJSONTyped(value, false);
 }
 
 export function PostV3DbwOrdersStatus200ResponseOrdersInnerToJSONTyped(value?: PostV3DbwOrdersStatus200ResponseOrdersInner | null, ignoreDiscriminator: boolean = false): any {

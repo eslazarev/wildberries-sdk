@@ -59,8 +59,8 @@ export function SearchReportPositionChartItemFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function SearchReportPositionChartItemToJSON(json: any): SearchReportPositionChartItem {
-    return SearchReportPositionChartItemToJSONTyped(json, false);
+export function SearchReportPositionChartItemToJSON(value?: SearchReportPositionChartItem | null): any {
+    return SearchReportPositionChartItemToJSONTyped(value, false);
 }
 
 export function SearchReportPositionChartItemToJSONTyped(value?: SearchReportPositionChartItem | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function PostV2Barcodes200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function PostV2Barcodes200ResponseToJSON(json: any): PostV2Barcodes200Response {
-    return PostV2Barcodes200ResponseToJSONTyped(json, false);
+export function PostV2Barcodes200ResponseToJSON(value?: PostV2Barcodes200Response | null): any {
+    return PostV2Barcodes200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2Barcodes200ResponseToJSONTyped(value?: PostV2Barcodes200Response | null, ignoreDiscriminator: boolean = false): any {

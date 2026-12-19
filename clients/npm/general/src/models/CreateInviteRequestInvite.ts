@@ -54,8 +54,8 @@ export function CreateInviteRequestInviteFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function CreateInviteRequestInviteToJSON(json: any): CreateInviteRequestInvite {
-    return CreateInviteRequestInviteToJSONTyped(json, false);
+export function CreateInviteRequestInviteToJSON(value?: CreateInviteRequestInvite | null): any {
+    return CreateInviteRequestInviteToJSONTyped(value, false);
 }
 
 export function CreateInviteRequestInviteToJSONTyped(value?: CreateInviteRequestInvite | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function GetV1Feedback200ResponseDataVideoFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetV1Feedback200ResponseDataVideoToJSON(json: any): GetV1Feedback200ResponseDataVideo {
-    return GetV1Feedback200ResponseDataVideoToJSONTyped(json, false);
+export function GetV1Feedback200ResponseDataVideoToJSON(value?: GetV1Feedback200ResponseDataVideo | null): any {
+    return GetV1Feedback200ResponseDataVideoToJSONTyped(value, false);
 }
 
 export function GetV1Feedback200ResponseDataVideoToJSONTyped(value?: GetV1Feedback200ResponseDataVideo | null, ignoreDiscriminator: boolean = false): any {

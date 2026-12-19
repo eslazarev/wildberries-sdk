@@ -47,8 +47,8 @@ export function V3GetMetaMultiRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function V3GetMetaMultiRequestToJSON(json: any): V3GetMetaMultiRequest {
-    return V3GetMetaMultiRequestToJSONTyped(json, false);
+export function V3GetMetaMultiRequestToJSON(value?: V3GetMetaMultiRequest | null): any {
+    return V3GetMetaMultiRequestToJSONTyped(value, false);
 }
 
 export function V3GetMetaMultiRequestToJSONTyped(value?: V3GetMetaMultiRequest | null, ignoreDiscriminator: boolean = false): any {

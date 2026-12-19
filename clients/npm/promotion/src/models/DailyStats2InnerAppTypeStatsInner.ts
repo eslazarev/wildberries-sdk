@@ -63,8 +63,8 @@ export function DailyStats2InnerAppTypeStatsInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function DailyStats2InnerAppTypeStatsInnerToJSON(json: any): DailyStats2InnerAppTypeStatsInner {
-    return DailyStats2InnerAppTypeStatsInnerToJSONTyped(json, false);
+export function DailyStats2InnerAppTypeStatsInnerToJSON(value?: DailyStats2InnerAppTypeStatsInner | null): any {
+    return DailyStats2InnerAppTypeStatsInnerToJSONTyped(value, false);
 }
 
 export function DailyStats2InnerAppTypeStatsInnerToJSONTyped(value?: DailyStats2InnerAppTypeStatsInner | null, ignoreDiscriminator: boolean = false): any {

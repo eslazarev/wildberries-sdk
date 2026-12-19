@@ -52,8 +52,8 @@ export function TableGroupItemMetricsOrdersFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function TableGroupItemMetricsOrdersToJSON(json: any): TableGroupItemMetricsOrders {
-    return TableGroupItemMetricsOrdersToJSONTyped(json, false);
+export function TableGroupItemMetricsOrdersToJSON(value?: TableGroupItemMetricsOrders | null): any {
+    return TableGroupItemMetricsOrdersToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsOrdersToJSONTyped(value?: TableGroupItemMetricsOrders | null, ignoreDiscriminator: boolean = false): any {

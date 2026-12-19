@@ -59,8 +59,8 @@ export function V1BudgetAdvertFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function V1BudgetAdvertToJSON(json: any): V1BudgetAdvert {
-    return V1BudgetAdvertToJSONTyped(json, false);
+export function V1BudgetAdvertToJSON(value?: V1BudgetAdvert | null): any {
+    return V1BudgetAdvertToJSONTyped(value, false);
 }
 
 export function V1BudgetAdvertToJSONTyped(value?: V1BudgetAdvert | null, ignoreDiscriminator: boolean = false): any {

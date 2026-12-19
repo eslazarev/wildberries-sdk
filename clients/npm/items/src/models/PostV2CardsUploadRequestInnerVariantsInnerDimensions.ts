@@ -65,8 +65,8 @@ export function PostV2CardsUploadRequestInnerVariantsInnerDimensionsFromJSONType
     };
 }
 
-export function PostV2CardsUploadRequestInnerVariantsInnerDimensionsToJSON(json: any): PostV2CardsUploadRequestInnerVariantsInnerDimensions {
-    return PostV2CardsUploadRequestInnerVariantsInnerDimensionsToJSONTyped(json, false);
+export function PostV2CardsUploadRequestInnerVariantsInnerDimensionsToJSON(value?: PostV2CardsUploadRequestInnerVariantsInnerDimensions | null): any {
+    return PostV2CardsUploadRequestInnerVariantsInnerDimensionsToJSONTyped(value, false);
 }
 
 export function PostV2CardsUploadRequestInnerVariantsInnerDimensionsToJSONTyped(value?: PostV2CardsUploadRequestInnerVariantsInnerDimensions | null, ignoreDiscriminator: boolean = false): any {

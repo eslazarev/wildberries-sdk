@@ -58,8 +58,8 @@ export function PostV2CardsUpdateRequestInnerCharacteristicsInnerFromJSONTyped(j
     };
 }
 
-export function PostV2CardsUpdateRequestInnerCharacteristicsInnerToJSON(json: any): PostV2CardsUpdateRequestInnerCharacteristicsInner {
-    return PostV2CardsUpdateRequestInnerCharacteristicsInnerToJSONTyped(json, false);
+export function PostV2CardsUpdateRequestInnerCharacteristicsInnerToJSON(value?: PostV2CardsUpdateRequestInnerCharacteristicsInner | null): any {
+    return PostV2CardsUpdateRequestInnerCharacteristicsInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdateRequestInnerCharacteristicsInnerToJSONTyped(value?: PostV2CardsUpdateRequestInnerCharacteristicsInner | null, ignoreDiscriminator: boolean = false): any {

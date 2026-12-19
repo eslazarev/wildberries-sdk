@@ -55,8 +55,8 @@ export function PostV2SearchReportProductOrders200ResponseFromJSONTyped(json: an
     };
 }
 
-export function PostV2SearchReportProductOrders200ResponseToJSON(json: any): PostV2SearchReportProductOrders200Response {
-    return PostV2SearchReportProductOrders200ResponseToJSONTyped(json, false);
+export function PostV2SearchReportProductOrders200ResponseToJSON(value?: PostV2SearchReportProductOrders200Response | null): any {
+    return PostV2SearchReportProductOrders200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2SearchReportProductOrders200ResponseToJSONTyped(value?: PostV2SearchReportProductOrders200Response | null, ignoreDiscriminator: boolean = false): any {

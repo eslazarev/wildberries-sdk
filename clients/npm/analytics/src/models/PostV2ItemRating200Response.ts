@@ -55,8 +55,8 @@ export function PostV2ItemRating200ResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PostV2ItemRating200ResponseToJSON(json: any): PostV2ItemRating200Response {
-    return PostV2ItemRating200ResponseToJSONTyped(json, false);
+export function PostV2ItemRating200ResponseToJSON(value?: PostV2ItemRating200Response | null): any {
+    return PostV2ItemRating200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2ItemRating200ResponseToJSONTyped(value?: PostV2ItemRating200Response | null, ignoreDiscriminator: boolean = false): any {

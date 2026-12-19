@@ -96,8 +96,8 @@ export function ModelsWarehouseBoxRatesFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ModelsWarehouseBoxRatesToJSON(json: any): ModelsWarehouseBoxRates {
-    return ModelsWarehouseBoxRatesToJSONTyped(json, false);
+export function ModelsWarehouseBoxRatesToJSON(value?: ModelsWarehouseBoxRates | null): any {
+    return ModelsWarehouseBoxRatesToJSONTyped(value, false);
 }
 
 export function ModelsWarehouseBoxRatesToJSONTyped(value?: ModelsWarehouseBoxRates | null, ignoreDiscriminator: boolean = false): any {

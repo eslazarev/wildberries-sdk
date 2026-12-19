@@ -49,10 +49,10 @@ export function V3PlacementsFromJSONTyped(json: any, ignoreDiscriminator: boolea
 }
 
 export function V3PlacementsToJSON(value?: V3Placements | null): any {
-    return value as any;
+    return V3PlacementsToJSONTyped(value, false);
 }
 
-export function V3PlacementsToJSONTyped(value: any, ignoreDiscriminator: boolean): V3Placements {
-    return value as V3Placements;
+export function V3PlacementsToJSONTyped(value?: V3Placements | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

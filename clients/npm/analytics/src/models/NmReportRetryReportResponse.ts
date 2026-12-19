@@ -47,8 +47,8 @@ export function NmReportRetryReportResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function NmReportRetryReportResponseToJSON(json: any): NmReportRetryReportResponse {
-    return NmReportRetryReportResponseToJSONTyped(json, false);
+export function NmReportRetryReportResponseToJSON(value?: NmReportRetryReportResponse | null): any {
+    return NmReportRetryReportResponseToJSONTyped(value, false);
 }
 
 export function NmReportRetryReportResponseToJSONTyped(value?: NmReportRetryReportResponse | null, ignoreDiscriminator: boolean = false): any {

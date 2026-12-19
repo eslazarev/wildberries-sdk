@@ -77,8 +77,8 @@ export function InventorySellerResponseItemsInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function InventorySellerResponseItemsInnerToJSON(json: any): InventorySellerResponseItemsInner {
-    return InventorySellerResponseItemsInnerToJSONTyped(json, false);
+export function InventorySellerResponseItemsInnerToJSON(value?: InventorySellerResponseItemsInner | null): any {
+    return InventorySellerResponseItemsInnerToJSONTyped(value, false);
 }
 
 export function InventorySellerResponseItemsInnerToJSONTyped(value?: InventorySellerResponseItemsInner | null, ignoreDiscriminator: boolean = false): any {

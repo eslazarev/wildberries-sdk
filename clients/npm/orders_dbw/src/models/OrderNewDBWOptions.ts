@@ -49,8 +49,8 @@ export function OrderNewDBWOptionsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function OrderNewDBWOptionsToJSON(json: any): OrderNewDBWOptions {
-    return OrderNewDBWOptionsToJSONTyped(json, false);
+export function OrderNewDBWOptionsToJSON(value?: OrderNewDBWOptions | null): any {
+    return OrderNewDBWOptionsToJSONTyped(value, false);
 }
 
 export function OrderNewDBWOptionsToJSONTyped(value?: OrderNewDBWOptions | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerFromJ
     };
 }
 
-export function PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSON(json: any): PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner {
-    return PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSON(value?: PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner | null): any {
+    return PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSONTyped(value?: PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner | null, ignoreDiscriminator: boolean = false): any {

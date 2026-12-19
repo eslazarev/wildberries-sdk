@@ -68,8 +68,8 @@ export function ItemOrdersResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ItemOrdersResponseToJSON(json: any): ItemOrdersResponse {
-    return ItemOrdersResponseToJSONTyped(json, false);
+export function ItemOrdersResponseToJSON(value?: ItemOrdersResponse | null): any {
+    return ItemOrdersResponseToJSONTyped(value, false);
 }
 
 export function ItemOrdersResponseToJSONTyped(value?: ItemOrdersResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -94,8 +94,8 @@ export function PositionInfoFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function PositionInfoToJSON(json: any): PositionInfo {
-    return PositionInfoToJSONTyped(json, false);
+export function PositionInfoToJSON(value?: PositionInfo | null): any {
+    return PositionInfoToJSONTyped(value, false);
 }
 
 export function PositionInfoToJSONTyped(value?: PositionInfo | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function Model4XXResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function Model4XXResponseToJSON(json: any): Model4XXResponse {
-    return Model4XXResponseToJSONTyped(json, false);
+export function Model4XXResponseToJSON(value?: Model4XXResponse | null): any {
+    return Model4XXResponseToJSONTyped(value, false);
 }
 
 export function Model4XXResponseToJSONTyped(value?: Model4XXResponse | null, ignoreDiscriminator: boolean = false): any {

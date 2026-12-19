@@ -51,8 +51,8 @@ export function GetV1Advert200ResponseItemsInnerShowHoursInnerFromJSONTyped(json
     };
 }
 
-export function GetV1Advert200ResponseItemsInnerShowHoursInnerToJSON(json: any): GetV1Advert200ResponseItemsInnerShowHoursInner {
-    return GetV1Advert200ResponseItemsInnerShowHoursInnerToJSONTyped(json, false);
+export function GetV1Advert200ResponseItemsInnerShowHoursInnerToJSON(value?: GetV1Advert200ResponseItemsInnerShowHoursInner | null): any {
+    return GetV1Advert200ResponseItemsInnerShowHoursInnerToJSONTyped(value, false);
 }
 
 export function GetV1Advert200ResponseItemsInnerShowHoursInnerToJSONTyped(value?: GetV1Advert200ResponseItemsInnerShowHoursInner | null, ignoreDiscriminator: boolean = false): any {

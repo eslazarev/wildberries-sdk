@@ -56,8 +56,8 @@ export function ImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ima
     };
 }
 
-export function ImageToJSON(json: any): Image {
-    return ImageToJSONTyped(json, false);
+export function ImageToJSON(value?: Image | null): any {
+    return ImageToJSONTyped(value, false);
 }
 
 export function ImageToJSONTyped(value?: Image | null, ignoreDiscriminator: boolean = false): any {

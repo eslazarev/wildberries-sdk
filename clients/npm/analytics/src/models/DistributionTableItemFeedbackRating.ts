@@ -58,8 +58,8 @@ export function DistributionTableItemFeedbackRatingFromJSONTyped(json: any, igno
     };
 }
 
-export function DistributionTableItemFeedbackRatingToJSON(json: any): DistributionTableItemFeedbackRating {
-    return DistributionTableItemFeedbackRatingToJSONTyped(json, false);
+export function DistributionTableItemFeedbackRatingToJSON(value?: DistributionTableItemFeedbackRating | null): any {
+    return DistributionTableItemFeedbackRatingToJSONTyped(value, false);
 }
 
 export function DistributionTableItemFeedbackRatingToJSONTyped(value?: DistributionTableItemFeedbackRating | null, ignoreDiscriminator: boolean = false): any {

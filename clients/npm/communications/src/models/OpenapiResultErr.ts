@@ -91,8 +91,8 @@ export function OpenapiResultErrFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function OpenapiResultErrToJSON(json: any): OpenapiResultErr {
-    return OpenapiResultErrToJSONTyped(json, false);
+export function OpenapiResultErrToJSON(value?: OpenapiResultErr | null): any {
+    return OpenapiResultErrToJSONTyped(value, false);
 }
 
 export function OpenapiResultErrToJSONTyped(value?: OpenapiResultErr | null, ignoreDiscriminator: boolean = false): any {

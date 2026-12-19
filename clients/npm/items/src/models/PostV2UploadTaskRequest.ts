@@ -60,8 +60,8 @@ export function PostV2UploadTaskRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function PostV2UploadTaskRequestToJSON(json: any): PostV2UploadTaskRequest {
-    return PostV2UploadTaskRequestToJSONTyped(json, false);
+export function PostV2UploadTaskRequestToJSON(value?: PostV2UploadTaskRequest | null): any {
+    return PostV2UploadTaskRequestToJSONTyped(value, false);
 }
 
 export function PostV2UploadTaskRequestToJSONTyped(value?: PostV2UploadTaskRequest | null, ignoreDiscriminator: boolean = false): any {

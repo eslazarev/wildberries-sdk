@@ -126,8 +126,8 @@ export function GetV0BidsRecommendations200ResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function GetV0BidsRecommendations200ResponseToJSON(json: any): GetV0BidsRecommendations200Response {
-    return GetV0BidsRecommendations200ResponseToJSONTyped(json, false);
+export function GetV0BidsRecommendations200ResponseToJSON(value?: GetV0BidsRecommendations200Response | null): any {
+    return GetV0BidsRecommendations200ResponseToJSONTyped(value, false);
 }
 
 export function GetV0BidsRecommendations200ResponseToJSONTyped(value?: GetV0BidsRecommendations200Response | null, ignoreDiscriminator: boolean = false): any {

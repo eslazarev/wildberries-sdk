@@ -78,8 +78,8 @@ export function UpdateSupplyShippingMethodFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function UpdateSupplyShippingMethodToJSON(json: any): UpdateSupplyShippingMethod {
-    return UpdateSupplyShippingMethodToJSONTyped(json, false);
+export function UpdateSupplyShippingMethodToJSON(value?: UpdateSupplyShippingMethod | null): any {
+    return UpdateSupplyShippingMethodToJSONTyped(value, false);
 }
 
 export function UpdateSupplyShippingMethodToJSONTyped(value?: UpdateSupplyShippingMethod | null, ignoreDiscriminator: boolean = false): any {

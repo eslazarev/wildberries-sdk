@@ -51,8 +51,8 @@ export function PostV3MediaSaveRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function PostV3MediaSaveRequestToJSON(json: any): PostV3MediaSaveRequest {
-    return PostV3MediaSaveRequestToJSONTyped(json, false);
+export function PostV3MediaSaveRequestToJSON(value?: PostV3MediaSaveRequest | null): any {
+    return PostV3MediaSaveRequestToJSONTyped(value, false);
 }
 
 export function PostV3MediaSaveRequestToJSONTyped(value?: PostV3MediaSaveRequest | null, ignoreDiscriminator: boolean = false): any {

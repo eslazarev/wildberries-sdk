@@ -54,8 +54,8 @@ export function PostV2GetCardsListRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function PostV2GetCardsListRequestToJSON(json: any): PostV2GetCardsListRequest {
-    return PostV2GetCardsListRequestToJSONTyped(json, false);
+export function PostV2GetCardsListRequestToJSON(value?: PostV2GetCardsListRequest | null): any {
+    return PostV2GetCardsListRequestToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsListRequestToJSONTyped(value?: PostV2GetCardsListRequest | null, ignoreDiscriminator: boolean = false): any {

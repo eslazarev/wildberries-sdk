@@ -59,8 +59,8 @@ export function V0SetMinusNormQueryRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function V0SetMinusNormQueryRequestToJSON(json: any): V0SetMinusNormQueryRequest {
-    return V0SetMinusNormQueryRequestToJSONTyped(json, false);
+export function V0SetMinusNormQueryRequestToJSON(value?: V0SetMinusNormQueryRequest | null): any {
+    return V0SetMinusNormQueryRequestToJSONTyped(value, false);
 }
 
 export function V0SetMinusNormQueryRequestToJSONTyped(value?: V0SetMinusNormQueryRequest | null, ignoreDiscriminator: boolean = false): any {

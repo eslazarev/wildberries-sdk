@@ -47,8 +47,8 @@ export function DeleteV3SuppliesSupplyIdTrbxRequestFromJSONTyped(json: any, igno
     };
 }
 
-export function DeleteV3SuppliesSupplyIdTrbxRequestToJSON(json: any): DeleteV3SuppliesSupplyIdTrbxRequest {
-    return DeleteV3SuppliesSupplyIdTrbxRequestToJSONTyped(json, false);
+export function DeleteV3SuppliesSupplyIdTrbxRequestToJSON(value?: DeleteV3SuppliesSupplyIdTrbxRequest | null): any {
+    return DeleteV3SuppliesSupplyIdTrbxRequestToJSONTyped(value, false);
 }
 
 export function DeleteV3SuppliesSupplyIdTrbxRequestToJSONTyped(value?: DeleteV3SuppliesSupplyIdTrbxRequest | null, ignoreDiscriminator: boolean = false): any {

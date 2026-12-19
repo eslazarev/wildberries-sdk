@@ -67,8 +67,8 @@ export function OrderFeedResponseFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function OrderFeedResponseToJSON(json: any): OrderFeedResponse {
-    return OrderFeedResponseToJSONTyped(json, false);
+export function OrderFeedResponseToJSON(value?: OrderFeedResponse | null): any {
+    return OrderFeedResponseToJSONTyped(value, false);
 }
 
 export function OrderFeedResponseToJSONTyped(value?: OrderFeedResponse | null, ignoreDiscriminator: boolean = false): any {

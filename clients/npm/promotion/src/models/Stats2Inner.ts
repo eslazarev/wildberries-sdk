@@ -73,8 +73,8 @@ export function Stats2InnerFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function Stats2InnerToJSON(json: any): Stats2Inner {
-    return Stats2InnerToJSONTyped(json, false);
+export function Stats2InnerToJSON(value?: Stats2Inner | null): any {
+    return Stats2InnerToJSONTyped(value, false);
 }
 
 export function Stats2InnerToJSONTyped(value?: Stats2Inner | null, ignoreDiscriminator: boolean = false): any {

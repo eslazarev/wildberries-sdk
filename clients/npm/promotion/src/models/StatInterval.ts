@@ -67,8 +67,8 @@ export function StatIntervalFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function StatIntervalToJSON(json: any): StatInterval {
-    return StatIntervalToJSONTyped(json, false);
+export function StatIntervalToJSON(value?: StatInterval | null): any {
+    return StatIntervalToJSONTyped(value, false);
 }
 
 export function StatIntervalToJSONTyped(value?: StatInterval | null, ignoreDiscriminator: boolean = false): any {

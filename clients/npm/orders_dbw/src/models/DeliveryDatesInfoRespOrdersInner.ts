@@ -83,8 +83,8 @@ export function DeliveryDatesInfoRespOrdersInnerFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function DeliveryDatesInfoRespOrdersInnerToJSON(json: any): DeliveryDatesInfoRespOrdersInner {
-    return DeliveryDatesInfoRespOrdersInnerToJSONTyped(json, false);
+export function DeliveryDatesInfoRespOrdersInnerToJSON(value?: DeliveryDatesInfoRespOrdersInner | null): any {
+    return DeliveryDatesInfoRespOrdersInnerToJSONTyped(value, false);
 }
 
 export function DeliveryDatesInfoRespOrdersInnerToJSONTyped(value?: DeliveryDatesInfoRespOrdersInner | null, ignoreDiscriminator: boolean = false): any {

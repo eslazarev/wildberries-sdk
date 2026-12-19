@@ -56,8 +56,8 @@ export function GetV1Claims400ResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function GetV1Claims400ResponseToJSON(json: any): GetV1Claims400Response {
-    return GetV1Claims400ResponseToJSONTyped(json, false);
+export function GetV1Claims400ResponseToJSON(value?: GetV1Claims400Response | null): any {
+    return GetV1Claims400ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Claims400ResponseToJSONTyped(value?: GetV1Claims400Response | null, ignoreDiscriminator: boolean = false): any {

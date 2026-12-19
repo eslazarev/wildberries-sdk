@@ -69,8 +69,8 @@ export function ResponseItemListFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ResponseItemListToJSON(json: any): ResponseItemList {
-    return ResponseItemListToJSONTyped(json, false);
+export function ResponseItemListToJSON(value?: ResponseItemList | null): any {
+    return ResponseItemListToJSONTyped(value, false);
 }
 
 export function ResponseItemListToJSONTyped(value?: ResponseItemList | null, ignoreDiscriminator: boolean = false): any {

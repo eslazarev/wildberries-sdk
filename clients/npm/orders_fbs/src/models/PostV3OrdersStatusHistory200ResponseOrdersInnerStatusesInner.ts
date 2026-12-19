@@ -101,8 +101,8 @@ export function PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerFrom
     };
 }
 
-export function PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerToJSON(json: any): PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner {
-    return PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerToJSONTyped(json, false);
+export function PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerToJSON(value?: PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner | null): any {
+    return PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInnerToJSONTyped(value?: PostV3OrdersStatusHistory200ResponseOrdersInnerStatusesInner | null, ignoreDiscriminator: boolean = false): any {

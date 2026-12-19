@@ -133,8 +133,8 @@ export function TableGroupItemMetricsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function TableGroupItemMetricsToJSON(json: any): TableGroupItemMetrics {
-    return TableGroupItemMetricsToJSONTyped(json, false);
+export function TableGroupItemMetricsToJSON(value?: TableGroupItemMetrics | null): any {
+    return TableGroupItemMetricsToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsToJSONTyped(value?: TableGroupItemMetrics | null, ignoreDiscriminator: boolean = false): any {

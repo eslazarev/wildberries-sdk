@@ -53,8 +53,8 @@ export function SellerNotificationsErrorErrorsInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function SellerNotificationsErrorErrorsInnerToJSON(json: any): SellerNotificationsErrorErrorsInner {
-    return SellerNotificationsErrorErrorsInnerToJSONTyped(json, false);
+export function SellerNotificationsErrorErrorsInnerToJSON(value?: SellerNotificationsErrorErrorsInner | null): any {
+    return SellerNotificationsErrorErrorsInnerToJSONTyped(value, false);
 }
 
 export function SellerNotificationsErrorErrorsInnerToJSONTyped(value?: SellerNotificationsErrorErrorsInner | null, ignoreDiscriminator: boolean = false): any {

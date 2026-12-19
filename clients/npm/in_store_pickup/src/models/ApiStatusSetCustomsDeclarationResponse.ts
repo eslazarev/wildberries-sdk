@@ -66,8 +66,8 @@ export function ApiStatusSetCustomsDeclarationResponseFromJSONTyped(json: any, i
     };
 }
 
-export function ApiStatusSetCustomsDeclarationResponseToJSON(json: any): ApiStatusSetCustomsDeclarationResponse {
-    return ApiStatusSetCustomsDeclarationResponseToJSONTyped(json, false);
+export function ApiStatusSetCustomsDeclarationResponseToJSON(value?: ApiStatusSetCustomsDeclarationResponse | null): any {
+    return ApiStatusSetCustomsDeclarationResponseToJSONTyped(value, false);
 }
 
 export function ApiStatusSetCustomsDeclarationResponseToJSONTyped(value?: ApiStatusSetCustomsDeclarationResponse | null, ignoreDiscriminator: boolean = false): any {

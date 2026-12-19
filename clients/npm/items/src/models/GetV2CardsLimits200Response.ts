@@ -69,8 +69,8 @@ export function GetV2CardsLimits200ResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function GetV2CardsLimits200ResponseToJSON(json: any): GetV2CardsLimits200Response {
-    return GetV2CardsLimits200ResponseToJSONTyped(json, false);
+export function GetV2CardsLimits200ResponseToJSON(value?: GetV2CardsLimits200Response | null): any {
+    return GetV2CardsLimits200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2CardsLimits200ResponseToJSONTyped(value?: GetV2CardsLimits200Response | null, ignoreDiscriminator: boolean = false): any {

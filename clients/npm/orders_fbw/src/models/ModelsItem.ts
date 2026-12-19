@@ -54,8 +54,8 @@ export function ModelsItemFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ModelsItemToJSON(json: any): ModelsItem {
-    return ModelsItemToJSONTyped(json, false);
+export function ModelsItemToJSON(value?: ModelsItem | null): any {
+    return ModelsItemToJSONTyped(value, false);
 }
 
 export function ModelsItemToJSONTyped(value?: ModelsItem | null, ignoreDiscriminator: boolean = false): any {

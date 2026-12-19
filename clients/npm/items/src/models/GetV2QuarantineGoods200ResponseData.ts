@@ -54,8 +54,8 @@ export function GetV2QuarantineGoods200ResponseDataFromJSONTyped(json: any, igno
     };
 }
 
-export function GetV2QuarantineGoods200ResponseDataToJSON(json: any): GetV2QuarantineGoods200ResponseData {
-    return GetV2QuarantineGoods200ResponseDataToJSONTyped(json, false);
+export function GetV2QuarantineGoods200ResponseDataToJSON(value?: GetV2QuarantineGoods200ResponseData | null): any {
+    return GetV2QuarantineGoods200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV2QuarantineGoods200ResponseDataToJSONTyped(value?: GetV2QuarantineGoods200ResponseData | null, ignoreDiscriminator: boolean = false): any {

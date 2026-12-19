@@ -71,8 +71,8 @@ export function PutV3PassesPassIdRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function PutV3PassesPassIdRequestToJSON(json: any): PutV3PassesPassIdRequest {
-    return PutV3PassesPassIdRequestToJSONTyped(json, false);
+export function PutV3PassesPassIdRequestToJSON(value?: PutV3PassesPassIdRequest | null): any {
+    return PutV3PassesPassIdRequestToJSONTyped(value, false);
 }
 
 export function PutV3PassesPassIdRequestToJSONTyped(value?: PutV3PassesPassIdRequest | null, ignoreDiscriminator: boolean = false): any {

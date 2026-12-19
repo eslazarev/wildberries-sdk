@@ -51,8 +51,8 @@ export function ModelsErrorBrandFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ModelsErrorBrandToJSON(json: any): ModelsErrorBrand {
-    return ModelsErrorBrandToJSONTyped(json, false);
+export function ModelsErrorBrandToJSON(value?: ModelsErrorBrand | null): any {
+    return ModelsErrorBrandToJSONTyped(value, false);
 }
 
 export function ModelsErrorBrandToJSONTyped(value?: ModelsErrorBrand | null, ignoreDiscriminator: boolean = false): any {

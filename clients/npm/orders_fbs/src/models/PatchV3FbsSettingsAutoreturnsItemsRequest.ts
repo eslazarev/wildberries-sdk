@@ -68,8 +68,8 @@ export function PatchV3FbsSettingsAutoreturnsItemsRequestFromJSONTyped(json: any
     };
 }
 
-export function PatchV3FbsSettingsAutoreturnsItemsRequestToJSON(json: any): PatchV3FbsSettingsAutoreturnsItemsRequest {
-    return PatchV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(json, false);
+export function PatchV3FbsSettingsAutoreturnsItemsRequestToJSON(value?: PatchV3FbsSettingsAutoreturnsItemsRequest | null): any {
+    return PatchV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(value, false);
 }
 
 export function PatchV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(value?: PatchV3FbsSettingsAutoreturnsItemsRequest | null, ignoreDiscriminator: boolean = false): any {

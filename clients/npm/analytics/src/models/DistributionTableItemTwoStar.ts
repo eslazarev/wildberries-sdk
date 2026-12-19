@@ -52,8 +52,8 @@ export function DistributionTableItemTwoStarFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function DistributionTableItemTwoStarToJSON(json: any): DistributionTableItemTwoStar {
-    return DistributionTableItemTwoStarToJSONTyped(json, false);
+export function DistributionTableItemTwoStarToJSON(value?: DistributionTableItemTwoStar | null): any {
+    return DistributionTableItemTwoStarToJSONTyped(value, false);
 }
 
 export function DistributionTableItemTwoStarToJSONTyped(value?: DistributionTableItemTwoStar | null, ignoreDiscriminator: boolean = false): any {

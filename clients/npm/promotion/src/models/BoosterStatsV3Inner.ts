@@ -59,8 +59,8 @@ export function BoosterStatsV3InnerFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function BoosterStatsV3InnerToJSON(json: any): BoosterStatsV3Inner {
-    return BoosterStatsV3InnerToJSONTyped(json, false);
+export function BoosterStatsV3InnerToJSON(value?: BoosterStatsV3Inner | null): any {
+    return BoosterStatsV3InnerToJSONTyped(value, false);
 }
 
 export function BoosterStatsV3InnerToJSONTyped(value?: BoosterStatsV3Inner | null, ignoreDiscriminator: boolean = false): any {

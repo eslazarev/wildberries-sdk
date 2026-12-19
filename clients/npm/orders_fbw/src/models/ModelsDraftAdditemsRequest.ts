@@ -55,8 +55,8 @@ export function ModelsDraftAdditemsRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ModelsDraftAdditemsRequestToJSON(json: any): ModelsDraftAdditemsRequest {
-    return ModelsDraftAdditemsRequestToJSONTyped(json, false);
+export function ModelsDraftAdditemsRequestToJSON(value?: ModelsDraftAdditemsRequest | null): any {
+    return ModelsDraftAdditemsRequestToJSONTyped(value, false);
 }
 
 export function ModelsDraftAdditemsRequestToJSONTyped(value?: ModelsDraftAdditemsRequest | null, ignoreDiscriminator: boolean = false): any {

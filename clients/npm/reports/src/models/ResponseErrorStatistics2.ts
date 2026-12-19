@@ -46,8 +46,8 @@ export function ResponseErrorStatistics2FromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ResponseErrorStatistics2ToJSON(json: any): ResponseErrorStatistics2 {
-    return ResponseErrorStatistics2ToJSONTyped(json, false);
+export function ResponseErrorStatistics2ToJSON(value?: ResponseErrorStatistics2 | null): any {
+    return ResponseErrorStatistics2ToJSONTyped(value, false);
 }
 
 export function ResponseErrorStatistics2ToJSONTyped(value?: ResponseErrorStatistics2 | null, ignoreDiscriminator: boolean = false): any {

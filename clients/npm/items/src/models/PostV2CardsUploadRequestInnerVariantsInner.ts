@@ -147,8 +147,8 @@ export function PostV2CardsUploadRequestInnerVariantsInnerFromJSONTyped(json: an
     };
 }
 
-export function PostV2CardsUploadRequestInnerVariantsInnerToJSON(json: any): PostV2CardsUploadRequestInnerVariantsInner {
-    return PostV2CardsUploadRequestInnerVariantsInnerToJSONTyped(json, false);
+export function PostV2CardsUploadRequestInnerVariantsInnerToJSON(value?: PostV2CardsUploadRequestInnerVariantsInner | null): any {
+    return PostV2CardsUploadRequestInnerVariantsInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUploadRequestInnerVariantsInnerToJSONTyped(value?: PostV2CardsUploadRequestInnerVariantsInner | null, ignoreDiscriminator: boolean = false): any {

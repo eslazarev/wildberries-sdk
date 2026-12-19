@@ -225,8 +225,8 @@ export function SalesItemFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function SalesItemToJSON(json: any): SalesItem {
-    return SalesItemToJSONTyped(json, false);
+export function SalesItemToJSON(value?: SalesItem | null): any {
+    return SalesItemToJSONTyped(value, false);
 }
 
 export function SalesItemToJSONTyped(value?: SalesItem | null, ignoreDiscriminator: boolean = false): any {

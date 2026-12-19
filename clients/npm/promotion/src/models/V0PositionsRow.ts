@@ -92,8 +92,8 @@ export function V0PositionsRowFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function V0PositionsRowToJSON(json: any): V0PositionsRow {
-    return V0PositionsRowToJSONTyped(json, false);
+export function V0PositionsRowToJSON(value?: V0PositionsRow | null): any {
+    return V0PositionsRowToJSONTyped(value, false);
 }
 
 export function V0PositionsRowToJSONTyped(value?: V0PositionsRow | null, ignoreDiscriminator: boolean = false): any {

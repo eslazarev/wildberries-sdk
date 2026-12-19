@@ -75,8 +75,8 @@ export function ModelsDateFilterRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ModelsDateFilterRequestToJSON(json: any): ModelsDateFilterRequest {
-    return ModelsDateFilterRequestToJSONTyped(json, false);
+export function ModelsDateFilterRequestToJSON(value?: ModelsDateFilterRequest | null): any {
+    return ModelsDateFilterRequestToJSONTyped(value, false);
 }
 
 export function ModelsDateFilterRequestToJSONTyped(value?: ModelsDateFilterRequest | null, ignoreDiscriminator: boolean = false): any {

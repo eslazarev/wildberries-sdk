@@ -56,8 +56,8 @@ export function GetV2DirectoryCountries200ResponseDataInnerFromJSONTyped(json: a
     };
 }
 
-export function GetV2DirectoryCountries200ResponseDataInnerToJSON(json: any): GetV2DirectoryCountries200ResponseDataInner {
-    return GetV2DirectoryCountries200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2DirectoryCountries200ResponseDataInnerToJSON(value?: GetV2DirectoryCountries200ResponseDataInner | null): any {
+    return GetV2DirectoryCountries200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryCountries200ResponseDataInnerToJSONTyped(value?: GetV2DirectoryCountries200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

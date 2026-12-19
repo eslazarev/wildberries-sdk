@@ -64,8 +64,8 @@ export function GetV2HistoryTasks200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV2HistoryTasks200ResponseToJSON(json: any): GetV2HistoryTasks200Response {
-    return GetV2HistoryTasks200ResponseToJSONTyped(json, false);
+export function GetV2HistoryTasks200ResponseToJSON(value?: GetV2HistoryTasks200Response | null): any {
+    return GetV2HistoryTasks200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2HistoryTasks200ResponseToJSONTyped(value?: GetV2HistoryTasks200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -59,8 +59,8 @@ export function FloatGraphByPeriodItemFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function FloatGraphByPeriodItemToJSON(json: any): FloatGraphByPeriodItem {
-    return FloatGraphByPeriodItemToJSONTyped(json, false);
+export function FloatGraphByPeriodItemToJSON(value?: FloatGraphByPeriodItem | null): any {
+    return FloatGraphByPeriodItemToJSONTyped(value, false);
 }
 
 export function FloatGraphByPeriodItemToJSONTyped(value?: FloatGraphByPeriodItem | null, ignoreDiscriminator: boolean = false): any {

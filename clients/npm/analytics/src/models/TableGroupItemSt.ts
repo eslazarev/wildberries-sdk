@@ -98,8 +98,8 @@ export function TableGroupItemStFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function TableGroupItemStToJSON(json: any): TableGroupItemSt {
-    return TableGroupItemStToJSONTyped(json, false);
+export function TableGroupItemStToJSON(value?: TableGroupItemSt | null): any {
+    return TableGroupItemStToJSONTyped(value, false);
 }
 
 export function TableGroupItemStToJSONTyped(value?: TableGroupItemSt | null, ignoreDiscriminator: boolean = false): any {

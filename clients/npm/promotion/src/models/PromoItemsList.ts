@@ -79,8 +79,8 @@ export function PromoItemsListFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function PromoItemsListToJSON(json: any): PromoItemsList {
-    return PromoItemsListToJSONTyped(json, false);
+export function PromoItemsListToJSON(value?: PromoItemsList | null): any {
+    return PromoItemsListToJSONTyped(value, false);
 }
 
 export function PromoItemsListToJSONTyped(value?: PromoItemsList | null, ignoreDiscriminator: boolean = false): any {

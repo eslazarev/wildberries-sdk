@@ -53,8 +53,8 @@ export function ApiSGTINsFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ApiSGTINsToJSON(json: any): ApiSGTINs {
-    return ApiSGTINsToJSONTyped(json, false);
+export function ApiSGTINsToJSON(value?: ApiSGTINs | null): any {
+    return ApiSGTINsToJSONTyped(value, false);
 }
 
 export function ApiSGTINsToJSONTyped(value?: ApiSGTINs | null, ignoreDiscriminator: boolean = false): any {

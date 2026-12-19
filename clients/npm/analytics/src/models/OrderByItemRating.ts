@@ -91,8 +91,8 @@ export function OrderByItemRatingFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function OrderByItemRatingToJSON(json: any): OrderByItemRating {
-    return OrderByItemRatingToJSONTyped(json, false);
+export function OrderByItemRatingToJSON(value?: OrderByItemRating | null): any {
+    return OrderByItemRatingToJSONTyped(value, false);
 }
 
 export function OrderByItemRatingToJSONTyped(value?: OrderByItemRating | null, ignoreDiscriminator: boolean = false): any {

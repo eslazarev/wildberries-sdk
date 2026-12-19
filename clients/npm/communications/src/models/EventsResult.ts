@@ -74,8 +74,8 @@ export function EventsResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function EventsResultToJSON(json: any): EventsResult {
-    return EventsResultToJSONTyped(json, false);
+export function EventsResultToJSON(value?: EventsResult | null): any {
+    return EventsResultToJSONTyped(value, false);
 }
 
 export function EventsResultToJSONTyped(value?: EventsResult | null, ignoreDiscriminator: boolean = false): any {

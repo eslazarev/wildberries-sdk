@@ -56,8 +56,8 @@ export function PostV2GetCardsList200ResponseCursorFromJSONTyped(json: any, igno
     };
 }
 
-export function PostV2GetCardsList200ResponseCursorToJSON(json: any): PostV2GetCardsList200ResponseCursor {
-    return PostV2GetCardsList200ResponseCursorToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseCursorToJSON(value?: PostV2GetCardsList200ResponseCursor | null): any {
+    return PostV2GetCardsList200ResponseCursorToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseCursorToJSONTyped(value?: PostV2GetCardsList200ResponseCursor | null, ignoreDiscriminator: boolean = false): any {

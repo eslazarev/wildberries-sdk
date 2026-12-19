@@ -149,8 +149,8 @@ export function TableDetailsRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function TableDetailsRequestToJSON(json: any): TableDetailsRequest {
-    return TableDetailsRequestToJSONTyped(json, false);
+export function TableDetailsRequestToJSON(value?: TableDetailsRequest | null): any {
+    return TableDetailsRequestToJSONTyped(value, false);
 }
 
 export function TableDetailsRequestToJSONTyped(value?: TableDetailsRequest | null, ignoreDiscriminator: boolean = false): any {

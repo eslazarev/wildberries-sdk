@@ -54,8 +54,8 @@ export function FeeUAEFromJSONTyped(json: any, ignoreDiscriminator: boolean): Fe
     };
 }
 
-export function FeeUAEToJSON(json: any): FeeUAE {
-    return FeeUAEToJSONTyped(json, false);
+export function FeeUAEToJSON(value?: FeeUAE | null): any {
+    return FeeUAEToJSONTyped(value, false);
 }
 
 export function FeeUAEToJSONTyped(value?: FeeUAE | null, ignoreDiscriminator: boolean = false): any {

@@ -65,8 +65,8 @@ export function UpdatedSuppliesWaybillFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function UpdatedSuppliesWaybillToJSON(json: any): UpdatedSuppliesWaybill {
-    return UpdatedSuppliesWaybillToJSONTyped(json, false);
+export function UpdatedSuppliesWaybillToJSON(value?: UpdatedSuppliesWaybill | null): any {
+    return UpdatedSuppliesWaybillToJSONTyped(value, false);
 }
 
 export function UpdatedSuppliesWaybillToJSONTyped(value?: UpdatedSuppliesWaybill | null, ignoreDiscriminator: boolean = false): any {

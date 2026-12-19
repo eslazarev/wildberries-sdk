@@ -54,8 +54,8 @@ export function AdvertBidsKopecksFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AdvertBidsKopecksToJSON(json: any): AdvertBidsKopecks {
-    return AdvertBidsKopecksToJSONTyped(json, false);
+export function AdvertBidsKopecksToJSON(value?: AdvertBidsKopecks | null): any {
+    return AdvertBidsKopecksToJSONTyped(value, false);
 }
 
 export function AdvertBidsKopecksToJSONTyped(value?: AdvertBidsKopecks | null, ignoreDiscriminator: boolean = false): any {

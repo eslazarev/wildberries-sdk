@@ -55,8 +55,8 @@ export function PostV2StocksReportProductsSizes200ResponseFromJSONTyped(json: an
     };
 }
 
-export function PostV2StocksReportProductsSizes200ResponseToJSON(json: any): PostV2StocksReportProductsSizes200Response {
-    return PostV2StocksReportProductsSizes200ResponseToJSONTyped(json, false);
+export function PostV2StocksReportProductsSizes200ResponseToJSON(value?: PostV2StocksReportProductsSizes200Response | null): any {
+    return PostV2StocksReportProductsSizes200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2StocksReportProductsSizes200ResponseToJSONTyped(value?: PostV2StocksReportProductsSizes200Response | null, ignoreDiscriminator: boolean = false): any {

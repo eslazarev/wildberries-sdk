@@ -55,8 +55,8 @@ export function GetV3SuppliesSupplyIdTrbx200ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function GetV3SuppliesSupplyIdTrbx200ResponseToJSON(json: any): GetV3SuppliesSupplyIdTrbx200Response {
-    return GetV3SuppliesSupplyIdTrbx200ResponseToJSONTyped(json, false);
+export function GetV3SuppliesSupplyIdTrbx200ResponseToJSON(value?: GetV3SuppliesSupplyIdTrbx200Response | null): any {
+    return GetV3SuppliesSupplyIdTrbx200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3SuppliesSupplyIdTrbx200ResponseToJSONTyped(value?: GetV3SuppliesSupplyIdTrbx200Response | null, ignoreDiscriminator: boolean = false): any {

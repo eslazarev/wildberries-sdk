@@ -55,8 +55,8 @@ export function PostV1MediaCampaignsStats403ResponseFromJSONTyped(json: any, ign
     return {} as any;
 }
 
-export function PostV1MediaCampaignsStats403ResponseToJSON(json: any): any {
-    return PostV1MediaCampaignsStats403ResponseToJSONTyped(json, false);
+export function PostV1MediaCampaignsStats403ResponseToJSON(value?: PostV1MediaCampaignsStats403Response | null): any {
+    return PostV1MediaCampaignsStats403ResponseToJSONTyped(value, false);
 }
 
 export function PostV1MediaCampaignsStats403ResponseToJSONTyped(value?: PostV1MediaCampaignsStats403Response | null, ignoreDiscriminator: boolean = false): any {

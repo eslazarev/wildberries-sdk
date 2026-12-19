@@ -135,8 +135,8 @@ export function CommonItemFiltersFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CommonItemFiltersToJSON(json: any): CommonItemFilters {
-    return CommonItemFiltersToJSONTyped(json, false);
+export function CommonItemFiltersToJSON(value?: CommonItemFilters | null): any {
+    return CommonItemFiltersToJSONTyped(value, false);
 }
 
 export function CommonItemFiltersToJSONTyped(value?: CommonItemFilters | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function GetV2ObjectParentAll200ResponseDataInnerFromJSONTyped(json: any,
     };
 }
 
-export function GetV2ObjectParentAll200ResponseDataInnerToJSON(json: any): GetV2ObjectParentAll200ResponseDataInner {
-    return GetV2ObjectParentAll200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2ObjectParentAll200ResponseDataInnerToJSON(value?: GetV2ObjectParentAll200ResponseDataInner | null): any {
+    return GetV2ObjectParentAll200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2ObjectParentAll200ResponseDataInnerToJSONTyped(value?: GetV2ObjectParentAll200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

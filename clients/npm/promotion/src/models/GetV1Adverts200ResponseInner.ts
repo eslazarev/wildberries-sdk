@@ -91,8 +91,8 @@ export function GetV1Adverts200ResponseInnerFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV1Adverts200ResponseInnerToJSON(json: any): GetV1Adverts200ResponseInner {
-    return GetV1Adverts200ResponseInnerToJSONTyped(json, false);
+export function GetV1Adverts200ResponseInnerToJSON(value?: GetV1Adverts200ResponseInner | null): any {
+    return GetV1Adverts200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1Adverts200ResponseInnerToJSONTyped(value?: GetV1Adverts200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

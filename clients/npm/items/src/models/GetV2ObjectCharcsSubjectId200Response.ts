@@ -69,8 +69,8 @@ export function GetV2ObjectCharcsSubjectId200ResponseFromJSONTyped(json: any, ig
     };
 }
 
-export function GetV2ObjectCharcsSubjectId200ResponseToJSON(json: any): GetV2ObjectCharcsSubjectId200Response {
-    return GetV2ObjectCharcsSubjectId200ResponseToJSONTyped(json, false);
+export function GetV2ObjectCharcsSubjectId200ResponseToJSON(value?: GetV2ObjectCharcsSubjectId200Response | null): any {
+    return GetV2ObjectCharcsSubjectId200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2ObjectCharcsSubjectId200ResponseToJSONTyped(value?: GetV2ObjectCharcsSubjectId200Response | null, ignoreDiscriminator: boolean = false): any {

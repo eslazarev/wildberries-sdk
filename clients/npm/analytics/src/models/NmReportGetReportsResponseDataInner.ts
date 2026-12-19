@@ -90,8 +90,8 @@ export function NmReportGetReportsResponseDataInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function NmReportGetReportsResponseDataInnerToJSON(json: any): NmReportGetReportsResponseDataInner {
-    return NmReportGetReportsResponseDataInnerToJSONTyped(json, false);
+export function NmReportGetReportsResponseDataInnerToJSON(value?: NmReportGetReportsResponseDataInner | null): any {
+    return NmReportGetReportsResponseDataInnerToJSONTyped(value, false);
 }
 
 export function NmReportGetReportsResponseDataInnerToJSONTyped(value?: NmReportGetReportsResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

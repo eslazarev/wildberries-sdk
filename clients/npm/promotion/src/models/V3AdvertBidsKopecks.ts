@@ -63,8 +63,8 @@ export function V3AdvertBidsKopecksFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V3AdvertBidsKopecksToJSON(json: any): V3AdvertBidsKopecks {
-    return V3AdvertBidsKopecksToJSONTyped(json, false);
+export function V3AdvertBidsKopecksToJSON(value?: V3AdvertBidsKopecks | null): any {
+    return V3AdvertBidsKopecksToJSONTyped(value, false);
 }
 
 export function V3AdvertBidsKopecksToJSONTyped(value?: V3AdvertBidsKopecks | null, ignoreDiscriminator: boolean = false): any {

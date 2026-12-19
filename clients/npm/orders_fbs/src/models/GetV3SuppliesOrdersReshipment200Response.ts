@@ -55,8 +55,8 @@ export function GetV3SuppliesOrdersReshipment200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetV3SuppliesOrdersReshipment200ResponseToJSON(json: any): GetV3SuppliesOrdersReshipment200Response {
-    return GetV3SuppliesOrdersReshipment200ResponseToJSONTyped(json, false);
+export function GetV3SuppliesOrdersReshipment200ResponseToJSON(value?: GetV3SuppliesOrdersReshipment200Response | null): any {
+    return GetV3SuppliesOrdersReshipment200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3SuppliesOrdersReshipment200ResponseToJSONTyped(value?: GetV3SuppliesOrdersReshipment200Response | null, ignoreDiscriminator: boolean = false): any {

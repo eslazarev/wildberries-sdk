@@ -54,8 +54,8 @@ export function OpenapiSellerLimitsResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function OpenapiSellerLimitsResponseToJSON(json: any): OpenapiSellerLimitsResponse {
-    return OpenapiSellerLimitsResponseToJSONTyped(json, false);
+export function OpenapiSellerLimitsResponseToJSON(value?: OpenapiSellerLimitsResponse | null): any {
+    return OpenapiSellerLimitsResponseToJSONTyped(value, false);
 }
 
 export function OpenapiSellerLimitsResponseToJSONTyped(value?: OpenapiSellerLimitsResponse | null, ignoreDiscriminator: boolean = false): any {

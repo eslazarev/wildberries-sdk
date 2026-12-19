@@ -55,8 +55,8 @@ export function PostV2SearchReportTableGroups200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function PostV2SearchReportTableGroups200ResponseToJSON(json: any): PostV2SearchReportTableGroups200Response {
-    return PostV2SearchReportTableGroups200ResponseToJSONTyped(json, false);
+export function PostV2SearchReportTableGroups200ResponseToJSON(value?: PostV2SearchReportTableGroups200Response | null): any {
+    return PostV2SearchReportTableGroups200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2SearchReportTableGroups200ResponseToJSONTyped(value?: PostV2SearchReportTableGroups200Response | null, ignoreDiscriminator: boolean = false): any {

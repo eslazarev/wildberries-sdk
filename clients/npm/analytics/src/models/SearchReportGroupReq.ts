@@ -72,8 +72,8 @@ export function SearchReportGroupReqFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function SearchReportGroupReqToJSON(json: any): SearchReportGroupReq {
-    return SearchReportGroupReqToJSONTyped(json, false);
+export function SearchReportGroupReqToJSON(value?: SearchReportGroupReq | null): any {
+    return SearchReportGroupReqToJSONTyped(value, false);
 }
 
 export function SearchReportGroupReqToJSONTyped(value?: SearchReportGroupReq | null, ignoreDiscriminator: boolean = false): any {

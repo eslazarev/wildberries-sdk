@@ -66,8 +66,8 @@ export function Response400RetentionsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function Response400RetentionsToJSON(json: any): Response400Retentions {
-    return Response400RetentionsToJSONTyped(json, false);
+export function Response400RetentionsToJSON(value?: Response400Retentions | null): any {
+    return Response400RetentionsToJSONTyped(value, false);
 }
 
 export function Response400RetentionsToJSONTyped(value?: Response400Retentions | null, ignoreDiscriminator: boolean = false): any {

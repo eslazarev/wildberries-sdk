@@ -45,10 +45,10 @@ export function LevelFromJSONTyped(json: any, ignoreDiscriminator: boolean): Lev
 }
 
 export function LevelToJSON(value?: Level | null): any {
-    return value as any;
+    return LevelToJSONTyped(value, false);
 }
 
-export function LevelToJSONTyped(value: any, ignoreDiscriminator: boolean): Level {
-    return value as Level;
+export function LevelToJSONTyped(value?: Level | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

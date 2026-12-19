@@ -61,8 +61,8 @@ export function ResponseBodyContentError400FromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ResponseBodyContentError400ToJSON(json: any): ResponseBodyContentError400 {
-    return ResponseBodyContentError400ToJSONTyped(json, false);
+export function ResponseBodyContentError400ToJSON(value?: ResponseBodyContentError400 | null): any {
+    return ResponseBodyContentError400ToJSONTyped(value, false);
 }
 
 export function ResponseBodyContentError400ToJSONTyped(value?: ResponseBodyContentError400 | null, ignoreDiscriminator: boolean = false): any {

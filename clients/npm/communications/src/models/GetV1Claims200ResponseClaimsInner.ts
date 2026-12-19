@@ -160,8 +160,8 @@ export function GetV1Claims200ResponseClaimsInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetV1Claims200ResponseClaimsInnerToJSON(json: any): GetV1Claims200ResponseClaimsInner {
-    return GetV1Claims200ResponseClaimsInnerToJSONTyped(json, false);
+export function GetV1Claims200ResponseClaimsInnerToJSON(value?: GetV1Claims200ResponseClaimsInner | null): any {
+    return GetV1Claims200ResponseClaimsInnerToJSONTyped(value, false);
 }
 
 export function GetV1Claims200ResponseClaimsInnerToJSONTyped(value?: GetV1Claims200ResponseClaimsInner | null, ignoreDiscriminator: boolean = false): any {

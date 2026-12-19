@@ -47,8 +47,8 @@ export function ModelsDraftCreateResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ModelsDraftCreateResponseToJSON(json: any): ModelsDraftCreateResponse {
-    return ModelsDraftCreateResponseToJSONTyped(json, false);
+export function ModelsDraftCreateResponseToJSON(value?: ModelsDraftCreateResponse | null): any {
+    return ModelsDraftCreateResponseToJSONTyped(value, false);
 }
 
 export function ModelsDraftCreateResponseToJSONTyped(value?: ModelsDraftCreateResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function PlanBuilderOptionShortFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function PlanBuilderOptionShortToJSON(json: any): PlanBuilderOptionShort {
-    return PlanBuilderOptionShortToJSONTyped(json, false);
+export function PlanBuilderOptionShortToJSON(value?: PlanBuilderOptionShort | null): any {
+    return PlanBuilderOptionShortToJSONTyped(value, false);
 }
 
 export function PlanBuilderOptionShortToJSONTyped(value?: PlanBuilderOptionShort | null, ignoreDiscriminator: boolean = false): any {

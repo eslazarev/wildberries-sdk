@@ -55,8 +55,8 @@ export function ModelsExciseReportResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ModelsExciseReportResponseToJSON(json: any): ModelsExciseReportResponse {
-    return ModelsExciseReportResponseToJSONTyped(json, false);
+export function ModelsExciseReportResponseToJSON(value?: ModelsExciseReportResponse | null): any {
+    return ModelsExciseReportResponseToJSONTyped(value, false);
 }
 
 export function ModelsExciseReportResponseToJSONTyped(value?: ModelsExciseReportResponse | null, ignoreDiscriminator: boolean = false): any {

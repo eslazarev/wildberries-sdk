@@ -65,8 +65,8 @@ export function Response400SetRecomFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function Response400SetRecomToJSON(json: any): Response400SetRecom {
-    return Response400SetRecomToJSONTyped(json, false);
+export function Response400SetRecomToJSON(value?: Response400SetRecom | null): any {
+    return Response400SetRecomToJSONTyped(value, false);
 }
 
 export function Response400SetRecomToJSONTyped(value?: Response400SetRecom | null, ignoreDiscriminator: boolean = false): any {

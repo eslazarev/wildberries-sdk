@@ -56,8 +56,8 @@ export function StoreContactRequestBodyContactsInnerFromJSONTyped(json: any, ign
     };
 }
 
-export function StoreContactRequestBodyContactsInnerToJSON(json: any): StoreContactRequestBodyContactsInner {
-    return StoreContactRequestBodyContactsInnerToJSONTyped(json, false);
+export function StoreContactRequestBodyContactsInnerToJSON(value?: StoreContactRequestBodyContactsInner | null): any {
+    return StoreContactRequestBodyContactsInnerToJSONTyped(value, false);
 }
 
 export function StoreContactRequestBodyContactsInnerToJSONTyped(value?: StoreContactRequestBodyContactsInner | null, ignoreDiscriminator: boolean = false): any {

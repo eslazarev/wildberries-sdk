@@ -59,8 +59,8 @@ export function UserAccessFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function UserAccessToJSON(json: any): UserAccess {
-    return UserAccessToJSONTyped(json, false);
+export function UserAccessToJSON(value?: UserAccess | null): any {
+    return UserAccessToJSONTyped(value, false);
 }
 
 export function UserAccessToJSONTyped(value?: UserAccess | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function PatchV1BidsRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function PatchV1BidsRequestToJSON(json: any): PatchV1BidsRequest {
-    return PatchV1BidsRequestToJSONTyped(json, false);
+export function PatchV1BidsRequestToJSON(value?: PatchV1BidsRequest | null): any {
+    return PatchV1BidsRequestToJSONTyped(value, false);
 }
 
 export function PatchV1BidsRequestToJSONTyped(value?: PatchV1BidsRequest | null, ignoreDiscriminator: boolean = false): any {

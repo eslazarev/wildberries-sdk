@@ -46,8 +46,8 @@ export function PostV3SuppliesRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function PostV3SuppliesRequestToJSON(json: any): PostV3SuppliesRequest {
-    return PostV3SuppliesRequestToJSONTyped(json, false);
+export function PostV3SuppliesRequestToJSON(value?: PostV3SuppliesRequest | null): any {
+    return PostV3SuppliesRequestToJSONTyped(value, false);
 }
 
 export function PostV3SuppliesRequestToJSONTyped(value?: PostV3SuppliesRequest | null, ignoreDiscriminator: boolean = false): any {

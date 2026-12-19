@@ -74,8 +74,8 @@ export function ItemHistoryResponseInnerFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ItemHistoryResponseInnerToJSON(json: any): ItemHistoryResponseInner {
-    return ItemHistoryResponseInnerToJSONTyped(json, false);
+export function ItemHistoryResponseInnerToJSON(value?: ItemHistoryResponseInner | null): any {
+    return ItemHistoryResponseInnerToJSONTyped(value, false);
 }
 
 export function ItemHistoryResponseInnerToJSONTyped(value?: ItemHistoryResponseInner | null, ignoreDiscriminator: boolean = false): any {

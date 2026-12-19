@@ -52,8 +52,8 @@ export function TableSearchTextItemAllOfFrequencyFromJSONTyped(json: any, ignore
     };
 }
 
-export function TableSearchTextItemAllOfFrequencyToJSON(json: any): TableSearchTextItemAllOfFrequency {
-    return TableSearchTextItemAllOfFrequencyToJSONTyped(json, false);
+export function TableSearchTextItemAllOfFrequencyToJSON(value?: TableSearchTextItemAllOfFrequency | null): any {
+    return TableSearchTextItemAllOfFrequencyToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemAllOfFrequencyToJSONTyped(value?: TableSearchTextItemAllOfFrequency | null, ignoreDiscriminator: boolean = false): any {

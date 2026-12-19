@@ -67,8 +67,8 @@ export function PostV1MediaGroupsStatsRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV1MediaGroupsStatsRequestToJSON(json: any): PostV1MediaGroupsStatsRequest {
-    return PostV1MediaGroupsStatsRequestToJSONTyped(json, false);
+export function PostV1MediaGroupsStatsRequestToJSON(value?: PostV1MediaGroupsStatsRequest | null): any {
+    return PostV1MediaGroupsStatsRequestToJSONTyped(value, false);
 }
 
 export function PostV1MediaGroupsStatsRequestToJSONTyped(value?: PostV1MediaGroupsStatsRequest | null, ignoreDiscriminator: boolean = false): any {

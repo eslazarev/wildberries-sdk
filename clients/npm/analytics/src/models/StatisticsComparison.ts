@@ -159,8 +159,8 @@ export function StatisticsComparisonFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function StatisticsComparisonToJSON(json: any): StatisticsComparison {
-    return StatisticsComparisonToJSONTyped(json, false);
+export function StatisticsComparisonToJSON(value?: StatisticsComparison | null): any {
+    return StatisticsComparisonToJSONTyped(value, false);
 }
 
 export function StatisticsComparisonToJSONTyped(value?: StatisticsComparison | null, ignoreDiscriminator: boolean = false): any {

@@ -92,8 +92,8 @@ export function GoodBufferHistoryFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function GoodBufferHistoryToJSON(json: any): GoodBufferHistory {
-    return GoodBufferHistoryToJSONTyped(json, false);
+export function GoodBufferHistoryToJSON(value?: GoodBufferHistory | null): any {
+    return GoodBufferHistoryToJSONTyped(value, false);
 }
 
 export function GoodBufferHistoryToJSONTyped(value?: GoodBufferHistory | null, ignoreDiscriminator: boolean = false): any {

@@ -37,8 +37,8 @@ export function TextLimitFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     return {} as any;
 }
 
-export function TextLimitToJSON(json: any): any {
-    return TextLimitToJSONTyped(json, false);
+export function TextLimitToJSON(value?: TextLimit | null): any {
+    return TextLimitToJSONTyped(value, false);
 }
 
 export function TextLimitToJSONTyped(value?: TextLimit | null, ignoreDiscriminator: boolean = false): any {

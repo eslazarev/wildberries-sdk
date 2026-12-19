@@ -55,8 +55,8 @@ export function WHMFromJSONTyped(json: any, ignoreDiscriminator: boolean): WHM {
     };
 }
 
-export function WHMToJSON(json: any): WHM {
-    return WHMToJSONTyped(json, false);
+export function WHMToJSON(value?: WHM | null): any {
+    return WHMToJSONTyped(value, false);
 }
 
 export function WHMToJSONTyped(value?: WHM | null, ignoreDiscriminator: boolean = false): any {

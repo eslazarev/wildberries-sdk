@@ -150,8 +150,8 @@ export function SearchReportTextReqParamsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function SearchReportTextReqParamsToJSON(json: any): SearchReportTextReqParams {
-    return SearchReportTextReqParamsToJSONTyped(json, false);
+export function SearchReportTextReqParamsToJSON(value?: SearchReportTextReqParams | null): any {
+    return SearchReportTextReqParamsToJSONTyped(value, false);
 }
 
 export function SearchReportTextReqParamsToJSONTyped(value?: SearchReportTextReqParams | null, ignoreDiscriminator: boolean = false): any {

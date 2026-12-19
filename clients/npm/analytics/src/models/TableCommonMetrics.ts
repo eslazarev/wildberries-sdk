@@ -190,8 +190,8 @@ export function TableCommonMetricsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function TableCommonMetricsToJSON(json: any): TableCommonMetrics {
-    return TableCommonMetricsToJSONTyped(json, false);
+export function TableCommonMetricsToJSON(value?: TableCommonMetrics | null): any {
+    return TableCommonMetricsToJSONTyped(value, false);
 }
 
 export function TableCommonMetricsToJSONTyped(value?: TableCommonMetrics | null, ignoreDiscriminator: boolean = false): any {

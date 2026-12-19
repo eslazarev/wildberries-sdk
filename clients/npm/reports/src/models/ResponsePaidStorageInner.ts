@@ -179,8 +179,8 @@ export function ResponsePaidStorageInnerFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ResponsePaidStorageInnerToJSON(json: any): ResponsePaidStorageInner {
-    return ResponsePaidStorageInnerToJSONTyped(json, false);
+export function ResponsePaidStorageInnerToJSON(value?: ResponsePaidStorageInner | null): any {
+    return ResponsePaidStorageInnerToJSONTyped(value, false);
 }
 
 export function ResponsePaidStorageInnerToJSONTyped(value?: ResponsePaidStorageInner | null, ignoreDiscriminator: boolean = false): any {

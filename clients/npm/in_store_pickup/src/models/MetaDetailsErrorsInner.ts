@@ -83,8 +83,8 @@ export function MetaDetailsErrorsInnerFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function MetaDetailsErrorsInnerToJSON(json: any): MetaDetailsErrorsInner {
-    return MetaDetailsErrorsInnerToJSONTyped(json, false);
+export function MetaDetailsErrorsInnerToJSON(value?: MetaDetailsErrorsInner | null): any {
+    return MetaDetailsErrorsInnerToJSONTyped(value, false);
 }
 
 export function MetaDetailsErrorsInnerToJSONTyped(value?: MetaDetailsErrorsInner | null, ignoreDiscriminator: boolean = false): any {

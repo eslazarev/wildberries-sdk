@@ -49,8 +49,8 @@ export function PostV2GetCardsListRequestSettingsSortFromJSONTyped(json: any, ig
     };
 }
 
-export function PostV2GetCardsListRequestSettingsSortToJSON(json: any): PostV2GetCardsListRequestSettingsSort {
-    return PostV2GetCardsListRequestSettingsSortToJSONTyped(json, false);
+export function PostV2GetCardsListRequestSettingsSortToJSON(value?: PostV2GetCardsListRequestSettingsSort | null): any {
+    return PostV2GetCardsListRequestSettingsSortToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsListRequestSettingsSortToJSONTyped(value?: PostV2GetCardsListRequestSettingsSort | null, ignoreDiscriminator: boolean = false): any {

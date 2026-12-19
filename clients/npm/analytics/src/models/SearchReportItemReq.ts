@@ -72,8 +72,8 @@ export function SearchReportItemReqFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SearchReportItemReqToJSON(json: any): SearchReportItemReq {
-    return SearchReportItemReqToJSONTyped(json, false);
+export function SearchReportItemReqToJSON(value?: SearchReportItemReq | null): any {
+    return SearchReportItemReqToJSONTyped(value, false);
 }
 
 export function SearchReportItemReqToJSONTyped(value?: SearchReportItemReq | null, ignoreDiscriminator: boolean = false): any {

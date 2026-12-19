@@ -56,8 +56,8 @@ export function GetV1SupplierSubjects200ResponseInnerFromJSONTyped(json: any, ig
     };
 }
 
-export function GetV1SupplierSubjects200ResponseInnerToJSON(json: any): GetV1SupplierSubjects200ResponseInner {
-    return GetV1SupplierSubjects200ResponseInnerToJSONTyped(json, false);
+export function GetV1SupplierSubjects200ResponseInnerToJSON(value?: GetV1SupplierSubjects200ResponseInner | null): any {
+    return GetV1SupplierSubjects200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1SupplierSubjects200ResponseInnerToJSONTyped(value?: GetV1SupplierSubjects200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function V0PositionsResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V0PositionsResponseToJSON(json: any): V0PositionsResponse {
-    return V0PositionsResponseToJSONTyped(json, false);
+export function V0PositionsResponseToJSON(value?: V0PositionsResponse | null): any {
+    return V0PositionsResponseToJSONTyped(value, false);
 }
 
 export function V0PositionsResponseToJSONTyped(value?: V0PositionsResponse | null, ignoreDiscriminator: boolean = false): any {

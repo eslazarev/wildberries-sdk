@@ -53,8 +53,8 @@ export function TrbxStickersFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function TrbxStickersToJSON(json: any): TrbxStickers {
-    return TrbxStickersToJSONTyped(json, false);
+export function TrbxStickersToJSON(value?: TrbxStickers | null): any {
+    return TrbxStickersToJSONTyped(value, false);
 }
 
 export function TrbxStickersToJSONTyped(value?: TrbxStickers | null, ignoreDiscriminator: boolean = false): any {

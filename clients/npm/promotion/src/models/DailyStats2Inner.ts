@@ -59,8 +59,8 @@ export function DailyStats2InnerFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function DailyStats2InnerToJSON(json: any): DailyStats2Inner {
-    return DailyStats2InnerToJSONTyped(json, false);
+export function DailyStats2InnerToJSON(value?: DailyStats2Inner | null): any {
+    return DailyStats2InnerToJSONTyped(value, false);
 }
 
 export function DailyStats2InnerToJSONTyped(value?: DailyStats2Inner | null, ignoreDiscriminator: boolean = false): any {

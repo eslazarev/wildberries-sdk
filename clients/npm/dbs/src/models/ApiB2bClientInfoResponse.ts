@@ -78,8 +78,8 @@ export function ApiB2bClientInfoResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ApiB2bClientInfoResponseToJSON(json: any): ApiB2bClientInfoResponse {
-    return ApiB2bClientInfoResponseToJSONTyped(json, false);
+export function ApiB2bClientInfoResponseToJSON(value?: ApiB2bClientInfoResponse | null): any {
+    return ApiB2bClientInfoResponseToJSONTyped(value, false);
 }
 
 export function ApiB2bClientInfoResponseToJSONTyped(value?: ApiB2bClientInfoResponse | null, ignoreDiscriminator: boolean = false): any {

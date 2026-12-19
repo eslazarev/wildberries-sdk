@@ -99,8 +99,8 @@ export function V0BidsRecommendationsCpmResponse1FromJSONTyped(json: any, ignore
     };
 }
 
-export function V0BidsRecommendationsCpmResponse1ToJSON(json: any): V0BidsRecommendationsCpmResponse1 {
-    return V0BidsRecommendationsCpmResponse1ToJSONTyped(json, false);
+export function V0BidsRecommendationsCpmResponse1ToJSON(value?: V0BidsRecommendationsCpmResponse1 | null): any {
+    return V0BidsRecommendationsCpmResponse1ToJSONTyped(value, false);
 }
 
 export function V0BidsRecommendationsCpmResponse1ToJSONTyped(value?: V0BidsRecommendationsCpmResponse1 | null, ignoreDiscriminator: boolean = false): any {

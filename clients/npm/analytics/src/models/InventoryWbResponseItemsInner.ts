@@ -92,8 +92,8 @@ export function InventoryWbResponseItemsInnerFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function InventoryWbResponseItemsInnerToJSON(json: any): InventoryWbResponseItemsInner {
-    return InventoryWbResponseItemsInnerToJSONTyped(json, false);
+export function InventoryWbResponseItemsInnerToJSON(value?: InventoryWbResponseItemsInner | null): any {
+    return InventoryWbResponseItemsInnerToJSONTyped(value, false);
 }
 
 export function InventoryWbResponseItemsInnerToJSONTyped(value?: InventoryWbResponseItemsInner | null, ignoreDiscriminator: boolean = false): any {

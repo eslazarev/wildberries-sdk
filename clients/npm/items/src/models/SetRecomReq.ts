@@ -63,8 +63,8 @@ export function SetRecomReqFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function SetRecomReqToJSON(json: any): SetRecomReq {
-    return SetRecomReqToJSONTyped(json, false);
+export function SetRecomReqToJSON(value?: SetRecomReq | null): any {
+    return SetRecomReqToJSONTyped(value, false);
 }
 
 export function SetRecomReqToJSONTyped(value?: SetRecomReq | null, ignoreDiscriminator: boolean = false): any {

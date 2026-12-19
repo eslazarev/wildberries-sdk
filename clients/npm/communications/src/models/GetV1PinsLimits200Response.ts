@@ -55,8 +55,8 @@ export function GetV1PinsLimits200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GetV1PinsLimits200ResponseToJSON(json: any): GetV1PinsLimits200Response {
-    return GetV1PinsLimits200ResponseToJSONTyped(json, false);
+export function GetV1PinsLimits200ResponseToJSON(value?: GetV1PinsLimits200Response | null): any {
+    return GetV1PinsLimits200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1PinsLimits200ResponseToJSONTyped(value?: GetV1PinsLimits200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -47,8 +47,8 @@ export function GetV1AnalyticsBrandShareBrands200ResponseFromJSONTyped(json: any
     };
 }
 
-export function GetV1AnalyticsBrandShareBrands200ResponseToJSON(json: any): GetV1AnalyticsBrandShareBrands200Response {
-    return GetV1AnalyticsBrandShareBrands200ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsBrandShareBrands200ResponseToJSON(value?: GetV1AnalyticsBrandShareBrands200Response | null): any {
+    return GetV1AnalyticsBrandShareBrands200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsBrandShareBrands200ResponseToJSONTyped(value?: GetV1AnalyticsBrandShareBrands200Response | null, ignoreDiscriminator: boolean = false): any {

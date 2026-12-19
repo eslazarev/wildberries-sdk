@@ -78,8 +78,8 @@ export function SellerNotificationsResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function SellerNotificationsResponseToJSON(json: any): SellerNotificationsResponse {
-    return SellerNotificationsResponseToJSONTyped(json, false);
+export function SellerNotificationsResponseToJSON(value?: SellerNotificationsResponse | null): any {
+    return SellerNotificationsResponseToJSONTyped(value, false);
 }
 
 export function SellerNotificationsResponseToJSONTyped(value?: SellerNotificationsResponse | null, ignoreDiscriminator: boolean = false): any {

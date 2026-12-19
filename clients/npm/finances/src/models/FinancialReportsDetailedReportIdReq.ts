@@ -57,8 +57,8 @@ export function FinancialReportsDetailedReportIdReqFromJSONTyped(json: any, igno
     };
 }
 
-export function FinancialReportsDetailedReportIdReqToJSON(json: any): FinancialReportsDetailedReportIdReq {
-    return FinancialReportsDetailedReportIdReqToJSONTyped(json, false);
+export function FinancialReportsDetailedReportIdReqToJSON(value?: FinancialReportsDetailedReportIdReq | null): any {
+    return FinancialReportsDetailedReportIdReqToJSONTyped(value, false);
 }
 
 export function FinancialReportsDetailedReportIdReqToJSONTyped(value?: FinancialReportsDetailedReportIdReq | null, ignoreDiscriminator: boolean = false): any {

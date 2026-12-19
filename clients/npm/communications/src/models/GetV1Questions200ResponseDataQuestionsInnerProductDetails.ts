@@ -71,8 +71,8 @@ export function GetV1Questions200ResponseDataQuestionsInnerProductDetailsFromJSO
     };
 }
 
-export function GetV1Questions200ResponseDataQuestionsInnerProductDetailsToJSON(json: any): GetV1Questions200ResponseDataQuestionsInnerProductDetails {
-    return GetV1Questions200ResponseDataQuestionsInnerProductDetailsToJSONTyped(json, false);
+export function GetV1Questions200ResponseDataQuestionsInnerProductDetailsToJSON(value?: GetV1Questions200ResponseDataQuestionsInnerProductDetails | null): any {
+    return GetV1Questions200ResponseDataQuestionsInnerProductDetailsToJSONTyped(value, false);
 }
 
 export function GetV1Questions200ResponseDataQuestionsInnerProductDetailsToJSONTyped(value?: GetV1Questions200ResponseDataQuestionsInnerProductDetails | null, ignoreDiscriminator: boolean = false): any {

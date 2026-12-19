@@ -61,8 +61,8 @@ export function GetPing200ResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function GetPing200ResponseToJSON(json: any): GetPing200Response {
-    return GetPing200ResponseToJSONTyped(json, false);
+export function GetPing200ResponseToJSON(value?: GetPing200Response | null): any {
+    return GetPing200ResponseToJSONTyped(value, false);
 }
 
 export function GetPing200ResponseToJSONTyped(value?: GetPing200Response | null, ignoreDiscriminator: boolean = false): any {

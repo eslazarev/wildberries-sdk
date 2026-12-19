@@ -47,10 +47,10 @@ export function V4FullStatsPlacementFromJSONTyped(json: any, ignoreDiscriminator
 }
 
 export function V4FullStatsPlacementToJSON(value?: V4FullStatsPlacement | null): any {
-    return value as any;
+    return V4FullStatsPlacementToJSONTyped(value, false);
 }
 
-export function V4FullStatsPlacementToJSONTyped(value: any, ignoreDiscriminator: boolean): V4FullStatsPlacement {
-    return value as V4FullStatsPlacement;
+export function V4FullStatsPlacementToJSONTyped(value?: V4FullStatsPlacement | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

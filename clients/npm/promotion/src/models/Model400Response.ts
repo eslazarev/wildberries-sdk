@@ -46,8 +46,8 @@ export function Model400ResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function Model400ResponseToJSON(json: any): Model400Response {
-    return Model400ResponseToJSONTyped(json, false);
+export function Model400ResponseToJSON(value?: Model400Response | null): any {
+    return Model400ResponseToJSONTyped(value, false);
 }
 
 export function Model400ResponseToJSONTyped(value?: Model400Response | null, ignoreDiscriminator: boolean = false): any {

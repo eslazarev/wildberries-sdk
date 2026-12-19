@@ -55,8 +55,8 @@ export function GetSuppliesWaybillStatusResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetSuppliesWaybillStatusResponseToJSON(json: any): GetSuppliesWaybillStatusResponse {
-    return GetSuppliesWaybillStatusResponseToJSONTyped(json, false);
+export function GetSuppliesWaybillStatusResponseToJSON(value?: GetSuppliesWaybillStatusResponse | null): any {
+    return GetSuppliesWaybillStatusResponseToJSONTyped(value, false);
 }
 
 export function GetSuppliesWaybillStatusResponseToJSONTyped(value?: GetSuppliesWaybillStatusResponse | null, ignoreDiscriminator: boolean = false): any {

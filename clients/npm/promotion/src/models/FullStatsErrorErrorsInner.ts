@@ -51,8 +51,8 @@ export function FullStatsErrorErrorsInnerFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function FullStatsErrorErrorsInnerToJSON(json: any): FullStatsErrorErrorsInner {
-    return FullStatsErrorErrorsInnerToJSONTyped(json, false);
+export function FullStatsErrorErrorsInnerToJSON(value?: FullStatsErrorErrorsInner | null): any {
+    return FullStatsErrorErrorsInnerToJSONTyped(value, false);
 }
 
 export function FullStatsErrorErrorsInnerToJSONTyped(value?: FullStatsErrorErrorsInner | null, ignoreDiscriminator: boolean = false): any {

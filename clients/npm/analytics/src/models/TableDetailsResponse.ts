@@ -62,8 +62,8 @@ export function TableDetailsResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function TableDetailsResponseToJSON(json: any): TableDetailsResponse {
-    return TableDetailsResponseToJSONTyped(json, false);
+export function TableDetailsResponseToJSON(value?: TableDetailsResponse | null): any {
+    return TableDetailsResponseToJSONTyped(value, false);
 }
 
 export function TableDetailsResponseToJSONTyped(value?: TableDetailsResponse | null, ignoreDiscriminator: boolean = false): any {

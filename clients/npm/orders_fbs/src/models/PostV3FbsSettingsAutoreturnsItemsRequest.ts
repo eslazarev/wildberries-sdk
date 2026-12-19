@@ -47,8 +47,8 @@ export function PostV3FbsSettingsAutoreturnsItemsRequestFromJSONTyped(json: any,
     };
 }
 
-export function PostV3FbsSettingsAutoreturnsItemsRequestToJSON(json: any): PostV3FbsSettingsAutoreturnsItemsRequest {
-    return PostV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(json, false);
+export function PostV3FbsSettingsAutoreturnsItemsRequestToJSON(value?: PostV3FbsSettingsAutoreturnsItemsRequest | null): any {
+    return PostV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(value, false);
 }
 
 export function PostV3FbsSettingsAutoreturnsItemsRequestToJSONTyped(value?: PostV3FbsSettingsAutoreturnsItemsRequest | null, ignoreDiscriminator: boolean = false): any {

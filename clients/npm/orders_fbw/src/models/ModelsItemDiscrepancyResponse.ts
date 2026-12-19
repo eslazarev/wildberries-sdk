@@ -82,8 +82,8 @@ export function ModelsItemDiscrepancyResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ModelsItemDiscrepancyResponseToJSON(json: any): ModelsItemDiscrepancyResponse {
-    return ModelsItemDiscrepancyResponseToJSONTyped(json, false);
+export function ModelsItemDiscrepancyResponseToJSON(value?: ModelsItemDiscrepancyResponse | null): any {
+    return ModelsItemDiscrepancyResponseToJSONTyped(value, false);
 }
 
 export function ModelsItemDiscrepancyResponseToJSONTyped(value?: ModelsItemDiscrepancyResponse | null, ignoreDiscriminator: boolean = false): any {

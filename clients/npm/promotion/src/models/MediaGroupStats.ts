@@ -46,8 +46,8 @@ export function MediaGroupStatsFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function MediaGroupStatsToJSON(json: any): MediaGroupStats {
-    return MediaGroupStatsToJSONTyped(json, false);
+export function MediaGroupStatsToJSON(value?: MediaGroupStats | null): any {
+    return MediaGroupStatsToJSONTyped(value, false);
 }
 
 export function MediaGroupStatsToJSONTyped(value?: MediaGroupStats | null, ignoreDiscriminator: boolean = false): any {

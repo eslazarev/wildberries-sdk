@@ -55,8 +55,8 @@ export function ModelsDraftAddItemsErrorResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function ModelsDraftAddItemsErrorResponseToJSON(json: any): ModelsDraftAddItemsErrorResponse {
-    return ModelsDraftAddItemsErrorResponseToJSONTyped(json, false);
+export function ModelsDraftAddItemsErrorResponseToJSON(value?: ModelsDraftAddItemsErrorResponse | null): any {
+    return ModelsDraftAddItemsErrorResponseToJSONTyped(value, false);
 }
 
 export function ModelsDraftAddItemsErrorResponseToJSONTyped(value?: ModelsDraftAddItemsErrorResponse | null, ignoreDiscriminator: boolean = false): any {

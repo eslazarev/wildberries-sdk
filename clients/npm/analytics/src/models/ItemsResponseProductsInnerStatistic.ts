@@ -79,8 +79,8 @@ export function ItemsResponseProductsInnerStatisticFromJSONTyped(json: any, igno
     };
 }
 
-export function ItemsResponseProductsInnerStatisticToJSON(json: any): ItemsResponseProductsInnerStatistic {
-    return ItemsResponseProductsInnerStatisticToJSONTyped(json, false);
+export function ItemsResponseProductsInnerStatisticToJSON(value?: ItemsResponseProductsInnerStatistic | null): any {
+    return ItemsResponseProductsInnerStatisticToJSONTyped(value, false);
 }
 
 export function ItemsResponseProductsInnerStatisticToJSONTyped(value?: ItemsResponseProductsInnerStatistic | null, ignoreDiscriminator: boolean = false): any {

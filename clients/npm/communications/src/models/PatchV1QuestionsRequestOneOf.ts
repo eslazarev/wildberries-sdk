@@ -53,8 +53,8 @@ export function PatchV1QuestionsRequestOneOfFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function PatchV1QuestionsRequestOneOfToJSON(json: any): PatchV1QuestionsRequestOneOf {
-    return PatchV1QuestionsRequestOneOfToJSONTyped(json, false);
+export function PatchV1QuestionsRequestOneOfToJSON(value?: PatchV1QuestionsRequestOneOf | null): any {
+    return PatchV1QuestionsRequestOneOfToJSONTyped(value, false);
 }
 
 export function PatchV1QuestionsRequestOneOfToJSONTyped(value?: PatchV1QuestionsRequestOneOf | null, ignoreDiscriminator: boolean = false): any {

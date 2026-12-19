@@ -53,8 +53,8 @@ export function V3AdvertSubjectFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function V3AdvertSubjectToJSON(json: any): V3AdvertSubject {
-    return V3AdvertSubjectToJSONTyped(json, false);
+export function V3AdvertSubjectToJSON(value?: V3AdvertSubject | null): any {
+    return V3AdvertSubjectToJSONTyped(value, false);
 }
 
 export function V3AdvertSubjectToJSONTyped(value?: V3AdvertSubject | null, ignoreDiscriminator: boolean = false): any {

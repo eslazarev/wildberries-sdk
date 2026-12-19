@@ -54,8 +54,8 @@ export function GetV2HistoryGoodsTask200ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV2HistoryGoodsTask200ResponseToJSON(json: any): GetV2HistoryGoodsTask200Response {
-    return GetV2HistoryGoodsTask200ResponseToJSONTyped(json, false);
+export function GetV2HistoryGoodsTask200ResponseToJSON(value?: GetV2HistoryGoodsTask200Response | null): any {
+    return GetV2HistoryGoodsTask200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2HistoryGoodsTask200ResponseToJSONTyped(value?: GetV2HistoryGoodsTask200Response | null, ignoreDiscriminator: boolean = false): any {

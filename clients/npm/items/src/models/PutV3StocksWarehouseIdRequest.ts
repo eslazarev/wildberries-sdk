@@ -55,8 +55,8 @@ export function PutV3StocksWarehouseIdRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PutV3StocksWarehouseIdRequestToJSON(json: any): PutV3StocksWarehouseIdRequest {
-    return PutV3StocksWarehouseIdRequestToJSONTyped(json, false);
+export function PutV3StocksWarehouseIdRequestToJSON(value?: PutV3StocksWarehouseIdRequest | null): any {
+    return PutV3StocksWarehouseIdRequestToJSONTyped(value, false);
 }
 
 export function PutV3StocksWarehouseIdRequestToJSONTyped(value?: PutV3StocksWarehouseIdRequest | null, ignoreDiscriminator: boolean = false): any {

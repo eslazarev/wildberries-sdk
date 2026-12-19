@@ -65,8 +65,8 @@ export function TimestampsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function TimestampsToJSON(json: any): Timestamps {
-    return TimestampsToJSONTyped(json, false);
+export function TimestampsToJSON(value?: Timestamps | null): any {
+    return TimestampsToJSONTyped(value, false);
 }
 
 export function TimestampsToJSONTyped(value?: Timestamps | null, ignoreDiscriminator: boolean = false): any {

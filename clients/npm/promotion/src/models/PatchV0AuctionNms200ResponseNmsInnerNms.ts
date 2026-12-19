@@ -53,8 +53,8 @@ export function PatchV0AuctionNms200ResponseNmsInnerNmsFromJSONTyped(json: any, 
     };
 }
 
-export function PatchV0AuctionNms200ResponseNmsInnerNmsToJSON(json: any): PatchV0AuctionNms200ResponseNmsInnerNms {
-    return PatchV0AuctionNms200ResponseNmsInnerNmsToJSONTyped(json, false);
+export function PatchV0AuctionNms200ResponseNmsInnerNmsToJSON(value?: PatchV0AuctionNms200ResponseNmsInnerNms | null): any {
+    return PatchV0AuctionNms200ResponseNmsInnerNmsToJSONTyped(value, false);
 }
 
 export function PatchV0AuctionNms200ResponseNmsInnerNmsToJSONTyped(value?: PatchV0AuctionNms200ResponseNmsInnerNms | null, ignoreDiscriminator: boolean = false): any {

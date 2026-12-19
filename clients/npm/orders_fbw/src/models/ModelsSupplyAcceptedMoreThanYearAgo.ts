@@ -71,8 +71,8 @@ export function ModelsSupplyAcceptedMoreThanYearAgoFromJSONTyped(json: any, igno
     };
 }
 
-export function ModelsSupplyAcceptedMoreThanYearAgoToJSON(json: any): ModelsSupplyAcceptedMoreThanYearAgo {
-    return ModelsSupplyAcceptedMoreThanYearAgoToJSONTyped(json, false);
+export function ModelsSupplyAcceptedMoreThanYearAgoToJSON(value?: ModelsSupplyAcceptedMoreThanYearAgo | null): any {
+    return ModelsSupplyAcceptedMoreThanYearAgoToJSONTyped(value, false);
 }
 
 export function ModelsSupplyAcceptedMoreThanYearAgoToJSONTyped(value?: ModelsSupplyAcceptedMoreThanYearAgo | null, ignoreDiscriminator: boolean = false): any {

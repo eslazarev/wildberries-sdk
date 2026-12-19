@@ -53,8 +53,8 @@ export function ApiErrorV3FromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ApiErrorV3ToJSON(json: any): ApiErrorV3 {
-    return ApiErrorV3ToJSONTyped(json, false);
+export function ApiErrorV3ToJSON(value?: ApiErrorV3 | null): any {
+    return ApiErrorV3ToJSONTyped(value, false);
 }
 
 export function ApiErrorV3ToJSONTyped(value?: ApiErrorV3 | null, ignoreDiscriminator: boolean = false): any {

@@ -51,8 +51,8 @@ export function GetV1FeedbacksCountUnanswered200ResponseDataFromJSONTyped(json: 
     };
 }
 
-export function GetV1FeedbacksCountUnanswered200ResponseDataToJSON(json: any): GetV1FeedbacksCountUnanswered200ResponseData {
-    return GetV1FeedbacksCountUnanswered200ResponseDataToJSONTyped(json, false);
+export function GetV1FeedbacksCountUnanswered200ResponseDataToJSON(value?: GetV1FeedbacksCountUnanswered200ResponseData | null): any {
+    return GetV1FeedbacksCountUnanswered200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1FeedbacksCountUnanswered200ResponseDataToJSONTyped(value?: GetV1FeedbacksCountUnanswered200ResponseData | null, ignoreDiscriminator: boolean = false): any {

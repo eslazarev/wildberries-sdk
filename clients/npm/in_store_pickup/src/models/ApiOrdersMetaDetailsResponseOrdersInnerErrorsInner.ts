@@ -53,8 +53,8 @@ export function ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerFromJSONTyped(
     };
 }
 
-export function ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerToJSON(json: any): ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner {
-    return ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerToJSONTyped(json, false);
+export function ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerToJSON(value?: ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner | null): any {
+    return ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDetailsResponseOrdersInnerErrorsInnerToJSONTyped(value?: ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner | null, ignoreDiscriminator: boolean = false): any {

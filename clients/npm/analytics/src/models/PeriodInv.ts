@@ -53,8 +53,8 @@ export function PeriodInvFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function PeriodInvToJSON(json: any): PeriodInv {
-    return PeriodInvToJSONTyped(json, false);
+export function PeriodInvToJSON(value?: PeriodInv | null): any {
+    return PeriodInvToJSONTyped(value, false);
 }
 
 export function PeriodInvToJSONTyped(value?: PeriodInv | null, ignoreDiscriminator: boolean = false): any {

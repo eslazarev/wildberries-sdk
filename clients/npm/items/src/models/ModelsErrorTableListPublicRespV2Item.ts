@@ -92,8 +92,8 @@ export function ModelsErrorTableListPublicRespV2ItemFromJSONTyped(json: any, ign
     };
 }
 
-export function ModelsErrorTableListPublicRespV2ItemToJSON(json: any): ModelsErrorTableListPublicRespV2Item {
-    return ModelsErrorTableListPublicRespV2ItemToJSONTyped(json, false);
+export function ModelsErrorTableListPublicRespV2ItemToJSON(value?: ModelsErrorTableListPublicRespV2Item | null): any {
+    return ModelsErrorTableListPublicRespV2ItemToJSONTyped(value, false);
 }
 
 export function ModelsErrorTableListPublicRespV2ItemToJSONTyped(value?: ModelsErrorTableListPublicRespV2Item | null, ignoreDiscriminator: boolean = false): any {

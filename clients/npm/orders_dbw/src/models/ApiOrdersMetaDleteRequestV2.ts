@@ -66,8 +66,8 @@ export function ApiOrdersMetaDleteRequestV2FromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ApiOrdersMetaDleteRequestV2ToJSON(json: any): ApiOrdersMetaDleteRequestV2 {
-    return ApiOrdersMetaDleteRequestV2ToJSONTyped(json, false);
+export function ApiOrdersMetaDleteRequestV2ToJSON(value?: ApiOrdersMetaDleteRequestV2 | null): any {
+    return ApiOrdersMetaDleteRequestV2ToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDleteRequestV2ToJSONTyped(value?: ApiOrdersMetaDleteRequestV2 | null, ignoreDiscriminator: boolean = false): any {

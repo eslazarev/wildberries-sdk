@@ -60,8 +60,8 @@ export function SetRecomReqRecListInnerRecommendationsInnerFromJSONTyped(json: a
     };
 }
 
-export function SetRecomReqRecListInnerRecommendationsInnerToJSON(json: any): SetRecomReqRecListInnerRecommendationsInner {
-    return SetRecomReqRecListInnerRecommendationsInnerToJSONTyped(json, false);
+export function SetRecomReqRecListInnerRecommendationsInnerToJSON(value?: SetRecomReqRecListInnerRecommendationsInner | null): any {
+    return SetRecomReqRecListInnerRecommendationsInnerToJSONTyped(value, false);
 }
 
 export function SetRecomReqRecListInnerRecommendationsInnerToJSONTyped(value?: SetRecomReqRecListInnerRecommendationsInner | null, ignoreDiscriminator: boolean = false): any {

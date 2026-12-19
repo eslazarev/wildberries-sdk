@@ -61,8 +61,8 @@ export function GetV3DbsOrders200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetV3DbsOrders200ResponseToJSON(json: any): GetV3DbsOrders200Response {
-    return GetV3DbsOrders200ResponseToJSONTyped(json, false);
+export function GetV3DbsOrders200ResponseToJSON(value?: GetV3DbsOrders200Response | null): any {
+    return GetV3DbsOrders200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3DbsOrders200ResponseToJSONTyped(value?: GetV3DbsOrders200Response | null, ignoreDiscriminator: boolean = false): any {

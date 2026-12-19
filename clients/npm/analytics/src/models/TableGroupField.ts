@@ -81,10 +81,10 @@ export function TableGroupFieldFromJSONTyped(json: any, ignoreDiscriminator: boo
 }
 
 export function TableGroupFieldToJSON(value?: TableGroupField | null): any {
-    return value as any;
+    return TableGroupFieldToJSONTyped(value, false);
 }
 
-export function TableGroupFieldToJSONTyped(value: any, ignoreDiscriminator: boolean): TableGroupField {
-    return value as TableGroupField;
+export function TableGroupFieldToJSONTyped(value?: TableGroupField | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

@@ -47,8 +47,8 @@ export function PutV3OrdersOrderIdMetaImeiRequestFromJSONTyped(json: any, ignore
     };
 }
 
-export function PutV3OrdersOrderIdMetaImeiRequestToJSON(json: any): PutV3OrdersOrderIdMetaImeiRequest {
-    return PutV3OrdersOrderIdMetaImeiRequestToJSONTyped(json, false);
+export function PutV3OrdersOrderIdMetaImeiRequestToJSON(value?: PutV3OrdersOrderIdMetaImeiRequest | null): any {
+    return PutV3OrdersOrderIdMetaImeiRequestToJSONTyped(value, false);
 }
 
 export function PutV3OrdersOrderIdMetaImeiRequestToJSONTyped(value?: PutV3OrdersOrderIdMetaImeiRequest | null, ignoreDiscriminator: boolean = false): any {

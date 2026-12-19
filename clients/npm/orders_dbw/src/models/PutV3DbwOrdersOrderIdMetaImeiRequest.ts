@@ -47,8 +47,8 @@ export function PutV3DbwOrdersOrderIdMetaImeiRequestFromJSONTyped(json: any, ign
     };
 }
 
-export function PutV3DbwOrdersOrderIdMetaImeiRequestToJSON(json: any): PutV3DbwOrdersOrderIdMetaImeiRequest {
-    return PutV3DbwOrdersOrderIdMetaImeiRequestToJSONTyped(json, false);
+export function PutV3DbwOrdersOrderIdMetaImeiRequestToJSON(value?: PutV3DbwOrdersOrderIdMetaImeiRequest | null): any {
+    return PutV3DbwOrdersOrderIdMetaImeiRequestToJSONTyped(value, false);
 }
 
 export function PutV3DbwOrdersOrderIdMetaImeiRequestToJSONTyped(value?: PutV3DbwOrdersOrderIdMetaImeiRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -123,8 +123,8 @@ export function OrderByFromJSONTyped(json: any, ignoreDiscriminator: boolean): O
     };
 }
 
-export function OrderByToJSON(json: any): OrderBy {
-    return OrderByToJSONTyped(json, false);
+export function OrderByToJSON(value?: OrderBy | null): any {
+    return OrderByToJSONTyped(value, false);
 }
 
 export function OrderByToJSONTyped(value?: OrderBy | null, ignoreDiscriminator: boolean = false): any {

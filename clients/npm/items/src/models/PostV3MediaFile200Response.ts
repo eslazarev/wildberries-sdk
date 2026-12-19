@@ -61,8 +61,8 @@ export function PostV3MediaFile200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function PostV3MediaFile200ResponseToJSON(json: any): PostV3MediaFile200Response {
-    return PostV3MediaFile200ResponseToJSONTyped(json, false);
+export function PostV3MediaFile200ResponseToJSON(value?: PostV3MediaFile200Response | null): any {
+    return PostV3MediaFile200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3MediaFile200ResponseToJSONTyped(value?: PostV3MediaFile200Response | null, ignoreDiscriminator: boolean = false): any {

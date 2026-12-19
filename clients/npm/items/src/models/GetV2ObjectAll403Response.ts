@@ -81,8 +81,8 @@ export function GetV2ObjectAll403ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetV2ObjectAll403ResponseToJSON(json: any): GetV2ObjectAll403Response {
-    return GetV2ObjectAll403ResponseToJSONTyped(json, false);
+export function GetV2ObjectAll403ResponseToJSON(value?: GetV2ObjectAll403Response | null): any {
+    return GetV2ObjectAll403ResponseToJSONTyped(value, false);
 }
 
 export function GetV2ObjectAll403ResponseToJSONTyped(value?: GetV2ObjectAll403Response | null, ignoreDiscriminator: boolean = false): any {

@@ -74,8 +74,8 @@ export function GetV1Balance200ResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function GetV1Balance200ResponseToJSON(json: any): GetV1Balance200Response {
-    return GetV1Balance200ResponseToJSONTyped(json, false);
+export function GetV1Balance200ResponseToJSON(value?: GetV1Balance200Response | null): any {
+    return GetV1Balance200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Balance200ResponseToJSONTyped(value?: GetV1Balance200Response | null, ignoreDiscriminator: boolean = false): any {

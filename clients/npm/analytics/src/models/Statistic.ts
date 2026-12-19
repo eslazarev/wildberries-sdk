@@ -172,8 +172,8 @@ export function StatisticFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function StatisticToJSON(json: any): Statistic {
-    return StatisticToJSONTyped(json, false);
+export function StatisticToJSON(value?: Statistic | null): any {
+    return StatisticToJSONTyped(value, false);
 }
 
 export function StatisticToJSONTyped(value?: Statistic | null, ignoreDiscriminator: boolean = false): any {

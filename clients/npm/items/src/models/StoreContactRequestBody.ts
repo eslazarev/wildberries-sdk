@@ -54,8 +54,8 @@ export function StoreContactRequestBodyFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function StoreContactRequestBodyToJSON(json: any): StoreContactRequestBody {
-    return StoreContactRequestBodyToJSONTyped(json, false);
+export function StoreContactRequestBodyToJSON(value?: StoreContactRequestBody | null): any {
+    return StoreContactRequestBodyToJSONTyped(value, false);
 }
 
 export function StoreContactRequestBodyToJSONTyped(value?: StoreContactRequestBody | null, ignoreDiscriminator: boolean = false): any {

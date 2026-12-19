@@ -55,8 +55,8 @@ export function PostV3OrdersStatusHistory200ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function PostV3OrdersStatusHistory200ResponseToJSON(json: any): PostV3OrdersStatusHistory200Response {
-    return PostV3OrdersStatusHistory200ResponseToJSONTyped(json, false);
+export function PostV3OrdersStatusHistory200ResponseToJSON(value?: PostV3OrdersStatusHistory200Response | null): any {
+    return PostV3OrdersStatusHistory200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStatusHistory200ResponseToJSONTyped(value?: PostV3OrdersStatusHistory200Response | null, ignoreDiscriminator: boolean = false): any {

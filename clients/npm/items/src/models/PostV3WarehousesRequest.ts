@@ -53,8 +53,8 @@ export function PostV3WarehousesRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function PostV3WarehousesRequestToJSON(json: any): PostV3WarehousesRequest {
-    return PostV3WarehousesRequestToJSONTyped(json, false);
+export function PostV3WarehousesRequestToJSON(value?: PostV3WarehousesRequest | null): any {
+    return PostV3WarehousesRequestToJSONTyped(value, false);
 }
 
 export function PostV3WarehousesRequestToJSONTyped(value?: PostV3WarehousesRequest | null, ignoreDiscriminator: boolean = false): any {

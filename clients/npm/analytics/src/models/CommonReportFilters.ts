@@ -135,8 +135,8 @@ export function CommonReportFiltersFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CommonReportFiltersToJSON(json: any): CommonReportFilters {
-    return CommonReportFiltersToJSONTyped(json, false);
+export function CommonReportFiltersToJSON(value?: CommonReportFilters | null): any {
+    return CommonReportFiltersToJSONTyped(value, false);
 }
 
 export function CommonReportFiltersToJSONTyped(value?: CommonReportFilters | null, ignoreDiscriminator: boolean = false): any {

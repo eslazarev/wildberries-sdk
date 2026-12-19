@@ -159,8 +159,8 @@ export function ComparisonFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ComparisonToJSON(json: any): Comparison {
-    return ComparisonToJSONTyped(json, false);
+export function ComparisonToJSON(value?: Comparison | null): any {
+    return ComparisonToJSONTyped(value, false);
 }
 
 export function ComparisonToJSONTyped(value?: Comparison | null, ignoreDiscriminator: boolean = false): any {

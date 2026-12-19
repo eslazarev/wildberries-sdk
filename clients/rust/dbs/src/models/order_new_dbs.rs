@@ -89,12 +89,12 @@ pub struct OrderNewDbs {
     #[serde(rename = "isZeroOrder")]
     pub is_zero_order: bool,
     /// ID стикера. Отображается только для заказов в ПВЗ
-    #[serde(rename = "wbStickerId")]
-    pub wb_sticker_id: i32,
+    #[serde(rename = "wbStickerId", deserialize_with = "Option::deserialize")]
+    pub wb_sticker_id: Option<i32>,
 }
 
 impl OrderNewDbs {
-    pub fn new(sale_price: Option<i32>, required_meta: Option<Vec<String>>, comment: String, options: models::OrderNewDbsOptions, address: models::OrderNewDbsAddress, order_uid: String, group_id: uuid::Uuid, article: String, color_code: String, rid: Option<serde_json::Value>, created_at: chrono::DateTime<chrono::FixedOffset>, delivery_type: DeliveryType, skus: Vec<String>, id: i64, warehouse_id: i32, nm_id: i32, chrt_id: u64, price: i32, final_price: i32, converted_final_price: i32, converted_price: i32, currency_code: i32, converted_currency_code: i32, cargo_type: CargoType, is_zero_order: bool, wb_sticker_id: i32) -> OrderNewDbs {
+    pub fn new(sale_price: Option<i32>, required_meta: Option<Vec<String>>, comment: String, options: models::OrderNewDbsOptions, address: models::OrderNewDbsAddress, order_uid: String, group_id: uuid::Uuid, article: String, color_code: String, rid: Option<serde_json::Value>, created_at: chrono::DateTime<chrono::FixedOffset>, delivery_type: DeliveryType, skus: Vec<String>, id: i64, warehouse_id: i32, nm_id: i32, chrt_id: u64, price: i32, final_price: i32, converted_final_price: i32, converted_price: i32, currency_code: i32, converted_currency_code: i32, cargo_type: CargoType, is_zero_order: bool, wb_sticker_id: Option<i32>) -> OrderNewDbs {
         OrderNewDbs {
             sale_price,
             required_meta,

@@ -56,8 +56,8 @@ export function V3APIErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function V3APIErrorToJSON(json: any): V3APIError {
-    return V3APIErrorToJSONTyped(json, false);
+export function V3APIErrorToJSON(value?: V3APIError | null): any {
+    return V3APIErrorToJSONTyped(value, false);
 }
 
 export function V3APIErrorToJSONTyped(value?: V3APIError | null, ignoreDiscriminator: boolean = false): any {

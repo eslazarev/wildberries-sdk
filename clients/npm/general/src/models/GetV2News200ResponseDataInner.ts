@@ -74,8 +74,8 @@ export function GetV2News200ResponseDataInnerFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV2News200ResponseDataInnerToJSON(json: any): GetV2News200ResponseDataInner {
-    return GetV2News200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2News200ResponseDataInnerToJSON(value?: GetV2News200ResponseDataInner | null): any {
+    return GetV2News200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2News200ResponseDataInnerToJSONTyped(value?: GetV2News200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

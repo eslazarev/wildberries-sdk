@@ -61,8 +61,8 @@ export function GetV1QuestionsCount200ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1QuestionsCount200ResponseToJSON(json: any): GetV1QuestionsCount200Response {
-    return GetV1QuestionsCount200ResponseToJSONTyped(json, false);
+export function GetV1QuestionsCount200ResponseToJSON(value?: GetV1QuestionsCount200Response | null): any {
+    return GetV1QuestionsCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1QuestionsCount200ResponseToJSONTyped(value?: GetV1QuestionsCount200Response | null, ignoreDiscriminator: boolean = false): any {

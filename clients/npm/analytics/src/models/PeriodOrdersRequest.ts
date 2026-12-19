@@ -53,8 +53,8 @@ export function PeriodOrdersRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PeriodOrdersRequestToJSON(json: any): PeriodOrdersRequest {
-    return PeriodOrdersRequestToJSONTyped(json, false);
+export function PeriodOrdersRequestToJSON(value?: PeriodOrdersRequest | null): any {
+    return PeriodOrdersRequestToJSONTyped(value, false);
 }
 
 export function PeriodOrdersRequestToJSONTyped(value?: PeriodOrdersRequest | null, ignoreDiscriminator: boolean = false): any {

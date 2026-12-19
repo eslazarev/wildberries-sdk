@@ -96,8 +96,8 @@ export function GoodHistoryFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function GoodHistoryToJSON(json: any): GoodHistory {
-    return GoodHistoryToJSONTyped(json, false);
+export function GoodHistoryToJSON(value?: GoodHistory | null): any {
+    return GoodHistoryToJSONTyped(value, false);
 }
 
 export function GoodHistoryToJSONTyped(value?: GoodHistory | null, ignoreDiscriminator: boolean = false): any {

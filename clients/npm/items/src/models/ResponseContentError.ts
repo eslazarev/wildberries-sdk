@@ -61,8 +61,8 @@ export function ResponseContentErrorFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function ResponseContentErrorToJSON(json: any): ResponseContentError {
-    return ResponseContentErrorToJSONTyped(json, false);
+export function ResponseContentErrorToJSON(value?: ResponseContentError | null): any {
+    return ResponseContentErrorToJSONTyped(value, false);
 }
 
 export function ResponseContentErrorToJSONTyped(value?: ResponseContentError | null, ignoreDiscriminator: boolean = false): any {

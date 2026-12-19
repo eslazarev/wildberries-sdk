@@ -55,8 +55,8 @@ export function V3TransferOrdersToAssemblyResponseFromJSONTyped(json: any, ignor
     };
 }
 
-export function V3TransferOrdersToAssemblyResponseToJSON(json: any): V3TransferOrdersToAssemblyResponse {
-    return V3TransferOrdersToAssemblyResponseToJSONTyped(json, false);
+export function V3TransferOrdersToAssemblyResponseToJSON(value?: V3TransferOrdersToAssemblyResponse | null): any {
+    return V3TransferOrdersToAssemblyResponseToJSONTyped(value, false);
 }
 
 export function V3TransferOrdersToAssemblyResponseToJSONTyped(value?: V3TransferOrdersToAssemblyResponse | null, ignoreDiscriminator: boolean = false): any {

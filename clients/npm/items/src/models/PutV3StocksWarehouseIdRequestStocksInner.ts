@@ -53,8 +53,8 @@ export function PutV3StocksWarehouseIdRequestStocksInnerFromJSONTyped(json: any,
     };
 }
 
-export function PutV3StocksWarehouseIdRequestStocksInnerToJSON(json: any): PutV3StocksWarehouseIdRequestStocksInner {
-    return PutV3StocksWarehouseIdRequestStocksInnerToJSONTyped(json, false);
+export function PutV3StocksWarehouseIdRequestStocksInnerToJSON(value?: PutV3StocksWarehouseIdRequestStocksInner | null): any {
+    return PutV3StocksWarehouseIdRequestStocksInnerToJSONTyped(value, false);
 }
 
 export function PutV3StocksWarehouseIdRequestStocksInnerToJSONTyped(value?: PutV3StocksWarehouseIdRequestStocksInner | null, ignoreDiscriminator: boolean = false): any {

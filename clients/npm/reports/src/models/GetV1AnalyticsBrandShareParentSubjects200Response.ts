@@ -55,8 +55,8 @@ export function GetV1AnalyticsBrandShareParentSubjects200ResponseFromJSONTyped(j
     };
 }
 
-export function GetV1AnalyticsBrandShareParentSubjects200ResponseToJSON(json: any): GetV1AnalyticsBrandShareParentSubjects200Response {
-    return GetV1AnalyticsBrandShareParentSubjects200ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsBrandShareParentSubjects200ResponseToJSON(value?: GetV1AnalyticsBrandShareParentSubjects200Response | null): any {
+    return GetV1AnalyticsBrandShareParentSubjects200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsBrandShareParentSubjects200ResponseToJSONTyped(value?: GetV1AnalyticsBrandShareParentSubjects200Response | null, ignoreDiscriminator: boolean = false): any {

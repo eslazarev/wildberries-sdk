@@ -78,8 +78,8 @@ export function ModelsTransitTariffFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ModelsTransitTariffToJSON(json: any): ModelsTransitTariff {
-    return ModelsTransitTariffToJSONTyped(json, false);
+export function ModelsTransitTariffToJSON(value?: ModelsTransitTariff | null): any {
+    return ModelsTransitTariffToJSONTyped(value, false);
 }
 
 export function ModelsTransitTariffToJSONTyped(value?: ModelsTransitTariff | null, ignoreDiscriminator: boolean = false): any {

@@ -98,8 +98,8 @@ export function Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerFromJSO
     };
 }
 
-export function Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerToJSON(json: any): Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner {
-    return Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerToJSONTyped(json, false);
+export function Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerToJSON(value?: Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner | null): any {
+    return Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerToJSONTyped(value, false);
 }
 
 export function Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInnerToJSONTyped(value?: Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {

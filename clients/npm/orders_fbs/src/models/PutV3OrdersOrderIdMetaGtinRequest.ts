@@ -47,8 +47,8 @@ export function PutV3OrdersOrderIdMetaGtinRequestFromJSONTyped(json: any, ignore
     };
 }
 
-export function PutV3OrdersOrderIdMetaGtinRequestToJSON(json: any): PutV3OrdersOrderIdMetaGtinRequest {
-    return PutV3OrdersOrderIdMetaGtinRequestToJSONTyped(json, false);
+export function PutV3OrdersOrderIdMetaGtinRequestToJSON(value?: PutV3OrdersOrderIdMetaGtinRequest | null): any {
+    return PutV3OrdersOrderIdMetaGtinRequestToJSONTyped(value, false);
 }
 
 export function PutV3OrdersOrderIdMetaGtinRequestToJSONTyped(value?: PutV3OrdersOrderIdMetaGtinRequest | null, ignoreDiscriminator: boolean = false): any {

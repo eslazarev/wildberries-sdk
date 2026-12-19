@@ -52,8 +52,8 @@ export function TableGroupItemMetricsAddToCartFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function TableGroupItemMetricsAddToCartToJSON(json: any): TableGroupItemMetricsAddToCart {
-    return TableGroupItemMetricsAddToCartToJSONTyped(json, false);
+export function TableGroupItemMetricsAddToCartToJSON(value?: TableGroupItemMetricsAddToCart | null): any {
+    return TableGroupItemMetricsAddToCartToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsAddToCartToJSONTyped(value?: TableGroupItemMetricsAddToCart | null, ignoreDiscriminator: boolean = false): any {

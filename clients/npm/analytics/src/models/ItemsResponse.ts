@@ -61,8 +61,8 @@ export function ItemsResponseFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ItemsResponseToJSON(json: any): ItemsResponse {
-    return ItemsResponseToJSONTyped(json, false);
+export function ItemsResponseToJSON(value?: ItemsResponse | null): any {
+    return ItemsResponseToJSONTyped(value, false);
 }
 
 export function ItemsResponseToJSONTyped(value?: ItemsResponse | null, ignoreDiscriminator: boolean = false): any {

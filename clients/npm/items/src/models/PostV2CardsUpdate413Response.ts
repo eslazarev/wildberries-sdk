@@ -76,8 +76,8 @@ export function PostV2CardsUpdate413ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function PostV2CardsUpdate413ResponseToJSON(json: any): PostV2CardsUpdate413Response {
-    return PostV2CardsUpdate413ResponseToJSONTyped(json, false);
+export function PostV2CardsUpdate413ResponseToJSON(value?: PostV2CardsUpdate413Response | null): any {
+    return PostV2CardsUpdate413ResponseToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdate413ResponseToJSONTyped(value?: PostV2CardsUpdate413Response | null, ignoreDiscriminator: boolean = false): any {

@@ -46,8 +46,8 @@ export function PatchV3SuppliesSupplyIdOrdersRequestFromJSONTyped(json: any, ign
     };
 }
 
-export function PatchV3SuppliesSupplyIdOrdersRequestToJSON(json: any): PatchV3SuppliesSupplyIdOrdersRequest {
-    return PatchV3SuppliesSupplyIdOrdersRequestToJSONTyped(json, false);
+export function PatchV3SuppliesSupplyIdOrdersRequestToJSON(value?: PatchV3SuppliesSupplyIdOrdersRequest | null): any {
+    return PatchV3SuppliesSupplyIdOrdersRequestToJSONTyped(value, false);
 }
 
 export function PatchV3SuppliesSupplyIdOrdersRequestToJSONTyped(value?: PatchV3SuppliesSupplyIdOrdersRequest | null, ignoreDiscriminator: boolean = false): any {

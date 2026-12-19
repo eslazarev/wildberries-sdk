@@ -53,8 +53,8 @@ export function ApiIMEIFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
     };
 }
 
-export function ApiIMEIToJSON(json: any): ApiIMEI {
-    return ApiIMEIToJSONTyped(json, false);
+export function ApiIMEIToJSON(value?: ApiIMEI | null): any {
+    return ApiIMEIToJSONTyped(value, false);
 }
 
 export function ApiIMEIToJSONTyped(value?: ApiIMEI | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function CreateTaskResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CreateTaskResponseToJSON(json: any): CreateTaskResponse {
-    return CreateTaskResponseToJSONTyped(json, false);
+export function CreateTaskResponseToJSON(value?: CreateTaskResponse | null): any {
+    return CreateTaskResponseToJSONTyped(value, false);
 }
 
 export function CreateTaskResponseToJSONTyped(value?: CreateTaskResponse | null, ignoreDiscriminator: boolean = false): any {

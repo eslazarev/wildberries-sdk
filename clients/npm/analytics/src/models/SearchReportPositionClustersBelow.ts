@@ -52,8 +52,8 @@ export function SearchReportPositionClustersBelowFromJSONTyped(json: any, ignore
     };
 }
 
-export function SearchReportPositionClustersBelowToJSON(json: any): SearchReportPositionClustersBelow {
-    return SearchReportPositionClustersBelowToJSONTyped(json, false);
+export function SearchReportPositionClustersBelowToJSON(value?: SearchReportPositionClustersBelow | null): any {
+    return SearchReportPositionClustersBelowToJSONTyped(value, false);
 }
 
 export function SearchReportPositionClustersBelowToJSONTyped(value?: SearchReportPositionClustersBelow | null, ignoreDiscriminator: boolean = false): any {

@@ -59,8 +59,8 @@ export function SizeGoodReqFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function SizeGoodReqToJSON(json: any): SizeGoodReq {
-    return SizeGoodReqToJSONTyped(json, false);
+export function SizeGoodReqToJSON(value?: SizeGoodReq | null): any {
+    return SizeGoodReqToJSONTyped(value, false);
 }
 
 export function SizeGoodReqToJSONTyped(value?: SizeGoodReq | null, ignoreDiscriminator: boolean = false): any {

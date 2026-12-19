@@ -51,8 +51,8 @@ export function SupplierRatingModelFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SupplierRatingModelToJSON(json: any): SupplierRatingModel {
-    return SupplierRatingModelToJSONTyped(json, false);
+export function SupplierRatingModelToJSON(value?: SupplierRatingModel | null): any {
+    return SupplierRatingModelToJSONTyped(value, false);
 }
 
 export function SupplierRatingModelToJSONTyped(value?: SupplierRatingModel | null, ignoreDiscriminator: boolean = false): any {

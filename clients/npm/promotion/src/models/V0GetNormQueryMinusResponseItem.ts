@@ -58,8 +58,8 @@ export function V0GetNormQueryMinusResponseItemFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function V0GetNormQueryMinusResponseItemToJSON(json: any): V0GetNormQueryMinusResponseItem {
-    return V0GetNormQueryMinusResponseItemToJSONTyped(json, false);
+export function V0GetNormQueryMinusResponseItemToJSON(value?: V0GetNormQueryMinusResponseItem | null): any {
+    return V0GetNormQueryMinusResponseItemToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryMinusResponseItemToJSONTyped(value?: V0GetNormQueryMinusResponseItem | null, ignoreDiscriminator: boolean = false): any {

@@ -57,8 +57,8 @@ export function TableCommonMetricsSaleRateFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function TableCommonMetricsSaleRateToJSON(json: any): TableCommonMetricsSaleRate {
-    return TableCommonMetricsSaleRateToJSONTyped(json, false);
+export function TableCommonMetricsSaleRateToJSON(value?: TableCommonMetricsSaleRate | null): any {
+    return TableCommonMetricsSaleRateToJSONTyped(value, false);
 }
 
 export function TableCommonMetricsSaleRateToJSONTyped(value?: TableCommonMetricsSaleRate | null, ignoreDiscriminator: boolean = false): any {

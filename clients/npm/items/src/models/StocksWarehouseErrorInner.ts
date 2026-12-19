@@ -66,8 +66,8 @@ export function StocksWarehouseErrorInnerFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function StocksWarehouseErrorInnerToJSON(json: any): StocksWarehouseErrorInner {
-    return StocksWarehouseErrorInnerToJSONTyped(json, false);
+export function StocksWarehouseErrorInnerToJSON(value?: StocksWarehouseErrorInner | null): any {
+    return StocksWarehouseErrorInnerToJSONTyped(value, false);
 }
 
 export function StocksWarehouseErrorInnerToJSONTyped(value?: StocksWarehouseErrorInner | null, ignoreDiscriminator: boolean = false): any {

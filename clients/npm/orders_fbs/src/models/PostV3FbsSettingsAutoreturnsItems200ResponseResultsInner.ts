@@ -95,8 +95,8 @@ export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerFromJSON
     };
 }
 
-export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSON(json: any): PostV3FbsSettingsAutoreturnsItems200ResponseResultsInner {
-    return PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(json, false);
+export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSON(value?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInner | null): any {
+    return PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(value, false);
 }
 
 export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(value?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInner | null, ignoreDiscriminator: boolean = false): any {

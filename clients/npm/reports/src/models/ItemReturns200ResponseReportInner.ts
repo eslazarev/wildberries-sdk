@@ -164,8 +164,8 @@ export function ItemReturns200ResponseReportInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function ItemReturns200ResponseReportInnerToJSON(json: any): ItemReturns200ResponseReportInner {
-    return ItemReturns200ResponseReportInnerToJSONTyped(json, false);
+export function ItemReturns200ResponseReportInnerToJSON(value?: ItemReturns200ResponseReportInner | null): any {
+    return ItemReturns200ResponseReportInnerToJSONTyped(value, false);
 }
 
 export function ItemReturns200ResponseReportInnerToJSONTyped(value?: ItemReturns200ResponseReportInner | null, ignoreDiscriminator: boolean = false): any {

@@ -53,8 +53,8 @@ export function ItemsRequestPastPeriodFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ItemsRequestPastPeriodToJSON(json: any): ItemsRequestPastPeriod {
-    return ItemsRequestPastPeriodToJSONTyped(json, false);
+export function ItemsRequestPastPeriodToJSON(value?: ItemsRequestPastPeriod | null): any {
+    return ItemsRequestPastPeriodToJSONTyped(value, false);
 }
 
 export function ItemsRequestPastPeriodToJSONTyped(value?: ItemsRequestPastPeriod | null, ignoreDiscriminator: boolean = false): any {

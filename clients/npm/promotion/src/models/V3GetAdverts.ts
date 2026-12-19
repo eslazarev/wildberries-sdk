@@ -130,8 +130,8 @@ export function V3GetAdvertsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function V3GetAdvertsToJSON(json: any): V3GetAdverts {
-    return V3GetAdvertsToJSONTyped(json, false);
+export function V3GetAdvertsToJSON(value?: V3GetAdverts | null): any {
+    return V3GetAdvertsToJSONTyped(value, false);
 }
 
 export function V3GetAdvertsToJSONTyped(value?: V3GetAdverts | null, ignoreDiscriminator: boolean = false): any {

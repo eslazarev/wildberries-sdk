@@ -231,8 +231,8 @@ export function TableItemStMetricsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function TableItemStMetricsToJSON(json: any): TableItemStMetrics {
-    return TableItemStMetricsToJSONTyped(json, false);
+export function TableItemStMetricsToJSON(value?: TableItemStMetrics | null): any {
+    return TableItemStMetricsToJSONTyped(value, false);
 }
 
 export function TableItemStMetricsToJSONTyped(value?: TableItemStMetrics | null, ignoreDiscriminator: boolean = false): any {

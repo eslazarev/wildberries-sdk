@@ -51,8 +51,8 @@ export function GetV2DirectoryColors200ResponseDataInnerFromJSONTyped(json: any,
     };
 }
 
-export function GetV2DirectoryColors200ResponseDataInnerToJSON(json: any): GetV2DirectoryColors200ResponseDataInner {
-    return GetV2DirectoryColors200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2DirectoryColors200ResponseDataInnerToJSON(value?: GetV2DirectoryColors200ResponseDataInner | null): any {
+    return GetV2DirectoryColors200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryColors200ResponseDataInnerToJSONTyped(value?: GetV2DirectoryColors200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

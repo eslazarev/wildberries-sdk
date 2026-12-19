@@ -54,8 +54,8 @@ export function ModelsReturnRatesResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ModelsReturnRatesResponseToJSON(json: any): ModelsReturnRatesResponse {
-    return ModelsReturnRatesResponseToJSONTyped(json, false);
+export function ModelsReturnRatesResponseToJSON(value?: ModelsReturnRatesResponse | null): any {
+    return ModelsReturnRatesResponseToJSONTyped(value, false);
 }
 
 export function ModelsReturnRatesResponseToJSONTyped(value?: ModelsReturnRatesResponse | null, ignoreDiscriminator: boolean = false): any {

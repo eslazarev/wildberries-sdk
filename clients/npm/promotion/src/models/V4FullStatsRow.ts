@@ -168,8 +168,8 @@ export function V4FullStatsRowFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function V4FullStatsRowToJSON(json: any): V4FullStatsRow {
-    return V4FullStatsRowToJSONTyped(json, false);
+export function V4FullStatsRowToJSON(value?: V4FullStatsRow | null): any {
+    return V4FullStatsRowToJSONTyped(value, false);
 }
 
 export function V4FullStatsRowToJSONTyped(value?: V4FullStatsRow | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function ItemSearchTextsResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ItemSearchTextsResponseToJSON(json: any): ItemSearchTextsResponse {
-    return ItemSearchTextsResponseToJSONTyped(json, false);
+export function ItemSearchTextsResponseToJSON(value?: ItemSearchTextsResponse | null): any {
+    return ItemSearchTextsResponseToJSONTyped(value, false);
 }
 
 export function ItemSearchTextsResponseToJSONTyped(value?: ItemSearchTextsResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -64,8 +64,8 @@ export function Model409SupplyDeliverErrorFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function Model409SupplyDeliverErrorToJSON(json: any): Model409SupplyDeliverError {
-    return Model409SupplyDeliverErrorToJSONTyped(json, false);
+export function Model409SupplyDeliverErrorToJSON(value?: Model409SupplyDeliverError | null): any {
+    return Model409SupplyDeliverErrorToJSONTyped(value, false);
 }
 
 export function Model409SupplyDeliverErrorToJSONTyped(value?: Model409SupplyDeliverError | null, ignoreDiscriminator: boolean = false): any {

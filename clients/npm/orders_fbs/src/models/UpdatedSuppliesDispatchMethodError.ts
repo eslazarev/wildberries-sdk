@@ -65,8 +65,8 @@ export function UpdatedSuppliesDispatchMethodErrorFromJSONTyped(json: any, ignor
     };
 }
 
-export function UpdatedSuppliesDispatchMethodErrorToJSON(json: any): UpdatedSuppliesDispatchMethodError {
-    return UpdatedSuppliesDispatchMethodErrorToJSONTyped(json, false);
+export function UpdatedSuppliesDispatchMethodErrorToJSON(value?: UpdatedSuppliesDispatchMethodError | null): any {
+    return UpdatedSuppliesDispatchMethodErrorToJSONTyped(value, false);
 }
 
 export function UpdatedSuppliesDispatchMethodErrorToJSONTyped(value?: UpdatedSuppliesDispatchMethodError | null, ignoreDiscriminator: boolean = false): any {

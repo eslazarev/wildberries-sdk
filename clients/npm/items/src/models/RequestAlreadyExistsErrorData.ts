@@ -52,8 +52,8 @@ export function RequestAlreadyExistsErrorDataFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RequestAlreadyExistsErrorDataToJSON(json: any): RequestAlreadyExistsErrorData {
-    return RequestAlreadyExistsErrorDataToJSONTyped(json, false);
+export function RequestAlreadyExistsErrorDataToJSON(value?: RequestAlreadyExistsErrorData | null): any {
+    return RequestAlreadyExistsErrorDataToJSONTyped(value, false);
 }
 
 export function RequestAlreadyExistsErrorDataToJSONTyped(value?: RequestAlreadyExistsErrorData | null, ignoreDiscriminator: boolean = false): any {

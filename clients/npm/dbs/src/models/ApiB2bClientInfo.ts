@@ -59,8 +59,8 @@ export function ApiB2bClientInfoFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ApiB2bClientInfoToJSON(json: any): ApiB2bClientInfo {
-    return ApiB2bClientInfoToJSONTyped(json, false);
+export function ApiB2bClientInfoToJSON(value?: ApiB2bClientInfo | null): any {
+    return ApiB2bClientInfoToJSONTyped(value, false);
 }
 
 export function ApiB2bClientInfoToJSONTyped(value?: ApiB2bClientInfo | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function OrderFeedRequestPaginationFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function OrderFeedRequestPaginationToJSON(json: any): OrderFeedRequestPagination {
-    return OrderFeedRequestPaginationToJSONTyped(json, false);
+export function OrderFeedRequestPaginationToJSON(value?: OrderFeedRequestPagination | null): any {
+    return OrderFeedRequestPaginationToJSONTyped(value, false);
 }
 
 export function OrderFeedRequestPaginationToJSONTyped(value?: OrderFeedRequestPagination | null, ignoreDiscriminator: boolean = false): any {

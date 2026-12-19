@@ -78,8 +78,8 @@ export function BrandsResponseErrorFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function BrandsResponseErrorToJSON(json: any): BrandsResponseError {
-    return BrandsResponseErrorToJSONTyped(json, false);
+export function BrandsResponseErrorToJSON(value?: BrandsResponseError | null): any {
+    return BrandsResponseErrorToJSONTyped(value, false);
 }
 
 export function BrandsResponseErrorToJSONTyped(value?: BrandsResponseError | null, ignoreDiscriminator: boolean = false): any {

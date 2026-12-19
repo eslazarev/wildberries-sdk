@@ -70,8 +70,8 @@ export function TableOrderByFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function TableOrderByToJSON(json: any): TableOrderBy {
-    return TableOrderByToJSONTyped(json, false);
+export function TableOrderByToJSON(value?: TableOrderBy | null): any {
+    return TableOrderByToJSONTyped(value, false);
 }
 
 export function TableOrderByToJSONTyped(value?: TableOrderBy | null, ignoreDiscriminator: boolean = false): any {

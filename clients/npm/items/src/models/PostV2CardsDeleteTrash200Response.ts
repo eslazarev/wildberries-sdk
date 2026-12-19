@@ -61,8 +61,8 @@ export function PostV2CardsDeleteTrash200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function PostV2CardsDeleteTrash200ResponseToJSON(json: any): PostV2CardsDeleteTrash200Response {
-    return PostV2CardsDeleteTrash200ResponseToJSONTyped(json, false);
+export function PostV2CardsDeleteTrash200ResponseToJSON(value?: PostV2CardsDeleteTrash200Response | null): any {
+    return PostV2CardsDeleteTrash200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2CardsDeleteTrash200ResponseToJSONTyped(value?: PostV2CardsDeleteTrash200Response | null, ignoreDiscriminator: boolean = false): any {

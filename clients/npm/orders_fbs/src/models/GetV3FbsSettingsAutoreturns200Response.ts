@@ -63,8 +63,8 @@ export function GetV3FbsSettingsAutoreturns200ResponseFromJSONTyped(json: any, i
     };
 }
 
-export function GetV3FbsSettingsAutoreturns200ResponseToJSON(json: any): GetV3FbsSettingsAutoreturns200Response {
-    return GetV3FbsSettingsAutoreturns200ResponseToJSONTyped(json, false);
+export function GetV3FbsSettingsAutoreturns200ResponseToJSON(value?: GetV3FbsSettingsAutoreturns200Response | null): any {
+    return GetV3FbsSettingsAutoreturns200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3FbsSettingsAutoreturns200ResponseToJSONTyped(value?: GetV3FbsSettingsAutoreturns200Response | null, ignoreDiscriminator: boolean = false): any {

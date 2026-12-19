@@ -61,8 +61,8 @@ export function GetV2DirectoryKinds200ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV2DirectoryKinds200ResponseToJSON(json: any): GetV2DirectoryKinds200Response {
-    return GetV2DirectoryKinds200ResponseToJSONTyped(json, false);
+export function GetV2DirectoryKinds200ResponseToJSON(value?: GetV2DirectoryKinds200Response | null): any {
+    return GetV2DirectoryKinds200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryKinds200ResponseToJSONTyped(value?: GetV2DirectoryKinds200Response | null, ignoreDiscriminator: boolean = false): any {

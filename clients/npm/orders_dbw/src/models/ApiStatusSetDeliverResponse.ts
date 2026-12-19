@@ -66,8 +66,8 @@ export function ApiStatusSetDeliverResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ApiStatusSetDeliverResponseToJSON(json: any): ApiStatusSetDeliverResponse {
-    return ApiStatusSetDeliverResponseToJSONTyped(json, false);
+export function ApiStatusSetDeliverResponseToJSON(value?: ApiStatusSetDeliverResponse | null): any {
+    return ApiStatusSetDeliverResponseToJSONTyped(value, false);
 }
 
 export function ApiStatusSetDeliverResponseToJSONTyped(value?: ApiStatusSetDeliverResponse | null, ignoreDiscriminator: boolean = false): any {

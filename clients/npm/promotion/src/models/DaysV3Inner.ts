@@ -127,8 +127,8 @@ export function DaysV3InnerFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function DaysV3InnerToJSON(json: any): DaysV3Inner {
-    return DaysV3InnerToJSONTyped(json, false);
+export function DaysV3InnerToJSON(value?: DaysV3Inner | null): any {
+    return DaysV3InnerToJSONTyped(value, false);
 }
 
 export function DaysV3InnerToJSONTyped(value?: DaysV3Inner | null, ignoreDiscriminator: boolean = false): any {

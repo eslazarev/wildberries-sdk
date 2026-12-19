@@ -75,8 +75,8 @@ export function PostV1Stats200ResponseInnerFromJSONTyped(json: any, ignoreDiscri
     return {} as any;
 }
 
-export function PostV1Stats200ResponseInnerToJSON(json: any): any {
-    return PostV1Stats200ResponseInnerToJSONTyped(json, false);
+export function PostV1Stats200ResponseInnerToJSON(value?: PostV1Stats200ResponseInner | null): any {
+    return PostV1Stats200ResponseInnerToJSONTyped(value, false);
 }
 
 export function PostV1Stats200ResponseInnerToJSONTyped(value?: PostV1Stats200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

@@ -59,8 +59,8 @@ export function PutV0AuctionPlacementsRequestPlacementsInnerPlacementsFromJSONTy
     };
 }
 
-export function PutV0AuctionPlacementsRequestPlacementsInnerPlacementsToJSON(json: any): PutV0AuctionPlacementsRequestPlacementsInnerPlacements {
-    return PutV0AuctionPlacementsRequestPlacementsInnerPlacementsToJSONTyped(json, false);
+export function PutV0AuctionPlacementsRequestPlacementsInnerPlacementsToJSON(value?: PutV0AuctionPlacementsRequestPlacementsInnerPlacements | null): any {
+    return PutV0AuctionPlacementsRequestPlacementsInnerPlacementsToJSONTyped(value, false);
 }
 
 export function PutV0AuctionPlacementsRequestPlacementsInnerPlacementsToJSONTyped(value?: PutV0AuctionPlacementsRequestPlacementsInnerPlacements | null, ignoreDiscriminator: boolean = false): any {

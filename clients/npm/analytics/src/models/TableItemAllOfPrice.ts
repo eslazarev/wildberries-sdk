@@ -53,8 +53,8 @@ export function TableItemAllOfPriceFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function TableItemAllOfPriceToJSON(json: any): TableItemAllOfPrice {
-    return TableItemAllOfPriceToJSONTyped(json, false);
+export function TableItemAllOfPriceToJSON(value?: TableItemAllOfPrice | null): any {
+    return TableItemAllOfPriceToJSONTyped(value, false);
 }
 
 export function TableItemAllOfPriceToJSONTyped(value?: TableItemAllOfPrice | null, ignoreDiscriminator: boolean = false): any {

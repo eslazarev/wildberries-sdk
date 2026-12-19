@@ -64,8 +64,8 @@ export function PostV2CardsUpdateRequestInnerDimensionsFromJSONTyped(json: any, 
     };
 }
 
-export function PostV2CardsUpdateRequestInnerDimensionsToJSON(json: any): PostV2CardsUpdateRequestInnerDimensions {
-    return PostV2CardsUpdateRequestInnerDimensionsToJSONTyped(json, false);
+export function PostV2CardsUpdateRequestInnerDimensionsToJSON(value?: PostV2CardsUpdateRequestInnerDimensions | null): any {
+    return PostV2CardsUpdateRequestInnerDimensionsToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdateRequestInnerDimensionsToJSONTyped(value?: PostV2CardsUpdateRequestInnerDimensions | null, ignoreDiscriminator: boolean = false): any {

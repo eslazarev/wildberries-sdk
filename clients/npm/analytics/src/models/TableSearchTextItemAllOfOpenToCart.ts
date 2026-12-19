@@ -58,8 +58,8 @@ export function TableSearchTextItemAllOfOpenToCartFromJSONTyped(json: any, ignor
     };
 }
 
-export function TableSearchTextItemAllOfOpenToCartToJSON(json: any): TableSearchTextItemAllOfOpenToCart {
-    return TableSearchTextItemAllOfOpenToCartToJSONTyped(json, false);
+export function TableSearchTextItemAllOfOpenToCartToJSON(value?: TableSearchTextItemAllOfOpenToCart | null): any {
+    return TableSearchTextItemAllOfOpenToCartToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemAllOfOpenToCartToJSONTyped(value?: TableSearchTextItemAllOfOpenToCart | null, ignoreDiscriminator: boolean = false): any {

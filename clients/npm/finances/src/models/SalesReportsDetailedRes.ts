@@ -629,8 +629,8 @@ export function SalesReportsDetailedResFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function SalesReportsDetailedResToJSON(json: any): SalesReportsDetailedRes {
-    return SalesReportsDetailedResToJSONTyped(json, false);
+export function SalesReportsDetailedResToJSON(value?: SalesReportsDetailedRes | null): any {
+    return SalesReportsDetailedResToJSONTyped(value, false);
 }
 
 export function SalesReportsDetailedResToJSONTyped(value?: SalesReportsDetailedRes | null, ignoreDiscriminator: boolean = false): any {

@@ -69,8 +69,8 @@ export function GetV2DirectoryCountries200ResponseFromJSONTyped(json: any, ignor
     };
 }
 
-export function GetV2DirectoryCountries200ResponseToJSON(json: any): GetV2DirectoryCountries200Response {
-    return GetV2DirectoryCountries200ResponseToJSONTyped(json, false);
+export function GetV2DirectoryCountries200ResponseToJSON(value?: GetV2DirectoryCountries200Response | null): any {
+    return GetV2DirectoryCountries200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryCountries200ResponseToJSONTyped(value?: GetV2DirectoryCountries200Response | null, ignoreDiscriminator: boolean = false): any {

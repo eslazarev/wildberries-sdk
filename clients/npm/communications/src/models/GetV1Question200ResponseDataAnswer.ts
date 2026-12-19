@@ -56,8 +56,8 @@ export function GetV1Question200ResponseDataAnswerFromJSONTyped(json: any, ignor
     };
 }
 
-export function GetV1Question200ResponseDataAnswerToJSON(json: any): GetV1Question200ResponseDataAnswer {
-    return GetV1Question200ResponseDataAnswerToJSONTyped(json, false);
+export function GetV1Question200ResponseDataAnswerToJSON(value?: GetV1Question200ResponseDataAnswer | null): any {
+    return GetV1Question200ResponseDataAnswerToJSONTyped(value, false);
 }
 
 export function GetV1Question200ResponseDataAnswerToJSONTyped(value?: GetV1Question200ResponseDataAnswer | null, ignoreDiscriminator: boolean = false): any {

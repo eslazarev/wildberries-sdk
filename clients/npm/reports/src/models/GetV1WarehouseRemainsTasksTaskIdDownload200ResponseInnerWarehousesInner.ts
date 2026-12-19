@@ -53,8 +53,8 @@ export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehous
     };
 }
 
-export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInnerToJSON(json: any): GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInner {
-    return GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInnerToJSONTyped(json, false);
+export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInnerToJSON(value?: GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInner | null): any {
+    return GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInnerToJSONTyped(value, false);
 }
 
 export function GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInnerToJSONTyped(value?: GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerWarehousesInner | null, ignoreDiscriminator: boolean = false): any {

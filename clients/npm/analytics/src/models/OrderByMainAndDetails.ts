@@ -93,8 +93,8 @@ export function OrderByMainAndDetailsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function OrderByMainAndDetailsToJSON(json: any): OrderByMainAndDetails {
-    return OrderByMainAndDetailsToJSONTyped(json, false);
+export function OrderByMainAndDetailsToJSON(value?: OrderByMainAndDetails | null): any {
+    return OrderByMainAndDetailsToJSONTyped(value, false);
 }
 
 export function OrderByMainAndDetailsToJSONTyped(value?: OrderByMainAndDetails | null, ignoreDiscriminator: boolean = false): any {

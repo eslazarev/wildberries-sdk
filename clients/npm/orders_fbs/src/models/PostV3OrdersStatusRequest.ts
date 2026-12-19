@@ -47,8 +47,8 @@ export function PostV3OrdersStatusRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function PostV3OrdersStatusRequestToJSON(json: any): PostV3OrdersStatusRequest {
-    return PostV3OrdersStatusRequestToJSONTyped(json, false);
+export function PostV3OrdersStatusRequestToJSON(value?: PostV3OrdersStatusRequest | null): any {
+    return PostV3OrdersStatusRequestToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStatusRequestToJSONTyped(value?: PostV3OrdersStatusRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -210,8 +210,8 @@ export function GetV3SuppliesSupplyId200ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV3SuppliesSupplyId200ResponseToJSON(json: any): GetV3SuppliesSupplyId200Response {
-    return GetV3SuppliesSupplyId200ResponseToJSONTyped(json, false);
+export function GetV3SuppliesSupplyId200ResponseToJSON(value?: GetV3SuppliesSupplyId200Response | null): any {
+    return GetV3SuppliesSupplyId200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3SuppliesSupplyId200ResponseToJSONTyped(value?: GetV3SuppliesSupplyId200Response | null, ignoreDiscriminator: boolean = false): any {

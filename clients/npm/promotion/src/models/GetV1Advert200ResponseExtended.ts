@@ -89,8 +89,8 @@ export function GetV1Advert200ResponseExtendedFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1Advert200ResponseExtendedToJSON(json: any): GetV1Advert200ResponseExtended {
-    return GetV1Advert200ResponseExtendedToJSONTyped(json, false);
+export function GetV1Advert200ResponseExtendedToJSON(value?: GetV1Advert200ResponseExtended | null): any {
+    return GetV1Advert200ResponseExtendedToJSONTyped(value, false);
 }
 
 export function GetV1Advert200ResponseExtendedToJSONTyped(value?: GetV1Advert200ResponseExtended | null, ignoreDiscriminator: boolean = false): any {

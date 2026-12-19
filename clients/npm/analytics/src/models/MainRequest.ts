@@ -140,8 +140,8 @@ export function MainRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function MainRequestToJSON(json: any): MainRequest {
-    return MainRequestToJSONTyped(json, false);
+export function MainRequestToJSON(value?: MainRequest | null): any {
+    return MainRequestToJSONTyped(value, false);
 }
 
 export function MainRequestToJSONTyped(value?: MainRequest | null, ignoreDiscriminator: boolean = false): any {

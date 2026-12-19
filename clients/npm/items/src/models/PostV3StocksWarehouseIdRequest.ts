@@ -47,8 +47,8 @@ export function PostV3StocksWarehouseIdRequestFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function PostV3StocksWarehouseIdRequestToJSON(json: any): PostV3StocksWarehouseIdRequest {
-    return PostV3StocksWarehouseIdRequestToJSONTyped(json, false);
+export function PostV3StocksWarehouseIdRequestToJSON(value?: PostV3StocksWarehouseIdRequest | null): any {
+    return PostV3StocksWarehouseIdRequestToJSONTyped(value, false);
 }
 
 export function PostV3StocksWarehouseIdRequestToJSONTyped(value?: PostV3StocksWarehouseIdRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -107,8 +107,8 @@ export function AccessInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function AccessInnerToJSON(json: any): AccessInner {
-    return AccessInnerToJSONTyped(json, false);
+export function AccessInnerToJSON(value?: AccessInner | null): any {
+    return AccessInnerToJSONTyped(value, false);
 }
 
 export function AccessInnerToJSONTyped(value?: AccessInner | null, ignoreDiscriminator: boolean = false): any {

@@ -47,8 +47,8 @@ export function PostV3Passes201ResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function PostV3Passes201ResponseToJSON(json: any): PostV3Passes201Response {
-    return PostV3Passes201ResponseToJSONTyped(json, false);
+export function PostV3Passes201ResponseToJSON(value?: PostV3Passes201Response | null): any {
+    return PostV3Passes201ResponseToJSONTyped(value, false);
 }
 
 export function PostV3Passes201ResponseToJSONTyped(value?: PostV3Passes201Response | null, ignoreDiscriminator: boolean = false): any {

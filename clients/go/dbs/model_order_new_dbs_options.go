@@ -22,7 +22,7 @@ var _ MappedNullable = &OrderNewDBSOptions{}
 // OrderNewDBSOptions Опции заказа
 type OrderNewDBSOptions struct {
 	// Признак B2B-продажи:   - `false` — не B2B-продажа   - `true` — B2B-продажа 
-	IsB2b bool `json:"isB2b"`
+	IsB2B bool `json:"isB2B"`
 }
 
 type _OrderNewDBSOptions OrderNewDBSOptions
@@ -31,9 +31,9 @@ type _OrderNewDBSOptions OrderNewDBSOptions
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrderNewDBSOptions(isB2b bool) *OrderNewDBSOptions {
+func NewOrderNewDBSOptions(isB2B bool) *OrderNewDBSOptions {
 	this := OrderNewDBSOptions{}
-	this.IsB2b = isB2b
+	this.IsB2B = isB2B
 	return &this
 }
 
@@ -45,28 +45,28 @@ func NewOrderNewDBSOptionsWithDefaults() *OrderNewDBSOptions {
 	return &this
 }
 
-// GetIsB2b returns the IsB2b field value
-func (o *OrderNewDBSOptions) GetIsB2b() bool {
+// GetIsB2B returns the IsB2B field value
+func (o *OrderNewDBSOptions) GetIsB2B() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.IsB2b
+	return o.IsB2B
 }
 
-// GetIsB2bOk returns a tuple with the IsB2b field value
+// GetIsB2BOk returns a tuple with the IsB2B field value
 // and a boolean to check if the value has been set.
-func (o *OrderNewDBSOptions) GetIsB2bOk() (*bool, bool) {
+func (o *OrderNewDBSOptions) GetIsB2BOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.IsB2b, true
+	return &o.IsB2B, true
 }
 
-// SetIsB2b sets field value
-func (o *OrderNewDBSOptions) SetIsB2b(v bool) {
-	o.IsB2b = v
+// SetIsB2B sets field value
+func (o *OrderNewDBSOptions) SetIsB2B(v bool) {
+	o.IsB2B = v
 }
 
 func (o OrderNewDBSOptions) MarshalJSON() ([]byte, error) {
@@ -79,7 +79,7 @@ func (o OrderNewDBSOptions) MarshalJSON() ([]byte, error) {
 
 func (o OrderNewDBSOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["isB2b"] = o.IsB2b
+	toSerialize["isB2B"] = o.IsB2B
 	return toSerialize, nil
 }
 
@@ -88,7 +88,7 @@ func (o *OrderNewDBSOptions) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"isB2b",
+		"isB2B",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -55,8 +55,8 @@ export function V0GetNormQueryStatsResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function V0GetNormQueryStatsResponseToJSON(json: any): V0GetNormQueryStatsResponse {
-    return V0GetNormQueryStatsResponseToJSONTyped(json, false);
+export function V0GetNormQueryStatsResponseToJSON(value?: V0GetNormQueryStatsResponse | null): any {
+    return V0GetNormQueryStatsResponseToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryStatsResponseToJSONTyped(value?: V0GetNormQueryStatsResponse | null, ignoreDiscriminator: boolean = false): any {

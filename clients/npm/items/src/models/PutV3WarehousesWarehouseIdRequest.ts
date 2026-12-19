@@ -53,8 +53,8 @@ export function PutV3WarehousesWarehouseIdRequestFromJSONTyped(json: any, ignore
     };
 }
 
-export function PutV3WarehousesWarehouseIdRequestToJSON(json: any): PutV3WarehousesWarehouseIdRequest {
-    return PutV3WarehousesWarehouseIdRequestToJSONTyped(json, false);
+export function PutV3WarehousesWarehouseIdRequestToJSON(value?: PutV3WarehousesWarehouseIdRequest | null): any {
+    return PutV3WarehousesWarehouseIdRequestToJSONTyped(value, false);
 }
 
 export function PutV3WarehousesWarehouseIdRequestToJSONTyped(value?: PutV3WarehousesWarehouseIdRequest | null, ignoreDiscriminator: boolean = false): any {

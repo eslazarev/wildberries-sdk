@@ -54,8 +54,8 @@ export function FeeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Fee {
     };
 }
 
-export function FeeToJSON(json: any): Fee {
-    return FeeToJSONTyped(json, false);
+export function FeeToJSON(value?: Fee | null): any {
+    return FeeToJSONTyped(value, false);
 }
 
 export function FeeToJSONTyped(value?: Fee | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function InventoryRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function InventoryRequestToJSON(json: any): InventoryRequest {
-    return InventoryRequestToJSONTyped(json, false);
+export function InventoryRequestToJSON(value?: InventoryRequest | null): any {
+    return InventoryRequestToJSONTyped(value, false);
 }
 
 export function InventoryRequestToJSONTyped(value?: InventoryRequest | null, ignoreDiscriminator: boolean = false): any {

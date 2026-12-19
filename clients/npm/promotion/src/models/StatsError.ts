@@ -84,8 +84,8 @@ export function StatsErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function StatsErrorToJSON(json: any): StatsError {
-    return StatsErrorToJSONTyped(json, false);
+export function StatsErrorToJSON(value?: StatsError | null): any {
+    return StatsErrorToJSONTyped(value, false);
 }
 
 export function StatsErrorToJSONTyped(value?: StatsError | null, ignoreDiscriminator: boolean = false): any {

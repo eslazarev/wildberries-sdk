@@ -111,8 +111,8 @@ export function SubscriptionsJamInfoFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function SubscriptionsJamInfoToJSON(json: any): SubscriptionsJamInfo {
-    return SubscriptionsJamInfoToJSONTyped(json, false);
+export function SubscriptionsJamInfoToJSON(value?: SubscriptionsJamInfo | null): any {
+    return SubscriptionsJamInfoToJSONTyped(value, false);
 }
 
 export function SubscriptionsJamInfoToJSONTyped(value?: SubscriptionsJamInfo | null, ignoreDiscriminator: boolean = false): any {

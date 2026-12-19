@@ -47,8 +47,8 @@ export function ResponseItemListAdditionalErrorsOneOf1FromJSONTyped(json: any, i
     };
 }
 
-export function ResponseItemListAdditionalErrorsOneOf1ToJSON(json: any): ResponseItemListAdditionalErrorsOneOf1 {
-    return ResponseItemListAdditionalErrorsOneOf1ToJSONTyped(json, false);
+export function ResponseItemListAdditionalErrorsOneOf1ToJSON(value?: ResponseItemListAdditionalErrorsOneOf1 | null): any {
+    return ResponseItemListAdditionalErrorsOneOf1ToJSONTyped(value, false);
 }
 
 export function ResponseItemListAdditionalErrorsOneOf1ToJSONTyped(value?: ResponseItemListAdditionalErrorsOneOf1 | null, ignoreDiscriminator: boolean = false): any {

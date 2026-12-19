@@ -46,8 +46,8 @@ export function OrdersRequestAPIFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function OrdersRequestAPIToJSON(json: any): OrdersRequestAPI {
-    return OrdersRequestAPIToJSONTyped(json, false);
+export function OrdersRequestAPIToJSON(value?: OrdersRequestAPI | null): any {
+    return OrdersRequestAPIToJSONTyped(value, false);
 }
 
 export function OrdersRequestAPIToJSONTyped(value?: OrdersRequestAPI | null, ignoreDiscriminator: boolean = false): any {

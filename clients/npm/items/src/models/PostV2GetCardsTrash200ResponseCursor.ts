@@ -56,8 +56,8 @@ export function PostV2GetCardsTrash200ResponseCursorFromJSONTyped(json: any, ign
     };
 }
 
-export function PostV2GetCardsTrash200ResponseCursorToJSON(json: any): PostV2GetCardsTrash200ResponseCursor {
-    return PostV2GetCardsTrash200ResponseCursorToJSONTyped(json, false);
+export function PostV2GetCardsTrash200ResponseCursorToJSON(value?: PostV2GetCardsTrash200ResponseCursor | null): any {
+    return PostV2GetCardsTrash200ResponseCursorToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrash200ResponseCursorToJSONTyped(value?: PostV2GetCardsTrash200ResponseCursor | null, ignoreDiscriminator: boolean = false): any {

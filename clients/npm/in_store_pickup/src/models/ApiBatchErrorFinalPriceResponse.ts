@@ -60,8 +60,8 @@ export function ApiBatchErrorFinalPriceResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function ApiBatchErrorFinalPriceResponseToJSON(json: any): ApiBatchErrorFinalPriceResponse {
-    return ApiBatchErrorFinalPriceResponseToJSONTyped(json, false);
+export function ApiBatchErrorFinalPriceResponseToJSON(value?: ApiBatchErrorFinalPriceResponse | null): any {
+    return ApiBatchErrorFinalPriceResponseToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorFinalPriceResponseToJSONTyped(value?: ApiBatchErrorFinalPriceResponse | null, ignoreDiscriminator: boolean = false): any {

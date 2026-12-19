@@ -51,8 +51,8 @@ export function PostV3StocksWarehouseId200ResponseStocksInnerFromJSONTyped(json:
     };
 }
 
-export function PostV3StocksWarehouseId200ResponseStocksInnerToJSON(json: any): PostV3StocksWarehouseId200ResponseStocksInner {
-    return PostV3StocksWarehouseId200ResponseStocksInnerToJSONTyped(json, false);
+export function PostV3StocksWarehouseId200ResponseStocksInnerToJSON(value?: PostV3StocksWarehouseId200ResponseStocksInner | null): any {
+    return PostV3StocksWarehouseId200ResponseStocksInnerToJSONTyped(value, false);
 }
 
 export function PostV3StocksWarehouseId200ResponseStocksInnerToJSONTyped(value?: PostV3StocksWarehouseId200ResponseStocksInner | null, ignoreDiscriminator: boolean = false): any {

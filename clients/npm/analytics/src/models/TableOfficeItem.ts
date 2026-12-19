@@ -76,8 +76,8 @@ export function TableOfficeItemFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function TableOfficeItemToJSON(json: any): TableOfficeItem {
-    return TableOfficeItemToJSONTyped(json, false);
+export function TableOfficeItemToJSON(value?: TableOfficeItem | null): any {
+    return TableOfficeItemToJSONTyped(value, false);
 }
 
 export function TableOfficeItemToJSONTyped(value?: TableOfficeItem | null, ignoreDiscriminator: boolean = false): any {

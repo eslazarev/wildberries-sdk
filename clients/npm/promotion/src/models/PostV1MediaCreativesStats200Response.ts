@@ -63,8 +63,8 @@ export function PostV1MediaCreativesStats200ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function PostV1MediaCreativesStats200ResponseToJSON(json: any): PostV1MediaCreativesStats200Response {
-    return PostV1MediaCreativesStats200ResponseToJSONTyped(json, false);
+export function PostV1MediaCreativesStats200ResponseToJSON(value?: PostV1MediaCreativesStats200Response | null): any {
+    return PostV1MediaCreativesStats200ResponseToJSONTyped(value, false);
 }
 
 export function PostV1MediaCreativesStats200ResponseToJSONTyped(value?: PostV1MediaCreativesStats200Response | null, ignoreDiscriminator: boolean = false): any {

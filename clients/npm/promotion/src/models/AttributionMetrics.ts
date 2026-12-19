@@ -53,8 +53,8 @@ export function AttributionMetricsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function AttributionMetricsToJSON(json: any): AttributionMetrics {
-    return AttributionMetricsToJSONTyped(json, false);
+export function AttributionMetricsToJSON(value?: AttributionMetrics | null): any {
+    return AttributionMetricsToJSONTyped(value, false);
 }
 
 export function AttributionMetricsToJSONTyped(value?: AttributionMetrics | null, ignoreDiscriminator: boolean = false): any {

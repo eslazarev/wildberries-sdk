@@ -55,8 +55,8 @@ export function V0GetAutobidResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function V0GetAutobidResponseToJSON(json: any): V0GetAutobidResponse {
-    return V0GetAutobidResponseToJSONTyped(json, false);
+export function V0GetAutobidResponseToJSON(value?: V0GetAutobidResponse | null): any {
+    return V0GetAutobidResponseToJSONTyped(value, false);
 }
 
 export function V0GetAutobidResponseToJSONTyped(value?: V0GetAutobidResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -51,8 +51,8 @@ export function GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerFro
     };
 }
 
-export function GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerToJSON(json: any): GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner {
-    return GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerToJSONTyped(json, false);
+export function GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerToJSON(value?: GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner | null): any {
+    return GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerToJSONTyped(value, false);
 }
 
 export function GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInnerToJSONTyped(value?: GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner | null, ignoreDiscriminator: boolean = false): any {

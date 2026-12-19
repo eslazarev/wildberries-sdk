@@ -144,8 +144,8 @@ export function AcquiringReportsDetailedResFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AcquiringReportsDetailedResToJSON(json: any): AcquiringReportsDetailedRes {
-    return AcquiringReportsDetailedResToJSONTyped(json, false);
+export function AcquiringReportsDetailedResToJSON(value?: AcquiringReportsDetailedRes | null): any {
+    return AcquiringReportsDetailedResToJSONTyped(value, false);
 }
 
 export function AcquiringReportsDetailedResToJSONTyped(value?: AcquiringReportsDetailedRes | null, ignoreDiscriminator: boolean = false): any {

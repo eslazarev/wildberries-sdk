@@ -181,8 +181,8 @@ export function SalesReportListResFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function SalesReportListResToJSON(json: any): SalesReportListRes {
-    return SalesReportListResToJSONTyped(json, false);
+export function SalesReportListResToJSON(value?: SalesReportListRes | null): any {
+    return SalesReportListResToJSONTyped(value, false);
 }
 
 export function SalesReportListResToJSONTyped(value?: SalesReportListRes | null, ignoreDiscriminator: boolean = false): any {

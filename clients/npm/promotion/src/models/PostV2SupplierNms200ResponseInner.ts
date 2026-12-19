@@ -56,8 +56,8 @@ export function PostV2SupplierNms200ResponseInnerFromJSONTyped(json: any, ignore
     };
 }
 
-export function PostV2SupplierNms200ResponseInnerToJSON(json: any): PostV2SupplierNms200ResponseInner {
-    return PostV2SupplierNms200ResponseInnerToJSONTyped(json, false);
+export function PostV2SupplierNms200ResponseInnerToJSON(value?: PostV2SupplierNms200ResponseInner | null): any {
+    return PostV2SupplierNms200ResponseInnerToJSONTyped(value, false);
 }
 
 export function PostV2SupplierNms200ResponseInnerToJSONTyped(value?: PostV2SupplierNms200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

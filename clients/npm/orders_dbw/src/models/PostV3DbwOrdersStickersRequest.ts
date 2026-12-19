@@ -46,8 +46,8 @@ export function PostV3DbwOrdersStickersRequestFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function PostV3DbwOrdersStickersRequestToJSON(json: any): PostV3DbwOrdersStickersRequest {
-    return PostV3DbwOrdersStickersRequestToJSONTyped(json, false);
+export function PostV3DbwOrdersStickersRequestToJSON(value?: PostV3DbwOrdersStickersRequest | null): any {
+    return PostV3DbwOrdersStickersRequestToJSONTyped(value, false);
 }
 
 export function PostV3DbwOrdersStickersRequestToJSONTyped(value?: PostV3DbwOrdersStickersRequest | null, ignoreDiscriminator: boolean = false): any {

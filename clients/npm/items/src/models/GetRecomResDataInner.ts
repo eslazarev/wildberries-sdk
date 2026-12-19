@@ -112,8 +112,8 @@ export function GetRecomResDataInnerFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GetRecomResDataInnerToJSON(json: any): GetRecomResDataInner {
-    return GetRecomResDataInnerToJSONTyped(json, false);
+export function GetRecomResDataInnerToJSON(value?: GetRecomResDataInner | null): any {
+    return GetRecomResDataInnerToJSONTyped(value, false);
 }
 
 export function GetRecomResDataInnerToJSONTyped(value?: GetRecomResDataInner | null, ignoreDiscriminator: boolean = false): any {

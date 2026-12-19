@@ -66,8 +66,8 @@ export function FeeChinaReportInnerFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function FeeChinaReportInnerToJSON(json: any): FeeChinaReportInner {
-    return FeeChinaReportInnerToJSONTyped(json, false);
+export function FeeChinaReportInnerToJSON(value?: FeeChinaReportInner | null): any {
+    return FeeChinaReportInnerToJSONTyped(value, false);
 }
 
 export function FeeChinaReportInnerToJSONTyped(value?: FeeChinaReportInner | null, ignoreDiscriminator: boolean = false): any {

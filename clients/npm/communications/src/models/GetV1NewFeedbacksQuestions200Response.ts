@@ -69,8 +69,8 @@ export function GetV1NewFeedbacksQuestions200ResponseFromJSONTyped(json: any, ig
     };
 }
 
-export function GetV1NewFeedbacksQuestions200ResponseToJSON(json: any): GetV1NewFeedbacksQuestions200Response {
-    return GetV1NewFeedbacksQuestions200ResponseToJSONTyped(json, false);
+export function GetV1NewFeedbacksQuestions200ResponseToJSON(value?: GetV1NewFeedbacksQuestions200Response | null): any {
+    return GetV1NewFeedbacksQuestions200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1NewFeedbacksQuestions200ResponseToJSONTyped(value?: GetV1NewFeedbacksQuestions200Response | null, ignoreDiscriminator: boolean = false): any {

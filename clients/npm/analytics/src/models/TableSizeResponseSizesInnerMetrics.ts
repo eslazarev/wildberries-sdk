@@ -203,8 +203,8 @@ export function TableSizeResponseSizesInnerMetricsFromJSONTyped(json: any, ignor
     };
 }
 
-export function TableSizeResponseSizesInnerMetricsToJSON(json: any): TableSizeResponseSizesInnerMetrics {
-    return TableSizeResponseSizesInnerMetricsToJSONTyped(json, false);
+export function TableSizeResponseSizesInnerMetricsToJSON(value?: TableSizeResponseSizesInnerMetrics | null): any {
+    return TableSizeResponseSizesInnerMetricsToJSONTyped(value, false);
 }
 
 export function TableSizeResponseSizesInnerMetricsToJSONTyped(value?: TableSizeResponseSizesInnerMetrics | null, ignoreDiscriminator: boolean = false): any {

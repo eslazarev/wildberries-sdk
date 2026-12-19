@@ -68,8 +68,8 @@ export function GetUsersResponseUsersInnerInviteeInfoFromJSONTyped(json: any, ig
     };
 }
 
-export function GetUsersResponseUsersInnerInviteeInfoToJSON(json: any): GetUsersResponseUsersInnerInviteeInfo {
-    return GetUsersResponseUsersInnerInviteeInfoToJSONTyped(json, false);
+export function GetUsersResponseUsersInnerInviteeInfoToJSON(value?: GetUsersResponseUsersInnerInviteeInfo | null): any {
+    return GetUsersResponseUsersInnerInviteeInfoToJSONTyped(value, false);
 }
 
 export function GetUsersResponseUsersInnerInviteeInfoToJSONTyped(value?: GetUsersResponseUsersInnerInviteeInfo | null, ignoreDiscriminator: boolean = false): any {

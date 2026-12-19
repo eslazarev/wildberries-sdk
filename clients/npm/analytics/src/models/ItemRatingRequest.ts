@@ -127,8 +127,8 @@ export function ItemRatingRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ItemRatingRequestToJSON(json: any): ItemRatingRequest {
-    return ItemRatingRequestToJSONTyped(json, false);
+export function ItemRatingRequestToJSON(value?: ItemRatingRequest | null): any {
+    return ItemRatingRequestToJSONTyped(value, false);
 }
 
 export function ItemRatingRequestToJSONTyped(value?: ItemRatingRequest | null, ignoreDiscriminator: boolean = false): any {

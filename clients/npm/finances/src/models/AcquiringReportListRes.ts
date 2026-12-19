@@ -89,8 +89,8 @@ export function AcquiringReportListResFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function AcquiringReportListResToJSON(json: any): AcquiringReportListRes {
-    return AcquiringReportListResToJSONTyped(json, false);
+export function AcquiringReportListResToJSON(value?: AcquiringReportListRes | null): any {
+    return AcquiringReportListResToJSONTyped(value, false);
 }
 
 export function AcquiringReportListResToJSONTyped(value?: AcquiringReportListRes | null, ignoreDiscriminator: boolean = false): any {

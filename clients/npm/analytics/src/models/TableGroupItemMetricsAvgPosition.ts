@@ -52,8 +52,8 @@ export function TableGroupItemMetricsAvgPositionFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function TableGroupItemMetricsAvgPositionToJSON(json: any): TableGroupItemMetricsAvgPosition {
-    return TableGroupItemMetricsAvgPositionToJSONTyped(json, false);
+export function TableGroupItemMetricsAvgPositionToJSON(value?: TableGroupItemMetricsAvgPosition | null): any {
+    return TableGroupItemMetricsAvgPositionToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsAvgPositionToJSONTyped(value?: TableGroupItemMetricsAvgPosition | null, ignoreDiscriminator: boolean = false): any {

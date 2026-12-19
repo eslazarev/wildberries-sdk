@@ -71,8 +71,8 @@ export function Response400FromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function Response400ToJSON(json: any): Response400 {
-    return Response400ToJSONTyped(json, false);
+export function Response400ToJSON(value?: Response400 | null): any {
+    return Response400ToJSONTyped(value, false);
 }
 
 export function Response400ToJSONTyped(value?: Response400 | null, ignoreDiscriminator: boolean = false): any {

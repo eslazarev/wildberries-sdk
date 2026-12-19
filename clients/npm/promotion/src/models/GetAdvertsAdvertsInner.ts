@@ -142,8 +142,8 @@ export function GetAdvertsAdvertsInnerFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function GetAdvertsAdvertsInnerToJSON(json: any): GetAdvertsAdvertsInner {
-    return GetAdvertsAdvertsInnerToJSONTyped(json, false);
+export function GetAdvertsAdvertsInnerToJSON(value?: GetAdvertsAdvertsInner | null): any {
+    return GetAdvertsAdvertsInnerToJSONTyped(value, false);
 }
 
 export function GetAdvertsAdvertsInnerToJSONTyped(value?: GetAdvertsAdvertsInner | null, ignoreDiscriminator: boolean = false): any {

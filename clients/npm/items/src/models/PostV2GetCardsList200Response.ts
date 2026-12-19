@@ -66,8 +66,8 @@ export function PostV2GetCardsList200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV2GetCardsList200ResponseToJSON(json: any): PostV2GetCardsList200Response {
-    return PostV2GetCardsList200ResponseToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseToJSON(value?: PostV2GetCardsList200Response | null): any {
+    return PostV2GetCardsList200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseToJSONTyped(value?: PostV2GetCardsList200Response | null, ignoreDiscriminator: boolean = false): any {

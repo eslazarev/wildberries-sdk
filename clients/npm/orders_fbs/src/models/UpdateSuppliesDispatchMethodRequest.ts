@@ -55,8 +55,8 @@ export function UpdateSuppliesDispatchMethodRequestFromJSONTyped(json: any, igno
     };
 }
 
-export function UpdateSuppliesDispatchMethodRequestToJSON(json: any): UpdateSuppliesDispatchMethodRequest {
-    return UpdateSuppliesDispatchMethodRequestToJSONTyped(json, false);
+export function UpdateSuppliesDispatchMethodRequestToJSON(value?: UpdateSuppliesDispatchMethodRequest | null): any {
+    return UpdateSuppliesDispatchMethodRequestToJSONTyped(value, false);
 }
 
 export function UpdateSuppliesDispatchMethodRequestToJSONTyped(value?: UpdateSuppliesDispatchMethodRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -98,8 +98,8 @@ export function SalesReportsDetailedReqFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function SalesReportsDetailedReqToJSON(json: any): SalesReportsDetailedReq {
-    return SalesReportsDetailedReqToJSONTyped(json, false);
+export function SalesReportsDetailedReqToJSON(value?: SalesReportsDetailedReq | null): any {
+    return SalesReportsDetailedReqToJSONTyped(value, false);
 }
 
 export function SalesReportsDetailedReqToJSONTyped(value?: SalesReportsDetailedReq | null, ignoreDiscriminator: boolean = false): any {

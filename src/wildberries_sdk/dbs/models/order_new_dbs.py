@@ -56,7 +56,7 @@ class OrderNewDBS(BaseModel):
     converted_currency_code: StrictInt = Field(description="Код валюты страны продавца", alias="convertedCurrencyCode", json_schema_extra={"examples": [643]})
     cargo_type: StrictInt = Field(description="Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) ", alias="cargoType")
     is_zero_order: StrictBool = Field(description="Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену ", alias="isZeroOrder", json_schema_extra={"examples": [False]})
-    wb_sticker_id: StrictInt = Field(description="ID стикера. Отображается только для заказов в ПВЗ", alias="wbStickerId", json_schema_extra={"examples": [123456]})
+    wb_sticker_id: Optional[StrictInt] = Field(description="ID стикера. Отображается только для заказов в ПВЗ", alias="wbStickerId", json_schema_extra={"examples": [123456]})
     __properties: ClassVar[List[str]] = ["salePrice", "requiredMeta", "comment", "options", "address", "orderUid", "groupId", "article", "colorCode", "rid", "createdAt", "deliveryType", "skus", "id", "warehouseId", "nmId", "chrtId", "price", "finalPrice", "convertedFinalPrice", "convertedPrice", "currencyCode", "convertedCurrencyCode", "cargoType", "isZeroOrder", "wbStickerId"]
 
     @field_validator('delivery_type')
@@ -132,6 +132,11 @@ class OrderNewDBS(BaseModel):
         # and model_fields_set contains the field
         if self.rid is None and "rid" in self.model_fields_set:
             _dict['rid'] = None
+
+        # set to None if wb_sticker_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.wb_sticker_id is None and "wb_sticker_id" in self.model_fields_set:
+            _dict['wbStickerId'] = None
 
         return _dict
 

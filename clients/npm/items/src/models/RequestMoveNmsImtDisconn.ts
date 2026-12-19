@@ -48,8 +48,8 @@ export function RequestMoveNmsImtDisconnFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RequestMoveNmsImtDisconnToJSON(json: any): RequestMoveNmsImtDisconn {
-    return RequestMoveNmsImtDisconnToJSONTyped(json, false);
+export function RequestMoveNmsImtDisconnToJSON(value?: RequestMoveNmsImtDisconn | null): any {
+    return RequestMoveNmsImtDisconnToJSONTyped(value, false);
 }
 
 export function RequestMoveNmsImtDisconnToJSONTyped(value?: RequestMoveNmsImtDisconn | null, ignoreDiscriminator: boolean = false): any {

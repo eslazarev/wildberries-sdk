@@ -113,8 +113,8 @@ export function ModelsExciseReportResponseDataInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function ModelsExciseReportResponseDataInnerToJSON(json: any): ModelsExciseReportResponseDataInner {
-    return ModelsExciseReportResponseDataInnerToJSONTyped(json, false);
+export function ModelsExciseReportResponseDataInnerToJSON(value?: ModelsExciseReportResponseDataInner | null): any {
+    return ModelsExciseReportResponseDataInnerToJSONTyped(value, false);
 }
 
 export function ModelsExciseReportResponseDataInnerToJSONTyped(value?: ModelsExciseReportResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

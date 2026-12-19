@@ -69,8 +69,8 @@ export function PostV1UploadTaskB2bWholesale200ResponseResultsInnerFromJSONTyped
     };
 }
 
-export function PostV1UploadTaskB2bWholesale200ResponseResultsInnerToJSON(json: any): PostV1UploadTaskB2bWholesale200ResponseResultsInner {
-    return PostV1UploadTaskB2bWholesale200ResponseResultsInnerToJSONTyped(json, false);
+export function PostV1UploadTaskB2bWholesale200ResponseResultsInnerToJSON(value?: PostV1UploadTaskB2bWholesale200ResponseResultsInner | null): any {
+    return PostV1UploadTaskB2bWholesale200ResponseResultsInnerToJSONTyped(value, false);
 }
 
 export function PostV1UploadTaskB2bWholesale200ResponseResultsInnerToJSONTyped(value?: PostV1UploadTaskB2bWholesale200ResponseResultsInner | null, ignoreDiscriminator: boolean = false): any {

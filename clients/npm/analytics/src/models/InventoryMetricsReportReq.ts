@@ -72,8 +72,8 @@ export function InventoryMetricsReportReqFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function InventoryMetricsReportReqToJSON(json: any): InventoryMetricsReportReq {
-    return InventoryMetricsReportReqToJSONTyped(json, false);
+export function InventoryMetricsReportReqToJSON(value?: InventoryMetricsReportReq | null): any {
+    return InventoryMetricsReportReqToJSONTyped(value, false);
 }
 
 export function InventoryMetricsReportReqToJSONTyped(value?: InventoryMetricsReportReq | null, ignoreDiscriminator: boolean = false): any {

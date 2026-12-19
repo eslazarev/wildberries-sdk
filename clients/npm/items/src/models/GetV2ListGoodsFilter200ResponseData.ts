@@ -55,8 +55,8 @@ export function GetV2ListGoodsFilter200ResponseDataFromJSONTyped(json: any, igno
     };
 }
 
-export function GetV2ListGoodsFilter200ResponseDataToJSON(json: any): GetV2ListGoodsFilter200ResponseData {
-    return GetV2ListGoodsFilter200ResponseDataToJSONTyped(json, false);
+export function GetV2ListGoodsFilter200ResponseDataToJSON(value?: GetV2ListGoodsFilter200ResponseData | null): any {
+    return GetV2ListGoodsFilter200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV2ListGoodsFilter200ResponseDataToJSONTyped(value?: GetV2ListGoodsFilter200ResponseData | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function UpdateSuppliesWaybillResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function UpdateSuppliesWaybillResponseToJSON(json: any): UpdateSuppliesWaybillResponse {
-    return UpdateSuppliesWaybillResponseToJSONTyped(json, false);
+export function UpdateSuppliesWaybillResponseToJSON(value?: UpdateSuppliesWaybillResponse | null): any {
+    return UpdateSuppliesWaybillResponseToJSONTyped(value, false);
 }
 
 export function UpdateSuppliesWaybillResponseToJSONTyped(value?: UpdateSuppliesWaybillResponse | null, ignoreDiscriminator: boolean = false): any {

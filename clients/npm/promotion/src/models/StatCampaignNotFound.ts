@@ -51,8 +51,8 @@ export function StatCampaignNotFoundFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function StatCampaignNotFoundToJSON(json: any): StatCampaignNotFound {
-    return StatCampaignNotFoundToJSONTyped(json, false);
+export function StatCampaignNotFoundToJSON(value?: StatCampaignNotFound | null): any {
+    return StatCampaignNotFoundToJSONTyped(value, false);
 }
 
 export function StatCampaignNotFoundToJSONTyped(value?: StatCampaignNotFound | null, ignoreDiscriminator: boolean = false): any {

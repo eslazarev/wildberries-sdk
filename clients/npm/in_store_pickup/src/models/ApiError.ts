@@ -57,8 +57,8 @@ export function ApiErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function ApiErrorToJSON(json: any): ApiError {
-    return ApiErrorToJSONTyped(json, false);
+export function ApiErrorToJSON(value?: ApiError | null): any {
+    return ApiErrorToJSONTyped(value, false);
 }
 
 export function ApiErrorToJSONTyped(value?: ApiError | null, ignoreDiscriminator: boolean = false): any {

@@ -67,8 +67,8 @@ export function CreateInviteResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function CreateInviteResponseToJSON(json: any): CreateInviteResponse {
-    return CreateInviteResponseToJSONTyped(json, false);
+export function CreateInviteResponseToJSON(value?: CreateInviteResponse | null): any {
+    return CreateInviteResponseToJSONTyped(value, false);
 }
 
 export function CreateInviteResponseToJSONTyped(value?: CreateInviteResponse | null, ignoreDiscriminator: boolean = false): any {

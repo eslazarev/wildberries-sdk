@@ -59,8 +59,8 @@ export function V0GetNormQueryListResponseItemNormQueriesFromJSONTyped(json: any
     };
 }
 
-export function V0GetNormQueryListResponseItemNormQueriesToJSON(json: any): V0GetNormQueryListResponseItemNormQueries {
-    return V0GetNormQueryListResponseItemNormQueriesToJSONTyped(json, false);
+export function V0GetNormQueryListResponseItemNormQueriesToJSON(value?: V0GetNormQueryListResponseItemNormQueries | null): any {
+    return V0GetNormQueryListResponseItemNormQueriesToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryListResponseItemNormQueriesToJSONTyped(value?: V0GetNormQueryListResponseItemNormQueries | null, ignoreDiscriminator: boolean = false): any {

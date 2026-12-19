@@ -56,8 +56,8 @@ export function SwaggerPublicErrorsCursorInputFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function SwaggerPublicErrorsCursorInputToJSON(json: any): SwaggerPublicErrorsCursorInput {
-    return SwaggerPublicErrorsCursorInputToJSONTyped(json, false);
+export function SwaggerPublicErrorsCursorInputToJSON(value?: SwaggerPublicErrorsCursorInput | null): any {
+    return SwaggerPublicErrorsCursorInputToJSONTyped(value, false);
 }
 
 export function SwaggerPublicErrorsCursorInputToJSONTyped(value?: SwaggerPublicErrorsCursorInput | null, ignoreDiscriminator: boolean = false): any {

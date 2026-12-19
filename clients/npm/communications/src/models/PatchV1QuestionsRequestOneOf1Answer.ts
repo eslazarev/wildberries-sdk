@@ -47,8 +47,8 @@ export function PatchV1QuestionsRequestOneOf1AnswerFromJSONTyped(json: any, igno
     };
 }
 
-export function PatchV1QuestionsRequestOneOf1AnswerToJSON(json: any): PatchV1QuestionsRequestOneOf1Answer {
-    return PatchV1QuestionsRequestOneOf1AnswerToJSONTyped(json, false);
+export function PatchV1QuestionsRequestOneOf1AnswerToJSON(value?: PatchV1QuestionsRequestOneOf1Answer | null): any {
+    return PatchV1QuestionsRequestOneOf1AnswerToJSONTyped(value, false);
 }
 
 export function PatchV1QuestionsRequestOneOf1AnswerToJSONTyped(value?: PatchV1QuestionsRequestOneOf1Answer | null, ignoreDiscriminator: boolean = false): any {

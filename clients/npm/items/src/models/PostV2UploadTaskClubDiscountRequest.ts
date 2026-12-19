@@ -56,8 +56,8 @@ export function PostV2UploadTaskClubDiscountRequestFromJSONTyped(json: any, igno
     };
 }
 
-export function PostV2UploadTaskClubDiscountRequestToJSON(json: any): PostV2UploadTaskClubDiscountRequest {
-    return PostV2UploadTaskClubDiscountRequestToJSONTyped(json, false);
+export function PostV2UploadTaskClubDiscountRequestToJSON(value?: PostV2UploadTaskClubDiscountRequest | null): any {
+    return PostV2UploadTaskClubDiscountRequestToJSONTyped(value, false);
 }
 
 export function PostV2UploadTaskClubDiscountRequestToJSONTyped(value?: PostV2UploadTaskClubDiscountRequest | null, ignoreDiscriminator: boolean = false): any {

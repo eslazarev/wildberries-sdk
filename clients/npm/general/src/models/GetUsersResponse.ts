@@ -67,8 +67,8 @@ export function GetUsersResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function GetUsersResponseToJSON(json: any): GetUsersResponse {
-    return GetUsersResponseToJSONTyped(json, false);
+export function GetUsersResponseToJSON(value?: GetUsersResponse | null): any {
+    return GetUsersResponseToJSONTyped(value, false);
 }
 
 export function GetUsersResponseToJSONTyped(value?: GetUsersResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -66,8 +66,8 @@ export function ApiMetaDetailsResponseResultsInnerFromJSONTyped(json: any, ignor
     };
 }
 
-export function ApiMetaDetailsResponseResultsInnerToJSON(json: any): ApiMetaDetailsResponseResultsInner {
-    return ApiMetaDetailsResponseResultsInnerToJSONTyped(json, false);
+export function ApiMetaDetailsResponseResultsInnerToJSON(value?: ApiMetaDetailsResponseResultsInner | null): any {
+    return ApiMetaDetailsResponseResultsInnerToJSONTyped(value, false);
 }
 
 export function ApiMetaDetailsResponseResultsInnerToJSONTyped(value?: ApiMetaDetailsResponseResultsInner | null, ignoreDiscriminator: boolean = false): any {

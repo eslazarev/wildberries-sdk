@@ -53,8 +53,8 @@ export function GetV2DirectoryTnvedAll200ResponseDataInnerFromJSONTyped(json: an
     };
 }
 
-export function GetV2DirectoryTnvedAll200ResponseDataInnerToJSON(json: any): GetV2DirectoryTnvedAll200ResponseDataInner {
-    return GetV2DirectoryTnvedAll200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2DirectoryTnvedAll200ResponseDataInnerToJSON(value?: GetV2DirectoryTnvedAll200ResponseDataInner | null): any {
+    return GetV2DirectoryTnvedAll200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryTnvedAll200ResponseDataInnerToJSONTyped(value?: GetV2DirectoryTnvedAll200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

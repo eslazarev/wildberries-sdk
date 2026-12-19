@@ -232,8 +232,8 @@ export function TableSearchTextItemFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function TableSearchTextItemToJSON(json: any): TableSearchTextItem {
-    return TableSearchTextItemToJSONTyped(json, false);
+export function TableSearchTextItemToJSON(value?: TableSearchTextItem | null): any {
+    return TableSearchTextItemToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemToJSONTyped(value?: TableSearchTextItem | null, ignoreDiscriminator: boolean = false): any {

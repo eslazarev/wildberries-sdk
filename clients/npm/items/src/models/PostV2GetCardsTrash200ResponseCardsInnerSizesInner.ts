@@ -61,8 +61,8 @@ export function PostV2GetCardsTrash200ResponseCardsInnerSizesInnerFromJSONTyped(
     };
 }
 
-export function PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSON(json: any): PostV2GetCardsTrash200ResponseCardsInnerSizesInner {
-    return PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSONTyped(json, false);
+export function PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSON(value?: PostV2GetCardsTrash200ResponseCardsInnerSizesInner | null): any {
+    return PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSONTyped(value?: PostV2GetCardsTrash200ResponseCardsInnerSizesInner | null, ignoreDiscriminator: boolean = false): any {

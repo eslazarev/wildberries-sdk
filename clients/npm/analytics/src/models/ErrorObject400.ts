@@ -65,8 +65,8 @@ export function ErrorObject400FromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function ErrorObject400ToJSON(json: any): ErrorObject400 {
-    return ErrorObject400ToJSONTyped(json, false);
+export function ErrorObject400ToJSON(value?: ErrorObject400 | null): any {
+    return ErrorObject400ToJSONTyped(value, false);
 }
 
 export function ErrorObject400ToJSONTyped(value?: ErrorObject400 | null, ignoreDiscriminator: boolean = false): any {

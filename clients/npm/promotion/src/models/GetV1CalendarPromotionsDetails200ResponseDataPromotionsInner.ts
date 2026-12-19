@@ -135,8 +135,8 @@ export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerFrom
     };
 }
 
-export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerToJSON(json: any): GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner {
-    return GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerToJSONTyped(json, false);
+export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerToJSON(value?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner | null): any {
+    return GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerToJSONTyped(value, false);
 }
 
 export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerToJSONTyped(value?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner | null, ignoreDiscriminator: boolean = false): any {

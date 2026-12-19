@@ -63,8 +63,8 @@ export function SetRecomResFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function SetRecomResToJSON(json: any): SetRecomRes {
-    return SetRecomResToJSONTyped(json, false);
+export function SetRecomResToJSON(value?: SetRecomRes | null): any {
+    return SetRecomResToJSONTyped(value, false);
 }
 
 export function SetRecomResToJSONTyped(value?: SetRecomRes | null, ignoreDiscriminator: boolean = false): any {

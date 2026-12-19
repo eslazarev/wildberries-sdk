@@ -76,8 +76,8 @@ export function PostV3DbwOrdersClient400ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function PostV3DbwOrdersClient400ResponseToJSON(json: any): PostV3DbwOrdersClient400Response {
-    return PostV3DbwOrdersClient400ResponseToJSONTyped(json, false);
+export function PostV3DbwOrdersClient400ResponseToJSON(value?: PostV3DbwOrdersClient400Response | null): any {
+    return PostV3DbwOrdersClient400ResponseToJSONTyped(value, false);
 }
 
 export function PostV3DbwOrdersClient400ResponseToJSONTyped(value?: PostV3DbwOrdersClient400Response | null, ignoreDiscriminator: boolean = false): any {

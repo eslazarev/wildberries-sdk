@@ -52,8 +52,8 @@ export function SearchReportPositionClustersFirstHundredFromJSONTyped(json: any,
     };
 }
 
-export function SearchReportPositionClustersFirstHundredToJSON(json: any): SearchReportPositionClustersFirstHundred {
-    return SearchReportPositionClustersFirstHundredToJSONTyped(json, false);
+export function SearchReportPositionClustersFirstHundredToJSON(value?: SearchReportPositionClustersFirstHundred | null): any {
+    return SearchReportPositionClustersFirstHundredToJSONTyped(value, false);
 }
 
 export function SearchReportPositionClustersFirstHundredToJSONTyped(value?: SearchReportPositionClustersFirstHundred | null, ignoreDiscriminator: boolean = false): any {

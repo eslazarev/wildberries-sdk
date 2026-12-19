@@ -61,8 +61,8 @@ export function ApiMetaDetailsResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApiMetaDetailsResponseToJSON(json: any): ApiMetaDetailsResponse {
-    return ApiMetaDetailsResponseToJSONTyped(json, false);
+export function ApiMetaDetailsResponseToJSON(value?: ApiMetaDetailsResponse | null): any {
+    return ApiMetaDetailsResponseToJSONTyped(value, false);
 }
 
 export function ApiMetaDetailsResponseToJSONTyped(value?: ApiMetaDetailsResponse | null, ignoreDiscriminator: boolean = false): any {

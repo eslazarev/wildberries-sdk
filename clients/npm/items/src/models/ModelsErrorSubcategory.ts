@@ -53,8 +53,8 @@ export function ModelsErrorSubcategoryFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ModelsErrorSubcategoryToJSON(json: any): ModelsErrorSubcategory {
-    return ModelsErrorSubcategoryToJSONTyped(json, false);
+export function ModelsErrorSubcategoryToJSON(value?: ModelsErrorSubcategory | null): any {
+    return ModelsErrorSubcategoryToJSONTyped(value, false);
 }
 
 export function ModelsErrorSubcategoryToJSONTyped(value?: ModelsErrorSubcategory | null, ignoreDiscriminator: boolean = false): any {

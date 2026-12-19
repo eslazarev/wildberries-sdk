@@ -110,8 +110,8 @@ export function OpenapiPinReviewItemResultDataInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function OpenapiPinReviewItemResultDataInnerToJSON(json: any): OpenapiPinReviewItemResultDataInner {
-    return OpenapiPinReviewItemResultDataInnerToJSONTyped(json, false);
+export function OpenapiPinReviewItemResultDataInnerToJSON(value?: OpenapiPinReviewItemResultDataInner | null): any {
+    return OpenapiPinReviewItemResultDataInnerToJSONTyped(value, false);
 }
 
 export function OpenapiPinReviewItemResultDataInnerToJSONTyped(value?: OpenapiPinReviewItemResultDataInner | null, ignoreDiscriminator: boolean = false): any {

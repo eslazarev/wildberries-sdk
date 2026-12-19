@@ -107,8 +107,8 @@ export function SupplyDispatchPointFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SupplyDispatchPointToJSON(json: any): SupplyDispatchPoint {
-    return SupplyDispatchPointToJSONTyped(json, false);
+export function SupplyDispatchPointToJSON(value?: SupplyDispatchPoint | null): any {
+    return SupplyDispatchPointToJSONTyped(value, false);
 }
 
 export function SupplyDispatchPointToJSONTyped(value?: SupplyDispatchPoint | null, ignoreDiscriminator: boolean = false): any {

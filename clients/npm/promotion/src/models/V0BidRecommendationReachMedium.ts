@@ -52,8 +52,8 @@ export function V0BidRecommendationReachMediumFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function V0BidRecommendationReachMediumToJSON(json: any): V0BidRecommendationReachMedium {
-    return V0BidRecommendationReachMediumToJSONTyped(json, false);
+export function V0BidRecommendationReachMediumToJSON(value?: V0BidRecommendationReachMedium | null): any {
+    return V0BidRecommendationReachMediumToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationReachMediumToJSONTyped(value?: V0BidRecommendationReachMedium | null, ignoreDiscriminator: boolean = false): any {

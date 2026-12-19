@@ -69,8 +69,8 @@ export function GetV1Feedbacks200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetV1Feedbacks200ResponseToJSON(json: any): GetV1Feedbacks200Response {
-    return GetV1Feedbacks200ResponseToJSONTyped(json, false);
+export function GetV1Feedbacks200ResponseToJSON(value?: GetV1Feedbacks200Response | null): any {
+    return GetV1Feedbacks200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Feedbacks200ResponseToJSONTyped(value?: GetV1Feedbacks200Response | null, ignoreDiscriminator: boolean = false): any {

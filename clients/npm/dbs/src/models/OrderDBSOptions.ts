@@ -25,7 +25,7 @@ export interface OrderDBSOptions {
      *   - `true` — B2B-продажа
      * 
      */
-    isB2b?: boolean;
+    isB2B?: boolean;
 }
 
 /**
@@ -45,12 +45,12 @@ export function OrderDBSOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'isB2b': json['isB2b'] == null ? undefined : json['isB2b'],
+        'isB2B': json['isB2B'] == null ? undefined : json['isB2B'],
     };
 }
 
-export function OrderDBSOptionsToJSON(json: any): OrderDBSOptions {
-    return OrderDBSOptionsToJSONTyped(json, false);
+export function OrderDBSOptionsToJSON(value?: OrderDBSOptions | null): any {
+    return OrderDBSOptionsToJSONTyped(value, false);
 }
 
 export function OrderDBSOptionsToJSONTyped(value?: OrderDBSOptions | null, ignoreDiscriminator: boolean = false): any {
@@ -60,7 +60,7 @@ export function OrderDBSOptionsToJSONTyped(value?: OrderDBSOptions | null, ignor
 
     return {
         
-        'isB2b': value['isB2b'],
+        'isB2B': value['isB2B'],
     };
 }
 

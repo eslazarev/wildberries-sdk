@@ -47,8 +47,8 @@ export function RequestWithCampaignIDFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function RequestWithCampaignIDToJSON(json: any): RequestWithCampaignID {
-    return RequestWithCampaignIDToJSONTyped(json, false);
+export function RequestWithCampaignIDToJSON(value?: RequestWithCampaignID | null): any {
+    return RequestWithCampaignIDToJSONTyped(value, false);
 }
 
 export function RequestWithCampaignIDToJSONTyped(value?: RequestWithCampaignID | null, ignoreDiscriminator: boolean = false): any {

@@ -49,10 +49,10 @@ export function SenderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Se
 }
 
 export function SenderToJSON(value?: Sender | null): any {
-    return value as any;
+    return SenderToJSONTyped(value, false);
 }
 
-export function SenderToJSONTyped(value: any, ignoreDiscriminator: boolean): Sender {
-    return value as Sender;
+export function SenderToJSONTyped(value?: Sender | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

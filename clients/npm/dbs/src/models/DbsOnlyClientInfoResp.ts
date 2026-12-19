@@ -55,8 +55,8 @@ export function DbsOnlyClientInfoRespFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function DbsOnlyClientInfoRespToJSON(json: any): DbsOnlyClientInfoResp {
-    return DbsOnlyClientInfoRespToJSONTyped(json, false);
+export function DbsOnlyClientInfoRespToJSON(value?: DbsOnlyClientInfoResp | null): any {
+    return DbsOnlyClientInfoRespToJSONTyped(value, false);
 }
 
 export function DbsOnlyClientInfoRespToJSONTyped(value?: DbsOnlyClientInfoResp | null, ignoreDiscriminator: boolean = false): any {

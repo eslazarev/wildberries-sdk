@@ -71,8 +71,8 @@ export function ModelsWarehousePalletRatesFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ModelsWarehousePalletRatesToJSON(json: any): ModelsWarehousePalletRates {
-    return ModelsWarehousePalletRatesToJSONTyped(json, false);
+export function ModelsWarehousePalletRatesToJSON(value?: ModelsWarehousePalletRates | null): any {
+    return ModelsWarehousePalletRatesToJSONTyped(value, false);
 }
 
 export function ModelsWarehousePalletRatesToJSONTyped(value?: ModelsWarehousePalletRates | null, ignoreDiscriminator: boolean = false): any {

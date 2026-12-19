@@ -61,8 +61,8 @@ export function PutV0AuctionPlacementsRequestPlacementsInnerFromJSONTyped(json: 
     };
 }
 
-export function PutV0AuctionPlacementsRequestPlacementsInnerToJSON(json: any): PutV0AuctionPlacementsRequestPlacementsInner {
-    return PutV0AuctionPlacementsRequestPlacementsInnerToJSONTyped(json, false);
+export function PutV0AuctionPlacementsRequestPlacementsInnerToJSON(value?: PutV0AuctionPlacementsRequestPlacementsInner | null): any {
+    return PutV0AuctionPlacementsRequestPlacementsInnerToJSONTyped(value, false);
 }
 
 export function PutV0AuctionPlacementsRequestPlacementsInnerToJSONTyped(value?: PutV0AuctionPlacementsRequestPlacementsInner | null, ignoreDiscriminator: boolean = false): any {

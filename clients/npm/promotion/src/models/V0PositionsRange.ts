@@ -105,8 +105,8 @@ export function V0PositionsRangeFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function V0PositionsRangeToJSON(json: any): V0PositionsRange {
-    return V0PositionsRangeToJSONTyped(json, false);
+export function V0PositionsRangeToJSON(value?: V0PositionsRange | null): any {
+    return V0PositionsRangeToJSONTyped(value, false);
 }
 
 export function V0PositionsRangeToJSONTyped(value?: V0PositionsRange | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function V0PutAutobidRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V0PutAutobidRequestToJSON(json: any): V0PutAutobidRequest {
-    return V0PutAutobidRequestToJSONTyped(json, false);
+export function V0PutAutobidRequestToJSON(value?: V0PutAutobidRequest | null): any {
+    return V0PutAutobidRequestToJSONTyped(value, false);
 }
 
 export function V0PutAutobidRequestToJSONTyped(value?: V0PutAutobidRequest | null, ignoreDiscriminator: boolean = false): any {

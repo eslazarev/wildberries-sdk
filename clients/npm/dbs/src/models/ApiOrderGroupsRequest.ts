@@ -46,8 +46,8 @@ export function ApiOrderGroupsRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ApiOrderGroupsRequestToJSON(json: any): ApiOrderGroupsRequest {
-    return ApiOrderGroupsRequestToJSONTyped(json, false);
+export function ApiOrderGroupsRequestToJSON(value?: ApiOrderGroupsRequest | null): any {
+    return ApiOrderGroupsRequestToJSONTyped(value, false);
 }
 
 export function ApiOrderGroupsRequestToJSONTyped(value?: ApiOrderGroupsRequest | null, ignoreDiscriminator: boolean = false): any {

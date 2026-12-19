@@ -51,8 +51,8 @@ export function ResponseWithReturnFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ResponseWithReturnToJSON(json: any): ResponseWithReturn {
-    return ResponseWithReturnToJSONTyped(json, false);
+export function ResponseWithReturnToJSON(value?: ResponseWithReturn | null): any {
+    return ResponseWithReturnToJSONTyped(value, false);
 }
 
 export function ResponseWithReturnToJSONTyped(value?: ResponseWithReturn | null, ignoreDiscriminator: boolean = false): any {

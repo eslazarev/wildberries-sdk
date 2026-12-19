@@ -56,8 +56,8 @@ export function GetV1Balance200ResponseCashbacksInnerFromJSONTyped(json: any, ig
     };
 }
 
-export function GetV1Balance200ResponseCashbacksInnerToJSON(json: any): GetV1Balance200ResponseCashbacksInner {
-    return GetV1Balance200ResponseCashbacksInnerToJSONTyped(json, false);
+export function GetV1Balance200ResponseCashbacksInnerToJSON(value?: GetV1Balance200ResponseCashbacksInner | null): any {
+    return GetV1Balance200ResponseCashbacksInnerToJSONTyped(value, false);
 }
 
 export function GetV1Balance200ResponseCashbacksInnerToJSONTyped(value?: GetV1Balance200ResponseCashbacksInner | null, ignoreDiscriminator: boolean = false): any {

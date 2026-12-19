@@ -61,8 +61,8 @@ export function PatchV1Bids200ResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function PatchV1Bids200ResponseToJSON(json: any): PatchV1Bids200Response {
-    return PatchV1Bids200ResponseToJSONTyped(json, false);
+export function PatchV1Bids200ResponseToJSON(value?: PatchV1Bids200Response | null): any {
+    return PatchV1Bids200ResponseToJSONTyped(value, false);
 }
 
 export function PatchV1Bids200ResponseToJSONTyped(value?: PatchV1Bids200Response | null, ignoreDiscriminator: boolean = false): any {

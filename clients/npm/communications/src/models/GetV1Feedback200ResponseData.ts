@@ -238,8 +238,8 @@ export function GetV1Feedback200ResponseDataFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV1Feedback200ResponseDataToJSON(json: any): GetV1Feedback200ResponseData {
-    return GetV1Feedback200ResponseDataToJSONTyped(json, false);
+export function GetV1Feedback200ResponseDataToJSON(value?: GetV1Feedback200ResponseData | null): any {
+    return GetV1Feedback200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1Feedback200ResponseDataToJSONTyped(value?: GetV1Feedback200ResponseData | null, ignoreDiscriminator: boolean = false): any {

@@ -70,8 +70,8 @@ export function UpdatedSuppliesWaybillErrorFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function UpdatedSuppliesWaybillErrorToJSON(json: any): UpdatedSuppliesWaybillError {
-    return UpdatedSuppliesWaybillErrorToJSONTyped(json, false);
+export function UpdatedSuppliesWaybillErrorToJSON(value?: UpdatedSuppliesWaybillError | null): any {
+    return UpdatedSuppliesWaybillErrorToJSONTyped(value, false);
 }
 
 export function UpdatedSuppliesWaybillErrorToJSONTyped(value?: UpdatedSuppliesWaybillError | null, ignoreDiscriminator: boolean = false): any {

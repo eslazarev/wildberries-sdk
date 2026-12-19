@@ -81,8 +81,8 @@ export function GetV1SupplierOrders403ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1SupplierOrders403ResponseToJSON(json: any): GetV1SupplierOrders403Response {
-    return GetV1SupplierOrders403ResponseToJSONTyped(json, false);
+export function GetV1SupplierOrders403ResponseToJSON(value?: GetV1SupplierOrders403Response | null): any {
+    return GetV1SupplierOrders403ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SupplierOrders403ResponseToJSONTyped(value?: GetV1SupplierOrders403Response | null, ignoreDiscriminator: boolean = false): any {

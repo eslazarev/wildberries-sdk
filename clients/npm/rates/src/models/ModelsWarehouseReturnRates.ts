@@ -133,8 +133,8 @@ export function ModelsWarehouseReturnRatesFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ModelsWarehouseReturnRatesToJSON(json: any): ModelsWarehouseReturnRates {
-    return ModelsWarehouseReturnRatesToJSONTyped(json, false);
+export function ModelsWarehouseReturnRatesToJSON(value?: ModelsWarehouseReturnRates | null): any {
+    return ModelsWarehouseReturnRatesToJSONTyped(value, false);
 }
 
 export function ModelsWarehouseReturnRatesToJSONTyped(value?: ModelsWarehouseReturnRates | null, ignoreDiscriminator: boolean = false): any {

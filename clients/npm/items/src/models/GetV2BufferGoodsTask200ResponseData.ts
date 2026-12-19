@@ -59,8 +59,8 @@ export function GetV2BufferGoodsTask200ResponseDataFromJSONTyped(json: any, igno
     };
 }
 
-export function GetV2BufferGoodsTask200ResponseDataToJSON(json: any): GetV2BufferGoodsTask200ResponseData {
-    return GetV2BufferGoodsTask200ResponseDataToJSONTyped(json, false);
+export function GetV2BufferGoodsTask200ResponseDataToJSON(value?: GetV2BufferGoodsTask200ResponseData | null): any {
+    return GetV2BufferGoodsTask200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV2BufferGoodsTask200ResponseDataToJSONTyped(value?: GetV2BufferGoodsTask200ResponseData | null, ignoreDiscriminator: boolean = false): any {

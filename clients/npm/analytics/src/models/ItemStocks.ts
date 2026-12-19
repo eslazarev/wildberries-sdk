@@ -59,8 +59,8 @@ export function ItemStocksFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ItemStocksToJSON(json: any): ItemStocks {
-    return ItemStocksToJSONTyped(json, false);
+export function ItemStocksToJSON(value?: ItemStocks | null): any {
+    return ItemStocksToJSONTyped(value, false);
 }
 
 export function ItemStocksToJSONTyped(value?: ItemStocks | null, ignoreDiscriminator: boolean = false): any {

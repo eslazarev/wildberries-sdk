@@ -3006,7 +3006,7 @@ export class DefaultApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: requestParameters['postV2CardsUpdateRequestInner']!.map(PostV2CardsUpdateRequestInnerToJSON),
+            body: requestParameters['postV2CardsUpdateRequestInner'] === undefined ? undefined : requestParameters['postV2CardsUpdateRequestInner']!.map(PostV2CardsUpdateRequestInnerToJSON),
         };
     }
 
@@ -3052,7 +3052,7 @@ export class DefaultApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: requestParameters['postV2CardsUploadRequestInner']!.map(PostV2CardsUploadRequestInnerToJSON),
+            body: requestParameters['postV2CardsUploadRequestInner'] === undefined ? undefined : requestParameters['postV2CardsUploadRequestInner']!.map(PostV2CardsUploadRequestInnerToJSON),
         };
     }
 

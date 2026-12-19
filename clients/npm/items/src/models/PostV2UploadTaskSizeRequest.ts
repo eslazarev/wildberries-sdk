@@ -58,8 +58,8 @@ export function PostV2UploadTaskSizeRequestFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PostV2UploadTaskSizeRequestToJSON(json: any): PostV2UploadTaskSizeRequest {
-    return PostV2UploadTaskSizeRequestToJSONTyped(json, false);
+export function PostV2UploadTaskSizeRequestToJSON(value?: PostV2UploadTaskSizeRequest | null): any {
+    return PostV2UploadTaskSizeRequestToJSONTyped(value, false);
 }
 
 export function PostV2UploadTaskSizeRequestToJSONTyped(value?: PostV2UploadTaskSizeRequest | null, ignoreDiscriminator: boolean = false): any {

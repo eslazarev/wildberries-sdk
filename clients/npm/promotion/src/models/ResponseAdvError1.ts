@@ -46,8 +46,8 @@ export function ResponseAdvError1FromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ResponseAdvError1ToJSON(json: any): ResponseAdvError1 {
-    return ResponseAdvError1ToJSONTyped(json, false);
+export function ResponseAdvError1ToJSON(value?: ResponseAdvError1 | null): any {
+    return ResponseAdvError1ToJSONTyped(value, false);
 }
 
 export function ResponseAdvError1ToJSONTyped(value?: ResponseAdvError1 | null, ignoreDiscriminator: boolean = false): any {

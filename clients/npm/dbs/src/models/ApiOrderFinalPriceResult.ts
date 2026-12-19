@@ -78,8 +78,8 @@ export function ApiOrderFinalPriceResultFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ApiOrderFinalPriceResultToJSON(json: any): ApiOrderFinalPriceResult {
-    return ApiOrderFinalPriceResultToJSONTyped(json, false);
+export function ApiOrderFinalPriceResultToJSON(value?: ApiOrderFinalPriceResult | null): any {
+    return ApiOrderFinalPriceResultToJSONTyped(value, false);
 }
 
 export function ApiOrderFinalPriceResultToJSONTyped(value?: ApiOrderFinalPriceResult | null, ignoreDiscriminator: boolean = false): any {

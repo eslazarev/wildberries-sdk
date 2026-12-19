@@ -78,8 +78,8 @@ export function PostV2GetCardsTrashRequestSettingsFromJSONTyped(json: any, ignor
     };
 }
 
-export function PostV2GetCardsTrashRequestSettingsToJSON(json: any): PostV2GetCardsTrashRequestSettings {
-    return PostV2GetCardsTrashRequestSettingsToJSONTyped(json, false);
+export function PostV2GetCardsTrashRequestSettingsToJSON(value?: PostV2GetCardsTrashRequestSettings | null): any {
+    return PostV2GetCardsTrashRequestSettingsToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrashRequestSettingsToJSONTyped(value?: PostV2GetCardsTrashRequestSettings | null, ignoreDiscriminator: boolean = false): any {

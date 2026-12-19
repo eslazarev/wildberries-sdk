@@ -58,8 +58,8 @@ export function PatchV1ClaimRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PatchV1ClaimRequestToJSON(json: any): PatchV1ClaimRequest {
-    return PatchV1ClaimRequestToJSONTyped(json, false);
+export function PatchV1ClaimRequestToJSON(value?: PatchV1ClaimRequest | null): any {
+    return PatchV1ClaimRequestToJSONTyped(value, false);
 }
 
 export function PatchV1ClaimRequestToJSONTyped(value?: PatchV1ClaimRequest | null, ignoreDiscriminator: boolean = false): any {

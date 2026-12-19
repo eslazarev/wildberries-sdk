@@ -55,8 +55,8 @@ export function CrossborderTurkeyClientInfoRespFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CrossborderTurkeyClientInfoRespToJSON(json: any): CrossborderTurkeyClientInfoResp {
-    return CrossborderTurkeyClientInfoRespToJSONTyped(json, false);
+export function CrossborderTurkeyClientInfoRespToJSON(value?: CrossborderTurkeyClientInfoResp | null): any {
+    return CrossborderTurkeyClientInfoRespToJSONTyped(value, false);
 }
 
 export function CrossborderTurkeyClientInfoRespToJSONTyped(value?: CrossborderTurkeyClientInfoResp | null, ignoreDiscriminator: boolean = false): any {

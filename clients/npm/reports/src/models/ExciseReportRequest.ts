@@ -62,8 +62,8 @@ export function ExciseReportRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ExciseReportRequestToJSON(json: any): ExciseReportRequest {
-    return ExciseReportRequestToJSONTyped(json, false);
+export function ExciseReportRequestToJSON(value?: ExciseReportRequest | null): any {
+    return ExciseReportRequestToJSONTyped(value, false);
 }
 
 export function ExciseReportRequestToJSONTyped(value?: ExciseReportRequest | null, ignoreDiscriminator: boolean = false): any {

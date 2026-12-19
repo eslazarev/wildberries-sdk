@@ -47,8 +47,8 @@ export function ModelsDraftDeleteItemsErrorResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function ModelsDraftDeleteItemsErrorResponseToJSON(json: any): ModelsDraftDeleteItemsErrorResponse {
-    return ModelsDraftDeleteItemsErrorResponseToJSONTyped(json, false);
+export function ModelsDraftDeleteItemsErrorResponseToJSON(value?: ModelsDraftDeleteItemsErrorResponse | null): any {
+    return ModelsDraftDeleteItemsErrorResponseToJSONTyped(value, false);
 }
 
 export function ModelsDraftDeleteItemsErrorResponseToJSONTyped(value?: ModelsDraftDeleteItemsErrorResponse | null, ignoreDiscriminator: boolean = false): any {

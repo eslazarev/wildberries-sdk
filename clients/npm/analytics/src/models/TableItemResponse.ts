@@ -61,8 +61,8 @@ export function TableItemResponseFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function TableItemResponseToJSON(json: any): TableItemResponse {
-    return TableItemResponseToJSONTyped(json, false);
+export function TableItemResponseToJSON(value?: TableItemResponse | null): any {
+    return TableItemResponseToJSONTyped(value, false);
 }
 
 export function TableItemResponseToJSONTyped(value?: TableItemResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -71,8 +71,8 @@ export function GetV1Question200ResponseDataProductDetailsFromJSONTyped(json: an
     };
 }
 
-export function GetV1Question200ResponseDataProductDetailsToJSON(json: any): GetV1Question200ResponseDataProductDetails {
-    return GetV1Question200ResponseDataProductDetailsToJSONTyped(json, false);
+export function GetV1Question200ResponseDataProductDetailsToJSON(value?: GetV1Question200ResponseDataProductDetails | null): any {
+    return GetV1Question200ResponseDataProductDetailsToJSONTyped(value, false);
 }
 
 export function GetV1Question200ResponseDataProductDetailsToJSONTyped(value?: GetV1Question200ResponseDataProductDetails | null, ignoreDiscriminator: boolean = false): any {

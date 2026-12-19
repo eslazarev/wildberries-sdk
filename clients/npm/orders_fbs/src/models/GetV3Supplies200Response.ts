@@ -61,8 +61,8 @@ export function GetV3Supplies200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function GetV3Supplies200ResponseToJSON(json: any): GetV3Supplies200Response {
-    return GetV3Supplies200ResponseToJSONTyped(json, false);
+export function GetV3Supplies200ResponseToJSON(value?: GetV3Supplies200Response | null): any {
+    return GetV3Supplies200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3Supplies200ResponseToJSONTyped(value?: GetV3Supplies200Response | null, ignoreDiscriminator: boolean = false): any {

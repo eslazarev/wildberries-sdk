@@ -95,8 +95,8 @@ export function CommonSizeFiltersFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CommonSizeFiltersToJSON(json: any): CommonSizeFilters {
-    return CommonSizeFiltersToJSONTyped(json, false);
+export function CommonSizeFiltersToJSON(value?: CommonSizeFilters | null): any {
+    return CommonSizeFiltersToJSONTyped(value, false);
 }
 
 export function CommonSizeFiltersToJSONTyped(value?: CommonSizeFilters | null, ignoreDiscriminator: boolean = false): any {

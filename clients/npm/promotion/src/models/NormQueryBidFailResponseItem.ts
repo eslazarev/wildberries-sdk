@@ -65,8 +65,8 @@ export function NormQueryBidFailResponseItemFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function NormQueryBidFailResponseItemToJSON(json: any): NormQueryBidFailResponseItem {
-    return NormQueryBidFailResponseItemToJSONTyped(json, false);
+export function NormQueryBidFailResponseItemToJSON(value?: NormQueryBidFailResponseItem | null): any {
+    return NormQueryBidFailResponseItemToJSONTyped(value, false);
 }
 
 export function NormQueryBidFailResponseItemToJSONTyped(value?: NormQueryBidFailResponseItem | null, ignoreDiscriminator: boolean = false): any {

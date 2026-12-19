@@ -73,8 +73,8 @@ export function V0PutDailyLimitsRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function V0PutDailyLimitsRequestToJSON(json: any): V0PutDailyLimitsRequest {
-    return V0PutDailyLimitsRequestToJSONTyped(json, false);
+export function V0PutDailyLimitsRequestToJSON(value?: V0PutDailyLimitsRequest | null): any {
+    return V0PutDailyLimitsRequestToJSONTyped(value, false);
 }
 
 export function V0PutDailyLimitsRequestToJSONTyped(value?: V0PutDailyLimitsRequest | null, ignoreDiscriminator: boolean = false): any {

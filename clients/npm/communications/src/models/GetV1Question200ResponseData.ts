@@ -102,8 +102,8 @@ export function GetV1Question200ResponseDataFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV1Question200ResponseDataToJSON(json: any): GetV1Question200ResponseData {
-    return GetV1Question200ResponseDataToJSONTyped(json, false);
+export function GetV1Question200ResponseDataToJSON(value?: GetV1Question200ResponseData | null): any {
+    return GetV1Question200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1Question200ResponseDataToJSONTyped(value?: GetV1Question200ResponseData | null, ignoreDiscriminator: boolean = false): any {

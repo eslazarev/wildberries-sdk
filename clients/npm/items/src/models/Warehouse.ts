@@ -120,8 +120,8 @@ export function WarehouseFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function WarehouseToJSON(json: any): Warehouse {
-    return WarehouseToJSONTyped(json, false);
+export function WarehouseToJSON(value?: Warehouse | null): any {
+    return WarehouseToJSONTyped(value, false);
 }
 
 export function WarehouseToJSONTyped(value?: Warehouse | null, ignoreDiscriminator: boolean = false): any {

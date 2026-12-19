@@ -54,8 +54,8 @@ export function FeeChinaFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function FeeChinaToJSON(json: any): FeeChina {
-    return FeeChinaToJSONTyped(json, false);
+export function FeeChinaToJSON(value?: FeeChina | null): any {
+    return FeeChinaToJSONTyped(value, false);
 }
 
 export function FeeChinaToJSONTyped(value?: FeeChina | null, ignoreDiscriminator: boolean = false): any {

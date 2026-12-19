@@ -53,8 +53,8 @@ export function PastPeriodFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function PastPeriodToJSON(json: any): PastPeriod {
-    return PastPeriodToJSONTyped(json, false);
+export function PastPeriodToJSON(value?: PastPeriod | null): any {
+    return PastPeriodToJSONTyped(value, false);
 }
 
 export function PastPeriodToJSONTyped(value?: PastPeriod | null, ignoreDiscriminator: boolean = false): any {

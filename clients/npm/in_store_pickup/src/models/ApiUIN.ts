@@ -53,8 +53,8 @@ export function ApiUINFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ap
     };
 }
 
-export function ApiUINToJSON(json: any): ApiUIN {
-    return ApiUINToJSONTyped(json, false);
+export function ApiUINToJSON(value?: ApiUIN | null): any {
+    return ApiUINToJSONTyped(value, false);
 }
 
 export function ApiUINToJSONTyped(value?: ApiUIN | null, ignoreDiscriminator: boolean = false): any {

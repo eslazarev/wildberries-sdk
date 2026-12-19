@@ -55,8 +55,8 @@ export function GetV1SupplierOrders400ResponseFromJSONTyped(json: any, ignoreDis
     return {} as any;
 }
 
-export function GetV1SupplierOrders400ResponseToJSON(json: any): any {
-    return GetV1SupplierOrders400ResponseToJSONTyped(json, false);
+export function GetV1SupplierOrders400ResponseToJSON(value?: GetV1SupplierOrders400Response | null): any {
+    return GetV1SupplierOrders400ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SupplierOrders400ResponseToJSONTyped(value?: GetV1SupplierOrders400Response | null, ignoreDiscriminator: boolean = false): any {

@@ -81,8 +81,8 @@ export function GetV1AccountBalance403ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1AccountBalance403ResponseToJSON(json: any): GetV1AccountBalance403Response {
-    return GetV1AccountBalance403ResponseToJSONTyped(json, false);
+export function GetV1AccountBalance403ResponseToJSON(value?: GetV1AccountBalance403Response | null): any {
+    return GetV1AccountBalance403ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AccountBalance403ResponseToJSONTyped(value?: GetV1AccountBalance403Response | null, ignoreDiscriminator: boolean = false): any {

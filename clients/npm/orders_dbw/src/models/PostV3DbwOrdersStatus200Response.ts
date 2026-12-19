@@ -55,8 +55,8 @@ export function PostV3DbwOrdersStatus200ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function PostV3DbwOrdersStatus200ResponseToJSON(json: any): PostV3DbwOrdersStatus200Response {
-    return PostV3DbwOrdersStatus200ResponseToJSONTyped(json, false);
+export function PostV3DbwOrdersStatus200ResponseToJSON(value?: PostV3DbwOrdersStatus200Response | null): any {
+    return PostV3DbwOrdersStatus200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3DbwOrdersStatus200ResponseToJSONTyped(value?: PostV3DbwOrdersStatus200Response | null, ignoreDiscriminator: boolean = false): any {

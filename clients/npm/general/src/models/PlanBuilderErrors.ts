@@ -76,8 +76,8 @@ export function PlanBuilderErrorsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function PlanBuilderErrorsToJSON(json: any): PlanBuilderErrors {
-    return PlanBuilderErrorsToJSONTyped(json, false);
+export function PlanBuilderErrorsToJSON(value?: PlanBuilderErrors | null): any {
+    return PlanBuilderErrorsToJSONTyped(value, false);
 }
 
 export function PlanBuilderErrorsToJSONTyped(value?: PlanBuilderErrors | null, ignoreDiscriminator: boolean = false): any {

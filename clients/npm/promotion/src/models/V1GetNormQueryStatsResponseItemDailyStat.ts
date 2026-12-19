@@ -60,8 +60,8 @@ export function V1GetNormQueryStatsResponseItemDailyStatFromJSONTyped(json: any,
     };
 }
 
-export function V1GetNormQueryStatsResponseItemDailyStatToJSON(json: any): V1GetNormQueryStatsResponseItemDailyStat {
-    return V1GetNormQueryStatsResponseItemDailyStatToJSONTyped(json, false);
+export function V1GetNormQueryStatsResponseItemDailyStatToJSON(value?: V1GetNormQueryStatsResponseItemDailyStat | null): any {
+    return V1GetNormQueryStatsResponseItemDailyStatToJSONTyped(value, false);
 }
 
 export function V1GetNormQueryStatsResponseItemDailyStatToJSONTyped(value?: V1GetNormQueryStatsResponseItemDailyStat | null, ignoreDiscriminator: boolean = false): any {

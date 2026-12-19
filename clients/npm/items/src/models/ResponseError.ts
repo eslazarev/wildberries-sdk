@@ -56,8 +56,8 @@ export function ResponseErrorFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ResponseErrorToJSON(json: any): ResponseError {
-    return ResponseErrorToJSONTyped(json, false);
+export function ResponseErrorToJSON(value?: ResponseError | null): any {
+    return ResponseErrorToJSONTyped(value, false);
 }
 
 export function ResponseErrorToJSONTyped(value?: ResponseError | null, ignoreDiscriminator: boolean = false): any {

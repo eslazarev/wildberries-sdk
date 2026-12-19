@@ -99,8 +99,8 @@ export function PostV2GetCardsListRequestSettingsFilterFromJSONTyped(json: any, 
     };
 }
 
-export function PostV2GetCardsListRequestSettingsFilterToJSON(json: any): PostV2GetCardsListRequestSettingsFilter {
-    return PostV2GetCardsListRequestSettingsFilterToJSONTyped(json, false);
+export function PostV2GetCardsListRequestSettingsFilterToJSON(value?: PostV2GetCardsListRequestSettingsFilter | null): any {
+    return PostV2GetCardsListRequestSettingsFilterToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsListRequestSettingsFilterToJSONTyped(value?: PostV2GetCardsListRequestSettingsFilter | null, ignoreDiscriminator: boolean = false): any {

@@ -319,8 +319,8 @@ export function OrderNewFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function OrderNewToJSON(json: any): OrderNew {
-    return OrderNewToJSONTyped(json, false);
+export function OrderNewToJSON(value?: OrderNew | null): any {
+    return OrderNewToJSONTyped(value, false);
 }
 
 export function OrderNewToJSONTyped(value?: OrderNew | null, ignoreDiscriminator: boolean = false): any {

@@ -58,8 +58,8 @@ export function FeedbacksIncreaseItemThreeStarFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function FeedbacksIncreaseItemThreeStarToJSON(json: any): FeedbacksIncreaseItemThreeStar {
-    return FeedbacksIncreaseItemThreeStarToJSONTyped(json, false);
+export function FeedbacksIncreaseItemThreeStarToJSON(value?: FeedbacksIncreaseItemThreeStar | null): any {
+    return FeedbacksIncreaseItemThreeStarToJSONTyped(value, false);
 }
 
 export function FeedbacksIncreaseItemThreeStarToJSONTyped(value?: FeedbacksIncreaseItemThreeStar | null, ignoreDiscriminator: boolean = false): any {

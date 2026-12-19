@@ -55,8 +55,8 @@ export function PatchV3FbsSettingsAutoreturnsItems200ResponseFromJSONTyped(json:
     };
 }
 
-export function PatchV3FbsSettingsAutoreturnsItems200ResponseToJSON(json: any): PatchV3FbsSettingsAutoreturnsItems200Response {
-    return PatchV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(json, false);
+export function PatchV3FbsSettingsAutoreturnsItems200ResponseToJSON(value?: PatchV3FbsSettingsAutoreturnsItems200Response | null): any {
+    return PatchV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(value, false);
 }
 
 export function PatchV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(value?: PatchV3FbsSettingsAutoreturnsItems200Response | null, ignoreDiscriminator: boolean = false): any {

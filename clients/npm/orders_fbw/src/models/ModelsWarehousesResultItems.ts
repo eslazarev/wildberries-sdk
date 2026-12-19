@@ -81,8 +81,8 @@ export function ModelsWarehousesResultItemsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ModelsWarehousesResultItemsToJSON(json: any): ModelsWarehousesResultItems {
-    return ModelsWarehousesResultItemsToJSONTyped(json, false);
+export function ModelsWarehousesResultItemsToJSON(value?: ModelsWarehousesResultItems | null): any {
+    return ModelsWarehousesResultItemsToJSONTyped(value, false);
 }
 
 export function ModelsWarehousesResultItemsToJSONTyped(value?: ModelsWarehousesResultItems | null, ignoreDiscriminator: boolean = false): any {

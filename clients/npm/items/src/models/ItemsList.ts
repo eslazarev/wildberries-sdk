@@ -99,8 +99,8 @@ export function ItemsListFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ItemsListToJSON(json: any): ItemsList {
-    return ItemsListToJSONTyped(json, false);
+export function ItemsListToJSON(value?: ItemsList | null): any {
+    return ItemsListToJSONTyped(value, false);
 }
 
 export function ItemsListToJSONTyped(value?: ItemsList | null, ignoreDiscriminator: boolean = false): any {

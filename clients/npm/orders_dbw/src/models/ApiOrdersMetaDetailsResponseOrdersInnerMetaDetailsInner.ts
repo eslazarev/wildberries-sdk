@@ -97,8 +97,8 @@ export function ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerFromJSONT
     };
 }
 
-export function ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerToJSON(json: any): ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner {
-    return ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerToJSONTyped(json, false);
+export function ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerToJSON(value?: ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner | null): any {
+    return ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInnerToJSONTyped(value?: ApiOrdersMetaDetailsResponseOrdersInnerMetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {

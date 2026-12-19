@@ -55,8 +55,8 @@ export function PatchV1QuestionsRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {} as any;
 }
 
-export function PatchV1QuestionsRequestToJSON(json: any): any {
-    return PatchV1QuestionsRequestToJSONTyped(json, false);
+export function PatchV1QuestionsRequestToJSON(value?: PatchV1QuestionsRequest | null): any {
+    return PatchV1QuestionsRequestToJSONTyped(value, false);
 }
 
 export function PatchV1QuestionsRequestToJSONTyped(value?: PatchV1QuestionsRequest | null, ignoreDiscriminator: boolean = false): any {

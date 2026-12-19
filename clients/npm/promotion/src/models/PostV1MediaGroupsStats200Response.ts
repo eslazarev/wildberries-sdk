@@ -63,8 +63,8 @@ export function PostV1MediaGroupsStats200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function PostV1MediaGroupsStats200ResponseToJSON(json: any): PostV1MediaGroupsStats200Response {
-    return PostV1MediaGroupsStats200ResponseToJSONTyped(json, false);
+export function PostV1MediaGroupsStats200ResponseToJSON(value?: PostV1MediaGroupsStats200Response | null): any {
+    return PostV1MediaGroupsStats200ResponseToJSONTyped(value, false);
 }
 
 export function PostV1MediaGroupsStats200ResponseToJSONTyped(value?: PostV1MediaGroupsStats200Response | null, ignoreDiscriminator: boolean = false): any {

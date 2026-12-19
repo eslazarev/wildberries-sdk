@@ -53,8 +53,8 @@ export function ClubDiscReqFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function ClubDiscReqToJSON(json: any): ClubDiscReq {
-    return ClubDiscReqToJSONTyped(json, false);
+export function ClubDiscReqToJSON(value?: ClubDiscReq | null): any {
+    return ClubDiscReqToJSONTyped(value, false);
 }
 
 export function ClubDiscReqToJSONTyped(value?: ClubDiscReq | null, ignoreDiscriminator: boolean = false): any {

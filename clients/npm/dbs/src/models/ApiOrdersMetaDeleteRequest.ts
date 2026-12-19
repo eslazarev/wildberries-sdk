@@ -67,8 +67,8 @@ export function ApiOrdersMetaDeleteRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ApiOrdersMetaDeleteRequestToJSON(json: any): ApiOrdersMetaDeleteRequest {
-    return ApiOrdersMetaDeleteRequestToJSONTyped(json, false);
+export function ApiOrdersMetaDeleteRequestToJSON(value?: ApiOrdersMetaDeleteRequest | null): any {
+    return ApiOrdersMetaDeleteRequestToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDeleteRequestToJSONTyped(value?: ApiOrdersMetaDeleteRequest | null, ignoreDiscriminator: boolean = false): any {

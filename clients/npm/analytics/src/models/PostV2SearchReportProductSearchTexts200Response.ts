@@ -55,8 +55,8 @@ export function PostV2SearchReportProductSearchTexts200ResponseFromJSONTyped(jso
     };
 }
 
-export function PostV2SearchReportProductSearchTexts200ResponseToJSON(json: any): PostV2SearchReportProductSearchTexts200Response {
-    return PostV2SearchReportProductSearchTexts200ResponseToJSONTyped(json, false);
+export function PostV2SearchReportProductSearchTexts200ResponseToJSON(value?: PostV2SearchReportProductSearchTexts200Response | null): any {
+    return PostV2SearchReportProductSearchTexts200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2SearchReportProductSearchTexts200ResponseToJSONTyped(value?: PostV2SearchReportProductSearchTexts200Response | null, ignoreDiscriminator: boolean = false): any {

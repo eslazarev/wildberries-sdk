@@ -51,8 +51,8 @@ export function ApiB2bClientInfoResponseErrorsInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function ApiB2bClientInfoResponseErrorsInnerToJSON(json: any): ApiB2bClientInfoResponseErrorsInner {
-    return ApiB2bClientInfoResponseErrorsInnerToJSONTyped(json, false);
+export function ApiB2bClientInfoResponseErrorsInnerToJSON(value?: ApiB2bClientInfoResponseErrorsInner | null): any {
+    return ApiB2bClientInfoResponseErrorsInnerToJSONTyped(value, false);
 }
 
 export function ApiB2bClientInfoResponseErrorsInnerToJSONTyped(value?: ApiB2bClientInfoResponseErrorsInner | null, ignoreDiscriminator: boolean = false): any {

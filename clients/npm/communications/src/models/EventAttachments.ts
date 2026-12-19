@@ -71,8 +71,8 @@ export function EventAttachmentsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function EventAttachmentsToJSON(json: any): EventAttachments {
-    return EventAttachmentsToJSONTyped(json, false);
+export function EventAttachmentsToJSON(value?: EventAttachments | null): any {
+    return EventAttachmentsToJSONTyped(value, false);
 }
 
 export function EventAttachmentsToJSONTyped(value?: EventAttachments | null, ignoreDiscriminator: boolean = false): any {

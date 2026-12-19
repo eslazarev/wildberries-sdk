@@ -47,8 +47,8 @@ export function V2BudgetRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function V2BudgetRequestToJSON(json: any): V2BudgetRequest {
-    return V2BudgetRequestToJSONTyped(json, false);
+export function V2BudgetRequestToJSON(value?: V2BudgetRequest | null): any {
+    return V2BudgetRequestToJSONTyped(value, false);
 }
 
 export function V2BudgetRequestToJSONTyped(value?: V2BudgetRequest | null, ignoreDiscriminator: boolean = false): any {

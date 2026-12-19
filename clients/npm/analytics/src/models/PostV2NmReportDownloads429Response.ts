@@ -55,8 +55,8 @@ export function PostV2NmReportDownloads429ResponseFromJSONTyped(json: any, ignor
     return {} as any;
 }
 
-export function PostV2NmReportDownloads429ResponseToJSON(json: any): any {
-    return PostV2NmReportDownloads429ResponseToJSONTyped(json, false);
+export function PostV2NmReportDownloads429ResponseToJSON(value?: PostV2NmReportDownloads429Response | null): any {
+    return PostV2NmReportDownloads429ResponseToJSONTyped(value, false);
 }
 
 export function PostV2NmReportDownloads429ResponseToJSONTyped(value?: PostV2NmReportDownloads429Response | null, ignoreDiscriminator: boolean = false): any {

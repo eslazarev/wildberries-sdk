@@ -53,8 +53,8 @@ export function PastPeriodItemRatingFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function PastPeriodItemRatingToJSON(json: any): PastPeriodItemRating {
-    return PastPeriodItemRatingToJSONTyped(json, false);
+export function PastPeriodItemRatingToJSON(value?: PastPeriodItemRating | null): any {
+    return PastPeriodItemRatingToJSONTyped(value, false);
 }
 
 export function PastPeriodItemRatingToJSONTyped(value?: PastPeriodItemRating | null, ignoreDiscriminator: boolean = false): any {

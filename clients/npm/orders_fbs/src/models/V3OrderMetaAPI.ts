@@ -61,8 +61,8 @@ export function V3OrderMetaAPIFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function V3OrderMetaAPIToJSON(json: any): V3OrderMetaAPI {
-    return V3OrderMetaAPIToJSONTyped(json, false);
+export function V3OrderMetaAPIToJSON(value?: V3OrderMetaAPI | null): any {
+    return V3OrderMetaAPIToJSONTyped(value, false);
 }
 
 export function V3OrderMetaAPIToJSONTyped(value?: V3OrderMetaAPI | null, ignoreDiscriminator: boolean = false): any {

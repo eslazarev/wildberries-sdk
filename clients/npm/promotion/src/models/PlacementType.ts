@@ -49,10 +49,10 @@ export function PlacementTypeFromJSONTyped(json: any, ignoreDiscriminator: boole
 }
 
 export function PlacementTypeToJSON(value?: PlacementType | null): any {
-    return value as any;
+    return PlacementTypeToJSONTyped(value, false);
 }
 
-export function PlacementTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): PlacementType {
-    return value as PlacementType;
+export function PlacementTypeToJSONTyped(value?: PlacementType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

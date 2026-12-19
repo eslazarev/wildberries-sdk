@@ -66,8 +66,8 @@ export function GetV1SellerDownloadId451ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV1SellerDownloadId451ResponseToJSON(json: any): GetV1SellerDownloadId451Response {
-    return GetV1SellerDownloadId451ResponseToJSONTyped(json, false);
+export function GetV1SellerDownloadId451ResponseToJSON(value?: GetV1SellerDownloadId451Response | null): any {
+    return GetV1SellerDownloadId451ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SellerDownloadId451ResponseToJSONTyped(value?: GetV1SellerDownloadId451Response | null, ignoreDiscriminator: boolean = false): any {

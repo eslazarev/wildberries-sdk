@@ -237,8 +237,8 @@ export function ModelsSupplyDetailsFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ModelsSupplyDetailsToJSON(json: any): ModelsSupplyDetails {
-    return ModelsSupplyDetailsToJSONTyped(json, false);
+export function ModelsSupplyDetailsToJSON(value?: ModelsSupplyDetails | null): any {
+    return ModelsSupplyDetailsToJSONTyped(value, false);
 }
 
 export function ModelsSupplyDetailsToJSONTyped(value?: ModelsSupplyDetails | null, ignoreDiscriminator: boolean = false): any {

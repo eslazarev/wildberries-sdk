@@ -47,8 +47,8 @@ export function ModelsDraftDeleteitemsRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ModelsDraftDeleteitemsRequestToJSON(json: any): ModelsDraftDeleteitemsRequest {
-    return ModelsDraftDeleteitemsRequestToJSONTyped(json, false);
+export function ModelsDraftDeleteitemsRequestToJSON(value?: ModelsDraftDeleteitemsRequest | null): any {
+    return ModelsDraftDeleteitemsRequestToJSONTyped(value, false);
 }
 
 export function ModelsDraftDeleteitemsRequestToJSONTyped(value?: ModelsDraftDeleteitemsRequest | null, ignoreDiscriminator: boolean = false): any {

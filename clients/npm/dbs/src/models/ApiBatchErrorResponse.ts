@@ -31,7 +31,7 @@ export interface ApiBatchErrorResponse {
      * - `NotFound` — сборочное задание не найдено
      * - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
      * - `ImeiIsNotFilled` — не заполнен IMEI
-     * - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true`
+     * - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true`
      * - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
      * 
      */
@@ -62,8 +62,8 @@ export function ApiBatchErrorResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ApiBatchErrorResponseToJSON(json: any): ApiBatchErrorResponse {
-    return ApiBatchErrorResponseToJSONTyped(json, false);
+export function ApiBatchErrorResponseToJSON(value?: ApiBatchErrorResponse | null): any {
+    return ApiBatchErrorResponseToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorResponseToJSONTyped(value?: ApiBatchErrorResponse | null, ignoreDiscriminator: boolean = false): any {

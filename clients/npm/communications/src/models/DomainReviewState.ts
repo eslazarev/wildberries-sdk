@@ -44,10 +44,10 @@ export function DomainReviewStateFromJSONTyped(json: any, ignoreDiscriminator: b
 }
 
 export function DomainReviewStateToJSON(value?: DomainReviewState | null): any {
-    return value as any;
+    return DomainReviewStateToJSONTyped(value, false);
 }
 
-export function DomainReviewStateToJSONTyped(value: any, ignoreDiscriminator: boolean): DomainReviewState {
-    return value as DomainReviewState;
+export function DomainReviewStateToJSONTyped(value?: DomainReviewState | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

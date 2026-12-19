@@ -77,8 +77,8 @@ export function ItemHistoryResponseInnerProductFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function ItemHistoryResponseInnerProductToJSON(json: any): ItemHistoryResponseInnerProduct {
-    return ItemHistoryResponseInnerProductToJSONTyped(json, false);
+export function ItemHistoryResponseInnerProductToJSON(value?: ItemHistoryResponseInnerProduct | null): any {
+    return ItemHistoryResponseInnerProductToJSONTyped(value, false);
 }
 
 export function ItemHistoryResponseInnerProductToJSONTyped(value?: ItemHistoryResponseInnerProduct | null, ignoreDiscriminator: boolean = false): any {

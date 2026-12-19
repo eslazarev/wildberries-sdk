@@ -213,8 +213,8 @@ export function V3ArchiveOrderFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function V3ArchiveOrderToJSON(json: any): V3ArchiveOrder {
-    return V3ArchiveOrderToJSONTyped(json, false);
+export function V3ArchiveOrderToJSON(value?: V3ArchiveOrder | null): any {
+    return V3ArchiveOrderToJSONTyped(value, false);
 }
 
 export function V3ArchiveOrderToJSONTyped(value?: V3ArchiveOrder | null, ignoreDiscriminator: boolean = false): any {

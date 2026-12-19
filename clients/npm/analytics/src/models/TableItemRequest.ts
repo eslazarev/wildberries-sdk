@@ -146,8 +146,8 @@ export function TableItemRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function TableItemRequestToJSON(json: any): TableItemRequest {
-    return TableItemRequestToJSONTyped(json, false);
+export function TableItemRequestToJSON(value?: TableItemRequest | null): any {
+    return TableItemRequestToJSONTyped(value, false);
 }
 
 export function TableItemRequestToJSONTyped(value?: TableItemRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function ReturnRatesResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ReturnRatesResponseToJSON(json: any): ReturnRatesResponse {
-    return ReturnRatesResponseToJSONTyped(json, false);
+export function ReturnRatesResponseToJSON(value?: ReturnRatesResponse | null): any {
+    return ReturnRatesResponseToJSONTyped(value, false);
 }
 
 export function ReturnRatesResponseToJSONTyped(value?: ReturnRatesResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -46,8 +46,8 @@ export function PostV3Warehouses201ResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PostV3Warehouses201ResponseToJSON(json: any): PostV3Warehouses201Response {
-    return PostV3Warehouses201ResponseToJSONTyped(json, false);
+export function PostV3Warehouses201ResponseToJSON(value?: PostV3Warehouses201Response | null): any {
+    return PostV3Warehouses201ResponseToJSONTyped(value, false);
 }
 
 export function PostV3Warehouses201ResponseToJSONTyped(value?: PostV3Warehouses201Response | null, ignoreDiscriminator: boolean = false): any {

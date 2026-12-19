@@ -64,8 +64,8 @@ export function TaskCreatedFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function TaskCreatedToJSON(json: any): TaskCreated {
-    return TaskCreatedToJSONTyped(json, false);
+export function TaskCreatedToJSON(value?: TaskCreated | null): any {
+    return TaskCreatedToJSONTyped(value, false);
 }
 
 export function TaskCreatedToJSONTyped(value?: TaskCreated | null, ignoreDiscriminator: boolean = false): any {

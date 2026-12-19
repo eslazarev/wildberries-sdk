@@ -55,8 +55,8 @@ export function ApiOrderStatusesV2FromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ApiOrderStatusesV2ToJSON(json: any): ApiOrderStatusesV2 {
-    return ApiOrderStatusesV2ToJSONTyped(json, false);
+export function ApiOrderStatusesV2ToJSON(value?: ApiOrderStatusesV2 | null): any {
+    return ApiOrderStatusesV2ToJSONTyped(value, false);
 }
 
 export function ApiOrderStatusesV2ToJSONTyped(value?: ApiOrderStatusesV2 | null, ignoreDiscriminator: boolean = false): any {

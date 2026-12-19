@@ -93,8 +93,8 @@ export function SupplyWaybillStatusFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SupplyWaybillStatusToJSON(json: any): SupplyWaybillStatus {
-    return SupplyWaybillStatusToJSONTyped(json, false);
+export function SupplyWaybillStatusToJSON(value?: SupplyWaybillStatus | null): any {
+    return SupplyWaybillStatusToJSONTyped(value, false);
 }
 
 export function SupplyWaybillStatusToJSONTyped(value?: SupplyWaybillStatus | null, ignoreDiscriminator: boolean = false): any {

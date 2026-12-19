@@ -55,8 +55,8 @@ export function ApiOrdersGTINSetRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ApiOrdersGTINSetRequestToJSON(json: any): ApiOrdersGTINSetRequest {
-    return ApiOrdersGTINSetRequestToJSONTyped(json, false);
+export function ApiOrdersGTINSetRequestToJSON(value?: ApiOrdersGTINSetRequest | null): any {
+    return ApiOrdersGTINSetRequestToJSONTyped(value, false);
 }
 
 export function ApiOrdersGTINSetRequestToJSONTyped(value?: ApiOrdersGTINSetRequest | null, ignoreDiscriminator: boolean = false): any {

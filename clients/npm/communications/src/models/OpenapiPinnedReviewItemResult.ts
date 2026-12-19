@@ -143,8 +143,8 @@ export function OpenapiPinnedReviewItemResultFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function OpenapiPinnedReviewItemResultToJSON(json: any): OpenapiPinnedReviewItemResult {
-    return OpenapiPinnedReviewItemResultToJSONTyped(json, false);
+export function OpenapiPinnedReviewItemResultToJSON(value?: OpenapiPinnedReviewItemResult | null): any {
+    return OpenapiPinnedReviewItemResultToJSONTyped(value, false);
 }
 
 export function OpenapiPinnedReviewItemResultToJSONTyped(value?: OpenapiPinnedReviewItemResult | null, ignoreDiscriminator: boolean = false): any {

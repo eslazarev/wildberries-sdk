@@ -57,8 +57,8 @@ export function PostV2GetCardsListRequestSettingsCursorFromJSONTyped(json: any, 
     };
 }
 
-export function PostV2GetCardsListRequestSettingsCursorToJSON(json: any): PostV2GetCardsListRequestSettingsCursor {
-    return PostV2GetCardsListRequestSettingsCursorToJSONTyped(json, false);
+export function PostV2GetCardsListRequestSettingsCursorToJSON(value?: PostV2GetCardsListRequestSettingsCursor | null): any {
+    return PostV2GetCardsListRequestSettingsCursorToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsListRequestSettingsCursorToJSONTyped(value?: PostV2GetCardsListRequestSettingsCursor | null, ignoreDiscriminator: boolean = false): any {

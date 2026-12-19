@@ -49,10 +49,10 @@ export function StockTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 }
 
 export function StockTypeToJSON(value?: StockType | null): any {
-    return value as any;
+    return StockTypeToJSONTyped(value, false);
 }
 
-export function StockTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): StockType {
-    return value as StockType;
+export function StockTypeToJSONTyped(value?: StockType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

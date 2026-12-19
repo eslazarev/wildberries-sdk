@@ -209,8 +209,8 @@ export function TableItemFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function TableItemToJSON(json: any): TableItem {
-    return TableItemToJSONTyped(json, false);
+export function TableItemToJSON(value?: TableItem | null): any {
+    return TableItemToJSONTyped(value, false);
 }
 
 export function TableItemToJSONTyped(value?: TableItem | null, ignoreDiscriminator: boolean = false): any {

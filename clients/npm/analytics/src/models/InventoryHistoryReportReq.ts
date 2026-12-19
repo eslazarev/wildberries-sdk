@@ -72,8 +72,8 @@ export function InventoryHistoryReportReqFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function InventoryHistoryReportReqToJSON(json: any): InventoryHistoryReportReq {
-    return InventoryHistoryReportReqToJSONTyped(json, false);
+export function InventoryHistoryReportReqToJSON(value?: InventoryHistoryReportReq | null): any {
+    return InventoryHistoryReportReqToJSONTyped(value, false);
 }
 
 export function InventoryHistoryReportReqToJSONTyped(value?: InventoryHistoryReportReq | null, ignoreDiscriminator: boolean = false): any {

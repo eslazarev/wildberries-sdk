@@ -59,8 +59,8 @@ export function ModelsVolumeTariffFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ModelsVolumeTariffToJSON(json: any): ModelsVolumeTariff {
-    return ModelsVolumeTariffToJSONTyped(json, false);
+export function ModelsVolumeTariffToJSON(value?: ModelsVolumeTariff | null): any {
+    return ModelsVolumeTariffToJSONTyped(value, false);
 }
 
 export function ModelsVolumeTariffToJSONTyped(value?: ModelsVolumeTariff | null, ignoreDiscriminator: boolean = false): any {

@@ -91,8 +91,8 @@ export function FeeReportInnerFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function FeeReportInnerToJSON(json: any): FeeReportInner {
-    return FeeReportInnerToJSONTyped(json, false);
+export function FeeReportInnerToJSON(value?: FeeReportInner | null): any {
+    return FeeReportInnerToJSONTyped(value, false);
 }
 
 export function FeeReportInnerToJSONTyped(value?: FeeReportInner | null, ignoreDiscriminator: boolean = false): any {

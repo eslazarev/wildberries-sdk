@@ -105,8 +105,8 @@ export function PostV1MediaGroupsStats200ResponseDataInnerFromJSONTyped(json: an
     };
 }
 
-export function PostV1MediaGroupsStats200ResponseDataInnerToJSON(json: any): PostV1MediaGroupsStats200ResponseDataInner {
-    return PostV1MediaGroupsStats200ResponseDataInnerToJSONTyped(json, false);
+export function PostV1MediaGroupsStats200ResponseDataInnerToJSON(value?: PostV1MediaGroupsStats200ResponseDataInner | null): any {
+    return PostV1MediaGroupsStats200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function PostV1MediaGroupsStats200ResponseDataInnerToJSONTyped(value?: PostV1MediaGroupsStats200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

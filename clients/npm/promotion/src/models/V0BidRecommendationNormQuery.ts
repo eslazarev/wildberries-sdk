@@ -84,8 +84,8 @@ export function V0BidRecommendationNormQueryFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function V0BidRecommendationNormQueryToJSON(json: any): V0BidRecommendationNormQuery {
-    return V0BidRecommendationNormQueryToJSONTyped(json, false);
+export function V0BidRecommendationNormQueryToJSON(value?: V0BidRecommendationNormQuery | null): any {
+    return V0BidRecommendationNormQueryToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationNormQueryToJSONTyped(value?: V0BidRecommendationNormQuery | null, ignoreDiscriminator: boolean = false): any {

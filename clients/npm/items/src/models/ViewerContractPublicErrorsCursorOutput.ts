@@ -62,8 +62,8 @@ export function ViewerContractPublicErrorsCursorOutputFromJSONTyped(json: any, i
     };
 }
 
-export function ViewerContractPublicErrorsCursorOutputToJSON(json: any): ViewerContractPublicErrorsCursorOutput {
-    return ViewerContractPublicErrorsCursorOutputToJSONTyped(json, false);
+export function ViewerContractPublicErrorsCursorOutputToJSON(value?: ViewerContractPublicErrorsCursorOutput | null): any {
+    return ViewerContractPublicErrorsCursorOutputToJSONTyped(value, false);
 }
 
 export function ViewerContractPublicErrorsCursorOutputToJSONTyped(value?: ViewerContractPublicErrorsCursorOutput | null, ignoreDiscriminator: boolean = false): any {

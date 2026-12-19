@@ -96,8 +96,8 @@ export function TableDispatchOfficeRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function TableDispatchOfficeRequestToJSON(json: any): TableDispatchOfficeRequest {
-    return TableDispatchOfficeRequestToJSONTyped(json, false);
+export function TableDispatchOfficeRequestToJSON(value?: TableDispatchOfficeRequest | null): any {
+    return TableDispatchOfficeRequestToJSONTyped(value, false);
 }
 
 export function TableDispatchOfficeRequestToJSONTyped(value?: TableDispatchOfficeRequest | null, ignoreDiscriminator: boolean = false): any {

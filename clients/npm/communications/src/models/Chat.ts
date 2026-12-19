@@ -85,8 +85,8 @@ export function ChatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Chat
     };
 }
 
-export function ChatToJSON(json: any): Chat {
-    return ChatToJSONTyped(json, false);
+export function ChatToJSON(value?: Chat | null): any {
+    return ChatToJSONTyped(value, false);
 }
 
 export function ChatToJSONTyped(value?: Chat | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function AttributionFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function AttributionToJSON(json: any): Attribution {
-    return AttributionToJSONTyped(json, false);
+export function AttributionToJSON(value?: Attribution | null): any {
+    return AttributionToJSONTyped(value, false);
 }
 
 export function AttributionToJSONTyped(value?: Attribution | null, ignoreDiscriminator: boolean = false): any {

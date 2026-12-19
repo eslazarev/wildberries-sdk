@@ -64,8 +64,8 @@ export function GetV1Feedbacks200ResponseDataFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV1Feedbacks200ResponseDataToJSON(json: any): GetV1Feedbacks200ResponseData {
-    return GetV1Feedbacks200ResponseDataToJSONTyped(json, false);
+export function GetV1Feedbacks200ResponseDataToJSON(value?: GetV1Feedbacks200ResponseData | null): any {
+    return GetV1Feedbacks200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1Feedbacks200ResponseDataToJSONTyped(value?: GetV1Feedbacks200ResponseData | null, ignoreDiscriminator: boolean = false): any {

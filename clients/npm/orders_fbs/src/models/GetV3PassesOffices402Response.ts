@@ -51,8 +51,8 @@ export function GetV3PassesOffices402ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV3PassesOffices402ResponseToJSON(json: any): GetV3PassesOffices402Response {
-    return GetV3PassesOffices402ResponseToJSONTyped(json, false);
+export function GetV3PassesOffices402ResponseToJSON(value?: GetV3PassesOffices402Response | null): any {
+    return GetV3PassesOffices402ResponseToJSONTyped(value, false);
 }
 
 export function GetV3PassesOffices402ResponseToJSONTyped(value?: GetV3PassesOffices402Response | null, ignoreDiscriminator: boolean = false): any {

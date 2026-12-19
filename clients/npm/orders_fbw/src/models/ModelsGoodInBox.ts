@@ -51,8 +51,8 @@ export function ModelsGoodInBoxFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function ModelsGoodInBoxToJSON(json: any): ModelsGoodInBox {
-    return ModelsGoodInBoxToJSONTyped(json, false);
+export function ModelsGoodInBoxToJSON(value?: ModelsGoodInBox | null): any {
+    return ModelsGoodInBoxToJSONTyped(value, false);
 }
 
 export function ModelsGoodInBoxToJSONTyped(value?: ModelsGoodInBox | null, ignoreDiscriminator: boolean = false): any {

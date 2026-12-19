@@ -53,8 +53,8 @@ export function PeriodFromJSONTyped(json: any, ignoreDiscriminator: boolean): Pe
     };
 }
 
-export function PeriodToJSON(json: any): Period {
-    return PeriodToJSONTyped(json, false);
+export function PeriodToJSON(value?: Period | null): any {
+    return PeriodToJSONTyped(value, false);
 }
 
 export function PeriodToJSONTyped(value?: Period | null, ignoreDiscriminator: boolean = false): any {

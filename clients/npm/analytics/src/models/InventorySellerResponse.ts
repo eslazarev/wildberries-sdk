@@ -55,8 +55,8 @@ export function InventorySellerResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function InventorySellerResponseToJSON(json: any): InventorySellerResponse {
-    return InventorySellerResponseToJSONTyped(json, false);
+export function InventorySellerResponseToJSON(value?: InventorySellerResponse | null): any {
+    return InventorySellerResponseToJSONTyped(value, false);
 }
 
 export function InventorySellerResponseToJSONTyped(value?: InventorySellerResponse | null, ignoreDiscriminator: boolean = false): any {

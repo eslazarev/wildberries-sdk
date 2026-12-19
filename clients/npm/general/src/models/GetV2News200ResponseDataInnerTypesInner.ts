@@ -51,8 +51,8 @@ export function GetV2News200ResponseDataInnerTypesInnerFromJSONTyped(json: any, 
     };
 }
 
-export function GetV2News200ResponseDataInnerTypesInnerToJSON(json: any): GetV2News200ResponseDataInnerTypesInner {
-    return GetV2News200ResponseDataInnerTypesInnerToJSONTyped(json, false);
+export function GetV2News200ResponseDataInnerTypesInnerToJSON(value?: GetV2News200ResponseDataInnerTypesInner | null): any {
+    return GetV2News200ResponseDataInnerTypesInnerToJSONTyped(value, false);
 }
 
 export function GetV2News200ResponseDataInnerTypesInnerToJSONTyped(value?: GetV2News200ResponseDataInnerTypesInner | null, ignoreDiscriminator: boolean = false): any {

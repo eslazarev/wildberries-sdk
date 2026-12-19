@@ -45,10 +45,10 @@ export function EventTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 }
 
 export function EventTypeToJSON(value?: EventType | null): any {
-    return value as any;
+    return EventTypeToJSONTyped(value, false);
 }
 
-export function EventTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): EventType {
-    return value as EventType;
+export function EventTypeToJSONTyped(value?: EventType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

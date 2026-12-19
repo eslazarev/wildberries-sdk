@@ -99,8 +99,8 @@ export function SizeGoodFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function SizeGoodToJSON(json: any): SizeGood {
-    return SizeGoodToJSONTyped(json, false);
+export function SizeGoodToJSON(value?: SizeGood | null): any {
+    return SizeGoodToJSONTyped(value, false);
 }
 
 export function SizeGoodToJSONTyped(value?: SizeGood | null, ignoreDiscriminator: boolean = false): any {

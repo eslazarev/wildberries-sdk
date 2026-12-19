@@ -55,8 +55,8 @@ export function ApiOrdersIMEISetRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ApiOrdersIMEISetRequestToJSON(json: any): ApiOrdersIMEISetRequest {
-    return ApiOrdersIMEISetRequestToJSONTyped(json, false);
+export function ApiOrdersIMEISetRequestToJSON(value?: ApiOrdersIMEISetRequest | null): any {
+    return ApiOrdersIMEISetRequestToJSONTyped(value, false);
 }
 
 export function ApiOrdersIMEISetRequestToJSONTyped(value?: ApiOrdersIMEISetRequest | null, ignoreDiscriminator: boolean = false): any {

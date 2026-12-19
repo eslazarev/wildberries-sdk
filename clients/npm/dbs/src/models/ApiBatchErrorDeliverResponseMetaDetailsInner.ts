@@ -69,8 +69,8 @@ export function ApiBatchErrorDeliverResponseMetaDetailsInnerFromJSONTyped(json: 
     };
 }
 
-export function ApiBatchErrorDeliverResponseMetaDetailsInnerToJSON(json: any): ApiBatchErrorDeliverResponseMetaDetailsInner {
-    return ApiBatchErrorDeliverResponseMetaDetailsInnerToJSONTyped(json, false);
+export function ApiBatchErrorDeliverResponseMetaDetailsInnerToJSON(value?: ApiBatchErrorDeliverResponseMetaDetailsInner | null): any {
+    return ApiBatchErrorDeliverResponseMetaDetailsInnerToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorDeliverResponseMetaDetailsInnerToJSONTyped(value?: ApiBatchErrorDeliverResponseMetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {

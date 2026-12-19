@@ -172,8 +172,8 @@ export function StatisticsSelectedFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function StatisticsSelectedToJSON(json: any): StatisticsSelected {
-    return StatisticsSelectedToJSONTyped(json, false);
+export function StatisticsSelectedToJSON(value?: StatisticsSelected | null): any {
+    return StatisticsSelectedToJSONTyped(value, false);
 }
 
 export function StatisticsSelectedToJSONTyped(value?: StatisticsSelected | null, ignoreDiscriminator: boolean = false): any {

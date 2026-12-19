@@ -79,8 +79,8 @@ export function VideoStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function VideoStatsToJSON(json: any): VideoStats {
-    return VideoStatsToJSONTyped(json, false);
+export function VideoStatsToJSON(value?: VideoStats | null): any {
+    return VideoStatsToJSONTyped(value, false);
 }
 
 export function VideoStatsToJSONTyped(value?: VideoStats | null, ignoreDiscriminator: boolean = false): any {

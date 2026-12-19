@@ -54,8 +54,8 @@ export function RatesPalletResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function RatesPalletResponseToJSON(json: any): RatesPalletResponse {
-    return RatesPalletResponseToJSONTyped(json, false);
+export function RatesPalletResponseToJSON(value?: RatesPalletResponse | null): any {
+    return RatesPalletResponseToJSONTyped(value, false);
 }
 
 export function RatesPalletResponseToJSONTyped(value?: RatesPalletResponse | null, ignoreDiscriminator: boolean = false): any {

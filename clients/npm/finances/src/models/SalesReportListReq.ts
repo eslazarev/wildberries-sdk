@@ -92,8 +92,8 @@ export function SalesReportListReqFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function SalesReportListReqToJSON(json: any): SalesReportListReq {
-    return SalesReportListReqToJSONTyped(json, false);
+export function SalesReportListReqToJSON(value?: SalesReportListReq | null): any {
+    return SalesReportListReqToJSONTyped(value, false);
 }
 
 export function SalesReportListReqToJSONTyped(value?: SalesReportListReq | null, ignoreDiscriminator: boolean = false): any {

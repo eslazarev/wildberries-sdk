@@ -115,8 +115,8 @@ export function GetV3FbsOrdersArchive403ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV3FbsOrdersArchive403ResponseToJSON(json: any): GetV3FbsOrdersArchive403Response {
-    return GetV3FbsOrdersArchive403ResponseToJSONTyped(json, false);
+export function GetV3FbsOrdersArchive403ResponseToJSON(value?: GetV3FbsOrdersArchive403Response | null): any {
+    return GetV3FbsOrdersArchive403ResponseToJSONTyped(value, false);
 }
 
 export function GetV3FbsOrdersArchive403ResponseToJSONTyped(value?: GetV3FbsOrdersArchive403Response | null, ignoreDiscriminator: boolean = false): any {

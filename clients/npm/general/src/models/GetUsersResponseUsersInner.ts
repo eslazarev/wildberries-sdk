@@ -151,8 +151,8 @@ export function GetUsersResponseUsersInnerFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GetUsersResponseUsersInnerToJSON(json: any): GetUsersResponseUsersInner {
-    return GetUsersResponseUsersInnerToJSONTyped(json, false);
+export function GetUsersResponseUsersInnerToJSON(value?: GetUsersResponseUsersInner | null): any {
+    return GetUsersResponseUsersInnerToJSONTyped(value, false);
 }
 
 export function GetUsersResponseUsersInnerToJSONTyped(value?: GetUsersResponseUsersInner | null, ignoreDiscriminator: boolean = false): any {

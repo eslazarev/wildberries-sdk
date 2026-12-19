@@ -76,8 +76,8 @@ export function SellerTaskMetadataFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function SellerTaskMetadataToJSON(json: any): SellerTaskMetadata {
-    return SellerTaskMetadataToJSONTyped(json, false);
+export function SellerTaskMetadataToJSON(value?: SellerTaskMetadata | null): any {
+    return SellerTaskMetadataToJSONTyped(value, false);
 }
 
 export function SellerTaskMetadataToJSONTyped(value?: SellerTaskMetadata | null, ignoreDiscriminator: boolean = false): any {

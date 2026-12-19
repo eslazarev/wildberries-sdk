@@ -55,8 +55,8 @@ export function PutV0AuctionPlacementsRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PutV0AuctionPlacementsRequestToJSON(json: any): PutV0AuctionPlacementsRequest {
-    return PutV0AuctionPlacementsRequestToJSONTyped(json, false);
+export function PutV0AuctionPlacementsRequestToJSON(value?: PutV0AuctionPlacementsRequest | null): any {
+    return PutV0AuctionPlacementsRequestToJSONTyped(value, false);
 }
 
 export function PutV0AuctionPlacementsRequestToJSONTyped(value?: PutV0AuctionPlacementsRequest | null, ignoreDiscriminator: boolean = false): any {

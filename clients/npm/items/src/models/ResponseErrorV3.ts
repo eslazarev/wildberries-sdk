@@ -71,8 +71,8 @@ export function ResponseErrorV3FromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function ResponseErrorV3ToJSON(json: any): ResponseErrorV3 {
-    return ResponseErrorV3ToJSONTyped(json, false);
+export function ResponseErrorV3ToJSON(value?: ResponseErrorV3 | null): any {
+    return ResponseErrorV3ToJSONTyped(value, false);
 }
 
 export function ResponseErrorV3ToJSONTyped(value?: ResponseErrorV3 | null, ignoreDiscriminator: boolean = false): any {

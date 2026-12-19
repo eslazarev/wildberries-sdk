@@ -55,8 +55,8 @@ export function GetV1AnalyticsAntifraudDetails200ResponseFromJSONTyped(json: any
     };
 }
 
-export function GetV1AnalyticsAntifraudDetails200ResponseToJSON(json: any): GetV1AnalyticsAntifraudDetails200Response {
-    return GetV1AnalyticsAntifraudDetails200ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsAntifraudDetails200ResponseToJSON(value?: GetV1AnalyticsAntifraudDetails200Response | null): any {
+    return GetV1AnalyticsAntifraudDetails200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsAntifraudDetails200ResponseToJSONTyped(value?: GetV1AnalyticsAntifraudDetails200Response | null, ignoreDiscriminator: boolean = false): any {

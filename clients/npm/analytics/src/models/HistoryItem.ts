@@ -77,8 +77,8 @@ export function HistoryItemFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function HistoryItemToJSON(json: any): HistoryItem {
-    return HistoryItemToJSONTyped(json, false);
+export function HistoryItemToJSON(value?: HistoryItem | null): any {
+    return HistoryItemToJSONTyped(value, false);
 }
 
 export function HistoryItemToJSONTyped(value?: HistoryItem | null, ignoreDiscriminator: boolean = false): any {

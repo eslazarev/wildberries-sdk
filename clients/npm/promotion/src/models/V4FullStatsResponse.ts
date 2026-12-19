@@ -55,8 +55,8 @@ export function V4FullStatsResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V4FullStatsResponseToJSON(json: any): V4FullStatsResponse {
-    return V4FullStatsResponseToJSONTyped(json, false);
+export function V4FullStatsResponseToJSON(value?: V4FullStatsResponse | null): any {
+    return V4FullStatsResponseToJSONTyped(value, false);
 }
 
 export function V4FullStatsResponseToJSONTyped(value?: V4FullStatsResponse | null, ignoreDiscriminator: boolean = false): any {

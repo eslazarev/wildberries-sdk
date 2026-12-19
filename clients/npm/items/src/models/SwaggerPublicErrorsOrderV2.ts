@@ -48,8 +48,8 @@ export function SwaggerPublicErrorsOrderV2FromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function SwaggerPublicErrorsOrderV2ToJSON(json: any): SwaggerPublicErrorsOrderV2 {
-    return SwaggerPublicErrorsOrderV2ToJSONTyped(json, false);
+export function SwaggerPublicErrorsOrderV2ToJSON(value?: SwaggerPublicErrorsOrderV2 | null): any {
+    return SwaggerPublicErrorsOrderV2ToJSONTyped(value, false);
 }
 
 export function SwaggerPublicErrorsOrderV2ToJSONTyped(value?: SwaggerPublicErrorsOrderV2 | null, ignoreDiscriminator: boolean = false): any {

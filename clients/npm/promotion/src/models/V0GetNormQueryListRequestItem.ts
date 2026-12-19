@@ -53,8 +53,8 @@ export function V0GetNormQueryListRequestItemFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function V0GetNormQueryListRequestItemToJSON(json: any): V0GetNormQueryListRequestItem {
-    return V0GetNormQueryListRequestItemToJSONTyped(json, false);
+export function V0GetNormQueryListRequestItemToJSON(value?: V0GetNormQueryListRequestItem | null): any {
+    return V0GetNormQueryListRequestItemToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryListRequestItemToJSONTyped(value?: V0GetNormQueryListRequestItem | null, ignoreDiscriminator: boolean = false): any {

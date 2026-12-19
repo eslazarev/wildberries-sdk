@@ -63,8 +63,8 @@ export function ApiOrdersFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ApiOrdersToJSON(json: any): ApiOrders {
-    return ApiOrdersToJSONTyped(json, false);
+export function ApiOrdersToJSON(value?: ApiOrders | null): any {
+    return ApiOrdersToJSONTyped(value, false);
 }
 
 export function ApiOrdersToJSONTyped(value?: ApiOrders | null, ignoreDiscriminator: boolean = false): any {

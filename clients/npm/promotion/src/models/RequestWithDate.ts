@@ -53,8 +53,8 @@ export function RequestWithDateFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function RequestWithDateToJSON(json: any): RequestWithDate {
-    return RequestWithDateToJSONTyped(json, false);
+export function RequestWithDateToJSON(value?: RequestWithDate | null): any {
+    return RequestWithDateToJSONTyped(value, false);
 }
 
 export function RequestWithDateToJSONTyped(value?: RequestWithDate | null, ignoreDiscriminator: boolean = false): any {

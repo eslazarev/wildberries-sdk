@@ -61,8 +61,8 @@ export function StandardizedFQErrorFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function StandardizedFQErrorToJSON(json: any): StandardizedFQError {
-    return StandardizedFQErrorToJSONTyped(json, false);
+export function StandardizedFQErrorToJSON(value?: StandardizedFQError | null): any {
+    return StandardizedFQErrorToJSONTyped(value, false);
 }
 
 export function StandardizedFQErrorToJSONTyped(value?: StandardizedFQError | null, ignoreDiscriminator: boolean = false): any {

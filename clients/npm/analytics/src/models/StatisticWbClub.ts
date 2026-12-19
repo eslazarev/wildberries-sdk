@@ -95,8 +95,8 @@ export function StatisticWbClubFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function StatisticWbClubToJSON(json: any): StatisticWbClub {
-    return StatisticWbClubToJSONTyped(json, false);
+export function StatisticWbClubToJSON(value?: StatisticWbClub | null): any {
+    return StatisticWbClubToJSONTyped(value, false);
 }
 
 export function StatisticWbClubToJSONTyped(value?: StatisticWbClub | null, ignoreDiscriminator: boolean = false): any {

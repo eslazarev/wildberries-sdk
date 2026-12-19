@@ -65,8 +65,8 @@ export function Response429DownloadDailyFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function Response429DownloadDailyToJSON(json: any): Response429DownloadDaily {
-    return Response429DownloadDailyToJSONTyped(json, false);
+export function Response429DownloadDailyToJSON(value?: Response429DownloadDaily | null): any {
+    return Response429DownloadDailyToJSONTyped(value, false);
 }
 
 export function Response429DownloadDailyToJSONTyped(value?: Response429DownloadDaily | null, ignoreDiscriminator: boolean = false): any {

@@ -58,8 +58,8 @@ export function SupplyWaybillStatusErrorFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function SupplyWaybillStatusErrorToJSON(json: any): SupplyWaybillStatusError {
-    return SupplyWaybillStatusErrorToJSONTyped(json, false);
+export function SupplyWaybillStatusErrorToJSON(value?: SupplyWaybillStatusError | null): any {
+    return SupplyWaybillStatusErrorToJSONTyped(value, false);
 }
 
 export function SupplyWaybillStatusErrorToJSONTyped(value?: SupplyWaybillStatusError | null, ignoreDiscriminator: boolean = false): any {

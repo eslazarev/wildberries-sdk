@@ -47,8 +47,8 @@ export function V3SupplyOrderIDsAPIFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V3SupplyOrderIDsAPIToJSON(json: any): V3SupplyOrderIDsAPI {
-    return V3SupplyOrderIDsAPIToJSONTyped(json, false);
+export function V3SupplyOrderIDsAPIToJSON(value?: V3SupplyOrderIDsAPI | null): any {
+    return V3SupplyOrderIDsAPIToJSONTyped(value, false);
 }
 
 export function V3SupplyOrderIDsAPIToJSONTyped(value?: V3SupplyOrderIDsAPI | null, ignoreDiscriminator: boolean = false): any {

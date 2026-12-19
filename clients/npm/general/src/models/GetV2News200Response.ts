@@ -54,8 +54,8 @@ export function GetV2News200ResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GetV2News200ResponseToJSON(json: any): GetV2News200Response {
-    return GetV2News200ResponseToJSONTyped(json, false);
+export function GetV2News200ResponseToJSON(value?: GetV2News200Response | null): any {
+    return GetV2News200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2News200ResponseToJSONTyped(value?: GetV2News200Response | null, ignoreDiscriminator: boolean = false): any {

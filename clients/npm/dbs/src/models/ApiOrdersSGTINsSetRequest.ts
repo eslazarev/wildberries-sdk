@@ -55,8 +55,8 @@ export function ApiOrdersSGTINsSetRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ApiOrdersSGTINsSetRequestToJSON(json: any): ApiOrdersSGTINsSetRequest {
-    return ApiOrdersSGTINsSetRequestToJSONTyped(json, false);
+export function ApiOrdersSGTINsSetRequestToJSON(value?: ApiOrdersSGTINsSetRequest | null): any {
+    return ApiOrdersSGTINsSetRequestToJSONTyped(value, false);
 }
 
 export function ApiOrdersSGTINsSetRequestToJSONTyped(value?: ApiOrdersSGTINsSetRequest | null, ignoreDiscriminator: boolean = false): any {

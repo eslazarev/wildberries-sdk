@@ -46,8 +46,8 @@ export function PostV1BudgetDeposit400ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function PostV1BudgetDeposit400ResponseToJSON(json: any): PostV1BudgetDeposit400Response {
-    return PostV1BudgetDeposit400ResponseToJSONTyped(json, false);
+export function PostV1BudgetDeposit400ResponseToJSON(value?: PostV1BudgetDeposit400Response | null): any {
+    return PostV1BudgetDeposit400ResponseToJSONTyped(value, false);
 }
 
 export function PostV1BudgetDeposit400ResponseToJSONTyped(value?: PostV1BudgetDeposit400Response | null, ignoreDiscriminator: boolean = false): any {

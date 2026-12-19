@@ -64,8 +64,8 @@ export function V0PutDailyLimitsAdvertResultFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function V0PutDailyLimitsAdvertResultToJSON(json: any): V0PutDailyLimitsAdvertResult {
-    return V0PutDailyLimitsAdvertResultToJSONTyped(json, false);
+export function V0PutDailyLimitsAdvertResultToJSON(value?: V0PutDailyLimitsAdvertResult | null): any {
+    return V0PutDailyLimitsAdvertResultToJSONTyped(value, false);
 }
 
 export function V0PutDailyLimitsAdvertResultToJSONTyped(value?: V0PutDailyLimitsAdvertResult | null, ignoreDiscriminator: boolean = false): any {

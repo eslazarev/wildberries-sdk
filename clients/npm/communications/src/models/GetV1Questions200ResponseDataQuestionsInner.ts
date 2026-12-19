@@ -102,8 +102,8 @@ export function GetV1Questions200ResponseDataQuestionsInnerFromJSONTyped(json: a
     };
 }
 
-export function GetV1Questions200ResponseDataQuestionsInnerToJSON(json: any): GetV1Questions200ResponseDataQuestionsInner {
-    return GetV1Questions200ResponseDataQuestionsInnerToJSONTyped(json, false);
+export function GetV1Questions200ResponseDataQuestionsInnerToJSON(value?: GetV1Questions200ResponseDataQuestionsInner | null): any {
+    return GetV1Questions200ResponseDataQuestionsInnerToJSONTyped(value, false);
 }
 
 export function GetV1Questions200ResponseDataQuestionsInnerToJSONTyped(value?: GetV1Questions200ResponseDataQuestionsInner | null, ignoreDiscriminator: boolean = false): any {

@@ -59,8 +59,8 @@ export function GetTasksResponseDataFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GetTasksResponseDataToJSON(json: any): GetTasksResponseData {
-    return GetTasksResponseDataToJSONTyped(json, false);
+export function GetTasksResponseDataToJSON(value?: GetTasksResponseData | null): any {
+    return GetTasksResponseDataToJSONTyped(value, false);
 }
 
 export function GetTasksResponseDataToJSONTyped(value?: GetTasksResponseData | null, ignoreDiscriminator: boolean = false): any {

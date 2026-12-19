@@ -59,8 +59,8 @@ export function StatisticTimeToReadyFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function StatisticTimeToReadyToJSON(json: any): StatisticTimeToReady {
-    return StatisticTimeToReadyToJSONTyped(json, false);
+export function StatisticTimeToReadyToJSON(value?: StatisticTimeToReady | null): any {
+    return StatisticTimeToReadyToJSONTyped(value, false);
 }
 
 export function StatisticTimeToReadyToJSONTyped(value?: StatisticTimeToReady | null, ignoreDiscriminator: boolean = false): any {

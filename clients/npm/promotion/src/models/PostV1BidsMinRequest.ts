@@ -93,8 +93,8 @@ export function PostV1BidsMinRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function PostV1BidsMinRequestToJSON(json: any): PostV1BidsMinRequest {
-    return PostV1BidsMinRequestToJSONTyped(json, false);
+export function PostV1BidsMinRequestToJSON(value?: PostV1BidsMinRequest | null): any {
+    return PostV1BidsMinRequestToJSONTyped(value, false);
 }
 
 export function PostV1BidsMinRequestToJSONTyped(value?: PostV1BidsMinRequest | null, ignoreDiscriminator: boolean = false): any {

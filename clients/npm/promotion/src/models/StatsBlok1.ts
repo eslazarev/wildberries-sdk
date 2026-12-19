@@ -159,8 +159,8 @@ export function StatsBlok1FromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function StatsBlok1ToJSON(json: any): StatsBlok1 {
-    return StatsBlok1ToJSONTyped(json, false);
+export function StatsBlok1ToJSON(value?: StatsBlok1 | null): any {
+    return StatsBlok1ToJSONTyped(value, false);
 }
 
 export function StatsBlok1ToJSONTyped(value?: StatsBlok1 | null, ignoreDiscriminator: boolean = false): any {

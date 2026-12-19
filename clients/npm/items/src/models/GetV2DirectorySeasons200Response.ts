@@ -61,8 +61,8 @@ export function GetV2DirectorySeasons200ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV2DirectorySeasons200ResponseToJSON(json: any): GetV2DirectorySeasons200Response {
-    return GetV2DirectorySeasons200ResponseToJSONTyped(json, false);
+export function GetV2DirectorySeasons200ResponseToJSON(value?: GetV2DirectorySeasons200Response | null): any {
+    return GetV2DirectorySeasons200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2DirectorySeasons200ResponseToJSONTyped(value?: GetV2DirectorySeasons200Response | null, ignoreDiscriminator: boolean = false): any {

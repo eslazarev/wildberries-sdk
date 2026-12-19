@@ -52,8 +52,8 @@ export function OrderFeedRequestSelectedPeriodFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function OrderFeedRequestSelectedPeriodToJSON(json: any): OrderFeedRequestSelectedPeriod {
-    return OrderFeedRequestSelectedPeriodToJSONTyped(json, false);
+export function OrderFeedRequestSelectedPeriodToJSON(value?: OrderFeedRequestSelectedPeriod | null): any {
+    return OrderFeedRequestSelectedPeriodToJSONTyped(value, false);
 }
 
 export function OrderFeedRequestSelectedPeriodToJSONTyped(value?: OrderFeedRequestSelectedPeriod | null, ignoreDiscriminator: boolean = false): any {

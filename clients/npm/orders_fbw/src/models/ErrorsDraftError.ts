@@ -70,8 +70,8 @@ export function ErrorsDraftErrorFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ErrorsDraftErrorToJSON(json: any): ErrorsDraftError {
-    return ErrorsDraftErrorToJSONTyped(json, false);
+export function ErrorsDraftErrorToJSON(value?: ErrorsDraftError | null): any {
+    return ErrorsDraftErrorToJSONTyped(value, false);
 }
 
 export function ErrorsDraftErrorToJSONTyped(value?: ErrorsDraftError | null, ignoreDiscriminator: boolean = false): any {

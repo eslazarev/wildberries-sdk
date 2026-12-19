@@ -62,8 +62,8 @@ export function V3GetAdvertsResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function V3GetAdvertsResponseToJSON(json: any): V3GetAdvertsResponse {
-    return V3GetAdvertsResponseToJSONTyped(json, false);
+export function V3GetAdvertsResponseToJSON(value?: V3GetAdvertsResponse | null): any {
+    return V3GetAdvertsResponseToJSONTyped(value, false);
 }
 
 export function V3GetAdvertsResponseToJSONTyped(value?: V3GetAdvertsResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -53,8 +53,8 @@ export function GetV3SuppliesSupplyIdBarcode200ResponseFromJSONTyped(json: any, 
     };
 }
 
-export function GetV3SuppliesSupplyIdBarcode200ResponseToJSON(json: any): GetV3SuppliesSupplyIdBarcode200Response {
-    return GetV3SuppliesSupplyIdBarcode200ResponseToJSONTyped(json, false);
+export function GetV3SuppliesSupplyIdBarcode200ResponseToJSON(value?: GetV3SuppliesSupplyIdBarcode200Response | null): any {
+    return GetV3SuppliesSupplyIdBarcode200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3SuppliesSupplyIdBarcode200ResponseToJSONTyped(value?: GetV3SuppliesSupplyIdBarcode200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -49,10 +49,10 @@ export function V4FullStatsConversionTypeFromJSONTyped(json: any, ignoreDiscrimi
 }
 
 export function V4FullStatsConversionTypeToJSON(value?: V4FullStatsConversionType | null): any {
-    return value as any;
+    return V4FullStatsConversionTypeToJSONTyped(value, false);
 }
 
-export function V4FullStatsConversionTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): V4FullStatsConversionType {
-    return value as V4FullStatsConversionType;
+export function V4FullStatsConversionTypeToJSONTyped(value?: V4FullStatsConversionType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

@@ -46,8 +46,8 @@ export function MediaCreativesStatsFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function MediaCreativesStatsToJSON(json: any): MediaCreativesStats {
-    return MediaCreativesStatsToJSONTyped(json, false);
+export function MediaCreativesStatsToJSON(value?: MediaCreativesStats | null): any {
+    return MediaCreativesStatsToJSONTyped(value, false);
 }
 
 export function MediaCreativesStatsToJSONTyped(value?: MediaCreativesStats | null, ignoreDiscriminator: boolean = false): any {

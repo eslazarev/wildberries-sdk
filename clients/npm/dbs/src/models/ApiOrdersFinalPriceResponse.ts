@@ -61,8 +61,8 @@ export function ApiOrdersFinalPriceResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ApiOrdersFinalPriceResponseToJSON(json: any): ApiOrdersFinalPriceResponse {
-    return ApiOrdersFinalPriceResponseToJSONTyped(json, false);
+export function ApiOrdersFinalPriceResponseToJSON(value?: ApiOrdersFinalPriceResponse | null): any {
+    return ApiOrdersFinalPriceResponseToJSONTyped(value, false);
 }
 
 export function ApiOrdersFinalPriceResponseToJSONTyped(value?: ApiOrdersFinalPriceResponse | null, ignoreDiscriminator: boolean = false): any {

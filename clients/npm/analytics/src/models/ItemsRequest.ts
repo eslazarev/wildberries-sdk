@@ -115,8 +115,8 @@ export function ItemsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ItemsRequestToJSON(json: any): ItemsRequest {
-    return ItemsRequestToJSONTyped(json, false);
+export function ItemsRequestToJSON(value?: ItemsRequest | null): any {
+    return ItemsRequestToJSONTyped(value, false);
 }
 
 export function ItemsRequestToJSONTyped(value?: ItemsRequest | null, ignoreDiscriminator: boolean = false): any {

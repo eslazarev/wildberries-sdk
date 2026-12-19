@@ -52,8 +52,8 @@ export function V0BidRecommendationReachMaxFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function V0BidRecommendationReachMaxToJSON(json: any): V0BidRecommendationReachMax {
-    return V0BidRecommendationReachMaxToJSONTyped(json, false);
+export function V0BidRecommendationReachMaxToJSON(value?: V0BidRecommendationReachMax | null): any {
+    return V0BidRecommendationReachMaxToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationReachMaxToJSONTyped(value?: V0BidRecommendationReachMax | null, ignoreDiscriminator: boolean = false): any {

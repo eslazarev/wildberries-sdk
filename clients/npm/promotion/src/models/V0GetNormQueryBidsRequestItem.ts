@@ -53,8 +53,8 @@ export function V0GetNormQueryBidsRequestItemFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function V0GetNormQueryBidsRequestItemToJSON(json: any): V0GetNormQueryBidsRequestItem {
-    return V0GetNormQueryBidsRequestItemToJSONTyped(json, false);
+export function V0GetNormQueryBidsRequestItemToJSON(value?: V0GetNormQueryBidsRequestItem | null): any {
+    return V0GetNormQueryBidsRequestItemToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryBidsRequestItemToJSONTyped(value?: V0GetNormQueryBidsRequestItem | null, ignoreDiscriminator: boolean = false): any {

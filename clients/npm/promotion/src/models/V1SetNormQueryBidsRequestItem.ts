@@ -67,8 +67,8 @@ export function V1SetNormQueryBidsRequestItemFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function V1SetNormQueryBidsRequestItemToJSON(json: any): V1SetNormQueryBidsRequestItem {
-    return V1SetNormQueryBidsRequestItemToJSONTyped(json, false);
+export function V1SetNormQueryBidsRequestItemToJSON(value?: V1SetNormQueryBidsRequestItem | null): any {
+    return V1SetNormQueryBidsRequestItemToJSONTyped(value, false);
 }
 
 export function V1SetNormQueryBidsRequestItemToJSONTyped(value?: V1SetNormQueryBidsRequestItem | null, ignoreDiscriminator: boolean = false): any {

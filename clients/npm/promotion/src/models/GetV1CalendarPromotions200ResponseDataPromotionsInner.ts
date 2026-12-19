@@ -80,8 +80,8 @@ export function GetV1CalendarPromotions200ResponseDataPromotionsInnerFromJSONTyp
     };
 }
 
-export function GetV1CalendarPromotions200ResponseDataPromotionsInnerToJSON(json: any): GetV1CalendarPromotions200ResponseDataPromotionsInner {
-    return GetV1CalendarPromotions200ResponseDataPromotionsInnerToJSONTyped(json, false);
+export function GetV1CalendarPromotions200ResponseDataPromotionsInnerToJSON(value?: GetV1CalendarPromotions200ResponseDataPromotionsInner | null): any {
+    return GetV1CalendarPromotions200ResponseDataPromotionsInnerToJSONTyped(value, false);
 }
 
 export function GetV1CalendarPromotions200ResponseDataPromotionsInnerToJSONTyped(value?: GetV1CalendarPromotions200ResponseDataPromotionsInner | null, ignoreDiscriminator: boolean = false): any {

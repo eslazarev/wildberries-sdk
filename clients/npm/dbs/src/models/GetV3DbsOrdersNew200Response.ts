@@ -55,8 +55,8 @@ export function GetV3DbsOrdersNew200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV3DbsOrdersNew200ResponseToJSON(json: any): GetV3DbsOrdersNew200Response {
-    return GetV3DbsOrdersNew200ResponseToJSONTyped(json, false);
+export function GetV3DbsOrdersNew200ResponseToJSON(value?: GetV3DbsOrdersNew200Response | null): any {
+    return GetV3DbsOrdersNew200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3DbsOrdersNew200ResponseToJSONTyped(value?: GetV3DbsOrdersNew200Response | null, ignoreDiscriminator: boolean = false): any {

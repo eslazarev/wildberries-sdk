@@ -111,8 +111,8 @@ export function DbsOnlyClientInfoFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function DbsOnlyClientInfoToJSON(json: any): DbsOnlyClientInfo {
-    return DbsOnlyClientInfoToJSONTyped(json, false);
+export function DbsOnlyClientInfoToJSON(value?: DbsOnlyClientInfo | null): any {
+    return DbsOnlyClientInfoToJSONTyped(value, false);
 }
 
 export function DbsOnlyClientInfoToJSONTyped(value?: DbsOnlyClientInfo | null, ignoreDiscriminator: boolean = false): any {

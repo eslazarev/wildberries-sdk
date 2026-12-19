@@ -53,8 +53,8 @@ export function SupplyTrbxFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function SupplyTrbxToJSON(json: any): SupplyTrbx {
-    return SupplyTrbxToJSONTyped(json, false);
+export function SupplyTrbxToJSON(value?: SupplyTrbx | null): any {
+    return SupplyTrbxToJSONTyped(value, false);
 }
 
 export function SupplyTrbxToJSONTyped(value?: SupplyTrbx | null, ignoreDiscriminator: boolean = false): any {

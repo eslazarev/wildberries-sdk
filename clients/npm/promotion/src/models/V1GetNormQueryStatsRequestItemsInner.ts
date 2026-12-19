@@ -53,8 +53,8 @@ export function V1GetNormQueryStatsRequestItemsInnerFromJSONTyped(json: any, ign
     };
 }
 
-export function V1GetNormQueryStatsRequestItemsInnerToJSON(json: any): V1GetNormQueryStatsRequestItemsInner {
-    return V1GetNormQueryStatsRequestItemsInnerToJSONTyped(json, false);
+export function V1GetNormQueryStatsRequestItemsInnerToJSON(value?: V1GetNormQueryStatsRequestItemsInner | null): any {
+    return V1GetNormQueryStatsRequestItemsInnerToJSONTyped(value, false);
 }
 
 export function V1GetNormQueryStatsRequestItemsInnerToJSONTyped(value?: V1GetNormQueryStatsRequestItemsInner | null, ignoreDiscriminator: boolean = false): any {

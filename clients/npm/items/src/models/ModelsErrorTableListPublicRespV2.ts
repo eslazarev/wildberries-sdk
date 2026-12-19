@@ -68,8 +68,8 @@ export function ModelsErrorTableListPublicRespV2FromJSONTyped(json: any, ignoreD
     };
 }
 
-export function ModelsErrorTableListPublicRespV2ToJSON(json: any): ModelsErrorTableListPublicRespV2 {
-    return ModelsErrorTableListPublicRespV2ToJSONTyped(json, false);
+export function ModelsErrorTableListPublicRespV2ToJSON(value?: ModelsErrorTableListPublicRespV2 | null): any {
+    return ModelsErrorTableListPublicRespV2ToJSONTyped(value, false);
 }
 
 export function ModelsErrorTableListPublicRespV2ToJSONTyped(value?: ModelsErrorTableListPublicRespV2 | null, ignoreDiscriminator: boolean = false): any {

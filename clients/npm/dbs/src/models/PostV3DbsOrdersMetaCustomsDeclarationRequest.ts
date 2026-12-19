@@ -55,8 +55,8 @@ export function PostV3DbsOrdersMetaCustomsDeclarationRequestFromJSONTyped(json: 
     };
 }
 
-export function PostV3DbsOrdersMetaCustomsDeclarationRequestToJSON(json: any): PostV3DbsOrdersMetaCustomsDeclarationRequest {
-    return PostV3DbsOrdersMetaCustomsDeclarationRequestToJSONTyped(json, false);
+export function PostV3DbsOrdersMetaCustomsDeclarationRequestToJSON(value?: PostV3DbsOrdersMetaCustomsDeclarationRequest | null): any {
+    return PostV3DbsOrdersMetaCustomsDeclarationRequestToJSONTyped(value, false);
 }
 
 export function PostV3DbsOrdersMetaCustomsDeclarationRequestToJSONTyped(value?: PostV3DbsOrdersMetaCustomsDeclarationRequest | null, ignoreDiscriminator: boolean = false): any {

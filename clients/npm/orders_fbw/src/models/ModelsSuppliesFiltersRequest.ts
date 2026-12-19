@@ -73,8 +73,8 @@ export function ModelsSuppliesFiltersRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ModelsSuppliesFiltersRequestToJSON(json: any): ModelsSuppliesFiltersRequest {
-    return ModelsSuppliesFiltersRequestToJSONTyped(json, false);
+export function ModelsSuppliesFiltersRequestToJSON(value?: ModelsSuppliesFiltersRequest | null): any {
+    return ModelsSuppliesFiltersRequestToJSONTyped(value, false);
 }
 
 export function ModelsSuppliesFiltersRequestToJSONTyped(value?: ModelsSuppliesFiltersRequest | null, ignoreDiscriminator: boolean = false): any {

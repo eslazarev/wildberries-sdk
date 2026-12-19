@@ -55,8 +55,8 @@ export function PostV3OrdersStickersCrossBorder200ResponseFromJSONTyped(json: an
     };
 }
 
-export function PostV3OrdersStickersCrossBorder200ResponseToJSON(json: any): PostV3OrdersStickersCrossBorder200Response {
-    return PostV3OrdersStickersCrossBorder200ResponseToJSONTyped(json, false);
+export function PostV3OrdersStickersCrossBorder200ResponseToJSON(value?: PostV3OrdersStickersCrossBorder200Response | null): any {
+    return PostV3OrdersStickersCrossBorder200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStickersCrossBorder200ResponseToJSONTyped(value?: PostV3OrdersStickersCrossBorder200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -103,8 +103,8 @@ export function ClientInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ClientInfoToJSON(json: any): ClientInfo {
-    return ClientInfoToJSONTyped(json, false);
+export function ClientInfoToJSON(value?: ClientInfo | null): any {
+    return ClientInfoToJSONTyped(value, false);
 }
 
 export function ClientInfoToJSONTyped(value?: ClientInfo | null, ignoreDiscriminator: boolean = false): any {

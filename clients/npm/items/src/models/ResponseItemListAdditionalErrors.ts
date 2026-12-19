@@ -58,8 +58,8 @@ export function ResponseItemListAdditionalErrorsFromJSONTyped(json: any, ignoreD
     return {} as any;
 }
 
-export function ResponseItemListAdditionalErrorsToJSON(json: any): any {
-    return ResponseItemListAdditionalErrorsToJSONTyped(json, false);
+export function ResponseItemListAdditionalErrorsToJSON(value?: ResponseItemListAdditionalErrors | null): any {
+    return ResponseItemListAdditionalErrorsToJSONTyped(value, false);
 }
 
 export function ResponseItemListAdditionalErrorsToJSONTyped(value?: ResponseItemListAdditionalErrors | null, ignoreDiscriminator: boolean = false): any {

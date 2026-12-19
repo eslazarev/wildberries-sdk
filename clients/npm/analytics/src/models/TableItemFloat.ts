@@ -52,8 +52,8 @@ export function TableItemFloatFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function TableItemFloatToJSON(json: any): TableItemFloat {
-    return TableItemFloatToJSONTyped(json, false);
+export function TableItemFloatToJSON(value?: TableItemFloat | null): any {
+    return TableItemFloatToJSONTyped(value, false);
 }
 
 export function TableItemFloatToJSONTyped(value?: TableItemFloat | null, ignoreDiscriminator: boolean = false): any {

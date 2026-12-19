@@ -59,8 +59,8 @@ export function WholesaleDiscountThresholdResFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function WholesaleDiscountThresholdResToJSON(json: any): WholesaleDiscountThresholdRes {
-    return WholesaleDiscountThresholdResToJSONTyped(json, false);
+export function WholesaleDiscountThresholdResToJSON(value?: WholesaleDiscountThresholdRes | null): any {
+    return WholesaleDiscountThresholdResToJSONTyped(value, false);
 }
 
 export function WholesaleDiscountThresholdResToJSONTyped(value?: WholesaleDiscountThresholdRes | null, ignoreDiscriminator: boolean = false): any {

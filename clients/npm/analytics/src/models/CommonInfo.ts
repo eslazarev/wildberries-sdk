@@ -74,8 +74,8 @@ export function CommonInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function CommonInfoToJSON(json: any): CommonInfo {
-    return CommonInfoToJSONTyped(json, false);
+export function CommonInfoToJSON(value?: CommonInfo | null): any {
+    return CommonInfoToJSONTyped(value, false);
 }
 
 export function CommonInfoToJSONTyped(value?: CommonInfo | null, ignoreDiscriminator: boolean = false): any {

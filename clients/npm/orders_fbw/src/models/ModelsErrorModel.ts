@@ -66,8 +66,8 @@ export function ModelsErrorModelFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ModelsErrorModelToJSON(json: any): ModelsErrorModel {
-    return ModelsErrorModelToJSONTyped(json, false);
+export function ModelsErrorModelToJSON(value?: ModelsErrorModel | null): any {
+    return ModelsErrorModelToJSONTyped(value, false);
 }
 
 export function ModelsErrorModelToJSONTyped(value?: ModelsErrorModel | null, ignoreDiscriminator: boolean = false): any {

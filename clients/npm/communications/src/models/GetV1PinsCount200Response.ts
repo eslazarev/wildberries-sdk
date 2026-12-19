@@ -47,8 +47,8 @@ export function GetV1PinsCount200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetV1PinsCount200ResponseToJSON(json: any): GetV1PinsCount200Response {
-    return GetV1PinsCount200ResponseToJSONTyped(json, false);
+export function GetV1PinsCount200ResponseToJSON(value?: GetV1PinsCount200Response | null): any {
+    return GetV1PinsCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1PinsCount200ResponseToJSONTyped(value?: GetV1PinsCount200Response | null, ignoreDiscriminator: boolean = false): any {

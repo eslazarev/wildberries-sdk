@@ -90,8 +90,8 @@ export function SellerNotificationsErrorFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function SellerNotificationsErrorToJSON(json: any): SellerNotificationsError {
-    return SellerNotificationsErrorToJSONTyped(json, false);
+export function SellerNotificationsErrorToJSON(value?: SellerNotificationsError | null): any {
+    return SellerNotificationsErrorToJSONTyped(value, false);
 }
 
 export function SellerNotificationsErrorToJSONTyped(value?: SellerNotificationsError | null, ignoreDiscriminator: boolean = false): any {

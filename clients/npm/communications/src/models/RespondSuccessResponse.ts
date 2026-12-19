@@ -47,8 +47,8 @@ export function RespondSuccessResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RespondSuccessResponseToJSON(json: any): RespondSuccessResponse {
-    return RespondSuccessResponseToJSONTyped(json, false);
+export function RespondSuccessResponseToJSON(value?: RespondSuccessResponse | null): any {
+    return RespondSuccessResponseToJSONTyped(value, false);
 }
 
 export function RespondSuccessResponseToJSONTyped(value?: RespondSuccessResponse | null, ignoreDiscriminator: boolean = false): any {

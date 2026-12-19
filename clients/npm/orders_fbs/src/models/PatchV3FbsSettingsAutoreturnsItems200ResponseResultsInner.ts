@@ -66,8 +66,8 @@ export function PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerFromJSO
     };
 }
 
-export function PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSON(json: any): PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInner {
-    return PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(json, false);
+export function PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSON(value?: PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInner | null): any {
+    return PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(value, false);
 }
 
 export function PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerToJSONTyped(value?: PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInner | null, ignoreDiscriminator: boolean = false): any {

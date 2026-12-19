@@ -55,8 +55,8 @@ export function MeasurementPenaltiesFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function MeasurementPenaltiesToJSON(json: any): MeasurementPenalties {
-    return MeasurementPenaltiesToJSONTyped(json, false);
+export function MeasurementPenaltiesToJSON(value?: MeasurementPenalties | null): any {
+    return MeasurementPenaltiesToJSONTyped(value, false);
 }
 
 export function MeasurementPenaltiesToJSONTyped(value?: MeasurementPenalties | null, ignoreDiscriminator: boolean = false): any {

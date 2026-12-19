@@ -55,8 +55,8 @@ export function PostV2CardsMoveNm400ResponseFromJSONTyped(json: any, ignoreDiscr
     return {} as any;
 }
 
-export function PostV2CardsMoveNm400ResponseToJSON(json: any): any {
-    return PostV2CardsMoveNm400ResponseToJSONTyped(json, false);
+export function PostV2CardsMoveNm400ResponseToJSON(value?: PostV2CardsMoveNm400Response | null): any {
+    return PostV2CardsMoveNm400ResponseToJSONTyped(value, false);
 }
 
 export function PostV2CardsMoveNm400ResponseToJSONTyped(value?: PostV2CardsMoveNm400Response | null, ignoreDiscriminator: boolean = false): any {

@@ -71,8 +71,8 @@ export function PostV2GetCardsList200ResponseCardsInnerDimensionsFromJSONTyped(j
     };
 }
 
-export function PostV2GetCardsList200ResponseCardsInnerDimensionsToJSON(json: any): PostV2GetCardsList200ResponseCardsInnerDimensions {
-    return PostV2GetCardsList200ResponseCardsInnerDimensionsToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseCardsInnerDimensionsToJSON(value?: PostV2GetCardsList200ResponseCardsInnerDimensions | null): any {
+    return PostV2GetCardsList200ResponseCardsInnerDimensionsToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseCardsInnerDimensionsToJSONTyped(value?: PostV2GetCardsList200ResponseCardsInnerDimensions | null, ignoreDiscriminator: boolean = false): any {

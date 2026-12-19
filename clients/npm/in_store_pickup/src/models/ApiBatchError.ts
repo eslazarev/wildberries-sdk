@@ -65,8 +65,8 @@ export function ApiBatchErrorFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ApiBatchErrorToJSON(json: any): ApiBatchError {
-    return ApiBatchErrorToJSONTyped(json, false);
+export function ApiBatchErrorToJSON(value?: ApiBatchError | null): any {
+    return ApiBatchErrorToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorToJSONTyped(value?: ApiBatchError | null, ignoreDiscriminator: boolean = false): any {

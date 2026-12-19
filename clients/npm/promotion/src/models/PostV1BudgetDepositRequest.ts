@@ -85,8 +85,8 @@ export function PostV1BudgetDepositRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function PostV1BudgetDepositRequestToJSON(json: any): PostV1BudgetDepositRequest {
-    return PostV1BudgetDepositRequestToJSONTyped(json, false);
+export function PostV1BudgetDepositRequestToJSON(value?: PostV1BudgetDepositRequest | null): any {
+    return PostV1BudgetDepositRequestToJSONTyped(value, false);
 }
 
 export function PostV1BudgetDepositRequestToJSONTyped(value?: PostV1BudgetDepositRequest | null, ignoreDiscriminator: boolean = false): any {

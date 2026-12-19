@@ -52,8 +52,8 @@ export function TableSearchTextItemAllOfVisibilityFromJSONTyped(json: any, ignor
     };
 }
 
-export function TableSearchTextItemAllOfVisibilityToJSON(json: any): TableSearchTextItemAllOfVisibility {
-    return TableSearchTextItemAllOfVisibilityToJSONTyped(json, false);
+export function TableSearchTextItemAllOfVisibilityToJSON(value?: TableSearchTextItemAllOfVisibility | null): any {
+    return TableSearchTextItemAllOfVisibilityToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemAllOfVisibilityToJSONTyped(value?: TableSearchTextItemAllOfVisibility | null, ignoreDiscriminator: boolean = false): any {

@@ -46,8 +46,8 @@ export function PostV1CalendarPromotionsUpload422ResponseFromJSONTyped(json: any
     };
 }
 
-export function PostV1CalendarPromotionsUpload422ResponseToJSON(json: any): PostV1CalendarPromotionsUpload422Response {
-    return PostV1CalendarPromotionsUpload422ResponseToJSONTyped(json, false);
+export function PostV1CalendarPromotionsUpload422ResponseToJSON(value?: PostV1CalendarPromotionsUpload422Response | null): any {
+    return PostV1CalendarPromotionsUpload422ResponseToJSONTyped(value, false);
 }
 
 export function PostV1CalendarPromotionsUpload422ResponseToJSONTyped(value?: PostV1CalendarPromotionsUpload422Response | null, ignoreDiscriminator: boolean = false): any {

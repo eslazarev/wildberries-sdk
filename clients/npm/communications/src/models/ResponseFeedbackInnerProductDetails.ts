@@ -76,8 +76,8 @@ export function ResponseFeedbackInnerProductDetailsFromJSONTyped(json: any, igno
     };
 }
 
-export function ResponseFeedbackInnerProductDetailsToJSON(json: any): ResponseFeedbackInnerProductDetails {
-    return ResponseFeedbackInnerProductDetailsToJSONTyped(json, false);
+export function ResponseFeedbackInnerProductDetailsToJSON(value?: ResponseFeedbackInnerProductDetails | null): any {
+    return ResponseFeedbackInnerProductDetailsToJSONTyped(value, false);
 }
 
 export function ResponseFeedbackInnerProductDetailsToJSONTyped(value?: ResponseFeedbackInnerProductDetails | null, ignoreDiscriminator: boolean = false): any {

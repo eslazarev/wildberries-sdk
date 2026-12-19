@@ -72,8 +72,8 @@ export function CourierInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function CourierInfoToJSON(json: any): CourierInfo {
-    return CourierInfoToJSONTyped(json, false);
+export function CourierInfoToJSON(value?: CourierInfo | null): any {
+    return CourierInfoToJSONTyped(value, false);
 }
 
 export function CourierInfoToJSONTyped(value?: CourierInfo | null, ignoreDiscriminator: boolean = false): any {

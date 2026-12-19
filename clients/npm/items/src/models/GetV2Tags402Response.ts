@@ -51,8 +51,8 @@ export function GetV2Tags402ResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GetV2Tags402ResponseToJSON(json: any): GetV2Tags402Response {
-    return GetV2Tags402ResponseToJSONTyped(json, false);
+export function GetV2Tags402ResponseToJSON(value?: GetV2Tags402Response | null): any {
+    return GetV2Tags402ResponseToJSONTyped(value, false);
 }
 
 export function GetV2Tags402ResponseToJSONTyped(value?: GetV2Tags402Response | null, ignoreDiscriminator: boolean = false): any {

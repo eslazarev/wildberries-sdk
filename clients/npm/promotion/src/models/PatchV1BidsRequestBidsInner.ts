@@ -61,8 +61,8 @@ export function PatchV1BidsRequestBidsInnerFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PatchV1BidsRequestBidsInnerToJSON(json: any): PatchV1BidsRequestBidsInner {
-    return PatchV1BidsRequestBidsInnerToJSONTyped(json, false);
+export function PatchV1BidsRequestBidsInnerToJSON(value?: PatchV1BidsRequestBidsInner | null): any {
+    return PatchV1BidsRequestBidsInnerToJSONTyped(value, false);
 }
 
 export function PatchV1BidsRequestBidsInnerToJSONTyped(value?: PatchV1BidsRequestBidsInner | null, ignoreDiscriminator: boolean = false): any {

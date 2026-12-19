@@ -47,8 +47,8 @@ export function PutV3OrdersOrderIdMetaExpirationRequestFromJSONTyped(json: any, 
     };
 }
 
-export function PutV3OrdersOrderIdMetaExpirationRequestToJSON(json: any): PutV3OrdersOrderIdMetaExpirationRequest {
-    return PutV3OrdersOrderIdMetaExpirationRequestToJSONTyped(json, false);
+export function PutV3OrdersOrderIdMetaExpirationRequestToJSON(value?: PutV3OrdersOrderIdMetaExpirationRequest | null): any {
+    return PutV3OrdersOrderIdMetaExpirationRequestToJSONTyped(value, false);
 }
 
 export function PutV3OrdersOrderIdMetaExpirationRequestToJSONTyped(value?: PutV3OrdersOrderIdMetaExpirationRequest | null, ignoreDiscriminator: boolean = false): any {

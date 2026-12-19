@@ -55,8 +55,8 @@ export function ApiOrdersUINSetRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApiOrdersUINSetRequestToJSON(json: any): ApiOrdersUINSetRequest {
-    return ApiOrdersUINSetRequestToJSONTyped(json, false);
+export function ApiOrdersUINSetRequestToJSON(value?: ApiOrdersUINSetRequest | null): any {
+    return ApiOrdersUINSetRequestToJSONTyped(value, false);
 }
 
 export function ApiOrdersUINSetRequestToJSONTyped(value?: ApiOrdersUINSetRequest | null, ignoreDiscriminator: boolean = false): any {

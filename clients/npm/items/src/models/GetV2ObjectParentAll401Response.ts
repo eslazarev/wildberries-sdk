@@ -81,8 +81,8 @@ export function GetV2ObjectParentAll401ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetV2ObjectParentAll401ResponseToJSON(json: any): GetV2ObjectParentAll401Response {
-    return GetV2ObjectParentAll401ResponseToJSONTyped(json, false);
+export function GetV2ObjectParentAll401ResponseToJSON(value?: GetV2ObjectParentAll401Response | null): any {
+    return GetV2ObjectParentAll401ResponseToJSONTyped(value, false);
 }
 
 export function GetV2ObjectParentAll401ResponseToJSONTyped(value?: GetV2ObjectParentAll401Response | null, ignoreDiscriminator: boolean = false): any {

@@ -52,8 +52,8 @@ export function V0BidRecommendationReachMinFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function V0BidRecommendationReachMinToJSON(json: any): V0BidRecommendationReachMin {
-    return V0BidRecommendationReachMinToJSONTyped(json, false);
+export function V0BidRecommendationReachMinToJSON(value?: V0BidRecommendationReachMin | null): any {
+    return V0BidRecommendationReachMinToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationReachMinToJSONTyped(value?: V0BidRecommendationReachMin | null, ignoreDiscriminator: boolean = false): any {

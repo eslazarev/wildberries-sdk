@@ -55,8 +55,8 @@ export function PostV3ClickCollectOrdersMetaCustomsDeclarationRequestFromJSONTyp
     };
 }
 
-export function PostV3ClickCollectOrdersMetaCustomsDeclarationRequestToJSON(json: any): PostV3ClickCollectOrdersMetaCustomsDeclarationRequest {
-    return PostV3ClickCollectOrdersMetaCustomsDeclarationRequestToJSONTyped(json, false);
+export function PostV3ClickCollectOrdersMetaCustomsDeclarationRequestToJSON(value?: PostV3ClickCollectOrdersMetaCustomsDeclarationRequest | null): any {
+    return PostV3ClickCollectOrdersMetaCustomsDeclarationRequestToJSONTyped(value, false);
 }
 
 export function PostV3ClickCollectOrdersMetaCustomsDeclarationRequestToJSONTyped(value?: PostV3ClickCollectOrdersMetaCustomsDeclarationRequest | null, ignoreDiscriminator: boolean = false): any {

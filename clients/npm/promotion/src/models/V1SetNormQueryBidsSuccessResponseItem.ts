@@ -65,8 +65,8 @@ export function V1SetNormQueryBidsSuccessResponseItemFromJSONTyped(json: any, ig
     };
 }
 
-export function V1SetNormQueryBidsSuccessResponseItemToJSON(json: any): V1SetNormQueryBidsSuccessResponseItem {
-    return V1SetNormQueryBidsSuccessResponseItemToJSONTyped(json, false);
+export function V1SetNormQueryBidsSuccessResponseItemToJSON(value?: V1SetNormQueryBidsSuccessResponseItem | null): any {
+    return V1SetNormQueryBidsSuccessResponseItemToJSONTyped(value, false);
 }
 
 export function V1SetNormQueryBidsSuccessResponseItemToJSONTyped(value?: V1SetNormQueryBidsSuccessResponseItem | null, ignoreDiscriminator: boolean = false): any {

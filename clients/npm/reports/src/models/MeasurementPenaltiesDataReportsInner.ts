@@ -157,8 +157,8 @@ export function MeasurementPenaltiesDataReportsInnerFromJSONTyped(json: any, ign
     };
 }
 
-export function MeasurementPenaltiesDataReportsInnerToJSON(json: any): MeasurementPenaltiesDataReportsInner {
-    return MeasurementPenaltiesDataReportsInnerToJSONTyped(json, false);
+export function MeasurementPenaltiesDataReportsInnerToJSON(value?: MeasurementPenaltiesDataReportsInner | null): any {
+    return MeasurementPenaltiesDataReportsInnerToJSONTyped(value, false);
 }
 
 export function MeasurementPenaltiesDataReportsInnerToJSONTyped(value?: MeasurementPenaltiesDataReportsInner | null, ignoreDiscriminator: boolean = false): any {

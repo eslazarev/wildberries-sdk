@@ -54,8 +54,8 @@ export function FeeUzbekistanFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function FeeUzbekistanToJSON(json: any): FeeUzbekistan {
-    return FeeUzbekistanToJSONTyped(json, false);
+export function FeeUzbekistanToJSON(value?: FeeUzbekistan | null): any {
+    return FeeUzbekistanToJSONTyped(value, false);
 }
 
 export function FeeUzbekistanToJSONTyped(value?: FeeUzbekistan | null, ignoreDiscriminator: boolean = false): any {

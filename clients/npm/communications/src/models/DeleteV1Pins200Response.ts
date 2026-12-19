@@ -47,8 +47,8 @@ export function DeleteV1Pins200ResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function DeleteV1Pins200ResponseToJSON(json: any): DeleteV1Pins200Response {
-    return DeleteV1Pins200ResponseToJSONTyped(json, false);
+export function DeleteV1Pins200ResponseToJSON(value?: DeleteV1Pins200Response | null): any {
+    return DeleteV1Pins200ResponseToJSONTyped(value, false);
 }
 
 export function DeleteV1Pins200ResponseToJSONTyped(value?: DeleteV1Pins200Response | null, ignoreDiscriminator: boolean = false): any {

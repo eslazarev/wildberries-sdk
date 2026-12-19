@@ -59,8 +59,8 @@ export function PassOfficeFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function PassOfficeToJSON(json: any): PassOffice {
-    return PassOfficeToJSONTyped(json, false);
+export function PassOfficeToJSON(value?: PassOffice | null): any {
+    return PassOfficeToJSONTyped(value, false);
 }
 
 export function PassOfficeToJSONTyped(value?: PassOffice | null, ignoreDiscriminator: boolean = false): any {

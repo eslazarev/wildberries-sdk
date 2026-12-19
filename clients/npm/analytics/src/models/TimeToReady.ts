@@ -59,8 +59,8 @@ export function TimeToReadyFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function TimeToReadyToJSON(json: any): TimeToReady {
-    return TimeToReadyToJSONTyped(json, false);
+export function TimeToReadyToJSON(value?: TimeToReady | null): any {
+    return TimeToReadyToJSONTyped(value, false);
 }
 
 export function TimeToReadyToJSONTyped(value?: TimeToReady | null, ignoreDiscriminator: boolean = false): any {

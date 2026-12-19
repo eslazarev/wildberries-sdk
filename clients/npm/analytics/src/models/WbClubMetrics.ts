@@ -95,8 +95,8 @@ export function WbClubMetricsFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function WbClubMetricsToJSON(json: any): WbClubMetrics {
-    return WbClubMetricsToJSONTyped(json, false);
+export function WbClubMetricsToJSON(value?: WbClubMetrics | null): any {
+    return WbClubMetricsToJSONTyped(value, false);
 }
 
 export function WbClubMetricsToJSONTyped(value?: WbClubMetrics | null, ignoreDiscriminator: boolean = false): any {

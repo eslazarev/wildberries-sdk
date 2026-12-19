@@ -73,8 +73,8 @@ export function GetV2DirectoryOkpd200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV2DirectoryOkpd200ResponseToJSON(json: any): GetV2DirectoryOkpd200Response {
-    return GetV2DirectoryOkpd200ResponseToJSONTyped(json, false);
+export function GetV2DirectoryOkpd200ResponseToJSON(value?: GetV2DirectoryOkpd200Response | null): any {
+    return GetV2DirectoryOkpd200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryOkpd200ResponseToJSONTyped(value?: GetV2DirectoryOkpd200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -68,8 +68,8 @@ export function V1SetNormQueryBidsResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function V1SetNormQueryBidsResponseToJSON(json: any): V1SetNormQueryBidsResponse {
-    return V1SetNormQueryBidsResponseToJSONTyped(json, false);
+export function V1SetNormQueryBidsResponseToJSON(value?: V1SetNormQueryBidsResponse | null): any {
+    return V1SetNormQueryBidsResponseToJSONTyped(value, false);
 }
 
 export function V1SetNormQueryBidsResponseToJSONTyped(value?: V1SetNormQueryBidsResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -103,8 +103,8 @@ export function PostV2CardsUpdateRequestInnerDocumentsItemsInnerFromJSONTyped(js
     };
 }
 
-export function PostV2CardsUpdateRequestInnerDocumentsItemsInnerToJSON(json: any): PostV2CardsUpdateRequestInnerDocumentsItemsInner {
-    return PostV2CardsUpdateRequestInnerDocumentsItemsInnerToJSONTyped(json, false);
+export function PostV2CardsUpdateRequestInnerDocumentsItemsInnerToJSON(value?: PostV2CardsUpdateRequestInnerDocumentsItemsInner | null): any {
+    return PostV2CardsUpdateRequestInnerDocumentsItemsInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdateRequestInnerDocumentsItemsInnerToJSONTyped(value?: PostV2CardsUpdateRequestInnerDocumentsItemsInner | null, ignoreDiscriminator: boolean = false): any {

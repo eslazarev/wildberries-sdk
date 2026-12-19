@@ -65,8 +65,8 @@ export function UpdatedSuppliesDispatchMethodFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function UpdatedSuppliesDispatchMethodToJSON(json: any): UpdatedSuppliesDispatchMethod {
-    return UpdatedSuppliesDispatchMethodToJSONTyped(json, false);
+export function UpdatedSuppliesDispatchMethodToJSON(value?: UpdatedSuppliesDispatchMethod | null): any {
+    return UpdatedSuppliesDispatchMethodToJSONTyped(value, false);
 }
 
 export function UpdatedSuppliesDispatchMethodToJSONTyped(value?: UpdatedSuppliesDispatchMethod | null, ignoreDiscriminator: boolean = false): any {

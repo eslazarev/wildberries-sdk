@@ -55,8 +55,8 @@ export function OrderCourierInfoRespFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function OrderCourierInfoRespToJSON(json: any): OrderCourierInfoResp {
-    return OrderCourierInfoRespToJSONTyped(json, false);
+export function OrderCourierInfoRespToJSON(value?: OrderCourierInfoResp | null): any {
+    return OrderCourierInfoRespToJSONTyped(value, false);
 }
 
 export function OrderCourierInfoRespToJSONTyped(value?: OrderCourierInfoResp | null, ignoreDiscriminator: boolean = false): any {

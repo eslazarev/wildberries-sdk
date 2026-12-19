@@ -46,8 +46,8 @@ export function PostV2BarcodesRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function PostV2BarcodesRequestToJSON(json: any): PostV2BarcodesRequest {
-    return PostV2BarcodesRequestToJSONTyped(json, false);
+export function PostV2BarcodesRequestToJSON(value?: PostV2BarcodesRequest | null): any {
+    return PostV2BarcodesRequestToJSONTyped(value, false);
 }
 
 export function PostV2BarcodesRequestToJSONTyped(value?: PostV2BarcodesRequest | null, ignoreDiscriminator: boolean = false): any {

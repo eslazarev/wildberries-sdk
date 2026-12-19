@@ -55,8 +55,8 @@ export function PostV1OrderFeed200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function PostV1OrderFeed200ResponseToJSON(json: any): PostV1OrderFeed200Response {
-    return PostV1OrderFeed200ResponseToJSONTyped(json, false);
+export function PostV1OrderFeed200ResponseToJSON(value?: PostV1OrderFeed200Response | null): any {
+    return PostV1OrderFeed200ResponseToJSONTyped(value, false);
 }
 
 export function PostV1OrderFeed200ResponseToJSONTyped(value?: PostV1OrderFeed200Response | null, ignoreDiscriminator: boolean = false): any {

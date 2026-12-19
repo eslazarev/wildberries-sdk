@@ -55,8 +55,8 @@ export function PatchV0AuctionNmsRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function PatchV0AuctionNmsRequestToJSON(json: any): PatchV0AuctionNmsRequest {
-    return PatchV0AuctionNmsRequestToJSONTyped(json, false);
+export function PatchV0AuctionNmsRequestToJSON(value?: PatchV0AuctionNmsRequest | null): any {
+    return PatchV0AuctionNmsRequestToJSONTyped(value, false);
 }
 
 export function PatchV0AuctionNmsRequestToJSONTyped(value?: PatchV0AuctionNmsRequest | null, ignoreDiscriminator: boolean = false): any {

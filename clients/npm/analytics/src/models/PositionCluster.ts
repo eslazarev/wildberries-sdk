@@ -51,10 +51,10 @@ export function PositionClusterFromJSONTyped(json: any, ignoreDiscriminator: boo
 }
 
 export function PositionClusterToJSON(value?: PositionCluster | null): any {
-    return value as any;
+    return PositionClusterToJSONTyped(value, false);
 }
 
-export function PositionClusterToJSONTyped(value: any, ignoreDiscriminator: boolean): PositionCluster {
-    return value as PositionCluster;
+export function PositionClusterToJSONTyped(value?: PositionCluster | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

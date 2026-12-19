@@ -66,8 +66,8 @@ export function RequestPublicViewerPublicErrorsTableListV2FromJSONTyped(json: an
     };
 }
 
-export function RequestPublicViewerPublicErrorsTableListV2ToJSON(json: any): RequestPublicViewerPublicErrorsTableListV2 {
-    return RequestPublicViewerPublicErrorsTableListV2ToJSONTyped(json, false);
+export function RequestPublicViewerPublicErrorsTableListV2ToJSON(value?: RequestPublicViewerPublicErrorsTableListV2 | null): any {
+    return RequestPublicViewerPublicErrorsTableListV2ToJSONTyped(value, false);
 }
 
 export function RequestPublicViewerPublicErrorsTableListV2ToJSONTyped(value?: RequestPublicViewerPublicErrorsTableListV2 | null, ignoreDiscriminator: boolean = false): any {

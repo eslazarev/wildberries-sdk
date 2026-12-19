@@ -127,8 +127,8 @@ export function ModelsSupplyFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ModelsSupplyToJSON(json: any): ModelsSupply {
-    return ModelsSupplyToJSONTyped(json, false);
+export function ModelsSupplyToJSON(value?: ModelsSupply | null): any {
+    return ModelsSupplyToJSONTyped(value, false);
 }
 
 export function ModelsSupplyToJSONTyped(value?: ModelsSupply | null, ignoreDiscriminator: boolean = false): any {

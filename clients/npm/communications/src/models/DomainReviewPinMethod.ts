@@ -44,10 +44,10 @@ export function DomainReviewPinMethodFromJSONTyped(json: any, ignoreDiscriminato
 }
 
 export function DomainReviewPinMethodToJSON(value?: DomainReviewPinMethod | null): any {
-    return value as any;
+    return DomainReviewPinMethodToJSONTyped(value, false);
 }
 
-export function DomainReviewPinMethodToJSONTyped(value: any, ignoreDiscriminator: boolean): DomainReviewPinMethod {
-    return value as DomainReviewPinMethod;
+export function DomainReviewPinMethodToJSONTyped(value?: DomainReviewPinMethod | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

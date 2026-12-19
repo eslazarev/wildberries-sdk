@@ -72,8 +72,8 @@ export function GetV1PromotionCount200ResponseAdvertsInnerFromJSONTyped(json: an
     };
 }
 
-export function GetV1PromotionCount200ResponseAdvertsInnerToJSON(json: any): GetV1PromotionCount200ResponseAdvertsInner {
-    return GetV1PromotionCount200ResponseAdvertsInnerToJSONTyped(json, false);
+export function GetV1PromotionCount200ResponseAdvertsInnerToJSON(value?: GetV1PromotionCount200ResponseAdvertsInner | null): any {
+    return GetV1PromotionCount200ResponseAdvertsInnerToJSONTyped(value, false);
 }
 
 export function GetV1PromotionCount200ResponseAdvertsInnerToJSONTyped(value?: GetV1PromotionCount200ResponseAdvertsInner | null, ignoreDiscriminator: boolean = false): any {

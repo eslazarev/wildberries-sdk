@@ -66,8 +66,8 @@ export function ResponseFeedbackQuestionErrFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ResponseFeedbackQuestionErrToJSON(json: any): ResponseFeedbackQuestionErr {
-    return ResponseFeedbackQuestionErrToJSONTyped(json, false);
+export function ResponseFeedbackQuestionErrToJSON(value?: ResponseFeedbackQuestionErr | null): any {
+    return ResponseFeedbackQuestionErrToJSONTyped(value, false);
 }
 
 export function ResponseFeedbackQuestionErrToJSONTyped(value?: ResponseFeedbackQuestionErr | null, ignoreDiscriminator: boolean = false): any {

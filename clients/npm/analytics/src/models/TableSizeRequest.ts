@@ -95,8 +95,8 @@ export function TableSizeRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function TableSizeRequestToJSON(json: any): TableSizeRequest {
-    return TableSizeRequestToJSONTyped(json, false);
+export function TableSizeRequestToJSON(value?: TableSizeRequest | null): any {
+    return TableSizeRequestToJSONTyped(value, false);
 }
 
 export function TableSizeRequestToJSONTyped(value?: TableSizeRequest | null, ignoreDiscriminator: boolean = false): any {

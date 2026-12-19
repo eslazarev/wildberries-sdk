@@ -51,8 +51,8 @@ export function LastMessageFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LastMessageToJSON(json: any): LastMessage {
-    return LastMessageToJSONTyped(json, false);
+export function LastMessageToJSON(value?: LastMessage | null): any {
+    return LastMessageToJSONTyped(value, false);
 }
 
 export function LastMessageToJSONTyped(value?: LastMessage | null, ignoreDiscriminator: boolean = false): any {

@@ -66,8 +66,8 @@ export function PostV3OrdersStatusHistory200ResponseOrdersInnerFromJSONTyped(jso
     };
 }
 
-export function PostV3OrdersStatusHistory200ResponseOrdersInnerToJSON(json: any): PostV3OrdersStatusHistory200ResponseOrdersInner {
-    return PostV3OrdersStatusHistory200ResponseOrdersInnerToJSONTyped(json, false);
+export function PostV3OrdersStatusHistory200ResponseOrdersInnerToJSON(value?: PostV3OrdersStatusHistory200ResponseOrdersInner | null): any {
+    return PostV3OrdersStatusHistory200ResponseOrdersInnerToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStatusHistory200ResponseOrdersInnerToJSONTyped(value?: PostV3OrdersStatusHistory200ResponseOrdersInner | null, ignoreDiscriminator: boolean = false): any {

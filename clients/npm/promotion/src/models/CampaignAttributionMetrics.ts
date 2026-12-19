@@ -59,8 +59,8 @@ export function CampaignAttributionMetricsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignAttributionMetricsToJSON(json: any): CampaignAttributionMetrics {
-    return CampaignAttributionMetricsToJSONTyped(json, false);
+export function CampaignAttributionMetricsToJSON(value?: CampaignAttributionMetrics | null): any {
+    return CampaignAttributionMetricsToJSONTyped(value, false);
 }
 
 export function CampaignAttributionMetricsToJSONTyped(value?: CampaignAttributionMetrics | null, ignoreDiscriminator: boolean = false): any {

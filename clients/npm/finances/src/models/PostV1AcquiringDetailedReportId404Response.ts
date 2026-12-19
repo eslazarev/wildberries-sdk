@@ -71,8 +71,8 @@ export function PostV1AcquiringDetailedReportId404ResponseFromJSONTyped(json: an
     };
 }
 
-export function PostV1AcquiringDetailedReportId404ResponseToJSON(json: any): PostV1AcquiringDetailedReportId404Response {
-    return PostV1AcquiringDetailedReportId404ResponseToJSONTyped(json, false);
+export function PostV1AcquiringDetailedReportId404ResponseToJSON(value?: PostV1AcquiringDetailedReportId404Response | null): any {
+    return PostV1AcquiringDetailedReportId404ResponseToJSONTyped(value, false);
 }
 
 export function PostV1AcquiringDetailedReportId404ResponseToJSONTyped(value?: PostV1AcquiringDetailedReportId404Response | null, ignoreDiscriminator: boolean = false): any {

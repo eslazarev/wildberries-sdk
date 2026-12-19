@@ -59,8 +59,8 @@ export function V0DeleteNormQueryBidsRequestItemFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function V0DeleteNormQueryBidsRequestItemToJSON(json: any): V0DeleteNormQueryBidsRequestItem {
-    return V0DeleteNormQueryBidsRequestItemToJSONTyped(json, false);
+export function V0DeleteNormQueryBidsRequestItemToJSON(value?: V0DeleteNormQueryBidsRequestItem | null): any {
+    return V0DeleteNormQueryBidsRequestItemToJSONTyped(value, false);
 }
 
 export function V0DeleteNormQueryBidsRequestItemToJSONTyped(value?: V0DeleteNormQueryBidsRequestItem | null, ignoreDiscriminator: boolean = false): any {

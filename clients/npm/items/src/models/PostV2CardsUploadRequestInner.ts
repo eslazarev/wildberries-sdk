@@ -62,8 +62,8 @@ export function PostV2CardsUploadRequestInnerFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV2CardsUploadRequestInnerToJSON(json: any): PostV2CardsUploadRequestInner {
-    return PostV2CardsUploadRequestInnerToJSONTyped(json, false);
+export function PostV2CardsUploadRequestInnerToJSON(value?: PostV2CardsUploadRequestInner | null): any {
+    return PostV2CardsUploadRequestInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUploadRequestInnerToJSONTyped(value?: PostV2CardsUploadRequestInner | null, ignoreDiscriminator: boolean = false): any {

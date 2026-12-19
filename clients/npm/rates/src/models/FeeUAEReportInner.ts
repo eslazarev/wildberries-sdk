@@ -66,8 +66,8 @@ export function FeeUAEReportInnerFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function FeeUAEReportInnerToJSON(json: any): FeeUAEReportInner {
-    return FeeUAEReportInnerToJSONTyped(json, false);
+export function FeeUAEReportInnerToJSON(value?: FeeUAEReportInner | null): any {
+    return FeeUAEReportInnerToJSONTyped(value, false);
 }
 
 export function FeeUAEReportInnerToJSONTyped(value?: FeeUAEReportInner | null, ignoreDiscriminator: boolean = false): any {

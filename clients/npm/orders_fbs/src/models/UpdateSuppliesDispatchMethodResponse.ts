@@ -55,8 +55,8 @@ export function UpdateSuppliesDispatchMethodResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function UpdateSuppliesDispatchMethodResponseToJSON(json: any): UpdateSuppliesDispatchMethodResponse {
-    return UpdateSuppliesDispatchMethodResponseToJSONTyped(json, false);
+export function UpdateSuppliesDispatchMethodResponseToJSON(value?: UpdateSuppliesDispatchMethodResponse | null): any {
+    return UpdateSuppliesDispatchMethodResponseToJSONTyped(value, false);
 }
 
 export function UpdateSuppliesDispatchMethodResponseToJSONTyped(value?: UpdateSuppliesDispatchMethodResponse | null, ignoreDiscriminator: boolean = false): any {

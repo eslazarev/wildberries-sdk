@@ -55,8 +55,8 @@ export function PostV3OrdersStickers200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function PostV3OrdersStickers200ResponseToJSON(json: any): PostV3OrdersStickers200Response {
-    return PostV3OrdersStickers200ResponseToJSONTyped(json, false);
+export function PostV3OrdersStickers200ResponseToJSON(value?: PostV3OrdersStickers200Response | null): any {
+    return PostV3OrdersStickers200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStickers200ResponseToJSONTyped(value?: PostV3OrdersStickers200Response | null, ignoreDiscriminator: boolean = false): any {

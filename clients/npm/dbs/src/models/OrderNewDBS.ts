@@ -172,7 +172,7 @@ export interface OrderNewDBS {
     /**
      * ID стикера. Отображается только для заказов в ПВЗ
      */
-    wbStickerId: number;
+    wbStickerId: number | null;
 }
 
 
@@ -269,8 +269,8 @@ export function OrderNewDBSFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function OrderNewDBSToJSON(json: any): OrderNewDBS {
-    return OrderNewDBSToJSONTyped(json, false);
+export function OrderNewDBSToJSON(value?: OrderNewDBS | null): any {
+    return OrderNewDBSToJSONTyped(value, false);
 }
 
 export function OrderNewDBSToJSONTyped(value?: OrderNewDBS | null, ignoreDiscriminator: boolean = false): any {

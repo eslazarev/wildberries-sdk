@@ -61,8 +61,8 @@ export function RequestWithIntervalFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function RequestWithIntervalToJSON(json: any): RequestWithInterval {
-    return RequestWithIntervalToJSONTyped(json, false);
+export function RequestWithIntervalToJSON(value?: RequestWithInterval | null): any {
+    return RequestWithIntervalToJSONTyped(value, false);
 }
 
 export function RequestWithIntervalToJSONTyped(value?: RequestWithInterval | null, ignoreDiscriminator: boolean = false): any {

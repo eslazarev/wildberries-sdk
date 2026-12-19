@@ -88,8 +88,8 @@ export function FullStatsErrorFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function FullStatsErrorToJSON(json: any): FullStatsError {
-    return FullStatsErrorToJSONTyped(json, false);
+export function FullStatsErrorToJSON(value?: FullStatsError | null): any {
+    return FullStatsErrorToJSONTyped(value, false);
 }
 
 export function FullStatsErrorToJSONTyped(value?: FullStatsError | null, ignoreDiscriminator: boolean = false): any {

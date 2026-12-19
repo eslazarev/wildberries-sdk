@@ -55,8 +55,8 @@ export function V0GetNormQueryBidsResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function V0GetNormQueryBidsResponseToJSON(json: any): V0GetNormQueryBidsResponse {
-    return V0GetNormQueryBidsResponseToJSONTyped(json, false);
+export function V0GetNormQueryBidsResponseToJSON(value?: V0GetNormQueryBidsResponse | null): any {
+    return V0GetNormQueryBidsResponseToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryBidsResponseToJSONTyped(value?: V0GetNormQueryBidsResponse | null, ignoreDiscriminator: boolean = false): any {

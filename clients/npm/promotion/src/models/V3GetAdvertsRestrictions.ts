@@ -49,8 +49,8 @@ export function V3GetAdvertsRestrictionsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function V3GetAdvertsRestrictionsToJSON(json: any): V3GetAdvertsRestrictions {
-    return V3GetAdvertsRestrictionsToJSONTyped(json, false);
+export function V3GetAdvertsRestrictionsToJSON(value?: V3GetAdvertsRestrictions | null): any {
+    return V3GetAdvertsRestrictionsToJSONTyped(value, false);
 }
 
 export function V3GetAdvertsRestrictionsToJSONTyped(value?: V3GetAdvertsRestrictions | null, ignoreDiscriminator: boolean = false): any {

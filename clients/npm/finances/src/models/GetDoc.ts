@@ -54,8 +54,8 @@ export function GetDocFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ge
     };
 }
 
-export function GetDocToJSON(json: any): GetDoc {
-    return GetDocToJSONTyped(json, false);
+export function GetDocToJSON(value?: GetDoc | null): any {
+    return GetDocToJSONTyped(value, false);
 }
 
 export function GetDocToJSONTyped(value?: GetDoc | null, ignoreDiscriminator: boolean = false): any {

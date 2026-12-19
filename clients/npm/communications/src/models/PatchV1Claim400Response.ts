@@ -56,8 +56,8 @@ export function PatchV1Claim400ResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function PatchV1Claim400ResponseToJSON(json: any): PatchV1Claim400Response {
-    return PatchV1Claim400ResponseToJSONTyped(json, false);
+export function PatchV1Claim400ResponseToJSON(value?: PatchV1Claim400Response | null): any {
+    return PatchV1Claim400ResponseToJSONTyped(value, false);
 }
 
 export function PatchV1Claim400ResponseToJSONTyped(value?: PatchV1Claim400Response | null, ignoreDiscriminator: boolean = false): any {

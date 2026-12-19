@@ -147,8 +147,8 @@ export function PostV2GetCardsTrash200ResponseCardsInnerFromJSONTyped(json: any,
     };
 }
 
-export function PostV2GetCardsTrash200ResponseCardsInnerToJSON(json: any): PostV2GetCardsTrash200ResponseCardsInner {
-    return PostV2GetCardsTrash200ResponseCardsInnerToJSONTyped(json, false);
+export function PostV2GetCardsTrash200ResponseCardsInnerToJSON(value?: PostV2GetCardsTrash200ResponseCardsInner | null): any {
+    return PostV2GetCardsTrash200ResponseCardsInnerToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrash200ResponseCardsInnerToJSONTyped(value?: PostV2GetCardsTrash200ResponseCardsInner | null, ignoreDiscriminator: boolean = false): any {

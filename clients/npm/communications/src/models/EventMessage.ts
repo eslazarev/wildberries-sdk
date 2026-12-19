@@ -59,8 +59,8 @@ export function EventMessageFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function EventMessageToJSON(json: any): EventMessage {
-    return EventMessageToJSONTyped(json, false);
+export function EventMessageToJSON(value?: EventMessage | null): any {
+    return EventMessageToJSONTyped(value, false);
 }
 
 export function EventMessageToJSONTyped(value?: EventMessage | null, ignoreDiscriminator: boolean = false): any {

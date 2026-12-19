@@ -70,8 +70,8 @@ export function PostV1BidsMin200ResponseBidsInnerBidsInnerFromJSONTyped(json: an
     };
 }
 
-export function PostV1BidsMin200ResponseBidsInnerBidsInnerToJSON(json: any): PostV1BidsMin200ResponseBidsInnerBidsInner {
-    return PostV1BidsMin200ResponseBidsInnerBidsInnerToJSONTyped(json, false);
+export function PostV1BidsMin200ResponseBidsInnerBidsInnerToJSON(value?: PostV1BidsMin200ResponseBidsInnerBidsInner | null): any {
+    return PostV1BidsMin200ResponseBidsInnerBidsInnerToJSONTyped(value, false);
 }
 
 export function PostV1BidsMin200ResponseBidsInnerBidsInnerToJSONTyped(value?: PostV1BidsMin200ResponseBidsInnerBidsInner | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function GetV2DirectoryVat200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV2DirectoryVat200ResponseToJSON(json: any): GetV2DirectoryVat200Response {
-    return GetV2DirectoryVat200ResponseToJSONTyped(json, false);
+export function GetV2DirectoryVat200ResponseToJSON(value?: GetV2DirectoryVat200Response | null): any {
+    return GetV2DirectoryVat200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2DirectoryVat200ResponseToJSONTyped(value?: GetV2DirectoryVat200Response | null, ignoreDiscriminator: boolean = false): any {

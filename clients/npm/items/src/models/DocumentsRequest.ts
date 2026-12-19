@@ -95,8 +95,8 @@ export function DocumentsRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function DocumentsRequestToJSON(json: any): DocumentsRequest {
-    return DocumentsRequestToJSONTyped(json, false);
+export function DocumentsRequestToJSON(value?: DocumentsRequest | null): any {
+    return DocumentsRequestToJSONTyped(value, false);
 }
 
 export function DocumentsRequestToJSONTyped(value?: DocumentsRequest | null, ignoreDiscriminator: boolean = false): any {

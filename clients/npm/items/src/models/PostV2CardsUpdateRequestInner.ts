@@ -142,8 +142,8 @@ export function PostV2CardsUpdateRequestInnerFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV2CardsUpdateRequestInnerToJSON(json: any): PostV2CardsUpdateRequestInner {
-    return PostV2CardsUpdateRequestInnerToJSONTyped(json, false);
+export function PostV2CardsUpdateRequestInnerToJSON(value?: PostV2CardsUpdateRequestInner | null): any {
+    return PostV2CardsUpdateRequestInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdateRequestInnerToJSONTyped(value?: PostV2CardsUpdateRequestInner | null, ignoreDiscriminator: boolean = false): any {

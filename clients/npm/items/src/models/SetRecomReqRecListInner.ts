@@ -64,8 +64,8 @@ export function SetRecomReqRecListInnerFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function SetRecomReqRecListInnerToJSON(json: any): SetRecomReqRecListInner {
-    return SetRecomReqRecListInnerToJSONTyped(json, false);
+export function SetRecomReqRecListInnerToJSON(value?: SetRecomReqRecListInner | null): any {
+    return SetRecomReqRecListInnerToJSONTyped(value, false);
 }
 
 export function SetRecomReqRecListInnerToJSONTyped(value?: SetRecomReqRecListInner | null, ignoreDiscriminator: boolean = false): any {

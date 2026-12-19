@@ -85,8 +85,8 @@ export function SearchReportPositionClustersFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function SearchReportPositionClustersToJSON(json: any): SearchReportPositionClusters {
-    return SearchReportPositionClustersToJSONTyped(json, false);
+export function SearchReportPositionClustersToJSON(value?: SearchReportPositionClusters | null): any {
+    return SearchReportPositionClustersToJSONTyped(value, false);
 }
 
 export function SearchReportPositionClustersToJSONTyped(value?: SearchReportPositionClusters | null, ignoreDiscriminator: boolean = false): any {

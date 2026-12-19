@@ -99,8 +99,8 @@ export function V0DailyLimitAdvertFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function V0DailyLimitAdvertToJSON(json: any): V0DailyLimitAdvert {
-    return V0DailyLimitAdvertToJSONTyped(json, false);
+export function V0DailyLimitAdvertToJSON(value?: V0DailyLimitAdvert | null): any {
+    return V0DailyLimitAdvertToJSONTyped(value, false);
 }
 
 export function V0DailyLimitAdvertToJSONTyped(value?: V0DailyLimitAdvert | null, ignoreDiscriminator: boolean = false): any {

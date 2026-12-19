@@ -52,8 +52,8 @@ export function TableGroupItemMetricsCartToOrderFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function TableGroupItemMetricsCartToOrderToJSON(json: any): TableGroupItemMetricsCartToOrder {
-    return TableGroupItemMetricsCartToOrderToJSONTyped(json, false);
+export function TableGroupItemMetricsCartToOrderToJSON(value?: TableGroupItemMetricsCartToOrder | null): any {
+    return TableGroupItemMetricsCartToOrderToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsCartToOrderToJSONTyped(value?: TableGroupItemMetricsCartToOrder | null, ignoreDiscriminator: boolean = false): any {

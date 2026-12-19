@@ -52,8 +52,8 @@ export function DistributionTableItemFourStarFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function DistributionTableItemFourStarToJSON(json: any): DistributionTableItemFourStar {
-    return DistributionTableItemFourStarToJSONTyped(json, false);
+export function DistributionTableItemFourStarToJSON(value?: DistributionTableItemFourStar | null): any {
+    return DistributionTableItemFourStarToJSONTyped(value, false);
 }
 
 export function DistributionTableItemFourStarToJSONTyped(value?: DistributionTableItemFourStar | null, ignoreDiscriminator: boolean = false): any {

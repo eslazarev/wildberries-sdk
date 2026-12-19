@@ -61,8 +61,8 @@ export function ModelsDraftAddItemsResultItemFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ModelsDraftAddItemsResultItemToJSON(json: any): ModelsDraftAddItemsResultItem {
-    return ModelsDraftAddItemsResultItemToJSONTyped(json, false);
+export function ModelsDraftAddItemsResultItemToJSON(value?: ModelsDraftAddItemsResultItem | null): any {
+    return ModelsDraftAddItemsResultItemToJSONTyped(value, false);
 }
 
 export function ModelsDraftAddItemsResultItemToJSONTyped(value?: ModelsDraftAddItemsResultItem | null, ignoreDiscriminator: boolean = false): any {

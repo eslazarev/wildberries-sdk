@@ -66,8 +66,8 @@ export function GetV1DocumentsList400ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV1DocumentsList400ResponseToJSON(json: any): GetV1DocumentsList400Response {
-    return GetV1DocumentsList400ResponseToJSONTyped(json, false);
+export function GetV1DocumentsList400ResponseToJSON(value?: GetV1DocumentsList400Response | null): any {
+    return GetV1DocumentsList400ResponseToJSONTyped(value, false);
 }
 
 export function GetV1DocumentsList400ResponseToJSONTyped(value?: GetV1DocumentsList400Response | null, ignoreDiscriminator: boolean = false): any {

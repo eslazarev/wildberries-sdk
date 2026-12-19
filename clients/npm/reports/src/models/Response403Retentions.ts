@@ -66,8 +66,8 @@ export function Response403RetentionsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function Response403RetentionsToJSON(json: any): Response403Retentions {
-    return Response403RetentionsToJSONTyped(json, false);
+export function Response403RetentionsToJSON(value?: Response403Retentions | null): any {
+    return Response403RetentionsToJSONTyped(value, false);
 }
 
 export function Response403RetentionsToJSONTyped(value?: Response403Retentions | null, ignoreDiscriminator: boolean = false): any {

@@ -100,8 +100,8 @@ export function MainResponseFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function MainResponseToJSON(json: any): MainResponse {
-    return MainResponseToJSONTyped(json, false);
+export function MainResponseToJSON(value?: MainResponse | null): any {
+    return MainResponseToJSONTyped(value, false);
 }
 
 export function MainResponseToJSONTyped(value?: MainResponse | null, ignoreDiscriminator: boolean = false): any {

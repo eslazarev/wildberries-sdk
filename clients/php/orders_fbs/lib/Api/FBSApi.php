@@ -13253,7 +13253,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\OrdersFbs\Model\PostV3SuppliesSupplyIdTrbx201Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
+     * @return \Wildberries\Sdk\OrdersFbs\Model\PostV3SuppliesSupplyIdTrbx201Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Model409SupplyDeliverError|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
      */
     public function postV3SuppliesSupplyIdTrbx($supply_id, $post_v3_supplies_supply_id_trbx_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3SuppliesSupplyIdTrbx'][0])
     {
@@ -13279,7 +13279,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\OrdersFbs\Model\PostV3SuppliesSupplyIdTrbx201Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\OrdersFbs\Model\PostV3SuppliesSupplyIdTrbx201Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Model409SupplyDeliverError|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV3SuppliesSupplyIdTrbxWithHttpInfo($supply_id, $post_v3_supplies_supply_id_trbx_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3SuppliesSupplyIdTrbx'][0])
     {
@@ -13343,6 +13343,12 @@ class FBSApi
                 case 404:
                     return $this->handleResponseWithDataType(
                         '\Wildberries\Sdk\OrdersFbs\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\OrdersFbs\Model\Model409SupplyDeliverError',
                         $request,
                         $response,
                     );
@@ -13420,6 +13426,14 @@ class FBSApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Wildberries\Sdk\OrdersFbs\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\OrdersFbs\Model\Model409SupplyDeliverError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

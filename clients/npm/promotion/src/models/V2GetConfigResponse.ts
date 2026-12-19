@@ -90,8 +90,8 @@ export function V2GetConfigResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V2GetConfigResponseToJSON(json: any): V2GetConfigResponse {
-    return V2GetConfigResponseToJSONTyped(json, false);
+export function V2GetConfigResponseToJSON(value?: V2GetConfigResponse | null): any {
+    return V2GetConfigResponseToJSONTyped(value, false);
 }
 
 export function V2GetConfigResponseToJSONTyped(value?: V2GetConfigResponse | null, ignoreDiscriminator: boolean = false): any {

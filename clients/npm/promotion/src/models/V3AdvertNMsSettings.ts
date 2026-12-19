@@ -74,8 +74,8 @@ export function V3AdvertNMsSettingsFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V3AdvertNMsSettingsToJSON(json: any): V3AdvertNMsSettings {
-    return V3AdvertNMsSettingsToJSONTyped(json, false);
+export function V3AdvertNMsSettingsToJSON(value?: V3AdvertNMsSettings | null): any {
+    return V3AdvertNMsSettingsToJSONTyped(value, false);
 }
 
 export function V3AdvertNMsSettingsToJSONTyped(value?: V3AdvertNMsSettings | null, ignoreDiscriminator: boolean = false): any {

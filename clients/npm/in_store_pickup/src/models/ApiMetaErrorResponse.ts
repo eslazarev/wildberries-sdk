@@ -56,8 +56,8 @@ export function ApiMetaErrorResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function ApiMetaErrorResponseToJSON(json: any): ApiMetaErrorResponse {
-    return ApiMetaErrorResponseToJSONTyped(json, false);
+export function ApiMetaErrorResponseToJSON(value?: ApiMetaErrorResponse | null): any {
+    return ApiMetaErrorResponseToJSONTyped(value, false);
 }
 
 export function ApiMetaErrorResponseToJSONTyped(value?: ApiMetaErrorResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -53,8 +53,8 @@ export function DatePeriodFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function DatePeriodToJSON(json: any): DatePeriod {
-    return DatePeriodToJSONTyped(json, false);
+export function DatePeriodToJSON(value?: DatePeriod | null): any {
+    return DatePeriodToJSONTyped(value, false);
 }
 
 export function DatePeriodToJSONTyped(value?: DatePeriod | null, ignoreDiscriminator: boolean = false): any {

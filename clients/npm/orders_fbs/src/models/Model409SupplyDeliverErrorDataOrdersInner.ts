@@ -59,8 +59,8 @@ export function Model409SupplyDeliverErrorDataOrdersInnerFromJSONTyped(json: any
     };
 }
 
-export function Model409SupplyDeliverErrorDataOrdersInnerToJSON(json: any): Model409SupplyDeliverErrorDataOrdersInner {
-    return Model409SupplyDeliverErrorDataOrdersInnerToJSONTyped(json, false);
+export function Model409SupplyDeliverErrorDataOrdersInnerToJSON(value?: Model409SupplyDeliverErrorDataOrdersInner | null): any {
+    return Model409SupplyDeliverErrorDataOrdersInnerToJSONTyped(value, false);
 }
 
 export function Model409SupplyDeliverErrorDataOrdersInnerToJSONTyped(value?: Model409SupplyDeliverErrorDataOrdersInner | null, ignoreDiscriminator: boolean = false): any {

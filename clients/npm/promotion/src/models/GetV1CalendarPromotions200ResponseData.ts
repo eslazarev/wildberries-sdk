@@ -54,8 +54,8 @@ export function GetV1CalendarPromotions200ResponseDataFromJSONTyped(json: any, i
     };
 }
 
-export function GetV1CalendarPromotions200ResponseDataToJSON(json: any): GetV1CalendarPromotions200ResponseData {
-    return GetV1CalendarPromotions200ResponseDataToJSONTyped(json, false);
+export function GetV1CalendarPromotions200ResponseDataToJSON(value?: GetV1CalendarPromotions200ResponseData | null): any {
+    return GetV1CalendarPromotions200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1CalendarPromotions200ResponseDataToJSONTyped(value?: GetV1CalendarPromotions200ResponseData | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function ClientInfoRespFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function ClientInfoRespToJSON(json: any): ClientInfoResp {
-    return ClientInfoRespToJSONTyped(json, false);
+export function ClientInfoRespToJSON(value?: ClientInfoResp | null): any {
+    return ClientInfoRespToJSONTyped(value, false);
 }
 
 export function ClientInfoRespToJSONTyped(value?: ClientInfoResp | null, ignoreDiscriminator: boolean = false): any {

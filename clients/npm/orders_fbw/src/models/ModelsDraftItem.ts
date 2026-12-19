@@ -77,8 +77,8 @@ export function ModelsDraftItemFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function ModelsDraftItemToJSON(json: any): ModelsDraftItem {
-    return ModelsDraftItemToJSONTyped(json, false);
+export function ModelsDraftItemToJSON(value?: ModelsDraftItem | null): any {
+    return ModelsDraftItemToJSONTyped(value, false);
 }
 
 export function ModelsDraftItemToJSONTyped(value?: ModelsDraftItem | null, ignoreDiscriminator: boolean = false): any {

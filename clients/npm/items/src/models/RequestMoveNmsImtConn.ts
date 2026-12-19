@@ -54,8 +54,8 @@ export function RequestMoveNmsImtConnFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function RequestMoveNmsImtConnToJSON(json: any): RequestMoveNmsImtConn {
-    return RequestMoveNmsImtConnToJSONTyped(json, false);
+export function RequestMoveNmsImtConnToJSON(value?: RequestMoveNmsImtConn | null): any {
+    return RequestMoveNmsImtConnToJSONTyped(value, false);
 }
 
 export function RequestMoveNmsImtConnToJSONTyped(value?: RequestMoveNmsImtConn | null, ignoreDiscriminator: boolean = false): any {

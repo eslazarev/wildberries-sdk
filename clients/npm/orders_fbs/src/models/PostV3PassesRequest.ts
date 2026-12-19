@@ -71,8 +71,8 @@ export function PostV3PassesRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PostV3PassesRequestToJSON(json: any): PostV3PassesRequest {
-    return PostV3PassesRequestToJSONTyped(json, false);
+export function PostV3PassesRequestToJSON(value?: PostV3PassesRequest | null): any {
+    return PostV3PassesRequestToJSONTyped(value, false);
 }
 
 export function PostV3PassesRequestToJSONTyped(value?: PostV3PassesRequest | null, ignoreDiscriminator: boolean = false): any {

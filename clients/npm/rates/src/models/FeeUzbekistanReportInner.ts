@@ -76,8 +76,8 @@ export function FeeUzbekistanReportInnerFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function FeeUzbekistanReportInnerToJSON(json: any): FeeUzbekistanReportInner {
-    return FeeUzbekistanReportInnerToJSONTyped(json, false);
+export function FeeUzbekistanReportInnerToJSON(value?: FeeUzbekistanReportInner | null): any {
+    return FeeUzbekistanReportInnerToJSONTyped(value, false);
 }
 
 export function FeeUzbekistanReportInnerToJSONTyped(value?: FeeUzbekistanReportInner | null, ignoreDiscriminator: boolean = false): any {

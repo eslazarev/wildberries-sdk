@@ -53,8 +53,8 @@ export function SellerNotificationsResponseLinkDataFromJSONTyped(json: any, igno
     };
 }
 
-export function SellerNotificationsResponseLinkDataToJSON(json: any): SellerNotificationsResponseLinkData {
-    return SellerNotificationsResponseLinkDataToJSONTyped(json, false);
+export function SellerNotificationsResponseLinkDataToJSON(value?: SellerNotificationsResponseLinkData | null): any {
+    return SellerNotificationsResponseLinkDataToJSONTyped(value, false);
 }
 
 export function SellerNotificationsResponseLinkDataToJSONTyped(value?: SellerNotificationsResponseLinkData | null, ignoreDiscriminator: boolean = false): any {

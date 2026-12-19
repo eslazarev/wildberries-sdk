@@ -60,8 +60,8 @@ export function GetV1Pins200ResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GetV1Pins200ResponseToJSON(json: any): GetV1Pins200Response {
-    return GetV1Pins200ResponseToJSONTyped(json, false);
+export function GetV1Pins200ResponseToJSON(value?: GetV1Pins200Response | null): any {
+    return GetV1Pins200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Pins200ResponseToJSONTyped(value?: GetV1Pins200Response | null, ignoreDiscriminator: boolean = false): any {

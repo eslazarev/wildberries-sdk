@@ -46,8 +46,8 @@ export function DeliveryDatesRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function DeliveryDatesRequestToJSON(json: any): DeliveryDatesRequest {
-    return DeliveryDatesRequestToJSONTyped(json, false);
+export function DeliveryDatesRequestToJSON(value?: DeliveryDatesRequest | null): any {
+    return DeliveryDatesRequestToJSONTyped(value, false);
 }
 
 export function DeliveryDatesRequestToJSONTyped(value?: DeliveryDatesRequest | null, ignoreDiscriminator: boolean = false): any {

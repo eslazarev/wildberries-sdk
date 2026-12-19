@@ -71,8 +71,8 @@ export function ApiBatchErrorDeliverResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ApiBatchErrorDeliverResponseToJSON(json: any): ApiBatchErrorDeliverResponse {
-    return ApiBatchErrorDeliverResponseToJSONTyped(json, false);
+export function ApiBatchErrorDeliverResponseToJSON(value?: ApiBatchErrorDeliverResponse | null): any {
+    return ApiBatchErrorDeliverResponseToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorDeliverResponseToJSONTyped(value?: ApiBatchErrorDeliverResponse | null, ignoreDiscriminator: boolean = false): any {

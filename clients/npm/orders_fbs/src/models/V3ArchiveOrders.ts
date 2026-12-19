@@ -61,8 +61,8 @@ export function V3ArchiveOrdersFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function V3ArchiveOrdersToJSON(json: any): V3ArchiveOrders {
-    return V3ArchiveOrdersToJSONTyped(json, false);
+export function V3ArchiveOrdersToJSON(value?: V3ArchiveOrders | null): any {
+    return V3ArchiveOrdersToJSONTyped(value, false);
 }
 
 export function V3ArchiveOrdersToJSONTyped(value?: V3ArchiveOrders | null, ignoreDiscriminator: boolean = false): any {

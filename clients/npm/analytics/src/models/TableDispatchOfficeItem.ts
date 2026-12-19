@@ -76,8 +76,8 @@ export function TableDispatchOfficeItemFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function TableDispatchOfficeItemToJSON(json: any): TableDispatchOfficeItem {
-    return TableDispatchOfficeItemToJSONTyped(json, false);
+export function TableDispatchOfficeItemToJSON(value?: TableDispatchOfficeItem | null): any {
+    return TableDispatchOfficeItemToJSONTyped(value, false);
 }
 
 export function TableDispatchOfficeItemToJSONTyped(value?: TableDispatchOfficeItem | null, ignoreDiscriminator: boolean = false): any {

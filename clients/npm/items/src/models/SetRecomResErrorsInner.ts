@@ -59,8 +59,8 @@ export function SetRecomResErrorsInnerFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function SetRecomResErrorsInnerToJSON(json: any): SetRecomResErrorsInner {
-    return SetRecomResErrorsInnerToJSONTyped(json, false);
+export function SetRecomResErrorsInnerToJSON(value?: SetRecomResErrorsInner | null): any {
+    return SetRecomResErrorsInnerToJSONTyped(value, false);
 }
 
 export function SetRecomResErrorsInnerToJSONTyped(value?: SetRecomResErrorsInner | null, ignoreDiscriminator: boolean = false): any {

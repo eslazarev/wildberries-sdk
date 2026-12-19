@@ -86,8 +86,8 @@ export function QuarantineItemsFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function QuarantineItemsToJSON(json: any): QuarantineItems {
-    return QuarantineItemsToJSONTyped(json, false);
+export function QuarantineItemsToJSON(value?: QuarantineItems | null): any {
+    return QuarantineItemsToJSONTyped(value, false);
 }
 
 export function QuarantineItemsToJSONTyped(value?: QuarantineItems | null, ignoreDiscriminator: boolean = false): any {

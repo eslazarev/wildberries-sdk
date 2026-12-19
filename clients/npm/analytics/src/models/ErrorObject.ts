@@ -65,8 +65,8 @@ export function ErrorObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function ErrorObjectToJSON(json: any): ErrorObject {
-    return ErrorObjectToJSONTyped(json, false);
+export function ErrorObjectToJSON(value?: ErrorObject | null): any {
+    return ErrorObjectToJSONTyped(value, false);
 }
 
 export function ErrorObjectToJSONTyped(value?: ErrorObject | null, ignoreDiscriminator: boolean = false): any {

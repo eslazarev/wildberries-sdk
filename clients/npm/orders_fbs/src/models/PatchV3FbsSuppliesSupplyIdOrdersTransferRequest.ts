@@ -53,8 +53,8 @@ export function PatchV3FbsSuppliesSupplyIdOrdersTransferRequestFromJSONTyped(jso
     };
 }
 
-export function PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSON(json: any): PatchV3FbsSuppliesSupplyIdOrdersTransferRequest {
-    return PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSONTyped(json, false);
+export function PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSON(value?: PatchV3FbsSuppliesSupplyIdOrdersTransferRequest | null): any {
+    return PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSONTyped(value, false);
 }
 
 export function PatchV3FbsSuppliesSupplyIdOrdersTransferRequestToJSONTyped(value?: PatchV3FbsSuppliesSupplyIdOrdersTransferRequest | null, ignoreDiscriminator: boolean = false): any {

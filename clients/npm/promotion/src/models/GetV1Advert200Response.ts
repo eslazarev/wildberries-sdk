@@ -114,8 +114,8 @@ export function GetV1Advert200ResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function GetV1Advert200ResponseToJSON(json: any): GetV1Advert200Response {
-    return GetV1Advert200ResponseToJSONTyped(json, false);
+export function GetV1Advert200ResponseToJSON(value?: GetV1Advert200Response | null): any {
+    return GetV1Advert200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Advert200ResponseToJSONTyped(value?: GetV1Advert200Response | null, ignoreDiscriminator: boolean = false): any {

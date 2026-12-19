@@ -48,8 +48,8 @@ export function V0BidRecommendationBaseBidCompetitiveBidFromJSONTyped(json: any,
     };
 }
 
-export function V0BidRecommendationBaseBidCompetitiveBidToJSON(json: any): V0BidRecommendationBaseBidCompetitiveBid {
-    return V0BidRecommendationBaseBidCompetitiveBidToJSONTyped(json, false);
+export function V0BidRecommendationBaseBidCompetitiveBidToJSON(value?: V0BidRecommendationBaseBidCompetitiveBid | null): any {
+    return V0BidRecommendationBaseBidCompetitiveBidToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationBaseBidCompetitiveBidToJSONTyped(value?: V0BidRecommendationBaseBidCompetitiveBid | null, ignoreDiscriminator: boolean = false): any {

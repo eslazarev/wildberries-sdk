@@ -61,8 +61,8 @@ export function ApiMetaDeleteResponsesFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApiMetaDeleteResponsesToJSON(json: any): ApiMetaDeleteResponses {
-    return ApiMetaDeleteResponsesToJSONTyped(json, false);
+export function ApiMetaDeleteResponsesToJSON(value?: ApiMetaDeleteResponses | null): any {
+    return ApiMetaDeleteResponsesToJSONTyped(value, false);
 }
 
 export function ApiMetaDeleteResponsesToJSONTyped(value?: ApiMetaDeleteResponses | null, ignoreDiscriminator: boolean = false): any {

@@ -53,8 +53,8 @@ export function PostV1FeedbacksAnswerRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function PostV1FeedbacksAnswerRequestToJSON(json: any): PostV1FeedbacksAnswerRequest {
-    return PostV1FeedbacksAnswerRequestToJSONTyped(json, false);
+export function PostV1FeedbacksAnswerRequestToJSON(value?: PostV1FeedbacksAnswerRequest | null): any {
+    return PostV1FeedbacksAnswerRequestToJSONTyped(value, false);
 }
 
 export function PostV1FeedbacksAnswerRequestToJSONTyped(value?: PostV1FeedbacksAnswerRequest | null, ignoreDiscriminator: boolean = false): any {

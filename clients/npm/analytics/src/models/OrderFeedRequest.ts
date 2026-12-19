@@ -87,8 +87,8 @@ export function OrderFeedRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function OrderFeedRequestToJSON(json: any): OrderFeedRequest {
-    return OrderFeedRequestToJSONTyped(json, false);
+export function OrderFeedRequestToJSON(value?: OrderFeedRequest | null): any {
+    return OrderFeedRequestToJSONTyped(value, false);
 }
 
 export function OrderFeedRequestToJSONTyped(value?: OrderFeedRequest | null, ignoreDiscriminator: boolean = false): any {

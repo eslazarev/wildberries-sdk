@@ -51,8 +51,8 @@ export function RequestDownloadParamsInnerFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function RequestDownloadParamsInnerToJSON(json: any): RequestDownloadParamsInner {
-    return RequestDownloadParamsInnerToJSONTyped(json, false);
+export function RequestDownloadParamsInnerToJSON(value?: RequestDownloadParamsInner | null): any {
+    return RequestDownloadParamsInnerToJSONTyped(value, false);
 }
 
 export function RequestDownloadParamsInnerToJSONTyped(value?: RequestDownloadParamsInner | null, ignoreDiscriminator: boolean = false): any {

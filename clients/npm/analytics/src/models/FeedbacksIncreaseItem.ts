@@ -125,8 +125,8 @@ export function FeedbacksIncreaseItemFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function FeedbacksIncreaseItemToJSON(json: any): FeedbacksIncreaseItem {
-    return FeedbacksIncreaseItemToJSONTyped(json, false);
+export function FeedbacksIncreaseItemToJSON(value?: FeedbacksIncreaseItem | null): any {
+    return FeedbacksIncreaseItemToJSONTyped(value, false);
 }
 
 export function FeedbacksIncreaseItemToJSONTyped(value?: FeedbacksIncreaseItem | null, ignoreDiscriminator: boolean = false): any {

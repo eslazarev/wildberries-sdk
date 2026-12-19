@@ -61,8 +61,8 @@ export function B2BWholesaleInnerFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function B2BWholesaleInnerToJSON(json: any): B2BWholesaleInner {
-    return B2BWholesaleInnerToJSONTyped(json, false);
+export function B2BWholesaleInnerToJSON(value?: B2BWholesaleInner | null): any {
+    return B2BWholesaleInnerToJSONTyped(value, false);
 }
 
 export function B2BWholesaleInnerToJSONTyped(value?: B2BWholesaleInner | null, ignoreDiscriminator: boolean = false): any {

@@ -81,8 +81,8 @@ export function ItemHistoryRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ItemHistoryRequestToJSON(json: any): ItemHistoryRequest {
-    return ItemHistoryRequestToJSONTyped(json, false);
+export function ItemHistoryRequestToJSON(value?: ItemHistoryRequest | null): any {
+    return ItemHistoryRequestToJSONTyped(value, false);
 }
 
 export function ItemHistoryRequestToJSONTyped(value?: ItemHistoryRequest | null, ignoreDiscriminator: boolean = false): any {

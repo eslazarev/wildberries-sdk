@@ -54,8 +54,8 @@ export function StatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Stat
     };
 }
 
-export function StatToJSON(json: any): Stat {
-    return StatToJSONTyped(json, false);
+export function StatToJSON(value?: Stat | null): any {
+    return StatToJSONTyped(value, false);
 }
 
 export function StatToJSONTyped(value?: Stat | null, ignoreDiscriminator: boolean = false): any {

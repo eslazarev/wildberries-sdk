@@ -89,8 +89,8 @@ export function GroupedHistoryRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function GroupedHistoryRequestToJSON(json: any): GroupedHistoryRequest {
-    return GroupedHistoryRequestToJSONTyped(json, false);
+export function GroupedHistoryRequestToJSON(value?: GroupedHistoryRequest | null): any {
+    return GroupedHistoryRequestToJSONTyped(value, false);
 }
 
 export function GroupedHistoryRequestToJSONTyped(value?: GroupedHistoryRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function ApiOrdersMetaDetailsResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ApiOrdersMetaDetailsResponseToJSON(json: any): ApiOrdersMetaDetailsResponse {
-    return ApiOrdersMetaDetailsResponseToJSONTyped(json, false);
+export function ApiOrdersMetaDetailsResponseToJSON(value?: ApiOrdersMetaDetailsResponse | null): any {
+    return ApiOrdersMetaDetailsResponseToJSONTyped(value, false);
 }
 
 export function ApiOrdersMetaDetailsResponseToJSONTyped(value?: ApiOrdersMetaDetailsResponse | null, ignoreDiscriminator: boolean = false): any {

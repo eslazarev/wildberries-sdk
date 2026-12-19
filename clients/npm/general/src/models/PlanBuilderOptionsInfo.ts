@@ -86,8 +86,8 @@ export function PlanBuilderOptionsInfoFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function PlanBuilderOptionsInfoToJSON(json: any): PlanBuilderOptionsInfo {
-    return PlanBuilderOptionsInfoToJSONTyped(json, false);
+export function PlanBuilderOptionsInfoToJSON(value?: PlanBuilderOptionsInfo | null): any {
+    return PlanBuilderOptionsInfoToJSONTyped(value, false);
 }
 
 export function PlanBuilderOptionsInfoToJSONTyped(value?: PlanBuilderOptionsInfo | null, ignoreDiscriminator: boolean = false): any {

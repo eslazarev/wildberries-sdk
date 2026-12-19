@@ -55,8 +55,8 @@ export function InventoryWbResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function InventoryWbResponseToJSON(json: any): InventoryWbResponse {
-    return InventoryWbResponseToJSONTyped(json, false);
+export function InventoryWbResponseToJSON(value?: InventoryWbResponse | null): any {
+    return InventoryWbResponseToJSONTyped(value, false);
 }
 
 export function InventoryWbResponseToJSONTyped(value?: InventoryWbResponse | null, ignoreDiscriminator: boolean = false): any {

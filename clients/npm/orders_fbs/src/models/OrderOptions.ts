@@ -50,8 +50,8 @@ export function OrderOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function OrderOptionsToJSON(json: any): OrderOptions {
-    return OrderOptionsToJSONTyped(json, false);
+export function OrderOptionsToJSON(value?: OrderOptions | null): any {
+    return OrderOptionsToJSONTyped(value, false);
 }
 
 export function OrderOptionsToJSONTyped(value?: OrderOptions | null, ignoreDiscriminator: boolean = false): any {

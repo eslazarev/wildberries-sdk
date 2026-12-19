@@ -53,8 +53,8 @@ export function V3ArchiveOrderStatusFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function V3ArchiveOrderStatusToJSON(json: any): V3ArchiveOrderStatus {
-    return V3ArchiveOrderStatusToJSONTyped(json, false);
+export function V3ArchiveOrderStatusToJSON(value?: V3ArchiveOrderStatus | null): any {
+    return V3ArchiveOrderStatusToJSONTyped(value, false);
 }
 
 export function V3ArchiveOrderStatusToJSONTyped(value?: V3ArchiveOrderStatus | null, ignoreDiscriminator: boolean = false): any {

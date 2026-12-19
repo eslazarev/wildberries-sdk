@@ -96,8 +96,8 @@ export function InventoryHistoryReportReqParamsFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function InventoryHistoryReportReqParamsToJSON(json: any): InventoryHistoryReportReqParams {
-    return InventoryHistoryReportReqParamsToJSONTyped(json, false);
+export function InventoryHistoryReportReqParamsToJSON(value?: InventoryHistoryReportReqParams | null): any {
+    return InventoryHistoryReportReqParamsToJSONTyped(value, false);
 }
 
 export function InventoryHistoryReportReqParamsToJSONTyped(value?: InventoryHistoryReportReqParams | null, ignoreDiscriminator: boolean = false): any {

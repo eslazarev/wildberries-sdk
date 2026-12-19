@@ -55,8 +55,8 @@ export function ApiOrderClientInfoRespFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApiOrderClientInfoRespToJSON(json: any): ApiOrderClientInfoResp {
-    return ApiOrderClientInfoRespToJSONTyped(json, false);
+export function ApiOrderClientInfoRespToJSON(value?: ApiOrderClientInfoResp | null): any {
+    return ApiOrderClientInfoRespToJSONTyped(value, false);
 }
 
 export function ApiOrderClientInfoRespToJSONTyped(value?: ApiOrderClientInfoResp | null, ignoreDiscriminator: boolean = false): any {

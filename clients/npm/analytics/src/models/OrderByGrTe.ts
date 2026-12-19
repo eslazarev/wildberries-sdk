@@ -89,8 +89,8 @@ export function OrderByGrTeFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function OrderByGrTeToJSON(json: any): OrderByGrTe {
-    return OrderByGrTeToJSONTyped(json, false);
+export function OrderByGrTeToJSON(value?: OrderByGrTe | null): any {
+    return OrderByGrTeToJSONTyped(value, false);
 }
 
 export function OrderByGrTeToJSONTyped(value?: OrderByGrTe | null, ignoreDiscriminator: boolean = false): any {

@@ -53,8 +53,8 @@ export function ApiGTINFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
     };
 }
 
-export function ApiGTINToJSON(json: any): ApiGTIN {
-    return ApiGTINToJSONTyped(json, false);
+export function ApiGTINToJSON(value?: ApiGTIN | null): any {
+    return ApiGTINToJSONTyped(value, false);
 }
 
 export function ApiGTINToJSONTyped(value?: ApiGTIN | null, ignoreDiscriminator: boolean = false): any {

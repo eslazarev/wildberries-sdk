@@ -140,8 +140,8 @@ export function TableGroupRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function TableGroupRequestToJSON(json: any): TableGroupRequest {
-    return TableGroupRequestToJSONTyped(json, false);
+export function TableGroupRequestToJSON(value?: TableGroupRequest | null): any {
+    return TableGroupRequestToJSONTyped(value, false);
 }
 
 export function TableGroupRequestToJSONTyped(value?: TableGroupRequest | null, ignoreDiscriminator: boolean = false): any {

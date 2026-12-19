@@ -51,8 +51,8 @@ export function GetV1SellerInfo402ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GetV1SellerInfo402ResponseToJSON(json: any): GetV1SellerInfo402Response {
-    return GetV1SellerInfo402ResponseToJSONTyped(json, false);
+export function GetV1SellerInfo402ResponseToJSON(value?: GetV1SellerInfo402Response | null): any {
+    return GetV1SellerInfo402ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SellerInfo402ResponseToJSONTyped(value?: GetV1SellerInfo402Response | null, ignoreDiscriminator: boolean = false): any {

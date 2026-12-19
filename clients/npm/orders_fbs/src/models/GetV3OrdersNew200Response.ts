@@ -55,8 +55,8 @@ export function GetV3OrdersNew200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetV3OrdersNew200ResponseToJSON(json: any): GetV3OrdersNew200Response {
-    return GetV3OrdersNew200ResponseToJSONTyped(json, false);
+export function GetV3OrdersNew200ResponseToJSON(value?: GetV3OrdersNew200Response | null): any {
+    return GetV3OrdersNew200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3OrdersNew200ResponseToJSONTyped(value?: GetV3OrdersNew200Response | null, ignoreDiscriminator: boolean = false): any {

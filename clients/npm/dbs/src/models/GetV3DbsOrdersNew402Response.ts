@@ -51,8 +51,8 @@ export function GetV3DbsOrdersNew402ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV3DbsOrdersNew402ResponseToJSON(json: any): GetV3DbsOrdersNew402Response {
-    return GetV3DbsOrdersNew402ResponseToJSONTyped(json, false);
+export function GetV3DbsOrdersNew402ResponseToJSON(value?: GetV3DbsOrdersNew402Response | null): any {
+    return GetV3DbsOrdersNew402ResponseToJSONTyped(value, false);
 }
 
 export function GetV3DbsOrdersNew402ResponseToJSONTyped(value?: GetV3DbsOrdersNew402Response | null, ignoreDiscriminator: boolean = false): any {

@@ -79,8 +79,8 @@ export function StatisticsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function StatisticsToJSON(json: any): Statistics {
-    return StatisticsToJSONTyped(json, false);
+export function StatisticsToJSON(value?: Statistics | null): any {
+    return StatisticsToJSONTyped(value, false);
 }
 
 export function StatisticsToJSONTyped(value?: Statistics | null, ignoreDiscriminator: boolean = false): any {

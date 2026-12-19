@@ -98,8 +98,8 @@ export function PostV2NmReportDownloadsRequestFromJSONTyped(json: any, ignoreDis
     }
 }
 
-export function PostV2NmReportDownloadsRequestToJSON(json: any): any {
-    return PostV2NmReportDownloadsRequestToJSONTyped(json, false);
+export function PostV2NmReportDownloadsRequestToJSON(value?: PostV2NmReportDownloadsRequest | null): any {
+    return PostV2NmReportDownloadsRequestToJSONTyped(value, false);
 }
 
 export function PostV2NmReportDownloadsRequestToJSONTyped(value?: PostV2NmReportDownloadsRequest | null, ignoreDiscriminator: boolean = false): any {

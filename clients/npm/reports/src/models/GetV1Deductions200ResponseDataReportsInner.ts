@@ -131,8 +131,8 @@ export function GetV1Deductions200ResponseDataReportsInnerFromJSONTyped(json: an
     };
 }
 
-export function GetV1Deductions200ResponseDataReportsInnerToJSON(json: any): GetV1Deductions200ResponseDataReportsInner {
-    return GetV1Deductions200ResponseDataReportsInnerToJSONTyped(json, false);
+export function GetV1Deductions200ResponseDataReportsInnerToJSON(value?: GetV1Deductions200ResponseDataReportsInner | null): any {
+    return GetV1Deductions200ResponseDataReportsInnerToJSONTyped(value, false);
 }
 
 export function GetV1Deductions200ResponseDataReportsInnerToJSONTyped(value?: GetV1Deductions200ResponseDataReportsInner | null, ignoreDiscriminator: boolean = false): any {

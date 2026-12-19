@@ -53,8 +53,8 @@ export function GetV1SellerDownloadId202ResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetV1SellerDownloadId202ResponseToJSON(json: any): GetV1SellerDownloadId202Response {
-    return GetV1SellerDownloadId202ResponseToJSONTyped(json, false);
+export function GetV1SellerDownloadId202ResponseToJSON(value?: GetV1SellerDownloadId202Response | null): any {
+    return GetV1SellerDownloadId202ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SellerDownloadId202ResponseToJSONTyped(value?: GetV1SellerDownloadId202Response | null, ignoreDiscriminator: boolean = false): any {

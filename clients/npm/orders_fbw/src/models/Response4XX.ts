@@ -88,8 +88,8 @@ export function Response4XXFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function Response4XXToJSON(json: any): Response4XX {
-    return Response4XXToJSONTyped(json, false);
+export function Response4XXToJSON(value?: Response4XX | null): any {
+    return Response4XXToJSONTyped(value, false);
 }
 
 export function Response4XXToJSONTyped(value?: Response4XX | null, ignoreDiscriminator: boolean = false): any {

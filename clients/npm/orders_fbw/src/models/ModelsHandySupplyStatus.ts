@@ -48,10 +48,10 @@ export function ModelsHandySupplyStatusFromJSONTyped(json: any, ignoreDiscrimina
 }
 
 export function ModelsHandySupplyStatusToJSON(value?: ModelsHandySupplyStatus | null): any {
-    return value as any;
+    return ModelsHandySupplyStatusToJSONTyped(value, false);
 }
 
-export function ModelsHandySupplyStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): ModelsHandySupplyStatus {
-    return value as ModelsHandySupplyStatus;
+export function ModelsHandySupplyStatusToJSONTyped(value?: ModelsHandySupplyStatus | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

@@ -53,8 +53,8 @@ export function AdvertSubcategoryFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AdvertSubcategoryToJSON(json: any): AdvertSubcategory {
-    return AdvertSubcategoryToJSONTyped(json, false);
+export function AdvertSubcategoryToJSON(value?: AdvertSubcategory | null): any {
+    return AdvertSubcategoryToJSONTyped(value, false);
 }
 
 export function AdvertSubcategoryToJSONTyped(value?: AdvertSubcategory | null, ignoreDiscriminator: boolean = false): any {

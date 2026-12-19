@@ -101,8 +101,8 @@ export function ModelsDraftItemItemFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ModelsDraftItemItemToJSON(json: any): ModelsDraftItemItem {
-    return ModelsDraftItemItemToJSONTyped(json, false);
+export function ModelsDraftItemItemToJSON(value?: ModelsDraftItemItem | null): any {
+    return ModelsDraftItemItemToJSONTyped(value, false);
 }
 
 export function ModelsDraftItemItemToJSONTyped(value?: ModelsDraftItemItem | null, ignoreDiscriminator: boolean = false): any {

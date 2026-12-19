@@ -96,8 +96,8 @@ export function CommonDispatchOfficeFiltersFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function CommonDispatchOfficeFiltersToJSON(json: any): CommonDispatchOfficeFilters {
-    return CommonDispatchOfficeFiltersToJSONTyped(json, false);
+export function CommonDispatchOfficeFiltersToJSON(value?: CommonDispatchOfficeFilters | null): any {
+    return CommonDispatchOfficeFiltersToJSONTyped(value, false);
 }
 
 export function CommonDispatchOfficeFiltersToJSONTyped(value?: CommonDispatchOfficeFilters | null, ignoreDiscriminator: boolean = false): any {

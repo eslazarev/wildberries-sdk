@@ -172,8 +172,8 @@ export function StatisticsPastFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function StatisticsPastToJSON(json: any): StatisticsPast {
-    return StatisticsPastToJSONTyped(json, false);
+export function StatisticsPastToJSON(value?: StatisticsPast | null): any {
+    return StatisticsPastToJSONTyped(value, false);
 }
 
 export function StatisticsPastToJSONTyped(value?: StatisticsPast | null, ignoreDiscriminator: boolean = false): any {

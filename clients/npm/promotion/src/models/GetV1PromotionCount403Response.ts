@@ -81,8 +81,8 @@ export function GetV1PromotionCount403ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1PromotionCount403ResponseToJSON(json: any): GetV1PromotionCount403Response {
-    return GetV1PromotionCount403ResponseToJSONTyped(json, false);
+export function GetV1PromotionCount403ResponseToJSON(value?: GetV1PromotionCount403Response | null): any {
+    return GetV1PromotionCount403ResponseToJSONTyped(value, false);
 }
 
 export function GetV1PromotionCount403ResponseToJSONTyped(value?: GetV1PromotionCount403Response | null, ignoreDiscriminator: boolean = false): any {

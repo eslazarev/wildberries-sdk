@@ -52,8 +52,8 @@ export function TableGroupItemMetricsVisibilityFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function TableGroupItemMetricsVisibilityToJSON(json: any): TableGroupItemMetricsVisibility {
-    return TableGroupItemMetricsVisibilityToJSONTyped(json, false);
+export function TableGroupItemMetricsVisibilityToJSON(value?: TableGroupItemMetricsVisibility | null): any {
+    return TableGroupItemMetricsVisibilityToJSONTyped(value, false);
 }
 
 export function TableGroupItemMetricsVisibilityToJSONTyped(value?: TableGroupItemMetricsVisibility | null, ignoreDiscriminator: boolean = false): any {

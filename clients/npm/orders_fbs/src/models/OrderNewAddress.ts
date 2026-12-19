@@ -61,8 +61,8 @@ export function OrderNewAddressFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function OrderNewAddressToJSON(json: any): OrderNewAddress {
-    return OrderNewAddressToJSONTyped(json, false);
+export function OrderNewAddressToJSON(value?: OrderNewAddress | null): any {
+    return OrderNewAddressToJSONTyped(value, false);
 }
 
 export function OrderNewAddressToJSONTyped(value?: OrderNewAddress | null, ignoreDiscriminator: boolean = false): any {

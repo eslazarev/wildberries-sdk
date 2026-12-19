@@ -60,8 +60,8 @@ export function PostV2CardsUploadAddRequestFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PostV2CardsUploadAddRequestToJSON(json: any): PostV2CardsUploadAddRequest {
-    return PostV2CardsUploadAddRequestToJSONTyped(json, false);
+export function PostV2CardsUploadAddRequestToJSON(value?: PostV2CardsUploadAddRequest | null): any {
+    return PostV2CardsUploadAddRequestToJSONTyped(value, false);
 }
 
 export function PostV2CardsUploadAddRequestToJSONTyped(value?: PostV2CardsUploadAddRequest | null, ignoreDiscriminator: boolean = false): any {

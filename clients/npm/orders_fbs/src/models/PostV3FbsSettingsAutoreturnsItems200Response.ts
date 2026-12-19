@@ -55,8 +55,8 @@ export function PostV3FbsSettingsAutoreturnsItems200ResponseFromJSONTyped(json: 
     };
 }
 
-export function PostV3FbsSettingsAutoreturnsItems200ResponseToJSON(json: any): PostV3FbsSettingsAutoreturnsItems200Response {
-    return PostV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(json, false);
+export function PostV3FbsSettingsAutoreturnsItems200ResponseToJSON(value?: PostV3FbsSettingsAutoreturnsItems200Response | null): any {
+    return PostV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3FbsSettingsAutoreturnsItems200ResponseToJSONTyped(value?: PostV3FbsSettingsAutoreturnsItems200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -93,8 +93,8 @@ export function GetV1Upd200ResponseInnerFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function GetV1Upd200ResponseInnerToJSON(json: any): GetV1Upd200ResponseInner {
-    return GetV1Upd200ResponseInnerToJSONTyped(json, false);
+export function GetV1Upd200ResponseInnerToJSON(value?: GetV1Upd200ResponseInner | null): any {
+    return GetV1Upd200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1Upd200ResponseInnerToJSONTyped(value?: GetV1Upd200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

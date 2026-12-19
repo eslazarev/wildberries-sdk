@@ -200,8 +200,8 @@ export function SupplyFromJSONTyped(json: any, ignoreDiscriminator: boolean): Su
     };
 }
 
-export function SupplyToJSON(json: any): Supply {
-    return SupplyToJSONTyped(json, false);
+export function SupplyToJSON(value?: Supply | null): any {
+    return SupplyToJSONTyped(value, false);
 }
 
 export function SupplyToJSONTyped(value?: Supply | null, ignoreDiscriminator: boolean = false): any {

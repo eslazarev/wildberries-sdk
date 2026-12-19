@@ -25,14 +25,14 @@ export interface OrderNewDBSOptions {
      *   - `true` — B2B-продажа
      * 
      */
-    isB2b: boolean;
+    isB2B: boolean;
 }
 
 /**
  * Check if a given object implements the OrderNewDBSOptions interface.
  */
 export function instanceOfOrderNewDBSOptions(value: object): value is OrderNewDBSOptions {
-    if (!('isB2b' in value) || value['isB2b'] === undefined) return false;
+    if (!('isB2B' in value) || value['isB2B'] === undefined) return false;
     return true;
 }
 
@@ -46,12 +46,12 @@ export function OrderNewDBSOptionsFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'isB2b': json['isB2b'],
+        'isB2B': json['isB2B'],
     };
 }
 
-export function OrderNewDBSOptionsToJSON(json: any): OrderNewDBSOptions {
-    return OrderNewDBSOptionsToJSONTyped(json, false);
+export function OrderNewDBSOptionsToJSON(value?: OrderNewDBSOptions | null): any {
+    return OrderNewDBSOptionsToJSONTyped(value, false);
 }
 
 export function OrderNewDBSOptionsToJSONTyped(value?: OrderNewDBSOptions | null, ignoreDiscriminator: boolean = false): any {
@@ -61,7 +61,7 @@ export function OrderNewDBSOptionsToJSONTyped(value?: OrderNewDBSOptions | null,
 
     return {
         
-        'isB2b': value['isB2b'],
+        'isB2B': value['isB2B'],
     };
 }
 

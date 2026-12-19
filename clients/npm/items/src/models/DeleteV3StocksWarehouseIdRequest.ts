@@ -47,8 +47,8 @@ export function DeleteV3StocksWarehouseIdRequestFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function DeleteV3StocksWarehouseIdRequestToJSON(json: any): DeleteV3StocksWarehouseIdRequest {
-    return DeleteV3StocksWarehouseIdRequestToJSONTyped(json, false);
+export function DeleteV3StocksWarehouseIdRequestToJSON(value?: DeleteV3StocksWarehouseIdRequest | null): any {
+    return DeleteV3StocksWarehouseIdRequestToJSONTyped(value, false);
 }
 
 export function DeleteV3StocksWarehouseIdRequestToJSONTyped(value?: DeleteV3StocksWarehouseIdRequest | null, ignoreDiscriminator: boolean = false): any {

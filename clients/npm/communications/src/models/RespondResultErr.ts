@@ -70,8 +70,8 @@ export function RespondResultErrFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function RespondResultErrToJSON(json: any): RespondResultErr {
-    return RespondResultErrToJSONTyped(json, false);
+export function RespondResultErrToJSON(value?: RespondResultErr | null): any {
+    return RespondResultErrToJSONTyped(value, false);
 }
 
 export function RespondResultErrToJSONTyped(value?: RespondResultErr | null, ignoreDiscriminator: boolean = false): any {

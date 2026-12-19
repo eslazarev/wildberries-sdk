@@ -54,8 +54,8 @@ export function V0AutobidPositionRangeResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function V0AutobidPositionRangeResponseToJSON(json: any): V0AutobidPositionRangeResponse {
-    return V0AutobidPositionRangeResponseToJSONTyped(json, false);
+export function V0AutobidPositionRangeResponseToJSON(value?: V0AutobidPositionRangeResponse | null): any {
+    return V0AutobidPositionRangeResponseToJSONTyped(value, false);
 }
 
 export function V0AutobidPositionRangeResponseToJSONTyped(value?: V0AutobidPositionRangeResponse | null, ignoreDiscriminator: boolean = false): any {

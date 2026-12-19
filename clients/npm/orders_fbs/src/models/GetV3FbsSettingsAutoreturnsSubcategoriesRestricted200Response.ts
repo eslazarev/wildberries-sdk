@@ -61,8 +61,8 @@ export function GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseFro
     };
 }
 
-export function GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseToJSON(json: any): GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response {
-    return GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseToJSONTyped(json, false);
+export function GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseToJSON(value?: GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response | null): any {
+    return GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseToJSONTyped(value?: GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response | null, ignoreDiscriminator: boolean = false): any {

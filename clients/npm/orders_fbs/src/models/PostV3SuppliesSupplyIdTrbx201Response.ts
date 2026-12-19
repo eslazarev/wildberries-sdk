@@ -47,8 +47,8 @@ export function PostV3SuppliesSupplyIdTrbx201ResponseFromJSONTyped(json: any, ig
     };
 }
 
-export function PostV3SuppliesSupplyIdTrbx201ResponseToJSON(json: any): PostV3SuppliesSupplyIdTrbx201Response {
-    return PostV3SuppliesSupplyIdTrbx201ResponseToJSONTyped(json, false);
+export function PostV3SuppliesSupplyIdTrbx201ResponseToJSON(value?: PostV3SuppliesSupplyIdTrbx201Response | null): any {
+    return PostV3SuppliesSupplyIdTrbx201ResponseToJSONTyped(value, false);
 }
 
 export function PostV3SuppliesSupplyIdTrbx201ResponseToJSONTyped(value?: PostV3SuppliesSupplyIdTrbx201Response | null, ignoreDiscriminator: boolean = false): any {

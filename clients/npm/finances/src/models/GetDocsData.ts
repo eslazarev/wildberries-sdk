@@ -56,8 +56,8 @@ export function GetDocsDataFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function GetDocsDataToJSON(json: any): GetDocsData {
-    return GetDocsDataToJSONTyped(json, false);
+export function GetDocsDataToJSON(value?: GetDocsData | null): any {
+    return GetDocsDataToJSONTyped(value, false);
 }
 
 export function GetDocsDataToJSONTyped(value?: GetDocsData | null, ignoreDiscriminator: boolean = false): any {

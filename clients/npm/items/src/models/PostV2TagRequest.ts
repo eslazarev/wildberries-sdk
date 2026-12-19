@@ -60,8 +60,8 @@ export function PostV2TagRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function PostV2TagRequestToJSON(json: any): PostV2TagRequest {
-    return PostV2TagRequestToJSONTyped(json, false);
+export function PostV2TagRequestToJSON(value?: PostV2TagRequest | null): any {
+    return PostV2TagRequestToJSONTyped(value, false);
 }
 
 export function PostV2TagRequestToJSONTyped(value?: PostV2TagRequest | null, ignoreDiscriminator: boolean = false): any {

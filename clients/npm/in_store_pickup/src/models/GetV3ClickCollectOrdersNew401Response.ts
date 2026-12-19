@@ -81,8 +81,8 @@ export function GetV3ClickCollectOrdersNew401ResponseFromJSONTyped(json: any, ig
     };
 }
 
-export function GetV3ClickCollectOrdersNew401ResponseToJSON(json: any): GetV3ClickCollectOrdersNew401Response {
-    return GetV3ClickCollectOrdersNew401ResponseToJSONTyped(json, false);
+export function GetV3ClickCollectOrdersNew401ResponseToJSON(value?: GetV3ClickCollectOrdersNew401Response | null): any {
+    return GetV3ClickCollectOrdersNew401ResponseToJSONTyped(value, false);
 }
 
 export function GetV3ClickCollectOrdersNew401ResponseToJSONTyped(value?: GetV3ClickCollectOrdersNew401Response | null, ignoreDiscriminator: boolean = false): any {

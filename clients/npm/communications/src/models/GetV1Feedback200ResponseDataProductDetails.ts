@@ -76,8 +76,8 @@ export function GetV1Feedback200ResponseDataProductDetailsFromJSONTyped(json: an
     };
 }
 
-export function GetV1Feedback200ResponseDataProductDetailsToJSON(json: any): GetV1Feedback200ResponseDataProductDetails {
-    return GetV1Feedback200ResponseDataProductDetailsToJSONTyped(json, false);
+export function GetV1Feedback200ResponseDataProductDetailsToJSON(value?: GetV1Feedback200ResponseDataProductDetails | null): any {
+    return GetV1Feedback200ResponseDataProductDetailsToJSONTyped(value, false);
 }
 
 export function GetV1Feedback200ResponseDataProductDetailsToJSONTyped(value?: GetV1Feedback200ResponseDataProductDetails | null, ignoreDiscriminator: boolean = false): any {

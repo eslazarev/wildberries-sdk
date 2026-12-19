@@ -71,8 +71,8 @@ export function PostV1AcquiringList400ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function PostV1AcquiringList400ResponseToJSON(json: any): PostV1AcquiringList400Response {
-    return PostV1AcquiringList400ResponseToJSONTyped(json, false);
+export function PostV1AcquiringList400ResponseToJSON(value?: PostV1AcquiringList400Response | null): any {
+    return PostV1AcquiringList400ResponseToJSONTyped(value, false);
 }
 
 export function PostV1AcquiringList400ResponseToJSONTyped(value?: PostV1AcquiringList400Response | null, ignoreDiscriminator: boolean = false): any {

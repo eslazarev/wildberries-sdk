@@ -53,8 +53,8 @@ export function UpdateBlockedFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function UpdateBlockedToJSON(json: any): UpdateBlocked {
-    return UpdateBlockedToJSONTyped(json, false);
+export function UpdateBlockedToJSON(value?: UpdateBlocked | null): any {
+    return UpdateBlockedToJSONTyped(value, false);
 }
 
 export function UpdateBlockedToJSONTyped(value?: UpdateBlocked | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function MediaErrorsFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function MediaErrorsToJSON(json: any): MediaErrors {
-    return MediaErrorsToJSONTyped(json, false);
+export function MediaErrorsToJSON(value?: MediaErrors | null): any {
+    return MediaErrorsToJSONTyped(value, false);
 }
 
 export function MediaErrorsToJSONTyped(value?: MediaErrors | null, ignoreDiscriminator: boolean = false): any {

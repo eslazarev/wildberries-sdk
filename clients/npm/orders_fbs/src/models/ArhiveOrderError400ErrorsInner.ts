@@ -56,8 +56,8 @@ export function ArhiveOrderError400ErrorsInnerFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function ArhiveOrderError400ErrorsInnerToJSON(json: any): ArhiveOrderError400ErrorsInner {
-    return ArhiveOrderError400ErrorsInnerToJSONTyped(json, false);
+export function ArhiveOrderError400ErrorsInnerToJSON(value?: ArhiveOrderError400ErrorsInner | null): any {
+    return ArhiveOrderError400ErrorsInnerToJSONTyped(value, false);
 }
 
 export function ArhiveOrderError400ErrorsInnerToJSONTyped(value?: ArhiveOrderError400ErrorsInner | null, ignoreDiscriminator: boolean = false): any {

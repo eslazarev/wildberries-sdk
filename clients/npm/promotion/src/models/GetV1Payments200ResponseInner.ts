@@ -88,8 +88,8 @@ export function GetV1Payments200ResponseInnerFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV1Payments200ResponseInnerToJSON(json: any): GetV1Payments200ResponseInner {
-    return GetV1Payments200ResponseInnerToJSONTyped(json, false);
+export function GetV1Payments200ResponseInnerToJSON(value?: GetV1Payments200ResponseInner | null): any {
+    return GetV1Payments200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1Payments200ResponseInnerToJSONTyped(value?: GetV1Payments200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

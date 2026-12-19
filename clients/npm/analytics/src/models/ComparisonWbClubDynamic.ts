@@ -95,8 +95,8 @@ export function ComparisonWbClubDynamicFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ComparisonWbClubDynamicToJSON(json: any): ComparisonWbClubDynamic {
-    return ComparisonWbClubDynamicToJSONTyped(json, false);
+export function ComparisonWbClubDynamicToJSON(value?: ComparisonWbClubDynamic | null): any {
+    return ComparisonWbClubDynamicToJSONTyped(value, false);
 }
 
 export function ComparisonWbClubDynamicToJSONTyped(value?: ComparisonWbClubDynamic | null, ignoreDiscriminator: boolean = false): any {

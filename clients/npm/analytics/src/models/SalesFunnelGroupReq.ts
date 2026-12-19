@@ -73,8 +73,8 @@ export function SalesFunnelGroupReqFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SalesFunnelGroupReqToJSON(json: any): SalesFunnelGroupReq {
-    return SalesFunnelGroupReqToJSONTyped(json, false);
+export function SalesFunnelGroupReqToJSON(value?: SalesFunnelGroupReq | null): any {
+    return SalesFunnelGroupReqToJSONTyped(value, false);
 }
 
 export function SalesFunnelGroupReqToJSONTyped(value?: SalesFunnelGroupReq | null, ignoreDiscriminator: boolean = false): any {

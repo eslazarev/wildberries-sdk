@@ -108,8 +108,8 @@ export function PostV2SeacatSaveAdRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function PostV2SeacatSaveAdRequestToJSON(json: any): PostV2SeacatSaveAdRequest {
-    return PostV2SeacatSaveAdRequestToJSONTyped(json, false);
+export function PostV2SeacatSaveAdRequestToJSON(value?: PostV2SeacatSaveAdRequest | null): any {
+    return PostV2SeacatSaveAdRequestToJSONTyped(value, false);
 }
 
 export function PostV2SeacatSaveAdRequestToJSONTyped(value?: PostV2SeacatSaveAdRequest | null, ignoreDiscriminator: boolean = false): any {

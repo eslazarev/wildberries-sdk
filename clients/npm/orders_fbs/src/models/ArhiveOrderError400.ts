@@ -86,8 +86,8 @@ export function ArhiveOrderError400FromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ArhiveOrderError400ToJSON(json: any): ArhiveOrderError400 {
-    return ArhiveOrderError400ToJSONTyped(json, false);
+export function ArhiveOrderError400ToJSON(value?: ArhiveOrderError400 | null): any {
+    return ArhiveOrderError400ToJSONTyped(value, false);
 }
 
 export function ArhiveOrderError400ToJSONTyped(value?: ArhiveOrderError400 | null, ignoreDiscriminator: boolean = false): any {

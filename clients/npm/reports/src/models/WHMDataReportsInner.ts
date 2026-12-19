@@ -94,8 +94,8 @@ export function WHMDataReportsInnerFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function WHMDataReportsInnerToJSON(json: any): WHMDataReportsInner {
-    return WHMDataReportsInnerToJSONTyped(json, false);
+export function WHMDataReportsInnerToJSON(value?: WHMDataReportsInner | null): any {
+    return WHMDataReportsInnerToJSONTyped(value, false);
 }
 
 export function WHMDataReportsInnerToJSONTyped(value?: WHMDataReportsInner | null, ignoreDiscriminator: boolean = false): any {

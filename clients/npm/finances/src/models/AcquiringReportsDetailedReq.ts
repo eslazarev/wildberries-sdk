@@ -79,8 +79,8 @@ export function AcquiringReportsDetailedReqFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AcquiringReportsDetailedReqToJSON(json: any): AcquiringReportsDetailedReq {
-    return AcquiringReportsDetailedReqToJSONTyped(json, false);
+export function AcquiringReportsDetailedReqToJSON(value?: AcquiringReportsDetailedReq | null): any {
+    return AcquiringReportsDetailedReqToJSONTyped(value, false);
 }
 
 export function AcquiringReportsDetailedReqToJSONTyped(value?: AcquiringReportsDetailedReq | null, ignoreDiscriminator: boolean = false): any {

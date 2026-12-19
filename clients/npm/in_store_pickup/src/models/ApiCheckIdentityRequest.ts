@@ -51,8 +51,8 @@ export function ApiCheckIdentityRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ApiCheckIdentityRequestToJSON(json: any): ApiCheckIdentityRequest {
-    return ApiCheckIdentityRequestToJSONTyped(json, false);
+export function ApiCheckIdentityRequestToJSON(value?: ApiCheckIdentityRequest | null): any {
+    return ApiCheckIdentityRequestToJSONTyped(value, false);
 }
 
 export function ApiCheckIdentityRequestToJSONTyped(value?: ApiCheckIdentityRequest | null, ignoreDiscriminator: boolean = false): any {

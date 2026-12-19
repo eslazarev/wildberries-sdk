@@ -47,8 +47,8 @@ export function NmReportCreateReportResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function NmReportCreateReportResponseToJSON(json: any): NmReportCreateReportResponse {
-    return NmReportCreateReportResponseToJSONTyped(json, false);
+export function NmReportCreateReportResponseToJSON(value?: NmReportCreateReportResponse | null): any {
+    return NmReportCreateReportResponseToJSONTyped(value, false);
 }
 
 export function NmReportCreateReportResponseToJSONTyped(value?: NmReportCreateReportResponse | null, ignoreDiscriminator: boolean = false): any {

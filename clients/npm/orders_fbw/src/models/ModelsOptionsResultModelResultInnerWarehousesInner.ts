@@ -83,8 +83,8 @@ export function ModelsOptionsResultModelResultInnerWarehousesInnerFromJSONTyped(
     };
 }
 
-export function ModelsOptionsResultModelResultInnerWarehousesInnerToJSON(json: any): ModelsOptionsResultModelResultInnerWarehousesInner {
-    return ModelsOptionsResultModelResultInnerWarehousesInnerToJSONTyped(json, false);
+export function ModelsOptionsResultModelResultInnerWarehousesInnerToJSON(value?: ModelsOptionsResultModelResultInnerWarehousesInner | null): any {
+    return ModelsOptionsResultModelResultInnerWarehousesInnerToJSONTyped(value, false);
 }
 
 export function ModelsOptionsResultModelResultInnerWarehousesInnerToJSONTyped(value?: ModelsOptionsResultModelResultInnerWarehousesInner | null, ignoreDiscriminator: boolean = false): any {

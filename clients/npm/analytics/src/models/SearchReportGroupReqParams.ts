@@ -127,8 +127,8 @@ export function SearchReportGroupReqParamsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function SearchReportGroupReqParamsToJSON(json: any): SearchReportGroupReqParams {
-    return SearchReportGroupReqParamsToJSONTyped(json, false);
+export function SearchReportGroupReqParamsToJSON(value?: SearchReportGroupReqParams | null): any {
+    return SearchReportGroupReqParamsToJSONTyped(value, false);
 }
 
 export function SearchReportGroupReqParamsToJSONTyped(value?: SearchReportGroupReqParams | null, ignoreDiscriminator: boolean = false): any {

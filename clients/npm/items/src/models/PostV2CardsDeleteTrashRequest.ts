@@ -46,8 +46,8 @@ export function PostV2CardsDeleteTrashRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV2CardsDeleteTrashRequestToJSON(json: any): PostV2CardsDeleteTrashRequest {
-    return PostV2CardsDeleteTrashRequestToJSONTyped(json, false);
+export function PostV2CardsDeleteTrashRequestToJSON(value?: PostV2CardsDeleteTrashRequest | null): any {
+    return PostV2CardsDeleteTrashRequestToJSONTyped(value, false);
 }
 
 export function PostV2CardsDeleteTrashRequestToJSONTyped(value?: PostV2CardsDeleteTrashRequest | null, ignoreDiscriminator: boolean = false): any {

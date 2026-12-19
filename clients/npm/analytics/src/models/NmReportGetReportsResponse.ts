@@ -55,8 +55,8 @@ export function NmReportGetReportsResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function NmReportGetReportsResponseToJSON(json: any): NmReportGetReportsResponse {
-    return NmReportGetReportsResponseToJSONTyped(json, false);
+export function NmReportGetReportsResponseToJSON(value?: NmReportGetReportsResponse | null): any {
+    return NmReportGetReportsResponseToJSONTyped(value, false);
 }
 
 export function NmReportGetReportsResponseToJSONTyped(value?: NmReportGetReportsResponse | null, ignoreDiscriminator: boolean = false): any {

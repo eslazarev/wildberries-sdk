@@ -62,8 +62,8 @@ export function PatchV1Bids200ResponseBidsInnerNmBidsInnerFromJSONTyped(json: an
     };
 }
 
-export function PatchV1Bids200ResponseBidsInnerNmBidsInnerToJSON(json: any): PatchV1Bids200ResponseBidsInnerNmBidsInner {
-    return PatchV1Bids200ResponseBidsInnerNmBidsInnerToJSONTyped(json, false);
+export function PatchV1Bids200ResponseBidsInnerNmBidsInnerToJSON(value?: PatchV1Bids200ResponseBidsInnerNmBidsInner | null): any {
+    return PatchV1Bids200ResponseBidsInnerNmBidsInnerToJSONTyped(value, false);
 }
 
 export function PatchV1Bids200ResponseBidsInnerNmBidsInnerToJSONTyped(value?: PatchV1Bids200ResponseBidsInnerNmBidsInner | null, ignoreDiscriminator: boolean = false): any {

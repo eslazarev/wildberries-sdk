@@ -52,8 +52,8 @@ export function CommonInfoSupplierRatingFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CommonInfoSupplierRatingToJSON(json: any): CommonInfoSupplierRating {
-    return CommonInfoSupplierRatingToJSONTyped(json, false);
+export function CommonInfoSupplierRatingToJSON(value?: CommonInfoSupplierRating | null): any {
+    return CommonInfoSupplierRatingToJSONTyped(value, false);
 }
 
 export function CommonInfoSupplierRatingToJSONTyped(value?: CommonInfoSupplierRating | null, ignoreDiscriminator: boolean = false): any {

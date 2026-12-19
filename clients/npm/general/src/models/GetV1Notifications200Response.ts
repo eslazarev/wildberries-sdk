@@ -55,8 +55,8 @@ export function GetV1Notifications200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetV1Notifications200ResponseToJSON(json: any): GetV1Notifications200Response {
-    return GetV1Notifications200ResponseToJSONTyped(json, false);
+export function GetV1Notifications200ResponseToJSON(value?: GetV1Notifications200Response | null): any {
+    return GetV1Notifications200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1Notifications200ResponseToJSONTyped(value?: GetV1Notifications200Response | null, ignoreDiscriminator: boolean = false): any {

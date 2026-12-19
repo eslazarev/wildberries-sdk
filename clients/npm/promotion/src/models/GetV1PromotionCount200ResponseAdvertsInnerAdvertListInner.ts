@@ -51,8 +51,8 @@ export function GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerFromJSO
     };
 }
 
-export function GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerToJSON(json: any): GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner {
-    return GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerToJSONTyped(json, false);
+export function GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerToJSON(value?: GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner | null): any {
+    return GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerToJSONTyped(value, false);
 }
 
 export function GetV1PromotionCount200ResponseAdvertsInnerAdvertListInnerToJSONTyped(value?: GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner | null, ignoreDiscriminator: boolean = false): any {

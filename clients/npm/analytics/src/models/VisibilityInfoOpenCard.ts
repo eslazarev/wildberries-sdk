@@ -52,8 +52,8 @@ export function VisibilityInfoOpenCardFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function VisibilityInfoOpenCardToJSON(json: any): VisibilityInfoOpenCard {
-    return VisibilityInfoOpenCardToJSONTyped(json, false);
+export function VisibilityInfoOpenCardToJSON(value?: VisibilityInfoOpenCard | null): any {
+    return VisibilityInfoOpenCardToJSONTyped(value, false);
 }
 
 export function VisibilityInfoOpenCardToJSONTyped(value?: VisibilityInfoOpenCard | null, ignoreDiscriminator: boolean = false): any {

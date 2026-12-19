@@ -219,8 +219,8 @@ export function OrderNewDBWFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function OrderNewDBWToJSON(json: any): OrderNewDBW {
-    return OrderNewDBWToJSONTyped(json, false);
+export function OrderNewDBWToJSON(value?: OrderNewDBW | null): any {
+    return OrderNewDBWToJSONTyped(value, false);
 }
 
 export function OrderNewDBWToJSONTyped(value?: OrderNewDBW | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function UpdateUserAccessRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function UpdateUserAccessRequestToJSON(json: any): UpdateUserAccessRequest {
-    return UpdateUserAccessRequestToJSONTyped(json, false);
+export function UpdateUserAccessRequestToJSON(value?: UpdateUserAccessRequest | null): any {
+    return UpdateUserAccessRequestToJSONTyped(value, false);
 }
 
 export function UpdateUserAccessRequestToJSONTyped(value?: UpdateUserAccessRequest | null, ignoreDiscriminator: boolean = false): any {

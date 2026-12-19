@@ -71,8 +71,8 @@ export function StandardizedBatchErrorFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function StandardizedBatchErrorToJSON(json: any): StandardizedBatchError {
-    return StandardizedBatchErrorToJSONTyped(json, false);
+export function StandardizedBatchErrorToJSON(value?: StandardizedBatchError | null): any {
+    return StandardizedBatchErrorToJSONTyped(value, false);
 }
 
 export function StandardizedBatchErrorToJSONTyped(value?: StandardizedBatchError | null, ignoreDiscriminator: boolean = false): any {

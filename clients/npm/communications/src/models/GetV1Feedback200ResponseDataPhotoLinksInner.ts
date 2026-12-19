@@ -51,8 +51,8 @@ export function GetV1Feedback200ResponseDataPhotoLinksInnerFromJSONTyped(json: a
     };
 }
 
-export function GetV1Feedback200ResponseDataPhotoLinksInnerToJSON(json: any): GetV1Feedback200ResponseDataPhotoLinksInner {
-    return GetV1Feedback200ResponseDataPhotoLinksInnerToJSONTyped(json, false);
+export function GetV1Feedback200ResponseDataPhotoLinksInnerToJSON(value?: GetV1Feedback200ResponseDataPhotoLinksInner | null): any {
+    return GetV1Feedback200ResponseDataPhotoLinksInnerToJSONTyped(value, false);
 }
 
 export function GetV1Feedback200ResponseDataPhotoLinksInnerToJSONTyped(value?: GetV1Feedback200ResponseDataPhotoLinksInner | null, ignoreDiscriminator: boolean = false): any {

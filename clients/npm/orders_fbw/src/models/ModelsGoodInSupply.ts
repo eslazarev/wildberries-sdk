@@ -123,8 +123,8 @@ export function ModelsGoodInSupplyFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ModelsGoodInSupplyToJSON(json: any): ModelsGoodInSupply {
-    return ModelsGoodInSupplyToJSONTyped(json, false);
+export function ModelsGoodInSupplyToJSON(value?: ModelsGoodInSupply | null): any {
+    return ModelsGoodInSupplyToJSONTyped(value, false);
 }
 
 export function ModelsGoodInSupplyToJSONTyped(value?: ModelsGoodInSupply | null, ignoreDiscriminator: boolean = false): any {

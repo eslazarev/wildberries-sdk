@@ -83,8 +83,8 @@ export function GetV1AnalyticsGoodsLabeling200ResponseReportInnerFromJSONTyped(j
     };
 }
 
-export function GetV1AnalyticsGoodsLabeling200ResponseReportInnerToJSON(json: any): GetV1AnalyticsGoodsLabeling200ResponseReportInner {
-    return GetV1AnalyticsGoodsLabeling200ResponseReportInnerToJSONTyped(json, false);
+export function GetV1AnalyticsGoodsLabeling200ResponseReportInnerToJSON(value?: GetV1AnalyticsGoodsLabeling200ResponseReportInner | null): any {
+    return GetV1AnalyticsGoodsLabeling200ResponseReportInnerToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsGoodsLabeling200ResponseReportInnerToJSONTyped(value?: GetV1AnalyticsGoodsLabeling200ResponseReportInner | null, ignoreDiscriminator: boolean = false): any {

@@ -83,8 +83,8 @@ export function GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerFromJSON
     };
 }
 
-export function GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerToJSON(json: any): GetV1AcceptanceReportTasksTaskIdDownload200ResponseInner {
-    return GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerToJSONTyped(json, false);
+export function GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerToJSON(value?: GetV1AcceptanceReportTasksTaskIdDownload200ResponseInner | null): any {
+    return GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerToJSONTyped(value, false);
 }
 
 export function GetV1AcceptanceReportTasksTaskIdDownload200ResponseInnerToJSONTyped(value?: GetV1AcceptanceReportTasksTaskIdDownload200ResponseInner | null, ignoreDiscriminator: boolean = false): any {

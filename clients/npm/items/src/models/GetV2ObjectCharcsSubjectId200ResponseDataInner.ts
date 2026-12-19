@@ -123,8 +123,8 @@ export function GetV2ObjectCharcsSubjectId200ResponseDataInnerFromJSONTyped(json
     };
 }
 
-export function GetV2ObjectCharcsSubjectId200ResponseDataInnerToJSON(json: any): GetV2ObjectCharcsSubjectId200ResponseDataInner {
-    return GetV2ObjectCharcsSubjectId200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2ObjectCharcsSubjectId200ResponseDataInnerToJSON(value?: GetV2ObjectCharcsSubjectId200ResponseDataInner | null): any {
+    return GetV2ObjectCharcsSubjectId200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2ObjectCharcsSubjectId200ResponseDataInnerToJSONTyped(value?: GetV2ObjectCharcsSubjectId200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

@@ -59,8 +59,8 @@ export function ComparisonTimeToReadyDynamicFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ComparisonTimeToReadyDynamicToJSON(json: any): ComparisonTimeToReadyDynamic {
-    return ComparisonTimeToReadyDynamicToJSONTyped(json, false);
+export function ComparisonTimeToReadyDynamicToJSON(value?: ComparisonTimeToReadyDynamic | null): any {
+    return ComparisonTimeToReadyDynamicToJSONTyped(value, false);
 }
 
 export function ComparisonTimeToReadyDynamicToJSONTyped(value?: ComparisonTimeToReadyDynamic | null, ignoreDiscriminator: boolean = false): any {

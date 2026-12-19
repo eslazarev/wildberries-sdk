@@ -68,8 +68,8 @@ export function ItemsResponseProductsInnerFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ItemsResponseProductsInnerToJSON(json: any): ItemsResponseProductsInner {
-    return ItemsResponseProductsInnerToJSONTyped(json, false);
+export function ItemsResponseProductsInnerToJSON(value?: ItemsResponseProductsInner | null): any {
+    return ItemsResponseProductsInnerToJSONTyped(value, false);
 }
 
 export function ItemsResponseProductsInnerToJSONTyped(value?: ItemsResponseProductsInner | null, ignoreDiscriminator: boolean = false): any {

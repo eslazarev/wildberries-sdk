@@ -52,8 +52,8 @@ export function DistributionTableItemFeedbackCountFromJSONTyped(json: any, ignor
     };
 }
 
-export function DistributionTableItemFeedbackCountToJSON(json: any): DistributionTableItemFeedbackCount {
-    return DistributionTableItemFeedbackCountToJSONTyped(json, false);
+export function DistributionTableItemFeedbackCountToJSON(value?: DistributionTableItemFeedbackCount | null): any {
+    return DistributionTableItemFeedbackCountToJSONTyped(value, false);
 }
 
 export function DistributionTableItemFeedbackCountToJSONTyped(value?: DistributionTableItemFeedbackCount | null, ignoreDiscriminator: boolean = false): any {

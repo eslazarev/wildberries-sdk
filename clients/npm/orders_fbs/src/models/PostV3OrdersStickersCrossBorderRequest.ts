@@ -46,8 +46,8 @@ export function PostV3OrdersStickersCrossBorderRequestFromJSONTyped(json: any, i
     };
 }
 
-export function PostV3OrdersStickersCrossBorderRequestToJSON(json: any): PostV3OrdersStickersCrossBorderRequest {
-    return PostV3OrdersStickersCrossBorderRequestToJSONTyped(json, false);
+export function PostV3OrdersStickersCrossBorderRequestToJSON(value?: PostV3OrdersStickersCrossBorderRequest | null): any {
+    return PostV3OrdersStickersCrossBorderRequestToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStickersCrossBorderRequestToJSONTyped(value?: PostV3OrdersStickersCrossBorderRequest | null, ignoreDiscriminator: boolean = false): any {

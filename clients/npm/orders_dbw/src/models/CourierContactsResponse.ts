@@ -69,8 +69,8 @@ export function CourierContactsResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function CourierContactsResponseToJSON(json: any): CourierContactsResponse {
-    return CourierContactsResponseToJSONTyped(json, false);
+export function CourierContactsResponseToJSON(value?: CourierContactsResponse | null): any {
+    return CourierContactsResponseToJSONTyped(value, false);
 }
 
 export function CourierContactsResponseToJSONTyped(value?: CourierContactsResponse | null, ignoreDiscriminator: boolean = false): any {

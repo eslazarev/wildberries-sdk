@@ -61,8 +61,8 @@ export function BadRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function BadRequestToJSON(json: any): BadRequest {
-    return BadRequestToJSONTyped(json, false);
+export function BadRequestToJSON(value?: BadRequest | null): any {
+    return BadRequestToJSONTyped(value, false);
 }
 
 export function BadRequestToJSONTyped(value?: BadRequest | null, ignoreDiscriminator: boolean = false): any {

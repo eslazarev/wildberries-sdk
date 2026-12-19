@@ -59,8 +59,8 @@ export function MessageResponseFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function MessageResponseToJSON(json: any): MessageResponse {
-    return MessageResponseToJSONTyped(json, false);
+export function MessageResponseToJSON(value?: MessageResponse | null): any {
+    return MessageResponseToJSONTyped(value, false);
 }
 
 export function MessageResponseToJSONTyped(value?: MessageResponse | null, ignoreDiscriminator: boolean = false): any {

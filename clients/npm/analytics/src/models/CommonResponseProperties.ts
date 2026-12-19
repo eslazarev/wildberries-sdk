@@ -46,8 +46,8 @@ export function CommonResponsePropertiesFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CommonResponsePropertiesToJSON(json: any): CommonResponseProperties {
-    return CommonResponsePropertiesToJSONTyped(json, false);
+export function CommonResponsePropertiesToJSON(value?: CommonResponseProperties | null): any {
+    return CommonResponsePropertiesToJSONTyped(value, false);
 }
 
 export function CommonResponsePropertiesToJSONTyped(value?: CommonResponseProperties | null, ignoreDiscriminator: boolean = false): any {

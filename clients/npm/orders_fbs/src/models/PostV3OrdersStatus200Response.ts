@@ -55,8 +55,8 @@ export function PostV3OrdersStatus200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PostV3OrdersStatus200ResponseToJSON(json: any): PostV3OrdersStatus200Response {
-    return PostV3OrdersStatus200ResponseToJSONTyped(json, false);
+export function PostV3OrdersStatus200ResponseToJSON(value?: PostV3OrdersStatus200Response | null): any {
+    return PostV3OrdersStatus200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3OrdersStatus200ResponseToJSONTyped(value?: PostV3OrdersStatus200Response | null, ignoreDiscriminator: boolean = false): any {

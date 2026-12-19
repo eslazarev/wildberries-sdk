@@ -129,8 +129,8 @@ export function ModelsAcceptanceCoefficientFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ModelsAcceptanceCoefficientToJSON(json: any): ModelsAcceptanceCoefficient {
-    return ModelsAcceptanceCoefficientToJSONTyped(json, false);
+export function ModelsAcceptanceCoefficientToJSON(value?: ModelsAcceptanceCoefficient | null): any {
+    return ModelsAcceptanceCoefficientToJSONTyped(value, false);
 }
 
 export function ModelsAcceptanceCoefficientToJSONTyped(value?: ModelsAcceptanceCoefficient | null, ignoreDiscriminator: boolean = false): any {

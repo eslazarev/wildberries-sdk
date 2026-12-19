@@ -56,8 +56,8 @@ export function PostV2GetCardsTrashRequestSettingsCursorFromJSONTyped(json: any,
     };
 }
 
-export function PostV2GetCardsTrashRequestSettingsCursorToJSON(json: any): PostV2GetCardsTrashRequestSettingsCursor {
-    return PostV2GetCardsTrashRequestSettingsCursorToJSONTyped(json, false);
+export function PostV2GetCardsTrashRequestSettingsCursorToJSON(value?: PostV2GetCardsTrashRequestSettingsCursor | null): any {
+    return PostV2GetCardsTrashRequestSettingsCursorToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrashRequestSettingsCursorToJSONTyped(value?: PostV2GetCardsTrashRequestSettingsCursor | null, ignoreDiscriminator: boolean = false): any {

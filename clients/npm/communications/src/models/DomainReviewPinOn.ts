@@ -44,10 +44,10 @@ export function DomainReviewPinOnFromJSONTyped(json: any, ignoreDiscriminator: b
 }
 
 export function DomainReviewPinOnToJSON(value?: DomainReviewPinOn | null): any {
-    return value as any;
+    return DomainReviewPinOnToJSONTyped(value, false);
 }
 
-export function DomainReviewPinOnToJSONTyped(value: any, ignoreDiscriminator: boolean): DomainReviewPinOn {
-    return value as DomainReviewPinOn;
+export function DomainReviewPinOnToJSONTyped(value?: DomainReviewPinOn | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

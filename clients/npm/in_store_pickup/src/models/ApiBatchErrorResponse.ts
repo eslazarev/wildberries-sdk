@@ -62,8 +62,8 @@ export function ApiBatchErrorResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ApiBatchErrorResponseToJSON(json: any): ApiBatchErrorResponse {
-    return ApiBatchErrorResponseToJSONTyped(json, false);
+export function ApiBatchErrorResponseToJSON(value?: ApiBatchErrorResponse | null): any {
+    return ApiBatchErrorResponseToJSONTyped(value, false);
 }
 
 export function ApiBatchErrorResponseToJSONTyped(value?: ApiBatchErrorResponse | null, ignoreDiscriminator: boolean = false): any {

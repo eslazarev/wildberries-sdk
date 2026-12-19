@@ -59,8 +59,8 @@ export function ItemOrdersMetricsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ItemOrdersMetricsToJSON(json: any): ItemOrdersMetrics {
-    return ItemOrdersMetricsToJSONTyped(json, false);
+export function ItemOrdersMetricsToJSON(value?: ItemOrdersMetrics | null): any {
+    return ItemOrdersMetricsToJSONTyped(value, false);
 }
 
 export function ItemOrdersMetricsToJSONTyped(value?: ItemOrdersMetrics | null, ignoreDiscriminator: boolean = false): any {

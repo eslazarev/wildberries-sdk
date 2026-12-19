@@ -65,8 +65,8 @@ export function Response208SetRecomFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function Response208SetRecomToJSON(json: any): Response208SetRecom {
-    return Response208SetRecomToJSONTyped(json, false);
+export function Response208SetRecomToJSON(value?: Response208SetRecom | null): any {
+    return Response208SetRecomToJSONTyped(value, false);
 }
 
 export function Response208SetRecomToJSONTyped(value?: Response208SetRecom | null, ignoreDiscriminator: boolean = false): any {

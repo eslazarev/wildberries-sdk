@@ -61,8 +61,8 @@ export function ResponseBodyContentError403FromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ResponseBodyContentError403ToJSON(json: any): ResponseBodyContentError403 {
-    return ResponseBodyContentError403ToJSONTyped(json, false);
+export function ResponseBodyContentError403ToJSON(value?: ResponseBodyContentError403 | null): any {
+    return ResponseBodyContentError403ToJSONTyped(value, false);
 }
 
 export function ResponseBodyContentError403ToJSONTyped(value?: ResponseBodyContentError403 | null, ignoreDiscriminator: boolean = false): any {

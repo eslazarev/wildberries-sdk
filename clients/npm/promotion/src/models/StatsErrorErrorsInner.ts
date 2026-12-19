@@ -58,8 +58,8 @@ export function StatsErrorErrorsInnerFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function StatsErrorErrorsInnerToJSON(json: any): StatsErrorErrorsInner {
-    return StatsErrorErrorsInnerToJSONTyped(json, false);
+export function StatsErrorErrorsInnerToJSON(value?: StatsErrorErrorsInner | null): any {
+    return StatsErrorErrorsInnerToJSONTyped(value, false);
 }
 
 export function StatsErrorErrorsInnerToJSONTyped(value?: StatsErrorErrorsInner | null, ignoreDiscriminator: boolean = false): any {

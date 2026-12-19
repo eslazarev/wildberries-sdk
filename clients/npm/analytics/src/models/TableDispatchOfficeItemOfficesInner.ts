@@ -69,8 +69,8 @@ export function TableDispatchOfficeItemOfficesInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function TableDispatchOfficeItemOfficesInnerToJSON(json: any): TableDispatchOfficeItemOfficesInner {
-    return TableDispatchOfficeItemOfficesInnerToJSONTyped(json, false);
+export function TableDispatchOfficeItemOfficesInnerToJSON(value?: TableDispatchOfficeItemOfficesInner | null): any {
+    return TableDispatchOfficeItemOfficesInnerToJSONTyped(value, false);
 }
 
 export function TableDispatchOfficeItemOfficesInnerToJSONTyped(value?: TableDispatchOfficeItemOfficesInner | null, ignoreDiscriminator: boolean = false): any {

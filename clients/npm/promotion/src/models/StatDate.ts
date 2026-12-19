@@ -60,8 +60,8 @@ export function StatDateFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function StatDateToJSON(json: any): StatDate {
-    return StatDateToJSONTyped(json, false);
+export function StatDateToJSON(value?: StatDate | null): any {
+    return StatDateToJSONTyped(value, false);
 }
 
 export function StatDateToJSONTyped(value?: StatDate | null, ignoreDiscriminator: boolean = false): any {

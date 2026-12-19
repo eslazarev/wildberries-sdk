@@ -226,8 +226,8 @@ export function ApiOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function ApiOrderToJSON(json: any): ApiOrder {
-    return ApiOrderToJSONTyped(json, false);
+export function ApiOrderToJSON(value?: ApiOrder | null): any {
+    return ApiOrderToJSONTyped(value, false);
 }
 
 export function ApiOrderToJSONTyped(value?: ApiOrder | null, ignoreDiscriminator: boolean = false): any {

@@ -238,8 +238,8 @@ export function ResponseFeedbackInnerFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ResponseFeedbackInnerToJSON(json: any): ResponseFeedbackInner {
-    return ResponseFeedbackInnerToJSONTyped(json, false);
+export function ResponseFeedbackInnerToJSON(value?: ResponseFeedbackInner | null): any {
+    return ResponseFeedbackInnerToJSONTyped(value, false);
 }
 
 export function ResponseFeedbackInnerToJSONTyped(value?: ResponseFeedbackInner | null, ignoreDiscriminator: boolean = false): any {

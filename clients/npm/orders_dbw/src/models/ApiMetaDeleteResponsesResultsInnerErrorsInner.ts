@@ -59,8 +59,8 @@ export function ApiMetaDeleteResponsesResultsInnerErrorsInnerFromJSONTyped(json:
     };
 }
 
-export function ApiMetaDeleteResponsesResultsInnerErrorsInnerToJSON(json: any): ApiMetaDeleteResponsesResultsInnerErrorsInner {
-    return ApiMetaDeleteResponsesResultsInnerErrorsInnerToJSONTyped(json, false);
+export function ApiMetaDeleteResponsesResultsInnerErrorsInnerToJSON(value?: ApiMetaDeleteResponsesResultsInnerErrorsInner | null): any {
+    return ApiMetaDeleteResponsesResultsInnerErrorsInnerToJSONTyped(value, false);
 }
 
 export function ApiMetaDeleteResponsesResultsInnerErrorsInnerToJSONTyped(value?: ApiMetaDeleteResponsesResultsInnerErrorsInner | null, ignoreDiscriminator: boolean = false): any {

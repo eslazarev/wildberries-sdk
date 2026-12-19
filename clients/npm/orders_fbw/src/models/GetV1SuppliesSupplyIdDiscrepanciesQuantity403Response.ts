@@ -103,8 +103,8 @@ export function GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseFromJSONTyp
     };
 }
 
-export function GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseToJSON(json: any): GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
-    return GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseToJSONTyped(json, false);
+export function GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseToJSON(value?: GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response | null): any {
+    return GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseToJSONTyped(value, false);
 }
 
 export function GetV1SuppliesSupplyIdDiscrepanciesQuantity403ResponseToJSONTyped(value?: GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response | null, ignoreDiscriminator: boolean = false): any {

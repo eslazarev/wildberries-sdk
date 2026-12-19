@@ -85,8 +85,8 @@ export function GetV1TariffsCommission200ResponseFromJSONTyped(json: any, ignore
     return {} as any;
 }
 
-export function GetV1TariffsCommission200ResponseToJSON(json: any): any {
-    return GetV1TariffsCommission200ResponseToJSONTyped(json, false);
+export function GetV1TariffsCommission200ResponseToJSON(value?: GetV1TariffsCommission200Response | null): any {
+    return GetV1TariffsCommission200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1TariffsCommission200ResponseToJSONTyped(value?: GetV1TariffsCommission200Response | null, ignoreDiscriminator: boolean = false): any {

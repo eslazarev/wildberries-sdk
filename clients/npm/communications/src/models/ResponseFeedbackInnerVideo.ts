@@ -56,8 +56,8 @@ export function ResponseFeedbackInnerVideoFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ResponseFeedbackInnerVideoToJSON(json: any): ResponseFeedbackInnerVideo {
-    return ResponseFeedbackInnerVideoToJSONTyped(json, false);
+export function ResponseFeedbackInnerVideoToJSON(value?: ResponseFeedbackInnerVideo | null): any {
+    return ResponseFeedbackInnerVideoToJSONTyped(value, false);
 }
 
 export function ResponseFeedbackInnerVideoToJSONTyped(value?: ResponseFeedbackInnerVideo | null, ignoreDiscriminator: boolean = false): any {

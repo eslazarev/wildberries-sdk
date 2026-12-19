@@ -46,8 +46,8 @@ export function V0BidRecommendationBaseBidFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function V0BidRecommendationBaseBidToJSON(json: any): V0BidRecommendationBaseBid {
-    return V0BidRecommendationBaseBidToJSONTyped(json, false);
+export function V0BidRecommendationBaseBidToJSON(value?: V0BidRecommendationBaseBid | null): any {
+    return V0BidRecommendationBaseBidToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationBaseBidToJSONTyped(value?: V0BidRecommendationBaseBid | null, ignoreDiscriminator: boolean = false): any {

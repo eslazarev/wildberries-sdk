@@ -66,8 +66,8 @@ export function ApiMetaDeleteResponsesResultsInnerFromJSONTyped(json: any, ignor
     };
 }
 
-export function ApiMetaDeleteResponsesResultsInnerToJSON(json: any): ApiMetaDeleteResponsesResultsInner {
-    return ApiMetaDeleteResponsesResultsInnerToJSONTyped(json, false);
+export function ApiMetaDeleteResponsesResultsInnerToJSON(value?: ApiMetaDeleteResponsesResultsInner | null): any {
+    return ApiMetaDeleteResponsesResultsInnerToJSONTyped(value, false);
 }
 
 export function ApiMetaDeleteResponsesResultsInnerToJSONTyped(value?: ApiMetaDeleteResponsesResultsInner | null, ignoreDiscriminator: boolean = false): any {

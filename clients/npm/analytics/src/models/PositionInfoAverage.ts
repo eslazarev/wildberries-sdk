@@ -52,8 +52,8 @@ export function PositionInfoAverageFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PositionInfoAverageToJSON(json: any): PositionInfoAverage {
-    return PositionInfoAverageToJSONTyped(json, false);
+export function PositionInfoAverageToJSON(value?: PositionInfoAverage | null): any {
+    return PositionInfoAverageToJSONTyped(value, false);
 }
 
 export function PositionInfoAverageToJSONTyped(value?: PositionInfoAverage | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInn
     };
 }
 
-export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInnerToJSON(json: any): PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner {
-    return PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInnerToJSONTyped(json, false);
+export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInnerToJSON(value?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner | null): any {
+    return PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInnerToJSONTyped(value, false);
 }
 
 export function PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInnerToJSONTyped(value?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner | null, ignoreDiscriminator: boolean = false): any {

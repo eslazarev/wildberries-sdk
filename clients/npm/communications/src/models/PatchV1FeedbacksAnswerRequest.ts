@@ -53,8 +53,8 @@ export function PatchV1FeedbacksAnswerRequestFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PatchV1FeedbacksAnswerRequestToJSON(json: any): PatchV1FeedbacksAnswerRequest {
-    return PatchV1FeedbacksAnswerRequestToJSONTyped(json, false);
+export function PatchV1FeedbacksAnswerRequestToJSON(value?: PatchV1FeedbacksAnswerRequest | null): any {
+    return PatchV1FeedbacksAnswerRequestToJSONTyped(value, false);
 }
 
 export function PatchV1FeedbacksAnswerRequestToJSONTyped(value?: PatchV1FeedbacksAnswerRequest | null, ignoreDiscriminator: boolean = false): any {

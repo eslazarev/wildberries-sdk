@@ -47,8 +47,8 @@ export function PostV2ListGoodsFilterRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function PostV2ListGoodsFilterRequestToJSON(json: any): PostV2ListGoodsFilterRequest {
-    return PostV2ListGoodsFilterRequestToJSONTyped(json, false);
+export function PostV2ListGoodsFilterRequestToJSON(value?: PostV2ListGoodsFilterRequest | null): any {
+    return PostV2ListGoodsFilterRequestToJSONTyped(value, false);
 }
 
 export function PostV2ListGoodsFilterRequestToJSONTyped(value?: PostV2ListGoodsFilterRequest | null, ignoreDiscriminator: boolean = false): any {

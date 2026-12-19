@@ -66,8 +66,8 @@ export function PostV3DbsOrdersStatusReceive200ResponseResultsInnerFromJSONTyped
     };
 }
 
-export function PostV3DbsOrdersStatusReceive200ResponseResultsInnerToJSON(json: any): PostV3DbsOrdersStatusReceive200ResponseResultsInner {
-    return PostV3DbsOrdersStatusReceive200ResponseResultsInnerToJSONTyped(json, false);
+export function PostV3DbsOrdersStatusReceive200ResponseResultsInnerToJSON(value?: PostV3DbsOrdersStatusReceive200ResponseResultsInner | null): any {
+    return PostV3DbsOrdersStatusReceive200ResponseResultsInnerToJSONTyped(value, false);
 }
 
 export function PostV3DbsOrdersStatusReceive200ResponseResultsInnerToJSONTyped(value?: PostV3DbsOrdersStatusReceive200ResponseResultsInner | null, ignoreDiscriminator: boolean = false): any {

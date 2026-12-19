@@ -59,8 +59,8 @@ export function ConversionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function ConversionsToJSON(json: any): Conversions {
-    return ConversionsToJSONTyped(json, false);
+export function ConversionsToJSON(value?: Conversions | null): any {
+    return ConversionsToJSONTyped(value, false);
 }
 
 export function ConversionsToJSONTyped(value?: Conversions | null, ignoreDiscriminator: boolean = false): any {

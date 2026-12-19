@@ -69,8 +69,8 @@ export function GetV1QuestionsCountUnanswered200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetV1QuestionsCountUnanswered200ResponseToJSON(json: any): GetV1QuestionsCountUnanswered200Response {
-    return GetV1QuestionsCountUnanswered200ResponseToJSONTyped(json, false);
+export function GetV1QuestionsCountUnanswered200ResponseToJSON(value?: GetV1QuestionsCountUnanswered200Response | null): any {
+    return GetV1QuestionsCountUnanswered200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1QuestionsCountUnanswered200ResponseToJSONTyped(value?: GetV1QuestionsCountUnanswered200Response | null, ignoreDiscriminator: boolean = false): any {

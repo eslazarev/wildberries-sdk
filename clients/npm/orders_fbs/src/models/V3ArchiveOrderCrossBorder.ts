@@ -47,8 +47,8 @@ export function V3ArchiveOrderCrossBorderFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function V3ArchiveOrderCrossBorderToJSON(json: any): V3ArchiveOrderCrossBorder {
-    return V3ArchiveOrderCrossBorderToJSONTyped(json, false);
+export function V3ArchiveOrderCrossBorderToJSON(value?: V3ArchiveOrderCrossBorder | null): any {
+    return V3ArchiveOrderCrossBorderToJSONTyped(value, false);
 }
 
 export function V3ArchiveOrderCrossBorderToJSONTyped(value?: V3ArchiveOrderCrossBorder | null, ignoreDiscriminator: boolean = false): any {

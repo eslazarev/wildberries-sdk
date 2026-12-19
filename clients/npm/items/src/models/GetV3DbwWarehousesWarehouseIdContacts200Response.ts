@@ -54,8 +54,8 @@ export function GetV3DbwWarehousesWarehouseIdContacts200ResponseFromJSONTyped(js
     };
 }
 
-export function GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSON(json: any): GetV3DbwWarehousesWarehouseIdContacts200Response {
-    return GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSONTyped(json, false);
+export function GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSON(value?: GetV3DbwWarehousesWarehouseIdContacts200Response | null): any {
+    return GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSONTyped(value, false);
 }
 
 export function GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSONTyped(value?: GetV3DbwWarehousesWarehouseIdContacts200Response | null, ignoreDiscriminator: boolean = false): any {

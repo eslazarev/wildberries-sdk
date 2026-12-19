@@ -72,8 +72,8 @@ export function TableSizeResponseFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function TableSizeResponseToJSON(json: any): TableSizeResponse {
-    return TableSizeResponseToJSONTyped(json, false);
+export function TableSizeResponseToJSON(value?: TableSizeResponse | null): any {
+    return TableSizeResponseToJSONTyped(value, false);
 }
 
 export function TableSizeResponseToJSONTyped(value?: TableSizeResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -61,8 +61,8 @@ export function PatchV1Questions200ResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PatchV1Questions200ResponseToJSON(json: any): PatchV1Questions200Response {
-    return PatchV1Questions200ResponseToJSONTyped(json, false);
+export function PatchV1Questions200ResponseToJSON(value?: PatchV1Questions200Response | null): any {
+    return PatchV1Questions200ResponseToJSONTyped(value, false);
 }
 
 export function PatchV1Questions200ResponseToJSONTyped(value?: PatchV1Questions200Response | null, ignoreDiscriminator: boolean = false): any {

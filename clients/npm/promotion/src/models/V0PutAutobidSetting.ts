@@ -85,8 +85,8 @@ export function V0PutAutobidSettingFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function V0PutAutobidSettingToJSON(json: any): V0PutAutobidSetting {
-    return V0PutAutobidSettingToJSONTyped(json, false);
+export function V0PutAutobidSettingToJSON(value?: V0PutAutobidSetting | null): any {
+    return V0PutAutobidSettingToJSONTyped(value, false);
 }
 
 export function V0PutAutobidSettingToJSONTyped(value?: V0PutAutobidSetting | null, ignoreDiscriminator: boolean = false): any {

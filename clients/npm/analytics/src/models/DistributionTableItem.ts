@@ -204,8 +204,8 @@ export function DistributionTableItemFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function DistributionTableItemToJSON(json: any): DistributionTableItem {
-    return DistributionTableItemToJSONTyped(json, false);
+export function DistributionTableItemToJSON(value?: DistributionTableItem | null): any {
+    return DistributionTableItemToJSONTyped(value, false);
 }
 
 export function DistributionTableItemToJSONTyped(value?: DistributionTableItem | null, ignoreDiscriminator: boolean = false): any {

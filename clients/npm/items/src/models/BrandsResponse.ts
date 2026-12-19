@@ -66,8 +66,8 @@ export function BrandsResponseFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function BrandsResponseToJSON(json: any): BrandsResponse {
-    return BrandsResponseToJSONTyped(json, false);
+export function BrandsResponseToJSON(value?: BrandsResponse | null): any {
+    return BrandsResponseToJSONTyped(value, false);
 }
 
 export function BrandsResponseToJSONTyped(value?: BrandsResponse | null, ignoreDiscriminator: boolean = false): any {

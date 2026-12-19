@@ -81,8 +81,8 @@ export function PostV1AcceptanceOptions403ResponseFromJSONTyped(json: any, ignor
     };
 }
 
-export function PostV1AcceptanceOptions403ResponseToJSON(json: any): PostV1AcceptanceOptions403Response {
-    return PostV1AcceptanceOptions403ResponseToJSONTyped(json, false);
+export function PostV1AcceptanceOptions403ResponseToJSON(value?: PostV1AcceptanceOptions403Response | null): any {
+    return PostV1AcceptanceOptions403ResponseToJSONTyped(value, false);
 }
 
 export function PostV1AcceptanceOptions403ResponseToJSONTyped(value?: PostV1AcceptanceOptions403Response | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function RequestDownloadFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function RequestDownloadToJSON(json: any): RequestDownload {
-    return RequestDownloadToJSONTyped(json, false);
+export function RequestDownloadToJSON(value?: RequestDownload | null): any {
+    return RequestDownloadToJSONTyped(value, false);
 }
 
 export function RequestDownloadToJSONTyped(value?: RequestDownload | null, ignoreDiscriminator: boolean = false): any {

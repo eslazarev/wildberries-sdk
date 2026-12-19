@@ -47,10 +47,10 @@ export function OrderByModeFromJSONTyped(json: any, ignoreDiscriminator: boolean
 }
 
 export function OrderByModeToJSON(value?: OrderByMode | null): any {
-    return value as any;
+    return OrderByModeToJSONTyped(value, false);
 }
 
-export function OrderByModeToJSONTyped(value: any, ignoreDiscriminator: boolean): OrderByMode {
-    return value as OrderByMode;
+export function OrderByModeToJSONTyped(value?: OrderByMode | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

@@ -53,8 +53,8 @@ export function GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerFromJS
     };
 }
 
-export function GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerToJSON(json: any): GetV1AnalyticsBrandShareParentSubjects200ResponseDataInner {
-    return GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerToJSONTyped(json, false);
+export function GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerToJSON(value?: GetV1AnalyticsBrandShareParentSubjects200ResponseDataInner | null): any {
+    return GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsBrandShareParentSubjects200ResponseDataInnerToJSONTyped(value?: GetV1AnalyticsBrandShareParentSubjects200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

@@ -120,8 +120,8 @@ export function V0GetNormQueryStatsItemStatFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function V0GetNormQueryStatsItemStatToJSON(json: any): V0GetNormQueryStatsItemStat {
-    return V0GetNormQueryStatsItemStatToJSONTyped(json, false);
+export function V0GetNormQueryStatsItemStatToJSON(value?: V0GetNormQueryStatsItemStat | null): any {
+    return V0GetNormQueryStatsItemStatToJSONTyped(value, false);
 }
 
 export function V0GetNormQueryStatsItemStatToJSONTyped(value?: V0GetNormQueryStatsItemStat | null, ignoreDiscriminator: boolean = false): any {

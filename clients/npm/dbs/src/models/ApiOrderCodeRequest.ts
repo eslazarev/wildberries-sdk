@@ -51,8 +51,8 @@ export function ApiOrderCodeRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ApiOrderCodeRequestToJSON(json: any): ApiOrderCodeRequest {
-    return ApiOrderCodeRequestToJSONTyped(json, false);
+export function ApiOrderCodeRequestToJSON(value?: ApiOrderCodeRequest | null): any {
+    return ApiOrderCodeRequestToJSONTyped(value, false);
 }
 
 export function ApiOrderCodeRequestToJSONTyped(value?: ApiOrderCodeRequest | null, ignoreDiscriminator: boolean = false): any {

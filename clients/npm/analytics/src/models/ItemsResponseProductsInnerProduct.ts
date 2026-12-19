@@ -116,8 +116,8 @@ export function ItemsResponseProductsInnerProductFromJSONTyped(json: any, ignore
     };
 }
 
-export function ItemsResponseProductsInnerProductToJSON(json: any): ItemsResponseProductsInnerProduct {
-    return ItemsResponseProductsInnerProductToJSONTyped(json, false);
+export function ItemsResponseProductsInnerProductToJSON(value?: ItemsResponseProductsInnerProduct | null): any {
+    return ItemsResponseProductsInnerProductToJSONTyped(value, false);
 }
 
 export function ItemsResponseProductsInnerProductToJSONTyped(value?: ItemsResponseProductsInnerProduct | null, ignoreDiscriminator: boolean = false): any {

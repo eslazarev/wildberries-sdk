@@ -82,8 +82,8 @@ export function PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdic
     };
 }
 
-export function PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdictToJSON(json: any): PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict {
-    return PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdictToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdictToJSON(value?: PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict | null): any {
+    return PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdictToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdictToJSONTyped(value?: PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict | null, ignoreDiscriminator: boolean = false): any {

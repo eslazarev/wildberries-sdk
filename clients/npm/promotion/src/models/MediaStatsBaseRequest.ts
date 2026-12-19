@@ -62,8 +62,8 @@ export function MediaStatsBaseRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function MediaStatsBaseRequestToJSON(json: any): MediaStatsBaseRequest {
-    return MediaStatsBaseRequestToJSONTyped(json, false);
+export function MediaStatsBaseRequestToJSON(value?: MediaStatsBaseRequest | null): any {
+    return MediaStatsBaseRequestToJSONTyped(value, false);
 }
 
 export function MediaStatsBaseRequestToJSONTyped(value?: MediaStatsBaseRequest | null, ignoreDiscriminator: boolean = false): any {

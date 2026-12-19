@@ -71,8 +71,8 @@ export function PostV3DbsOrdersStickers200ResponseStickersInnerFromJSONTyped(jso
     };
 }
 
-export function PostV3DbsOrdersStickers200ResponseStickersInnerToJSON(json: any): PostV3DbsOrdersStickers200ResponseStickersInner {
-    return PostV3DbsOrdersStickers200ResponseStickersInnerToJSONTyped(json, false);
+export function PostV3DbsOrdersStickers200ResponseStickersInnerToJSON(value?: PostV3DbsOrdersStickers200ResponseStickersInner | null): any {
+    return PostV3DbsOrdersStickers200ResponseStickersInnerToJSONTyped(value, false);
 }
 
 export function PostV3DbsOrdersStickers200ResponseStickersInnerToJSONTyped(value?: PostV3DbsOrdersStickers200ResponseStickersInner | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function PostV2GetCardsTrashRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function PostV2GetCardsTrashRequestToJSON(json: any): PostV2GetCardsTrashRequest {
-    return PostV2GetCardsTrashRequestToJSONTyped(json, false);
+export function PostV2GetCardsTrashRequestToJSON(value?: PostV2GetCardsTrashRequest | null): any {
+    return PostV2GetCardsTrashRequestToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrashRequestToJSONTyped(value?: PostV2GetCardsTrashRequest | null, ignoreDiscriminator: boolean = false): any {

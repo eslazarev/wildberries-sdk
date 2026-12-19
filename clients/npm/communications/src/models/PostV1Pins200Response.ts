@@ -55,8 +55,8 @@ export function PostV1Pins200ResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function PostV1Pins200ResponseToJSON(json: any): PostV1Pins200Response {
-    return PostV1Pins200ResponseToJSONTyped(json, false);
+export function PostV1Pins200ResponseToJSON(value?: PostV1Pins200Response | null): any {
+    return PostV1Pins200ResponseToJSONTyped(value, false);
 }
 
 export function PostV1Pins200ResponseToJSONTyped(value?: PostV1Pins200Response | null, ignoreDiscriminator: boolean = false): any {

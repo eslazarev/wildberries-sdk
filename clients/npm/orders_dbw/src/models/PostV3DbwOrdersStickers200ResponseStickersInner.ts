@@ -66,8 +66,8 @@ export function PostV3DbwOrdersStickers200ResponseStickersInnerFromJSONTyped(jso
     };
 }
 
-export function PostV3DbwOrdersStickers200ResponseStickersInnerToJSON(json: any): PostV3DbwOrdersStickers200ResponseStickersInner {
-    return PostV3DbwOrdersStickers200ResponseStickersInnerToJSONTyped(json, false);
+export function PostV3DbwOrdersStickers200ResponseStickersInnerToJSON(value?: PostV3DbwOrdersStickers200ResponseStickersInner | null): any {
+    return PostV3DbwOrdersStickers200ResponseStickersInnerToJSONTyped(value, false);
 }
 
 export function PostV3DbwOrdersStickers200ResponseStickersInnerToJSONTyped(value?: PostV3DbwOrdersStickers200ResponseStickersInner | null, ignoreDiscriminator: boolean = false): any {

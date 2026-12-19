@@ -55,8 +55,8 @@ export function PostV1StocksReportWbWarehouses200ResponseFromJSONTyped(json: any
     };
 }
 
-export function PostV1StocksReportWbWarehouses200ResponseToJSON(json: any): PostV1StocksReportWbWarehouses200Response {
-    return PostV1StocksReportWbWarehouses200ResponseToJSONTyped(json, false);
+export function PostV1StocksReportWbWarehouses200ResponseToJSON(value?: PostV1StocksReportWbWarehouses200Response | null): any {
+    return PostV1StocksReportWbWarehouses200ResponseToJSONTyped(value, false);
 }
 
 export function PostV1StocksReportWbWarehouses200ResponseToJSONTyped(value?: PostV1StocksReportWbWarehouses200Response | null, ignoreDiscriminator: boolean = false): any {

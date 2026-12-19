@@ -70,8 +70,8 @@ export function PatchV1QuestionsRequestOneOf1FromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function PatchV1QuestionsRequestOneOf1ToJSON(json: any): PatchV1QuestionsRequestOneOf1 {
-    return PatchV1QuestionsRequestOneOf1ToJSONTyped(json, false);
+export function PatchV1QuestionsRequestOneOf1ToJSON(value?: PatchV1QuestionsRequestOneOf1 | null): any {
+    return PatchV1QuestionsRequestOneOf1ToJSONTyped(value, false);
 }
 
 export function PatchV1QuestionsRequestOneOf1ToJSONTyped(value?: PatchV1QuestionsRequestOneOf1 | null, ignoreDiscriminator: boolean = false): any {

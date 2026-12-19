@@ -71,8 +71,8 @@ export function GetListDataDocumentsInnerFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GetListDataDocumentsInnerToJSON(json: any): GetListDataDocumentsInner {
-    return GetListDataDocumentsInnerToJSONTyped(json, false);
+export function GetListDataDocumentsInnerToJSON(value?: GetListDataDocumentsInner | null): any {
+    return GetListDataDocumentsInnerToJSONTyped(value, false);
 }
 
 export function GetListDataDocumentsInnerToJSONTyped(value?: GetListDataDocumentsInner | null, ignoreDiscriminator: boolean = false): any {

@@ -70,8 +70,8 @@ export function AdvertSettingsFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function AdvertSettingsToJSON(json: any): AdvertSettings {
-    return AdvertSettingsToJSONTyped(json, false);
+export function AdvertSettingsToJSON(value?: AdvertSettings | null): any {
+    return AdvertSettingsToJSONTyped(value, false);
 }
 
 export function AdvertSettingsToJSONTyped(value?: AdvertSettings | null, ignoreDiscriminator: boolean = false): any {

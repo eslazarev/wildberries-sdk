@@ -61,8 +61,8 @@ export function GetV1Deductions200ResponseDataFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1Deductions200ResponseDataToJSON(json: any): GetV1Deductions200ResponseData {
-    return GetV1Deductions200ResponseDataToJSONTyped(json, false);
+export function GetV1Deductions200ResponseDataToJSON(value?: GetV1Deductions200ResponseData | null): any {
+    return GetV1Deductions200ResponseDataToJSONTyped(value, false);
 }
 
 export function GetV1Deductions200ResponseDataToJSONTyped(value?: GetV1Deductions200ResponseData | null, ignoreDiscriminator: boolean = false): any {

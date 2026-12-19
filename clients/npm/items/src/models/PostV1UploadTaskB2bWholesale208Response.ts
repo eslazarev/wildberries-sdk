@@ -71,8 +71,8 @@ export function PostV1UploadTaskB2bWholesale208ResponseFromJSONTyped(json: any, 
     };
 }
 
-export function PostV1UploadTaskB2bWholesale208ResponseToJSON(json: any): PostV1UploadTaskB2bWholesale208Response {
-    return PostV1UploadTaskB2bWholesale208ResponseToJSONTyped(json, false);
+export function PostV1UploadTaskB2bWholesale208ResponseToJSON(value?: PostV1UploadTaskB2bWholesale208Response | null): any {
+    return PostV1UploadTaskB2bWholesale208ResponseToJSONTyped(value, false);
 }
 
 export function PostV1UploadTaskB2bWholesale208ResponseToJSONTyped(value?: PostV1UploadTaskB2bWholesale208Response | null, ignoreDiscriminator: boolean = false): any {

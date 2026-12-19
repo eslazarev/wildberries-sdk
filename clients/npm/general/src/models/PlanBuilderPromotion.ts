@@ -51,8 +51,8 @@ export function PlanBuilderPromotionFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function PlanBuilderPromotionToJSON(json: any): PlanBuilderPromotion {
-    return PlanBuilderPromotionToJSONTyped(json, false);
+export function PlanBuilderPromotionToJSON(value?: PlanBuilderPromotion | null): any {
+    return PlanBuilderPromotionToJSONTyped(value, false);
 }
 
 export function PlanBuilderPromotionToJSONTyped(value?: PlanBuilderPromotion | null, ignoreDiscriminator: boolean = false): any {

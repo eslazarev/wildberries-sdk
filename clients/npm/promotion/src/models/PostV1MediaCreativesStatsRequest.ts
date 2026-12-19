@@ -67,8 +67,8 @@ export function PostV1MediaCreativesStatsRequestFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function PostV1MediaCreativesStatsRequestToJSON(json: any): PostV1MediaCreativesStatsRequest {
-    return PostV1MediaCreativesStatsRequestToJSONTyped(json, false);
+export function PostV1MediaCreativesStatsRequestToJSON(value?: PostV1MediaCreativesStatsRequest | null): any {
+    return PostV1MediaCreativesStatsRequestToJSONTyped(value, false);
 }
 
 export function PostV1MediaCreativesStatsRequestToJSONTyped(value?: PostV1MediaCreativesStatsRequest | null, ignoreDiscriminator: boolean = false): any {

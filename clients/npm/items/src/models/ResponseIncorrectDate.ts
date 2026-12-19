@@ -47,8 +47,8 @@ export function ResponseIncorrectDateFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ResponseIncorrectDateToJSON(json: any): ResponseIncorrectDate {
-    return ResponseIncorrectDateToJSONTyped(json, false);
+export function ResponseIncorrectDateToJSON(value?: ResponseIncorrectDate | null): any {
+    return ResponseIncorrectDateToJSONTyped(value, false);
 }
 
 export function ResponseIncorrectDateToJSONTyped(value?: ResponseIncorrectDate | null, ignoreDiscriminator: boolean = false): any {

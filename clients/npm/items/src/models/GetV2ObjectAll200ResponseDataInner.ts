@@ -61,8 +61,8 @@ export function GetV2ObjectAll200ResponseDataInnerFromJSONTyped(json: any, ignor
     };
 }
 
-export function GetV2ObjectAll200ResponseDataInnerToJSON(json: any): GetV2ObjectAll200ResponseDataInner {
-    return GetV2ObjectAll200ResponseDataInnerToJSONTyped(json, false);
+export function GetV2ObjectAll200ResponseDataInnerToJSON(value?: GetV2ObjectAll200ResponseDataInner | null): any {
+    return GetV2ObjectAll200ResponseDataInnerToJSONTyped(value, false);
 }
 
 export function GetV2ObjectAll200ResponseDataInnerToJSONTyped(value?: GetV2ObjectAll200ResponseDataInner | null, ignoreDiscriminator: boolean = false): any {

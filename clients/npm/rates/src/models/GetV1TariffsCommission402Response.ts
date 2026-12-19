@@ -51,8 +51,8 @@ export function GetV1TariffsCommission402ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetV1TariffsCommission402ResponseToJSON(json: any): GetV1TariffsCommission402Response {
-    return GetV1TariffsCommission402ResponseToJSONTyped(json, false);
+export function GetV1TariffsCommission402ResponseToJSON(value?: GetV1TariffsCommission402Response | null): any {
+    return GetV1TariffsCommission402ResponseToJSONTyped(value, false);
 }
 
 export function GetV1TariffsCommission402ResponseToJSONTyped(value?: GetV1TariffsCommission402Response | null, ignoreDiscriminator: boolean = false): any {

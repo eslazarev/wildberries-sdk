@@ -51,8 +51,8 @@ export function PatchV2TagIdRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PatchV2TagIdRequestToJSON(json: any): PatchV2TagIdRequest {
-    return PatchV2TagIdRequestToJSONTyped(json, false);
+export function PatchV2TagIdRequestToJSON(value?: PatchV2TagIdRequest | null): any {
+    return PatchV2TagIdRequestToJSONTyped(value, false);
 }
 
 export function PatchV2TagIdRequestToJSONTyped(value?: PatchV2TagIdRequest | null, ignoreDiscriminator: boolean = false): any {

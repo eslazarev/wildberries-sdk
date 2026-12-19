@@ -55,8 +55,8 @@ export function PostV2CardsMoveNmRequestFromJSONTyped(json: any, ignoreDiscrimin
     return {} as any;
 }
 
-export function PostV2CardsMoveNmRequestToJSON(json: any): any {
-    return PostV2CardsMoveNmRequestToJSONTyped(json, false);
+export function PostV2CardsMoveNmRequestToJSON(value?: PostV2CardsMoveNmRequest | null): any {
+    return PostV2CardsMoveNmRequestToJSONTyped(value, false);
 }
 
 export function PostV2CardsMoveNmRequestToJSONTyped(value?: PostV2CardsMoveNmRequest | null, ignoreDiscriminator: boolean = false): any {

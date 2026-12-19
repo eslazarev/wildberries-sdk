@@ -82,8 +82,8 @@ export function ListingFromJSONTyped(json: any, ignoreDiscriminator: boolean): L
     };
 }
 
-export function ListingToJSON(json: any): Listing {
-    return ListingToJSONTyped(json, false);
+export function ListingToJSON(value?: Listing | null): any {
+    return ListingToJSONTyped(value, false);
 }
 
 export function ListingToJSONTyped(value?: Listing | null, ignoreDiscriminator: boolean = false): any {

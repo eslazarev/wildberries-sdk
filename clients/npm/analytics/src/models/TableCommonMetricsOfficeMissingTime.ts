@@ -58,8 +58,8 @@ export function TableCommonMetricsOfficeMissingTimeFromJSONTyped(json: any, igno
     };
 }
 
-export function TableCommonMetricsOfficeMissingTimeToJSON(json: any): TableCommonMetricsOfficeMissingTime {
-    return TableCommonMetricsOfficeMissingTimeToJSONTyped(json, false);
+export function TableCommonMetricsOfficeMissingTimeToJSON(value?: TableCommonMetricsOfficeMissingTime | null): any {
+    return TableCommonMetricsOfficeMissingTimeToJSONTyped(value, false);
 }
 
 export function TableCommonMetricsOfficeMissingTimeToJSONTyped(value?: TableCommonMetricsOfficeMissingTime | null, ignoreDiscriminator: boolean = false): any {

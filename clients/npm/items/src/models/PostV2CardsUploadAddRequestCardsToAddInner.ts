@@ -147,8 +147,8 @@ export function PostV2CardsUploadAddRequestCardsToAddInnerFromJSONTyped(json: an
     };
 }
 
-export function PostV2CardsUploadAddRequestCardsToAddInnerToJSON(json: any): PostV2CardsUploadAddRequestCardsToAddInner {
-    return PostV2CardsUploadAddRequestCardsToAddInnerToJSONTyped(json, false);
+export function PostV2CardsUploadAddRequestCardsToAddInnerToJSON(value?: PostV2CardsUploadAddRequestCardsToAddInner | null): any {
+    return PostV2CardsUploadAddRequestCardsToAddInnerToJSONTyped(value, false);
 }
 
 export function PostV2CardsUploadAddRequestCardsToAddInnerToJSONTyped(value?: PostV2CardsUploadAddRequestCardsToAddInner | null, ignoreDiscriminator: boolean = false): any {

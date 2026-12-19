@@ -81,8 +81,8 @@ export function GetV3FbsSuppliesSupplyIdShippingPoints403ResponseFromJSONTyped(j
     };
 }
 
-export function GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSON(json: any): GetV3FbsSuppliesSupplyIdShippingPoints403Response {
-    return GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSONTyped(json, false);
+export function GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSON(value?: GetV3FbsSuppliesSupplyIdShippingPoints403Response | null): any {
+    return GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSONTyped(value, false);
 }
 
 export function GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSONTyped(value?: GetV3FbsSuppliesSupplyIdShippingPoints403Response | null, ignoreDiscriminator: boolean = false): any {

@@ -143,8 +143,8 @@ export function DaysV3InnerAppsInnerFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function DaysV3InnerAppsInnerToJSON(json: any): DaysV3InnerAppsInner {
-    return DaysV3InnerAppsInnerToJSONTyped(json, false);
+export function DaysV3InnerAppsInnerToJSON(value?: DaysV3InnerAppsInner | null): any {
+    return DaysV3InnerAppsInnerToJSONTyped(value, false);
 }
 
 export function DaysV3InnerAppsInnerToJSONTyped(value?: DaysV3InnerAppsInner | null, ignoreDiscriminator: boolean = false): any {

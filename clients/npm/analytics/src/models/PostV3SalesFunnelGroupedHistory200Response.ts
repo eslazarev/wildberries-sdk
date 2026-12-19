@@ -55,8 +55,8 @@ export function PostV3SalesFunnelGroupedHistory200ResponseFromJSONTyped(json: an
     };
 }
 
-export function PostV3SalesFunnelGroupedHistory200ResponseToJSON(json: any): PostV3SalesFunnelGroupedHistory200Response {
-    return PostV3SalesFunnelGroupedHistory200ResponseToJSONTyped(json, false);
+export function PostV3SalesFunnelGroupedHistory200ResponseToJSON(value?: PostV3SalesFunnelGroupedHistory200Response | null): any {
+    return PostV3SalesFunnelGroupedHistory200ResponseToJSONTyped(value, false);
 }
 
 export function PostV3SalesFunnelGroupedHistory200ResponseToJSONTyped(value?: PostV3SalesFunnelGroupedHistory200Response | null, ignoreDiscriminator: boolean = false): any {

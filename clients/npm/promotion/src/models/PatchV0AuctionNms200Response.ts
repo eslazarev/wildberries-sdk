@@ -55,8 +55,8 @@ export function PatchV0AuctionNms200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function PatchV0AuctionNms200ResponseToJSON(json: any): PatchV0AuctionNms200Response {
-    return PatchV0AuctionNms200ResponseToJSONTyped(json, false);
+export function PatchV0AuctionNms200ResponseToJSON(value?: PatchV0AuctionNms200Response | null): any {
+    return PatchV0AuctionNms200ResponseToJSONTyped(value, false);
 }
 
 export function PatchV0AuctionNms200ResponseToJSONTyped(value?: PatchV0AuctionNms200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -71,8 +71,8 @@ export function ItemsListSizesInnerFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ItemsListSizesInnerToJSON(json: any): ItemsListSizesInner {
-    return ItemsListSizesInnerToJSONTyped(json, false);
+export function ItemsListSizesInnerToJSON(value?: ItemsListSizesInner | null): any {
+    return ItemsListSizesInnerToJSONTyped(value, false);
 }
 
 export function ItemsListSizesInnerToJSONTyped(value?: ItemsListSizesInner | null, ignoreDiscriminator: boolean = false): any {

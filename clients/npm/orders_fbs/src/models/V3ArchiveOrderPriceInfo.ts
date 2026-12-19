@@ -65,8 +65,8 @@ export function V3ArchiveOrderPriceInfoFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function V3ArchiveOrderPriceInfoToJSON(json: any): V3ArchiveOrderPriceInfo {
-    return V3ArchiveOrderPriceInfoToJSONTyped(json, false);
+export function V3ArchiveOrderPriceInfoToJSON(value?: V3ArchiveOrderPriceInfo | null): any {
+    return V3ArchiveOrderPriceInfoToJSONTyped(value, false);
 }
 
 export function V3ArchiveOrderPriceInfoToJSONTyped(value?: V3ArchiveOrderPriceInfo | null, ignoreDiscriminator: boolean = false): any {

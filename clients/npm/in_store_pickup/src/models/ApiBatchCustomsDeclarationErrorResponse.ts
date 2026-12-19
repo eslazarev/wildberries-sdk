@@ -61,8 +61,8 @@ export function ApiBatchCustomsDeclarationErrorResponseFromJSONTyped(json: any, 
     };
 }
 
-export function ApiBatchCustomsDeclarationErrorResponseToJSON(json: any): ApiBatchCustomsDeclarationErrorResponse {
-    return ApiBatchCustomsDeclarationErrorResponseToJSONTyped(json, false);
+export function ApiBatchCustomsDeclarationErrorResponseToJSON(value?: ApiBatchCustomsDeclarationErrorResponse | null): any {
+    return ApiBatchCustomsDeclarationErrorResponseToJSONTyped(value, false);
 }
 
 export function ApiBatchCustomsDeclarationErrorResponseToJSONTyped(value?: ApiBatchCustomsDeclarationErrorResponse | null, ignoreDiscriminator: boolean = false): any {

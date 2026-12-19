@@ -46,8 +46,8 @@ export function PostV2GetCardsTrashRequestSettingsFilterFromJSONTyped(json: any,
     };
 }
 
-export function PostV2GetCardsTrashRequestSettingsFilterToJSON(json: any): PostV2GetCardsTrashRequestSettingsFilter {
-    return PostV2GetCardsTrashRequestSettingsFilterToJSONTyped(json, false);
+export function PostV2GetCardsTrashRequestSettingsFilterToJSON(value?: PostV2GetCardsTrashRequestSettingsFilter | null): any {
+    return PostV2GetCardsTrashRequestSettingsFilterToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrashRequestSettingsFilterToJSONTyped(value?: PostV2GetCardsTrashRequestSettingsFilter | null, ignoreDiscriminator: boolean = false): any {

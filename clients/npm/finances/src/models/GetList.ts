@@ -54,8 +54,8 @@ export function GetListFromJSONTyped(json: any, ignoreDiscriminator: boolean): G
     };
 }
 
-export function GetListToJSON(json: any): GetList {
-    return GetListToJSONTyped(json, false);
+export function GetListToJSON(value?: GetList | null): any {
+    return GetListToJSONTyped(value, false);
 }
 
 export function GetListToJSONTyped(value?: GetList | null, ignoreDiscriminator: boolean = false): any {

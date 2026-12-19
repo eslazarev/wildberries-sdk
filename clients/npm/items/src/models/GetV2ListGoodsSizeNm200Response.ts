@@ -64,8 +64,8 @@ export function GetV2ListGoodsSizeNm200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetV2ListGoodsSizeNm200ResponseToJSON(json: any): GetV2ListGoodsSizeNm200Response {
-    return GetV2ListGoodsSizeNm200ResponseToJSONTyped(json, false);
+export function GetV2ListGoodsSizeNm200ResponseToJSON(value?: GetV2ListGoodsSizeNm200Response | null): any {
+    return GetV2ListGoodsSizeNm200ResponseToJSONTyped(value, false);
 }
 
 export function GetV2ListGoodsSizeNm200ResponseToJSONTyped(value?: GetV2ListGoodsSizeNm200Response | null, ignoreDiscriminator: boolean = false): any {

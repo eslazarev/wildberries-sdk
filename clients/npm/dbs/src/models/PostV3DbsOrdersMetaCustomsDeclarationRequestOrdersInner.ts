@@ -28,7 +28,7 @@ export interface PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner {
      */
     orderId: number;
     /**
-     * Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2b":true`
+     * Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2B":true`
      * 
      */
     originCountryCode: string;
@@ -60,8 +60,8 @@ export function PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerFromJSONT
     };
 }
 
-export function PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerToJSON(json: any): PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner {
-    return PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerToJSONTyped(json, false);
+export function PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerToJSON(value?: PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner | null): any {
+    return PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerToJSONTyped(value, false);
 }
 
 export function PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInnerToJSONTyped(value?: PostV3DbsOrdersMetaCustomsDeclarationRequestOrdersInner | null, ignoreDiscriminator: boolean = false): any {

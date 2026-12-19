@@ -53,8 +53,8 @@ export function GetV3SuppliesOrdersReshipment200ResponseOrdersInnerFromJSONTyped
     };
 }
 
-export function GetV3SuppliesOrdersReshipment200ResponseOrdersInnerToJSON(json: any): GetV3SuppliesOrdersReshipment200ResponseOrdersInner {
-    return GetV3SuppliesOrdersReshipment200ResponseOrdersInnerToJSONTyped(json, false);
+export function GetV3SuppliesOrdersReshipment200ResponseOrdersInnerToJSON(value?: GetV3SuppliesOrdersReshipment200ResponseOrdersInner | null): any {
+    return GetV3SuppliesOrdersReshipment200ResponseOrdersInnerToJSONTyped(value, false);
 }
 
 export function GetV3SuppliesOrdersReshipment200ResponseOrdersInnerToJSONTyped(value?: GetV3SuppliesOrdersReshipment200ResponseOrdersInner | null, ignoreDiscriminator: boolean = false): any {

@@ -52,8 +52,8 @@ export function VisibilityInfoVisibilityFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function VisibilityInfoVisibilityToJSON(json: any): VisibilityInfoVisibility {
-    return VisibilityInfoVisibilityToJSONTyped(json, false);
+export function VisibilityInfoVisibilityToJSON(value?: VisibilityInfoVisibility | null): any {
+    return VisibilityInfoVisibilityToJSONTyped(value, false);
 }
 
 export function VisibilityInfoVisibilityToJSONTyped(value?: VisibilityInfoVisibility | null, ignoreDiscriminator: boolean = false): any {

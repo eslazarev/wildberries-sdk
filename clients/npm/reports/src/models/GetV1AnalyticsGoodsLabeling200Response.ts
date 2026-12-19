@@ -55,8 +55,8 @@ export function GetV1AnalyticsGoodsLabeling200ResponseFromJSONTyped(json: any, i
     };
 }
 
-export function GetV1AnalyticsGoodsLabeling200ResponseToJSON(json: any): GetV1AnalyticsGoodsLabeling200Response {
-    return GetV1AnalyticsGoodsLabeling200ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsGoodsLabeling200ResponseToJSON(value?: GetV1AnalyticsGoodsLabeling200Response | null): any {
+    return GetV1AnalyticsGoodsLabeling200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsGoodsLabeling200ResponseToJSONTyped(value?: GetV1AnalyticsGoodsLabeling200Response | null, ignoreDiscriminator: boolean = false): any {

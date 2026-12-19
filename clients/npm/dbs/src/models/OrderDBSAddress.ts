@@ -59,8 +59,8 @@ export function OrderDBSAddressFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function OrderDBSAddressToJSON(json: any): OrderDBSAddress {
-    return OrderDBSAddressToJSONTyped(json, false);
+export function OrderDBSAddressToJSON(value?: OrderDBSAddress | null): any {
+    return OrderDBSAddressToJSONTyped(value, false);
 }
 
 export function OrderDBSAddressToJSONTyped(value?: OrderDBSAddress | null, ignoreDiscriminator: boolean = false): any {

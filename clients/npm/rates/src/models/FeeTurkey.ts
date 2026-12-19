@@ -54,8 +54,8 @@ export function FeeTurkeyFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function FeeTurkeyToJSON(json: any): FeeTurkey {
-    return FeeTurkeyToJSONTyped(json, false);
+export function FeeTurkeyToJSON(value?: FeeTurkey | null): any {
+    return FeeTurkeyToJSONTyped(value, false);
 }
 
 export function FeeTurkeyToJSONTyped(value?: FeeTurkey | null, ignoreDiscriminator: boolean = false): any {

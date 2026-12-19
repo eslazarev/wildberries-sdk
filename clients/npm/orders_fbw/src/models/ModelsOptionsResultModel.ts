@@ -60,8 +60,8 @@ export function ModelsOptionsResultModelFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ModelsOptionsResultModelToJSON(json: any): ModelsOptionsResultModel {
-    return ModelsOptionsResultModelToJSONTyped(json, false);
+export function ModelsOptionsResultModelToJSON(value?: ModelsOptionsResultModel | null): any {
+    return ModelsOptionsResultModelToJSONTyped(value, false);
 }
 
 export function ModelsOptionsResultModelToJSONTyped(value?: ModelsOptionsResultModel | null, ignoreDiscriminator: boolean = false): any {

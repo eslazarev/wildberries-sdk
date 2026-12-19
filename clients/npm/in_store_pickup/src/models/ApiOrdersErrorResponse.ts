@@ -54,8 +54,8 @@ export function ApiOrdersErrorResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApiOrdersErrorResponseToJSON(json: any): ApiOrdersErrorResponse {
-    return ApiOrdersErrorResponseToJSONTyped(json, false);
+export function ApiOrdersErrorResponseToJSON(value?: ApiOrdersErrorResponse | null): any {
+    return ApiOrdersErrorResponseToJSONTyped(value, false);
 }
 
 export function ApiOrdersErrorResponseToJSONTyped(value?: ApiOrdersErrorResponse | null, ignoreDiscriminator: boolean = false): any {

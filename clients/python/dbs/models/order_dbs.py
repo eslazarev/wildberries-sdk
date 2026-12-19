@@ -55,7 +55,7 @@ class OrderDBS(BaseModel):
     cargo_type: StrictInt = Field(description="Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) ", alias="cargoType")
     comment: Annotated[str, Field(strict=True, max_length=300)] = Field(description="Комментарий покупателя", json_schema_extra={"examples": ["Упакуйте в пленку, пожалуйста"]})
     is_zero_order: StrictBool = Field(description="Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену ", alias="isZeroOrder", json_schema_extra={"examples": [False]})
-    wb_sticker_id: StrictInt = Field(description="ID стикера. Отображается только для заказов в ПВЗ", alias="wbStickerId", json_schema_extra={"examples": [123456]})
+    wb_sticker_id: Optional[StrictInt] = Field(description="ID стикера. Отображается только для заказов в ПВЗ", alias="wbStickerId", json_schema_extra={"examples": [123456]})
     __properties: ClassVar[List[str]] = ["address", "deliveryType", "options", "orderUid", "groupId", "article", "colorCode", "rid", "createdAt", "skus", "id", "warehouseId", "nmId", "chrtId", "scanPrice", "price", "convertedPrice", "currencyCode", "convertedCurrencyCode", "convertedFinalPrice", "finalPrice", "cargoType", "comment", "isZeroOrder", "wbStickerId"]
 
     @field_validator('cargo_type')
@@ -124,6 +124,11 @@ class OrderDBS(BaseModel):
         # and model_fields_set contains the field
         if self.scan_price is None and "scan_price" in self.model_fields_set:
             _dict['scanPrice'] = None
+
+        # set to None if wb_sticker_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.wb_sticker_id is None and "wb_sticker_id" in self.model_fields_set:
+            _dict['wbStickerId'] = None
 
         return _dict
 

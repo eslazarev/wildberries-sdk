@@ -143,8 +143,8 @@ export function MetaDetailsInnerFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function MetaDetailsInnerToJSON(json: any): MetaDetailsInner {
-    return MetaDetailsInnerToJSONTyped(json, false);
+export function MetaDetailsInnerToJSON(value?: MetaDetailsInner | null): any {
+    return MetaDetailsInnerToJSONTyped(value, false);
 }
 
 export function MetaDetailsInnerToJSONTyped(value?: MetaDetailsInner | null, ignoreDiscriminator: boolean = false): any {

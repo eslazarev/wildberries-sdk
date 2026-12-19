@@ -53,8 +53,8 @@ export function TableItemStMetricsAllOfCurrentPriceFromJSONTyped(json: any, igno
     };
 }
 
-export function TableItemStMetricsAllOfCurrentPriceToJSON(json: any): TableItemStMetricsAllOfCurrentPrice {
-    return TableItemStMetricsAllOfCurrentPriceToJSONTyped(json, false);
+export function TableItemStMetricsAllOfCurrentPriceToJSON(value?: TableItemStMetricsAllOfCurrentPrice | null): any {
+    return TableItemStMetricsAllOfCurrentPriceToJSONTyped(value, false);
 }
 
 export function TableItemStMetricsAllOfCurrentPriceToJSONTyped(value?: TableItemStMetricsAllOfCurrentPrice | null, ignoreDiscriminator: boolean = false): any {

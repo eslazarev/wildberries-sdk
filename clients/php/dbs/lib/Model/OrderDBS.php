@@ -149,7 +149,7 @@ class OrderDBS implements ModelInterface, ArrayAccess, \JsonSerializable
         'cargo_type' => false,
         'comment' => false,
         'is_zero_order' => false,
-        'wb_sticker_id' => false
+        'wb_sticker_id' => true
     ];
 
     /**
@@ -544,8 +544,8 @@ class OrderDBS implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['is_zero_order'] === null) {
             $invalidProperties[] = "'is_zero_order' can't be null";
         }
-        if ($this->container['wb_sticker_id'] === null) {
-            $invalidProperties[] = "'wb_sticker_id' can't be null";
+        if ($this->container['wb_sticker_id'] === null && !$this->isNullableSetToNull('wb_sticker_id')) {
+            $invalidProperties[] = "'wb_sticker_id' is required";
         }
         return $invalidProperties;
     }
@@ -1248,7 +1248,7 @@ class OrderDBS implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets wb_sticker_id
      *
-     * @return int
+     * @return int|null
      */
     public function getWbStickerId()
     {
@@ -1258,14 +1258,21 @@ class OrderDBS implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets wb_sticker_id
      *
-     * @param int $wb_sticker_id ID стикера. Отображается только для заказов в ПВЗ
+     * @param int|null $wb_sticker_id ID стикера. Отображается только для заказов в ПВЗ
      *
      * @return self
      */
     public function setWbStickerId($wb_sticker_id)
     {
         if (is_null($wb_sticker_id)) {
-            throw new \InvalidArgumentException('non-nullable wb_sticker_id cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'wb_sticker_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('wb_sticker_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['wb_sticker_id'] = $wb_sticker_id;
 

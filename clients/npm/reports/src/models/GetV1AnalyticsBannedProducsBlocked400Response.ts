@@ -66,8 +66,8 @@ export function GetV1AnalyticsBannedProducsBlocked400ResponseFromJSONTyped(json:
     };
 }
 
-export function GetV1AnalyticsBannedProducsBlocked400ResponseToJSON(json: any): GetV1AnalyticsBannedProducsBlocked400Response {
-    return GetV1AnalyticsBannedProducsBlocked400ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsBannedProducsBlocked400ResponseToJSON(value?: GetV1AnalyticsBannedProducsBlocked400Response | null): any {
+    return GetV1AnalyticsBannedProducsBlocked400ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsBannedProducsBlocked400ResponseToJSONTyped(value?: GetV1AnalyticsBannedProducsBlocked400Response | null, ignoreDiscriminator: boolean = false): any {

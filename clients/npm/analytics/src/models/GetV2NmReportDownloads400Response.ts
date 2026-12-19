@@ -65,8 +65,8 @@ export function GetV2NmReportDownloads400ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetV2NmReportDownloads400ResponseToJSON(json: any): GetV2NmReportDownloads400Response {
-    return GetV2NmReportDownloads400ResponseToJSONTyped(json, false);
+export function GetV2NmReportDownloads400ResponseToJSON(value?: GetV2NmReportDownloads400Response | null): any {
+    return GetV2NmReportDownloads400ResponseToJSONTyped(value, false);
 }
 
 export function GetV2NmReportDownloads400ResponseToJSONTyped(value?: GetV2NmReportDownloads400Response | null, ignoreDiscriminator: boolean = false): any {

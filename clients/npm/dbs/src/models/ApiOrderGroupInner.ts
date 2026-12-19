@@ -71,8 +71,8 @@ export function ApiOrderGroupInnerFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ApiOrderGroupInnerToJSON(json: any): ApiOrderGroupInner {
-    return ApiOrderGroupInnerToJSONTyped(json, false);
+export function ApiOrderGroupInnerToJSON(value?: ApiOrderGroupInner | null): any {
+    return ApiOrderGroupInnerToJSONTyped(value, false);
 }
 
 export function ApiOrderGroupInnerToJSONTyped(value?: ApiOrderGroupInner | null, ignoreDiscriminator: boolean = false): any {

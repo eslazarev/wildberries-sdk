@@ -79,8 +79,8 @@ export function TableSizeResponseSizesInnerFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function TableSizeResponseSizesInnerToJSON(json: any): TableSizeResponseSizesInner {
-    return TableSizeResponseSizesInnerToJSONTyped(json, false);
+export function TableSizeResponseSizesInnerToJSON(value?: TableSizeResponseSizesInner | null): any {
+    return TableSizeResponseSizesInnerToJSONTyped(value, false);
 }
 
 export function TableSizeResponseSizesInnerToJSONTyped(value?: TableSizeResponseSizesInner | null, ignoreDiscriminator: boolean = false): any {

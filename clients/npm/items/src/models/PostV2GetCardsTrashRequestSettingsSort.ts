@@ -49,8 +49,8 @@ export function PostV2GetCardsTrashRequestSettingsSortFromJSONTyped(json: any, i
     };
 }
 
-export function PostV2GetCardsTrashRequestSettingsSortToJSON(json: any): PostV2GetCardsTrashRequestSettingsSort {
-    return PostV2GetCardsTrashRequestSettingsSortToJSONTyped(json, false);
+export function PostV2GetCardsTrashRequestSettingsSortToJSON(value?: PostV2GetCardsTrashRequestSettingsSort | null): any {
+    return PostV2GetCardsTrashRequestSettingsSortToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsTrashRequestSettingsSortToJSONTyped(value?: PostV2GetCardsTrashRequestSettingsSort | null, ignoreDiscriminator: boolean = false): any {

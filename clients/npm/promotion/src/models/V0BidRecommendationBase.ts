@@ -78,8 +78,8 @@ export function V0BidRecommendationBaseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function V0BidRecommendationBaseToJSON(json: any): V0BidRecommendationBase {
-    return V0BidRecommendationBaseToJSONTyped(json, false);
+export function V0BidRecommendationBaseToJSON(value?: V0BidRecommendationBase | null): any {
+    return V0BidRecommendationBaseToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationBaseToJSONTyped(value?: V0BidRecommendationBase | null, ignoreDiscriminator: boolean = false): any {

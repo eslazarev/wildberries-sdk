@@ -54,8 +54,8 @@ export function GetCategoriesFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function GetCategoriesToJSON(json: any): GetCategories {
-    return GetCategoriesToJSONTyped(json, false);
+export function GetCategoriesToJSON(value?: GetCategories | null): any {
+    return GetCategoriesToJSONTyped(value, false);
 }
 
 export function GetCategoriesToJSONTyped(value?: GetCategories | null, ignoreDiscriminator: boolean = false): any {

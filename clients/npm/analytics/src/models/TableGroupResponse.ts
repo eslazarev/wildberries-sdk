@@ -62,8 +62,8 @@ export function TableGroupResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function TableGroupResponseToJSON(json: any): TableGroupResponse {
-    return TableGroupResponseToJSONTyped(json, false);
+export function TableGroupResponseToJSON(value?: TableGroupResponse | null): any {
+    return TableGroupResponseToJSONTyped(value, false);
 }
 
 export function TableGroupResponseToJSONTyped(value?: TableGroupResponse | null, ignoreDiscriminator: boolean = false): any {

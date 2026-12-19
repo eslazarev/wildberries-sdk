@@ -56,8 +56,8 @@ export function GetV1AccountBalance200ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetV1AccountBalance200ResponseToJSON(json: any): GetV1AccountBalance200Response {
-    return GetV1AccountBalance200ResponseToJSONTyped(json, false);
+export function GetV1AccountBalance200ResponseToJSON(value?: GetV1AccountBalance200Response | null): any {
+    return GetV1AccountBalance200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AccountBalance200ResponseToJSONTyped(value?: GetV1AccountBalance200Response | null, ignoreDiscriminator: boolean = false): any {

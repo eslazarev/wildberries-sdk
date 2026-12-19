@@ -59,8 +59,8 @@ export function VisibilityInfoByDayInnerFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function VisibilityInfoByDayInnerToJSON(json: any): VisibilityInfoByDayInner {
-    return VisibilityInfoByDayInnerToJSONTyped(json, false);
+export function VisibilityInfoByDayInnerToJSON(value?: VisibilityInfoByDayInner | null): any {
+    return VisibilityInfoByDayInnerToJSONTyped(value, false);
 }
 
 export function VisibilityInfoByDayInnerToJSONTyped(value?: VisibilityInfoByDayInner | null, ignoreDiscriminator: boolean = false): any {

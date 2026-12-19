@@ -103,8 +103,8 @@ export function TableItemStFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function TableItemStToJSON(json: any): TableItemSt {
-    return TableItemStToJSONTyped(json, false);
+export function TableItemStToJSON(value?: TableItemSt | null): any {
+    return TableItemStToJSONTyped(value, false);
 }
 
 export function TableItemStToJSONTyped(value?: TableItemSt | null, ignoreDiscriminator: boolean = false): any {

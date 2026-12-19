@@ -145,8 +145,8 @@ export function FullStatsItemFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function FullStatsItemToJSON(json: any): FullStatsItem {
-    return FullStatsItemToJSONTyped(json, false);
+export function FullStatsItemToJSON(value?: FullStatsItem | null): any {
+    return FullStatsItemToJSONTyped(value, false);
 }
 
 export function FullStatsItemToJSONTyped(value?: FullStatsItem | null, ignoreDiscriminator: boolean = false): any {

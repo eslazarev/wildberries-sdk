@@ -58,8 +58,8 @@ export function TableSearchTextItemAllOfCartToOrderFromJSONTyped(json: any, igno
     };
 }
 
-export function TableSearchTextItemAllOfCartToOrderToJSON(json: any): TableSearchTextItemAllOfCartToOrder {
-    return TableSearchTextItemAllOfCartToOrderToJSONTyped(json, false);
+export function TableSearchTextItemAllOfCartToOrderToJSON(value?: TableSearchTextItemAllOfCartToOrder | null): any {
+    return TableSearchTextItemAllOfCartToOrderToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemAllOfCartToOrderToJSONTyped(value?: TableSearchTextItemAllOfCartToOrder | null, ignoreDiscriminator: boolean = false): any {

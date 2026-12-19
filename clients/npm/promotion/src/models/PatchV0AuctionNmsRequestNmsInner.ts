@@ -61,8 +61,8 @@ export function PatchV0AuctionNmsRequestNmsInnerFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function PatchV0AuctionNmsRequestNmsInnerToJSON(json: any): PatchV0AuctionNmsRequestNmsInner {
-    return PatchV0AuctionNmsRequestNmsInnerToJSONTyped(json, false);
+export function PatchV0AuctionNmsRequestNmsInnerToJSON(value?: PatchV0AuctionNmsRequestNmsInner | null): any {
+    return PatchV0AuctionNmsRequestNmsInnerToJSONTyped(value, false);
 }
 
 export function PatchV0AuctionNmsRequestNmsInnerToJSONTyped(value?: PatchV0AuctionNmsRequestNmsInner | null, ignoreDiscriminator: boolean = false): any {

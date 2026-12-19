@@ -47,8 +47,8 @@ export function V0BidRecommendationBaseBidLeadersBidFromJSONTyped(json: any, ign
     };
 }
 
-export function V0BidRecommendationBaseBidLeadersBidToJSON(json: any): V0BidRecommendationBaseBidLeadersBid {
-    return V0BidRecommendationBaseBidLeadersBidToJSONTyped(json, false);
+export function V0BidRecommendationBaseBidLeadersBidToJSON(value?: V0BidRecommendationBaseBidLeadersBid | null): any {
+    return V0BidRecommendationBaseBidLeadersBidToJSONTyped(value, false);
 }
 
 export function V0BidRecommendationBaseBidLeadersBidToJSONTyped(value?: V0BidRecommendationBaseBidLeadersBid | null, ignoreDiscriminator: boolean = false): any {

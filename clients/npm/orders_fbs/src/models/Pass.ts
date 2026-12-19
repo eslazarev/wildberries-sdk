@@ -95,8 +95,8 @@ export function PassFromJSONTyped(json: any, ignoreDiscriminator: boolean): Pass
     };
 }
 
-export function PassToJSON(json: any): Pass {
-    return PassToJSONTyped(json, false);
+export function PassToJSON(value?: Pass | null): any {
+    return PassToJSONTyped(value, false);
 }
 
 export function PassToJSONTyped(value?: Pass | null, ignoreDiscriminator: boolean = false): any {

@@ -55,8 +55,8 @@ export function PostV2StocksReportOffices200ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function PostV2StocksReportOffices200ResponseToJSON(json: any): PostV2StocksReportOffices200Response {
-    return PostV2StocksReportOffices200ResponseToJSONTyped(json, false);
+export function PostV2StocksReportOffices200ResponseToJSON(value?: PostV2StocksReportOffices200Response | null): any {
+    return PostV2StocksReportOffices200ResponseToJSONTyped(value, false);
 }
 
 export function PostV2StocksReportOffices200ResponseToJSONTyped(value?: PostV2StocksReportOffices200Response | null, ignoreDiscriminator: boolean = false): any {

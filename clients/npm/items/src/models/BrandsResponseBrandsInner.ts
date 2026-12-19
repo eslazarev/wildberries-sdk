@@ -59,8 +59,8 @@ export function BrandsResponseBrandsInnerFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function BrandsResponseBrandsInnerToJSON(json: any): BrandsResponseBrandsInner {
-    return BrandsResponseBrandsInnerToJSONTyped(json, false);
+export function BrandsResponseBrandsInnerToJSON(value?: BrandsResponseBrandsInner | null): any {
+    return BrandsResponseBrandsInnerToJSONTyped(value, false);
 }
 
 export function BrandsResponseBrandsInnerToJSONTyped(value?: BrandsResponseBrandsInner | null, ignoreDiscriminator: boolean = false): any {

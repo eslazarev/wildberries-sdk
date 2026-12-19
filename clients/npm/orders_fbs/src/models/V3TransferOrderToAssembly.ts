@@ -77,8 +77,8 @@ export function V3TransferOrderToAssemblyFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function V3TransferOrderToAssemblyToJSON(json: any): V3TransferOrderToAssembly {
-    return V3TransferOrderToAssemblyToJSONTyped(json, false);
+export function V3TransferOrderToAssemblyToJSON(value?: V3TransferOrderToAssembly | null): any {
+    return V3TransferOrderToAssemblyToJSONTyped(value, false);
 }
 
 export function V3TransferOrderToAssemblyToJSONTyped(value?: V3TransferOrderToAssembly | null, ignoreDiscriminator: boolean = false): any {

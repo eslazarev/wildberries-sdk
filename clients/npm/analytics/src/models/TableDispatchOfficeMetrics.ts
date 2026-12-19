@@ -79,8 +79,8 @@ export function TableDispatchOfficeMetricsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function TableDispatchOfficeMetricsToJSON(json: any): TableDispatchOfficeMetrics {
-    return TableDispatchOfficeMetricsToJSONTyped(json, false);
+export function TableDispatchOfficeMetricsToJSON(value?: TableDispatchOfficeMetrics | null): any {
+    return TableDispatchOfficeMetricsToJSONTyped(value, false);
 }
 
 export function TableDispatchOfficeMetricsToJSONTyped(value?: TableDispatchOfficeMetrics | null, ignoreDiscriminator: boolean = false): any {

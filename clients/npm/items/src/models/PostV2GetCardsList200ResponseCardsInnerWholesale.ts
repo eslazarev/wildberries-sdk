@@ -54,8 +54,8 @@ export function PostV2GetCardsList200ResponseCardsInnerWholesaleFromJSONTyped(js
     };
 }
 
-export function PostV2GetCardsList200ResponseCardsInnerWholesaleToJSON(json: any): PostV2GetCardsList200ResponseCardsInnerWholesale {
-    return PostV2GetCardsList200ResponseCardsInnerWholesaleToJSONTyped(json, false);
+export function PostV2GetCardsList200ResponseCardsInnerWholesaleToJSON(value?: PostV2GetCardsList200ResponseCardsInnerWholesale | null): any {
+    return PostV2GetCardsList200ResponseCardsInnerWholesaleToJSONTyped(value, false);
 }
 
 export function PostV2GetCardsList200ResponseCardsInnerWholesaleToJSONTyped(value?: PostV2GetCardsList200ResponseCardsInnerWholesale | null, ignoreDiscriminator: boolean = false): any {

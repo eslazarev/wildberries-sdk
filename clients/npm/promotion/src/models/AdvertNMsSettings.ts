@@ -74,8 +74,8 @@ export function AdvertNMsSettingsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AdvertNMsSettingsToJSON(json: any): AdvertNMsSettings {
-    return AdvertNMsSettingsToJSONTyped(json, false);
+export function AdvertNMsSettingsToJSON(value?: AdvertNMsSettings | null): any {
+    return AdvertNMsSettingsToJSONTyped(value, false);
 }
 
 export function AdvertNMsSettingsToJSONTyped(value?: AdvertNMsSettings | null, ignoreDiscriminator: boolean = false): any {

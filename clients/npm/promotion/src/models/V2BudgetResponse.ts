@@ -55,8 +55,8 @@ export function V2BudgetResponseFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function V2BudgetResponseToJSON(json: any): V2BudgetResponse {
-    return V2BudgetResponseToJSONTyped(json, false);
+export function V2BudgetResponseToJSON(value?: V2BudgetResponse | null): any {
+    return V2BudgetResponseToJSONTyped(value, false);
 }
 
 export function V2BudgetResponseToJSONTyped(value?: V2BudgetResponse | null, ignoreDiscriminator: boolean = false): any {

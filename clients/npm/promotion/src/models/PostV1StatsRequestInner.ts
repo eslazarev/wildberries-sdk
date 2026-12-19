@@ -65,8 +65,8 @@ export function PostV1StatsRequestInnerFromJSONTyped(json: any, ignoreDiscrimina
     return {} as any;
 }
 
-export function PostV1StatsRequestInnerToJSON(json: any): any {
-    return PostV1StatsRequestInnerToJSONTyped(json, false);
+export function PostV1StatsRequestInnerToJSON(value?: PostV1StatsRequestInner | null): any {
+    return PostV1StatsRequestInnerToJSONTyped(value, false);
 }
 
 export function PostV1StatsRequestInnerToJSONTyped(value?: PostV1StatsRequestInner | null, ignoreDiscriminator: boolean = false): any {

@@ -64,8 +64,8 @@ export function PostV2CardsUpdateRequestInnerDocumentsFromJSONTyped(json: any, i
     };
 }
 
-export function PostV2CardsUpdateRequestInnerDocumentsToJSON(json: any): PostV2CardsUpdateRequestInnerDocuments {
-    return PostV2CardsUpdateRequestInnerDocumentsToJSONTyped(json, false);
+export function PostV2CardsUpdateRequestInnerDocumentsToJSON(value?: PostV2CardsUpdateRequestInnerDocuments | null): any {
+    return PostV2CardsUpdateRequestInnerDocumentsToJSONTyped(value, false);
 }
 
 export function PostV2CardsUpdateRequestInnerDocumentsToJSONTyped(value?: PostV2CardsUpdateRequestInnerDocuments | null, ignoreDiscriminator: boolean = false): any {

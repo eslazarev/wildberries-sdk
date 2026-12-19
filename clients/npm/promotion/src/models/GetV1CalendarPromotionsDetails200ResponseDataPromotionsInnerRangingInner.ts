@@ -60,8 +60,8 @@ export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRang
     };
 }
 
-export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInnerToJSON(json: any): GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInner {
-    return GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInnerToJSONTyped(json, false);
+export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInnerToJSON(value?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInner | null): any {
+    return GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInnerToJSONTyped(value, false);
 }
 
 export function GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInnerToJSONTyped(value?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInner | null, ignoreDiscriminator: boolean = false): any {

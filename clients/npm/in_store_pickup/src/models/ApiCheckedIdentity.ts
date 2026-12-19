@@ -50,8 +50,8 @@ export function ApiCheckedIdentityFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ApiCheckedIdentityToJSON(json: any): ApiCheckedIdentity {
-    return ApiCheckedIdentityToJSONTyped(json, false);
+export function ApiCheckedIdentityToJSON(value?: ApiCheckedIdentity | null): any {
+    return ApiCheckedIdentityToJSONTyped(value, false);
 }
 
 export function ApiCheckedIdentityToJSONTyped(value?: ApiCheckedIdentity | null, ignoreDiscriminator: boolean = false): any {

@@ -81,8 +81,8 @@ export function GetPing403ResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function GetPing403ResponseToJSON(json: any): GetPing403Response {
-    return GetPing403ResponseToJSONTyped(json, false);
+export function GetPing403ResponseToJSON(value?: GetPing403Response | null): any {
+    return GetPing403ResponseToJSONTyped(value, false);
 }
 
 export function GetPing403ResponseToJSONTyped(value?: GetPing403Response | null, ignoreDiscriminator: boolean = false): any {

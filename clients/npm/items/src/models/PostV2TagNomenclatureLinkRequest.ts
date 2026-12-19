@@ -54,8 +54,8 @@ export function PostV2TagNomenclatureLinkRequestFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function PostV2TagNomenclatureLinkRequestToJSON(json: any): PostV2TagNomenclatureLinkRequest {
-    return PostV2TagNomenclatureLinkRequestToJSONTyped(json, false);
+export function PostV2TagNomenclatureLinkRequestToJSON(value?: PostV2TagNomenclatureLinkRequest | null): any {
+    return PostV2TagNomenclatureLinkRequestToJSONTyped(value, false);
 }
 
 export function PostV2TagNomenclatureLinkRequestToJSONTyped(value?: PostV2TagNomenclatureLinkRequest | null, ignoreDiscriminator: boolean = false): any {

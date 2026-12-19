@@ -61,8 +61,8 @@ export function WHMDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): W
     };
 }
 
-export function WHMDataToJSON(json: any): WHMData {
-    return WHMDataToJSONTyped(json, false);
+export function WHMDataToJSON(value?: WHMData | null): any {
+    return WHMDataToJSONTyped(value, false);
 }
 
 export function WHMDataToJSONTyped(value?: WHMData | null, ignoreDiscriminator: boolean = false): any {

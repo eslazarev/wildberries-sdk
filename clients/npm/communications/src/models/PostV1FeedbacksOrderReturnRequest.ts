@@ -46,8 +46,8 @@ export function PostV1FeedbacksOrderReturnRequestFromJSONTyped(json: any, ignore
     };
 }
 
-export function PostV1FeedbacksOrderReturnRequestToJSON(json: any): PostV1FeedbacksOrderReturnRequest {
-    return PostV1FeedbacksOrderReturnRequestToJSONTyped(json, false);
+export function PostV1FeedbacksOrderReturnRequestToJSON(value?: PostV1FeedbacksOrderReturnRequest | null): any {
+    return PostV1FeedbacksOrderReturnRequestToJSONTyped(value, false);
 }
 
 export function PostV1FeedbacksOrderReturnRequestToJSONTyped(value?: PostV1FeedbacksOrderReturnRequest | null, ignoreDiscriminator: boolean = false): any {

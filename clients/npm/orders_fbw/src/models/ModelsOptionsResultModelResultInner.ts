@@ -81,8 +81,8 @@ export function ModelsOptionsResultModelResultInnerFromJSONTyped(json: any, igno
     };
 }
 
-export function ModelsOptionsResultModelResultInnerToJSON(json: any): ModelsOptionsResultModelResultInner {
-    return ModelsOptionsResultModelResultInnerToJSONTyped(json, false);
+export function ModelsOptionsResultModelResultInnerToJSON(value?: ModelsOptionsResultModelResultInner | null): any {
+    return ModelsOptionsResultModelResultInnerToJSONTyped(value, false);
 }
 
 export function ModelsOptionsResultModelResultInnerToJSONTyped(value?: ModelsOptionsResultModelResultInner | null, ignoreDiscriminator: boolean = false): any {

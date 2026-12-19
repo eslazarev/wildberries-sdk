@@ -64,8 +64,8 @@ export function ResponseFeedbackInnerAnswerFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ResponseFeedbackInnerAnswerToJSON(json: any): ResponseFeedbackInnerAnswer {
-    return ResponseFeedbackInnerAnswerToJSONTyped(json, false);
+export function ResponseFeedbackInnerAnswerToJSON(value?: ResponseFeedbackInnerAnswer | null): any {
+    return ResponseFeedbackInnerAnswerToJSONTyped(value, false);
 }
 
 export function ResponseFeedbackInnerAnswerToJSONTyped(value?: ResponseFeedbackInnerAnswer | null, ignoreDiscriminator: boolean = false): any {

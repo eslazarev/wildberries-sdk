@@ -67,8 +67,8 @@ export function ModelsListDraftItemsResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ModelsListDraftItemsResponseToJSON(json: any): ModelsListDraftItemsResponse {
-    return ModelsListDraftItemsResponseToJSONTyped(json, false);
+export function ModelsListDraftItemsResponseToJSON(value?: ModelsListDraftItemsResponse | null): any {
+    return ModelsListDraftItemsResponseToJSONTyped(value, false);
 }
 
 export function ModelsListDraftItemsResponseToJSONTyped(value?: ModelsListDraftItemsResponse | null, ignoreDiscriminator: boolean = false): any {

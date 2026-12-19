@@ -71,8 +71,8 @@ export function GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerFromJSONTyp
     };
 }
 
-export function GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerToJSON(json: any): GetV1AnalyticsAntifraudDetails200ResponseDetailsInner {
-    return GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerToJSONTyped(json, false);
+export function GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerToJSON(value?: GetV1AnalyticsAntifraudDetails200ResponseDetailsInner | null): any {
+    return GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsAntifraudDetails200ResponseDetailsInnerToJSONTyped(value?: GetV1AnalyticsAntifraudDetails200ResponseDetailsInner | null, ignoreDiscriminator: boolean = false): any {

@@ -52,8 +52,8 @@ export function TableSearchTextItemAllOfMedianPositionFromJSONTyped(json: any, i
     };
 }
 
-export function TableSearchTextItemAllOfMedianPositionToJSON(json: any): TableSearchTextItemAllOfMedianPosition {
-    return TableSearchTextItemAllOfMedianPositionToJSONTyped(json, false);
+export function TableSearchTextItemAllOfMedianPositionToJSON(value?: TableSearchTextItemAllOfMedianPosition | null): any {
+    return TableSearchTextItemAllOfMedianPositionToJSONTyped(value, false);
 }
 
 export function TableSearchTextItemAllOfMedianPositionToJSONTyped(value?: TableSearchTextItemAllOfMedianPosition | null, ignoreDiscriminator: boolean = false): any {

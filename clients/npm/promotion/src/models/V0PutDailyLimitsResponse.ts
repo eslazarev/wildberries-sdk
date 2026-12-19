@@ -55,8 +55,8 @@ export function V0PutDailyLimitsResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function V0PutDailyLimitsResponseToJSON(json: any): V0PutDailyLimitsResponse {
-    return V0PutDailyLimitsResponseToJSONTyped(json, false);
+export function V0PutDailyLimitsResponseToJSON(value?: V0PutDailyLimitsResponse | null): any {
+    return V0PutDailyLimitsResponseToJSONTyped(value, false);
 }
 
 export function V0PutDailyLimitsResponseToJSONTyped(value?: V0PutDailyLimitsResponse | null, ignoreDiscriminator: boolean = false): any {

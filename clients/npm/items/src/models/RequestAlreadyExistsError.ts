@@ -64,8 +64,8 @@ export function RequestAlreadyExistsErrorFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RequestAlreadyExistsErrorToJSON(json: any): RequestAlreadyExistsError {
-    return RequestAlreadyExistsErrorToJSONTyped(json, false);
+export function RequestAlreadyExistsErrorToJSON(value?: RequestAlreadyExistsError | null): any {
+    return RequestAlreadyExistsErrorToJSONTyped(value, false);
 }
 
 export function RequestAlreadyExistsErrorToJSONTyped(value?: RequestAlreadyExistsError | null, ignoreDiscriminator: boolean = false): any {

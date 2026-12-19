@@ -52,8 +52,8 @@ export function PositionInfoMedianFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function PositionInfoMedianToJSON(json: any): PositionInfoMedian {
-    return PositionInfoMedianToJSONTyped(json, false);
+export function PositionInfoMedianToJSON(value?: PositionInfoMedian | null): any {
+    return PositionInfoMedianToJSONTyped(value, false);
 }
 
 export function PositionInfoMedianToJSONTyped(value?: PositionInfoMedian | null, ignoreDiscriminator: boolean = false): any {

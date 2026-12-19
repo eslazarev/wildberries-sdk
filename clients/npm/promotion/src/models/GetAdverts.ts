@@ -55,8 +55,8 @@ export function GetAdvertsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function GetAdvertsToJSON(json: any): GetAdverts {
-    return GetAdvertsToJSONTyped(json, false);
+export function GetAdvertsToJSON(value?: GetAdverts | null): any {
+    return GetAdvertsToJSONTyped(value, false);
 }
 
 export function GetAdvertsToJSONTyped(value?: GetAdverts | null, ignoreDiscriminator: boolean = false): any {

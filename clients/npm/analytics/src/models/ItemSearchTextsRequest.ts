@@ -138,8 +138,8 @@ export function ItemSearchTextsRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ItemSearchTextsRequestToJSON(json: any): ItemSearchTextsRequest {
-    return ItemSearchTextsRequestToJSONTyped(json, false);
+export function ItemSearchTextsRequestToJSON(value?: ItemSearchTextsRequest | null): any {
+    return ItemSearchTextsRequestToJSONTyped(value, false);
 }
 
 export function ItemSearchTextsRequestToJSONTyped(value?: ItemSearchTextsRequest | null, ignoreDiscriminator: boolean = false): any {

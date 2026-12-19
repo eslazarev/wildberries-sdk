@@ -55,8 +55,8 @@ export function DeliveryDatesInfoRespFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function DeliveryDatesInfoRespToJSON(json: any): DeliveryDatesInfoResp {
-    return DeliveryDatesInfoRespToJSONTyped(json, false);
+export function DeliveryDatesInfoRespToJSON(value?: DeliveryDatesInfoResp | null): any {
+    return DeliveryDatesInfoRespToJSONTyped(value, false);
 }
 
 export function DeliveryDatesInfoRespToJSONTyped(value?: DeliveryDatesInfoResp | null, ignoreDiscriminator: boolean = false): any {

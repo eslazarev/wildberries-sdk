@@ -56,8 +56,8 @@ export function OrderNewDBWAddressFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function OrderNewDBWAddressToJSON(json: any): OrderNewDBWAddress {
-    return OrderNewDBWAddressToJSONTyped(json, false);
+export function OrderNewDBWAddressToJSON(value?: OrderNewDBWAddress | null): any {
+    return OrderNewDBWAddressToJSONTyped(value, false);
 }
 
 export function OrderNewDBWAddressToJSONTyped(value?: OrderNewDBWAddress | null, ignoreDiscriminator: boolean = false): any {

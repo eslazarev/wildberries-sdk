@@ -51,8 +51,8 @@ export function V3TransferOrderToAssemblyErrorFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function V3TransferOrderToAssemblyErrorToJSON(json: any): V3TransferOrderToAssemblyError {
-    return V3TransferOrderToAssemblyErrorToJSONTyped(json, false);
+export function V3TransferOrderToAssemblyErrorToJSON(value?: V3TransferOrderToAssemblyError | null): any {
+    return V3TransferOrderToAssemblyErrorToJSONTyped(value, false);
 }
 
 export function V3TransferOrderToAssemblyErrorToJSONTyped(value?: V3TransferOrderToAssemblyError | null, ignoreDiscriminator: boolean = false): any {

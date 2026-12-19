@@ -71,8 +71,8 @@ export function GetV1Count200ResponseAdvertsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetV1Count200ResponseAdvertsToJSON(json: any): GetV1Count200ResponseAdverts {
-    return GetV1Count200ResponseAdvertsToJSONTyped(json, false);
+export function GetV1Count200ResponseAdvertsToJSON(value?: GetV1Count200ResponseAdverts | null): any {
+    return GetV1Count200ResponseAdvertsToJSONTyped(value, false);
 }
 
 export function GetV1Count200ResponseAdvertsToJSONTyped(value?: GetV1Count200ResponseAdverts | null, ignoreDiscriminator: boolean = false): any {

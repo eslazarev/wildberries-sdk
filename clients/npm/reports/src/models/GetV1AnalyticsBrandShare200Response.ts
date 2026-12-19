@@ -55,8 +55,8 @@ export function GetV1AnalyticsBrandShare200ResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function GetV1AnalyticsBrandShare200ResponseToJSON(json: any): GetV1AnalyticsBrandShare200Response {
-    return GetV1AnalyticsBrandShare200ResponseToJSONTyped(json, false);
+export function GetV1AnalyticsBrandShare200ResponseToJSON(value?: GetV1AnalyticsBrandShare200Response | null): any {
+    return GetV1AnalyticsBrandShare200ResponseToJSONTyped(value, false);
 }
 
 export function GetV1AnalyticsBrandShare200ResponseToJSONTyped(value?: GetV1AnalyticsBrandShare200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -218,8 +218,8 @@ export function OrdersItemFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function OrdersItemToJSON(json: any): OrdersItem {
-    return OrdersItemToJSONTyped(json, false);
+export function OrdersItemToJSON(value?: OrdersItem | null): any {
+    return OrdersItemToJSONTyped(value, false);
 }
 
 export function OrdersItemToJSONTyped(value?: OrdersItem | null, ignoreDiscriminator: boolean = false): any {

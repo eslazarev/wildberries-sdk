@@ -59,8 +59,8 @@ export function ChatsResponseFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ChatsResponseToJSON(json: any): ChatsResponse {
-    return ChatsResponseToJSONTyped(json, false);
+export function ChatsResponseToJSON(value?: ChatsResponse | null): any {
+    return ChatsResponseToJSONTyped(value, false);
 }
 
 export function ChatsResponseToJSONTyped(value?: ChatsResponse | null, ignoreDiscriminator: boolean = false): any {

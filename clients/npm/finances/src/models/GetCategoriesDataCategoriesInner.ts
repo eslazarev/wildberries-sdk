@@ -51,8 +51,8 @@ export function GetCategoriesDataCategoriesInnerFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function GetCategoriesDataCategoriesInnerToJSON(json: any): GetCategoriesDataCategoriesInner {
-    return GetCategoriesDataCategoriesInnerToJSONTyped(json, false);
+export function GetCategoriesDataCategoriesInnerToJSON(value?: GetCategoriesDataCategoriesInner | null): any {
+    return GetCategoriesDataCategoriesInnerToJSONTyped(value, false);
 }
 
 export function GetCategoriesDataCategoriesInnerToJSONTyped(value?: GetCategoriesDataCategoriesInner | null, ignoreDiscriminator: boolean = false): any {

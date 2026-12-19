@@ -49,8 +49,8 @@ export function GetAdvertsAdvertsInnerRestrictionsFromJSONTyped(json: any, ignor
     };
 }
 
-export function GetAdvertsAdvertsInnerRestrictionsToJSON(json: any): GetAdvertsAdvertsInnerRestrictions {
-    return GetAdvertsAdvertsInnerRestrictionsToJSONTyped(json, false);
+export function GetAdvertsAdvertsInnerRestrictionsToJSON(value?: GetAdvertsAdvertsInnerRestrictions | null): any {
+    return GetAdvertsAdvertsInnerRestrictionsToJSONTyped(value, false);
 }
 
 export function GetAdvertsAdvertsInnerRestrictionsToJSONTyped(value?: GetAdvertsAdvertsInnerRestrictions | null, ignoreDiscriminator: boolean = false): any {

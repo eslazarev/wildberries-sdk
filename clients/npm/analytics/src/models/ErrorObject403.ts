@@ -65,8 +65,8 @@ export function ErrorObject403FromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function ErrorObject403ToJSON(json: any): ErrorObject403 {
-    return ErrorObject403ToJSONTyped(json, false);
+export function ErrorObject403ToJSON(value?: ErrorObject403 | null): any {
+    return ErrorObject403ToJSONTyped(value, false);
 }
 
 export function ErrorObject403ToJSONTyped(value?: ErrorObject403 | null, ignoreDiscriminator: boolean = false): any {

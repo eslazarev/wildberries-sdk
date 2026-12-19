@@ -87,8 +87,8 @@ export function ModelsItemScansFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function ModelsItemScansToJSON(json: any): ModelsItemScans {
-    return ModelsItemScansToJSONTyped(json, false);
+export function ModelsItemScansToJSON(value?: ModelsItemScans | null): any {
+    return ModelsItemScansToJSONTyped(value, false);
 }
 
 export function ModelsItemScansToJSONTyped(value?: ModelsItemScans | null, ignoreDiscriminator: boolean = false): any {

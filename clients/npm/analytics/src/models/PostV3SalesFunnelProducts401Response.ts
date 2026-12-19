@@ -81,8 +81,8 @@ export function PostV3SalesFunnelProducts401ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function PostV3SalesFunnelProducts401ResponseToJSON(json: any): PostV3SalesFunnelProducts401Response {
-    return PostV3SalesFunnelProducts401ResponseToJSONTyped(json, false);
+export function PostV3SalesFunnelProducts401ResponseToJSON(value?: PostV3SalesFunnelProducts401Response | null): any {
+    return PostV3SalesFunnelProducts401ResponseToJSONTyped(value, false);
 }
 
 export function PostV3SalesFunnelProducts401ResponseToJSONTyped(value?: PostV3SalesFunnelProducts401Response | null, ignoreDiscriminator: boolean = false): any {

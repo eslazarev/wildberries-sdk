@@ -57,8 +57,8 @@ export function TableCommonMetricsAvgStockTurnoverFromJSONTyped(json: any, ignor
     };
 }
 
-export function TableCommonMetricsAvgStockTurnoverToJSON(json: any): TableCommonMetricsAvgStockTurnover {
-    return TableCommonMetricsAvgStockTurnoverToJSONTyped(json, false);
+export function TableCommonMetricsAvgStockTurnoverToJSON(value?: TableCommonMetricsAvgStockTurnover | null): any {
+    return TableCommonMetricsAvgStockTurnoverToJSONTyped(value, false);
 }
 
 export function TableCommonMetricsAvgStockTurnoverToJSONTyped(value?: TableCommonMetricsAvgStockTurnover | null, ignoreDiscriminator: boolean = false): any {

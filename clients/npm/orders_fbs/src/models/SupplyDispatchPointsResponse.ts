@@ -55,8 +55,8 @@ export function SupplyDispatchPointsResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function SupplyDispatchPointsResponseToJSON(json: any): SupplyDispatchPointsResponse {
-    return SupplyDispatchPointsResponseToJSONTyped(json, false);
+export function SupplyDispatchPointsResponseToJSON(value?: SupplyDispatchPointsResponse | null): any {
+    return SupplyDispatchPointsResponseToJSONTyped(value, false);
 }
 
 export function SupplyDispatchPointsResponseToJSONTyped(value?: SupplyDispatchPointsResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function GetV2ObjectCharcsSubjectId400ResponseFromJSONTyped(json: any, ig
     return {} as any;
 }
 
-export function GetV2ObjectCharcsSubjectId400ResponseToJSON(json: any): any {
-    return GetV2ObjectCharcsSubjectId400ResponseToJSONTyped(json, false);
+export function GetV2ObjectCharcsSubjectId400ResponseToJSON(value?: GetV2ObjectCharcsSubjectId400Response | null): any {
+    return GetV2ObjectCharcsSubjectId400ResponseToJSONTyped(value, false);
 }
 
 export function GetV2ObjectCharcsSubjectId400ResponseToJSONTyped(value?: GetV2ObjectCharcsSubjectId400Response | null, ignoreDiscriminator: boolean = false): any {

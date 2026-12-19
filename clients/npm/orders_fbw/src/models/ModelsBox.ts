@@ -72,8 +72,8 @@ export function ModelsBoxFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ModelsBoxToJSON(json: any): ModelsBox {
-    return ModelsBoxToJSONTyped(json, false);
+export function ModelsBoxToJSON(value?: ModelsBox | null): any {
+    return ModelsBoxToJSONTyped(value, false);
 }
 
 export function ModelsBoxToJSONTyped(value?: ModelsBox | null, ignoreDiscriminator: boolean = false): any {

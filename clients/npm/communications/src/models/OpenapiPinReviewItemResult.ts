@@ -54,8 +54,8 @@ export function OpenapiPinReviewItemResultFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function OpenapiPinReviewItemResultToJSON(json: any): OpenapiPinReviewItemResult {
-    return OpenapiPinReviewItemResultToJSONTyped(json, false);
+export function OpenapiPinReviewItemResultToJSON(value?: OpenapiPinReviewItemResult | null): any {
+    return OpenapiPinReviewItemResultToJSONTyped(value, false);
 }
 
 export function OpenapiPinReviewItemResultToJSONTyped(value?: OpenapiPinReviewItemResult | null, ignoreDiscriminator: boolean = false): any {
