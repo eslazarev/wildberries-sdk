@@ -2,6 +2,41 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-19",
+      "anchor": "changed-20261219",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261219",
+      "sections": [
+        "Orders FBS",
+        "DBS"
+      ],
+      "changes": [
+        {
+          "section": "Orders FBS",
+          "text": "обновлено описание установки параметров отгрузки/ЭТрН — указывать до передачи поставки в доставку (`patchV3SuppliesSupplyIdDeliver`); при сканировании поставки ошибка `409` теперь возвращается в объектах поставок внутри ответа `200`, статус обработки ЭТрН проверять через `postV3FbsSuppliesWaybillStatus`"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "удалён пример ошибки `WaybillUUIDConflict` (409) из ответов и из `components/examples`"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "изменены правила добавления грузомест — теперь в одном грузоместе может быть несколько заказов; введено ограничение на максимальное число грузомест: не более половины количества заказов (округление вверх для нечётного числа)"
+        },
+        {
+          "section": "Orders FBS",
+          "text": "для метода добавления грузомест добавлен ответ `409` с ошибкой `409SupplyDeliverError` и примером `FailedToAddSupplyTrbx`"
+        },
+        {
+          "section": "DBS",
+          "text": "переименование поля признака B2B-продажи `isB2b` → `isB2B` (в т.ч. в `required`, описаниях и ссылках на условия/ошибки); клиентам нужно обновить сериализацию/десериализацию"
+        },
+        {
+          "section": "DBS",
+          "text": "поле `wbStickerId` изменено на `nullable: true` (может отсутствовать/быть `null` даже при типе `integer`)"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "anchor": "changed-20261217",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261217",

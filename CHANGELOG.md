@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.19)
+- Orders FBS: обновлено описание установки параметров отгрузки/ЭТрН — указывать до передачи поставки в доставку (`patchV3SuppliesSupplyIdDeliver`); при сканировании поставки ошибка `409` теперь возвращается в объектах поставок внутри ответа `200`, статус обработки ЭТрН проверять через `postV3FbsSuppliesWaybillStatus`
+- Orders FBS: удалён пример ошибки `WaybillUUIDConflict` (409) из ответов и из `components/examples`
+- Orders FBS: изменены правила добавления грузомест — теперь в одном грузоместе может быть несколько заказов; введено ограничение на максимальное число грузомест: не более половины количества заказов (округление вверх для нечётного числа)
+- Orders FBS: для метода добавления грузомест добавлен ответ `409` с ошибкой `409SupplyDeliverError` и примером `FailedToAddSupplyTrbx`
+- DBS: переименование поля признака B2B-продажи `isB2b` → `isB2B` (в т.ч. в `required`, описаниях и ссылках на условия/ошибки); клиентам нужно обновить сериализацию/десериализацию
+- DBS: поле `wbStickerId` изменено на `nullable: true` (может отсутствовать/быть `null` даже при типе `integer`)
+
 ### Changed (2026.12.17)
 - Orders FBS: обновлён набор примеров ошибок для одного из методов — удалён пример `WarehouseNameInvalid`, добавлены `IncorrectRequest`, `IncorrectParameter`, `PassValidationError`.
 - Orders FBS: добавлен пример ошибки `PassValidationError` (код `PassValidationError`) — валидация данных пропуска не пройдена (например, истёк срок действия; сообщение: `the pass is expired, incorrect pass_date_valid_to`).
