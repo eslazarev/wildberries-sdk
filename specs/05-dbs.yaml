@@ -1867,7 +1867,7 @@ paths:
       description: |
         Метод обновляет номера ДТ — деклараций на товары — и коды стран происхождения товаров в [идентификаторах маркировки сборочных заданий](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails). У одного сборочного задания может быть только один номер ДТ. <br>
         Закрепить номер ДТ можно, только если выполняются все условия:
-          - сборочное задание имеет признак B2B-продажи — `"isB2b":true` в ответе метода [получения новых сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
+          - сборочное задание имеет признак B2B-продажи — `"isB2B":true` в ответе метода [получения новых сборочных заданий](/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
           - сборочное задание находится в [статусах](/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` или `deliver`
           - поле `customsDeclaration` есть в [идентификаторах маркировки сборочных заданий](/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails)
 
@@ -1912,7 +1912,7 @@ paths:
                       originCountryCode:
                         type: string
                         description: |
-                          Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2b":true`
+                          Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2B":true`
                         maxLength: 3
                         example: '643'
                     required:
@@ -2405,9 +2405,9 @@ components:
           type: object
           description: Опции заказа
           required:
-            - isB2b
+            - isB2B
           properties:
-            isB2b:
+            isB2B:
               type: boolean
               description: |
                 Признак B2B-продажи:
@@ -2579,7 +2579,7 @@ components:
         wbStickerId:
           type: integer
           description: ID стикера. Отображается только для заказов в ПВЗ
-          nullable: false
+          nullable: true
           example: 123456
     OrderDBS:
       type: object
@@ -2647,7 +2647,7 @@ components:
           type: object
           description: Опции заказа
           properties:
-            isB2b:
+            isB2B:
               type: boolean
               description: |
                 Признак B2B-продажи:
@@ -2796,7 +2796,7 @@ components:
         wbStickerId:
           type: integer
           description: ID стикера. Отображается только для заказов в ПВЗ
-          nullable: false
+          nullable: true
           example: 123456
     DbsOnlyClientInfo:
       required:
@@ -3480,7 +3480,7 @@ components:
             - `NotFound` — сборочное задание не найдено
             - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
             - `ImeiIsNotFilled` — не заполнен IMEI
-            - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true`
+            - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true`
             - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
           example: NotFound
       type: object
