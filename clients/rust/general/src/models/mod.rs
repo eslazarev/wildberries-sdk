@@ -12,8 +12,6 @@ pub mod get_ping_200_response;
 pub use self::get_ping_200_response::GetPing200Response;
 pub mod get_ping_401_response;
 pub use self::get_ping_401_response::GetPing401Response;
-pub mod get_ping_403_response;
-pub use self::get_ping_403_response::GetPing403Response;
 pub mod get_users_response;
 pub use self::get_users_response::GetUsersResponse;
 pub mod get_users_response_users_inner;

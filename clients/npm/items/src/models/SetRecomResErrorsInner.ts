@@ -28,7 +28,7 @@ export interface SetRecomResErrorsInner {
      */
     recomNm: string;
     /**
-     * Сообщение об ошибке
+     * Описание ошибки
      */
     message: string;
 }

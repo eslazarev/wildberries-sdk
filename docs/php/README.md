@@ -125,6 +125,7 @@ var_dump($response);
 - `items.DefaultApi.getV2QuarantineGoods` — `GET /api/v2/quarantine/goods` — Получить товары в карантине
 - `items.DefaultApi.getV2Tags` — `GET /content/v2/tags` — Список ярлыков
 - `items.DefaultApi.getV3DbwWarehousesWarehouseIdContacts` — `GET /api/v3/dbw/warehouses/{warehouseId}/contacts` — Список контактов
+- `items.DefaultApi.getV3MediaTaskIdStatus` — `GET /api/content/v3/media/{taskId}/status` — Проверить статус загрузки медиафайлов
 - `items.DefaultApi.getV3Offices` — `GET /api/v3/offices` — Получить список складов WB
 - `items.DefaultApi.getV3Warehouses` — `GET /api/v3/warehouses` — Получить список складов продавца
 - `items.DefaultApi.patchV2TagId` — `PATCH /content/v2/tag/{id}` — Изменение ярлыка

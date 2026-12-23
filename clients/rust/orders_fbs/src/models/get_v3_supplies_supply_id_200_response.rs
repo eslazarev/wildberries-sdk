@@ -27,7 +27,7 @@ pub struct GetV3SuppliesSupplyId200Response {
     /// Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта 
     #[serde(rename = "done")]
     pub done: bool,
-    /// Дата создания поставки (RFC3339)
+    /// Дата и время создания
     #[serde(rename = "createdAt")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
     /// Дата закрытия поставки (RFC3339)

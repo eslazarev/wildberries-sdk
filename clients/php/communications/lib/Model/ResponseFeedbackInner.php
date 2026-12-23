@@ -65,7 +65,7 @@ class ResponseFeedbackInner implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_date' => '\DateTime',
         'answer' => '\Wildberries\Sdk\Communications\Model\ResponseFeedbackInnerAnswer',
         'state' => 'string',
-        'product_details' => '\Wildberries\Sdk\Communications\Model\ResponseFeedbackInnerProductDetails',
+        'product_details' => '\Wildberries\Sdk\Communications\Model\GetV1Feedback200ResponseDataProductDetails',
         'photo_links' => '\Wildberries\Sdk\Communications\Model\GetV1Feedback200ResponseDataPhotoLinksInner[]',
         'video' => '\Wildberries\Sdk\Communications\Model\ResponseFeedbackInnerVideo',
         'was_viewed' => 'bool',
@@ -711,7 +711,7 @@ class ResponseFeedbackInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets product_details
      *
-     * @return \Wildberries\Sdk\Communications\Model\ResponseFeedbackInnerProductDetails|null
+     * @return \Wildberries\Sdk\Communications\Model\GetV1Feedback200ResponseDataProductDetails|null
      */
     public function getProductDetails()
     {
@@ -721,7 +721,7 @@ class ResponseFeedbackInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets product_details
      *
-     * @param \Wildberries\Sdk\Communications\Model\ResponseFeedbackInnerProductDetails|null $product_details product_details
+     * @param \Wildberries\Sdk\Communications\Model\GetV1Feedback200ResponseDataProductDetails|null $product_details product_details
      *
      * @return self
      */

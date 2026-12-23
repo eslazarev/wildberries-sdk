@@ -59,6 +59,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'office_id' => 'int',
         'office_name' => 'string',
+        'cargo_type' => 'string',
         'metrics' => '\Wildberries\Sdk\Analytics\Model\TableDispatchOfficeMetrics'
     ];
 
@@ -72,6 +73,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static $openAPIFormats = [
         'office_id' => 'int64',
         'office_name' => null,
+        'cargo_type' => null,
         'metrics' => null
     ];
 
@@ -83,6 +85,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static array $openAPINullables = [
         'office_id' => false,
         'office_name' => false,
+        'cargo_type' => false,
         'metrics' => false
     ];
 
@@ -174,6 +177,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'office_id' => 'officeID',
         'office_name' => 'officeName',
+        'cargo_type' => 'cargoType',
         'metrics' => 'metrics'
     ];
 
@@ -185,6 +189,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static $setters = [
         'office_id' => 'setOfficeId',
         'office_name' => 'setOfficeName',
+        'cargo_type' => 'setCargoType',
         'metrics' => 'setMetrics'
     ];
 
@@ -196,6 +201,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     protected static $getters = [
         'office_id' => 'getOfficeId',
         'office_name' => 'getOfficeName',
+        'cargo_type' => 'getCargoType',
         'metrics' => 'getMetrics'
     ];
 
@@ -240,6 +246,21 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    public const CARGO_TYPE_XLRG = 'XLRG';
+    public const CARGO_TYPE_EMPTY = '';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCargoTypeAllowableValues()
+    {
+        return [
+            self::CARGO_TYPE_XLRG,
+            self::CARGO_TYPE_EMPTY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -258,6 +279,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     {
         $this->setIfExists('office_id', $data ?? [], null);
         $this->setIfExists('office_name', $data ?? [], null);
+        $this->setIfExists('cargo_type', $data ?? [], null);
         $this->setIfExists('metrics', $data ?? [], null);
     }
 
@@ -294,6 +316,18 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
         if ($this->container['office_name'] === null) {
             $invalidProperties[] = "'office_name' can't be null";
         }
+        if ($this->container['cargo_type'] === null) {
+            $invalidProperties[] = "'cargo_type' can't be null";
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!is_null($this->container['cargo_type']) && !in_array($this->container['cargo_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cargo_type', must be one of '%s'",
+                $this->container['cargo_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['metrics'] === null) {
             $invalidProperties[] = "'metrics' can't be null";
         }
@@ -325,7 +359,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     /**
      * Sets office_id
      *
-     * @param int $office_id [ID склада](/release-notes?id=605)
+     * @param int $office_id [ID склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -352,7 +386,7 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
     /**
      * Sets office_name
      *
-     * @param string $office_name [Название склада](/release-notes?id=605)
+     * @param string $office_name [Название склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -362,6 +396,43 @@ class TableDispatchOfficeItemOfficesInner implements ModelInterface, ArrayAccess
             throw new \InvalidArgumentException('non-nullable office_name cannot be null');
         }
         $this->container['office_name'] = $office_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets cargo_type
+     *
+     * @return string
+     */
+    public function getCargoType()
+    {
+        return $this->container['cargo_type'];
+    }
+
+    /**
+     * Sets cargo_type
+     *
+     * @param string $cargo_type Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+     *
+     * @return self
+     */
+    public function setCargoType($cargo_type)
+    {
+        if (is_null($cargo_type)) {
+            throw new \InvalidArgumentException('non-nullable cargo_type cannot be null');
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!in_array($cargo_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'cargo_type', must be one of '%s'",
+                    $cargo_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['cargo_type'] = $cargo_type;
 
         return $this;
     }

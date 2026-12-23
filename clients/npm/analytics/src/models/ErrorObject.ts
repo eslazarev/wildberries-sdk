@@ -28,7 +28,7 @@ export interface ErrorObject {
      */
     detail: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

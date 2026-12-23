@@ -22,15 +22,15 @@ export interface GetV1SupplierSubjects200ResponseInner {
     /**
      * ID предмета
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Предмет
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Количество Артикулов WB (`nmId`) с таким предметом.
      */
-    count?: number;
+    count?: number | undefined;
 }
 
 /**

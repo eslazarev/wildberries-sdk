@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wildberries_sdk.orders_fbs.models.meta_details_inner import MetaDetailsInner
@@ -35,7 +36,7 @@ class V3ArchiveOrder(BaseModel):
     """ # noqa: E501
     cargo_type: StrictStr = Field(description="Тип товара:   - `mgt` — малогабаритный товар (МГТ)   - `sgt` — сверхгабаритный товар (СГТ)   - `kgtPlus` — крупногабаритный товар (КГТ+) ", alias="cargoType", json_schema_extra={"examples": ["mgt"]})
     color_code: Optional[StrictStr] = Field(description="Код цвета для колеруемых товаров", alias="colorCode", json_schema_extra={"examples": ["RAL 3017"]})
-    created_at: StrictStr = Field(description="Дата создания заказа", alias="createdAt", json_schema_extra={"examples": ["2022-05-04"]})
+    created_at: datetime = Field(description="Дата и время создания", alias="createdAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
     cross_border: Optional[V3ArchiveOrderCrossBorder] = Field(alias="crossBorder")
     cross_border_type: StrictStr = Field(description="Тип сборочного задания:   - `local` — внутренняя поставка   - `crossBorder` — трансграничная поставка ", alias="crossBorderType", json_schema_extra={"examples": ["crossBorder"]})
     id: StrictInt = Field(description="ID сборочного задания", json_schema_extra={"examples": [1234567890]})

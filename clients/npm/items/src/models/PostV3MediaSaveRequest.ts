@@ -22,17 +22,22 @@ export interface PostV3MediaSaveRequest {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId: number;
     /**
-     * Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
+     * Список ссылок:
+     *   - на изображения — в том порядке, в котором они будут в карточке товара
+     *   - на видео — на любой позиции массива
+     * 
      */
-    data?: Array<string>;
+    data: Array<string>;
 }
 
 /**
  * Check if a given object implements the PostV3MediaSaveRequest interface.
  */
 export function instanceOfPostV3MediaSaveRequest(value: object): value is PostV3MediaSaveRequest {
+    if (!('nmId' in value) || value['nmId'] === undefined) return false;
+    if (!('data' in value) || value['data'] === undefined) return false;
     return true;
 }
 
@@ -46,8 +51,8 @@ export function PostV3MediaSaveRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'nmId': json['nmId'] == null ? undefined : json['nmId'],
-        'data': json['data'] == null ? undefined : json['data'],
+        'nmId': json['nmId'],
+        'data': json['data'],
     };
 }
 

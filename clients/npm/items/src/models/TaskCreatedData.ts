@@ -22,12 +22,12 @@ export interface TaskCreatedData {
     /**
      * ID загрузки
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Флаг дублирования загрузки: `true` — такая загрузка уже есть
      * 
      */
-    alreadyExists?: boolean;
+    alreadyExists?: boolean | undefined;
 }
 
 /**

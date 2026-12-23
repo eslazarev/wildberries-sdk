@@ -61,7 +61,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict implements 
         'is_fully_checked' => 'bool',
         'status' => 'int',
         'reason' => 'string',
-        'created_at' => '\DateTime'
+        'created_at' => 'mixed'
     ];
 
     /**
@@ -75,7 +75,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict implements 
         'is_fully_checked' => null,
         'status' => null,
         'reason' => null,
-        'created_at' => 'date-time'
+        'created_at' => null
     ];
 
     /**
@@ -87,7 +87,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict implements 
         'is_fully_checked' => false,
         'status' => false,
         'reason' => true,
-        'created_at' => false
+        'created_at' => true
     ];
 
     /**
@@ -402,7 +402,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict implements 
     /**
      * Gets created_at
      *
-     * @return \DateTime|null
+     * @return mixed|null
      */
     public function getCreatedAt()
     {
@@ -412,14 +412,21 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict implements 
     /**
      * Sets created_at
      *
-     * @param \DateTime|null $created_at Дата и время проверки карточки товара
+     * @param mixed|null $created_at Дата и время проверки карточки товара
      *
      * @return self
      */
     public function setCreatedAt($created_at)
     {
         if (is_null($created_at)) {
-            throw new \InvalidArgumentException('non-nullable created_at cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'created_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('created_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['created_at'] = $created_at;
 

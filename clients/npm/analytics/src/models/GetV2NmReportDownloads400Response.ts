@@ -28,7 +28,7 @@ export interface GetV2NmReportDownloads400Response {
      */
     detail: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

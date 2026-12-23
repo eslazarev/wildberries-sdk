@@ -37,38 +37,38 @@ export interface ItemsList {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * Размер
      */
-    sizes?: Array<ItemsListSizesInner>;
+    sizes?: Array<ItemsListSizesInner> | undefined;
     /**
      * Валюта, по стандарту ISO 4217
      */
-    currencyIsoCode4217?: string;
+    currencyIsoCode4217?: string | undefined;
     /**
      * Скидка, %
      */
-    discount?: number;
+    discount?: number | undefined;
     /**
      * Скидка WB Клуба, %
      */
-    clubDiscount?: number;
+    clubDiscount?: number | undefined;
     /**
      * Можно ли устанавливать цены отдельно для разных размеров (зависит от категории товара):
      *   - `true` — можно
      *   - `false` — нельзя
      * 
      */
-    editableSizePrice?: boolean;
+    editableSizePrice?: boolean | undefined;
     /**
      * Оптовые скидки разных уровней для B2B
      */
-    wholesaleDiscountThreshold?: Array<WholesaleDiscountThresholdRes>;
+    wholesaleDiscountThreshold?: Array<WholesaleDiscountThresholdRes> | undefined;
 }
 
 /**

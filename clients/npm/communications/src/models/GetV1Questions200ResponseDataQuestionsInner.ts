@@ -37,15 +37,15 @@ export interface GetV1Questions200ResponseDataQuestionsInner {
     /**
      * id вопроса
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Текст вопроса
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Дата и время создания вопроса
      */
-    createdDate?: Date;
+    createdDate?: Date | undefined;
     /**
      * Статус вопроса:
      *   - `none` — вопрос отклонён продавцом (такой вопрос не отображается на портале покупателей)
@@ -53,25 +53,25 @@ export interface GetV1Questions200ResponseDataQuestionsInner {
      *   - `suppliersPortalSynch` - новый вопрос
      * 
      */
-    state?: string;
+    state?: string | undefined;
     /**
      * 
      */
-    answer?: GetV1Questions200ResponseDataQuestionsInnerAnswer | null;
+    answer?: GetV1Questions200ResponseDataQuestionsInnerAnswer | null | undefined;
     /**
      * 
      */
-    productDetails?: GetV1Questions200ResponseDataQuestionsInnerProductDetails;
+    productDetails?: GetV1Questions200ResponseDataQuestionsInnerProductDetails | undefined;
     /**
      * Просмотрен ли вопрос
      */
-    wasViewed?: boolean;
+    wasViewed?: boolean | undefined;
     /**
      * Признак подозрительного вопроса.<br>
      * Если `true`, то вопрос опубликован, но на портале продавцов вы увидите баннер **Сообщение подозрительное**
      * 
      */
-    isWarned?: boolean;
+    isWarned?: boolean | undefined;
 }
 
 /**

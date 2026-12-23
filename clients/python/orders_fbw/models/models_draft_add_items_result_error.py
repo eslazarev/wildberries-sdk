@@ -27,8 +27,8 @@ class ModelsDraftAddItemsResultError(BaseModel):
     """
     ModelsDraftAddItemsResultError
     """ # noqa: E501
-    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["Создайте карточку товара с этим баркодом"]})
-    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Invalid sku"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["detail", "title"]
 
     model_config = ConfigDict(

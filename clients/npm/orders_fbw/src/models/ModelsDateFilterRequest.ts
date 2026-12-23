@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 /**
  * 
  * @export
@@ -22,11 +22,11 @@ export interface ModelsDateFilterRequest {
     /**
      * Дата начала периода
      */
-    from?: string;
+    from?: Date | undefined;
     /**
      * Дата окончания периода
      */
-    till?: string;
+    till?: Date | undefined;
     /**
      * Тип дат:
      *   - `factDate` — дата фактической отгрузки поставки
@@ -69,8 +69,8 @@ export function ModelsDateFilterRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'from': json['from'] == null ? undefined : json['from'],
-        'till': json['till'] == null ? undefined : json['till'],
+        'from': json['from'] == null ? undefined : (parseDate(json['from'])),
+        'till': json['till'] == null ? undefined : (parseDate(json['till'])),
         'type': json['type'],
     };
 }
@@ -86,8 +86,8 @@ export function ModelsDateFilterRequestToJSONTyped(value?: ModelsDateFilterReque
 
     return {
         
-        'from': value['from'],
-        'till': value['till'],
+        'from': value['from'] == null ? value['from'] : serializeDate(value['from']),
+        'till': value['till'] == null ? value['till'] : serializeDate(value['till']),
         'type': value['type'],
     };
 }

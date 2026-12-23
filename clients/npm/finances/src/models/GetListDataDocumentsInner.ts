@@ -22,27 +22,27 @@ export interface GetListDataDocumentsInner {
     /**
      * Уникальный ID документа
      */
-    serviceName?: string;
+    serviceName?: string | undefined;
     /**
      * Название документа
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Название [категории документов](./documents-and-accounting#tag/documents/operation/getV1DocumentsCategories) из поля ответа `title`
      */
-    category?: string;
+    category?: string | undefined;
     /**
      * Форматы документа
      */
-    extensions?: Array<string>;
+    extensions?: Array<string> | undefined;
     /**
      * Дата и время создания документа
      */
-    creationTime?: string;
+    creationTime?: string | undefined;
     /**
      * Выгружен ли документ в личном кабинете
      */
-    viewed?: boolean;
+    viewed?: boolean | undefined;
 }
 
 /**

@@ -20,10 +20,10 @@ var _ MappedNullable = &ApiError{}
 // ApiError struct for ApiError
 type ApiError struct {
 	// Детали ошибки
-	Detail map[string]interface{} `json:"detail,omitempty"`
+	Detail *string `json:"detail,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
@@ -47,19 +47,19 @@ func NewApiErrorWithDefaults() *ApiError {
 }
 
 // GetDetail returns the Detail field value if set, zero value otherwise.
-func (o *ApiError) GetDetail() map[string]interface{} {
+func (o *ApiError) GetDetail() string {
 	if o == nil || IsNil(o.Detail) {
-		var ret map[string]interface{}
+		var ret string
 		return ret
 	}
-	return o.Detail
+	return *o.Detail
 }
 
 // GetDetailOk returns a tuple with the Detail field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiError) GetDetailOk() (map[string]interface{}, bool) {
+func (o *ApiError) GetDetailOk() (*string, bool) {
 	if o == nil || IsNil(o.Detail) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
 	return o.Detail, true
 }
@@ -73,9 +73,9 @@ func (o *ApiError) HasDetail() bool {
 	return false
 }
 
-// SetDetail gets a reference to the given map[string]interface{} and assigns it to the Detail field.
-func (o *ApiError) SetDetail(v map[string]interface{}) {
-	o.Detail = v
+// SetDetail gets a reference to the given string and assigns it to the Detail field.
+func (o *ApiError) SetDetail(v string) {
+	o.Detail = &v
 }
 
 // GetOrigin returns the Origin field value if set, zero value otherwise.

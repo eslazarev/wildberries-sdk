@@ -22,7 +22,7 @@ export interface ApiOrdersRequest {
     /**
      * Список ID сборочных заданий
      */
-    orders?: Array<number>;
+    orders?: Array<number> | undefined;
 }
 
 /**

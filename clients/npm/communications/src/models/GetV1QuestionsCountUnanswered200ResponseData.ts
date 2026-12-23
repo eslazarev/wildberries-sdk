@@ -22,11 +22,11 @@ export interface GetV1QuestionsCountUnanswered200ResponseData {
     /**
      * Количество неотвеченных вопросов
      */
-    countUnanswered?: number;
+    countUnanswered?: number | undefined;
     /**
      * Количество неотвеченных вопросов за сегодня
      */
-    countUnansweredToday?: number;
+    countUnansweredToday?: number | undefined;
 }
 
 /**

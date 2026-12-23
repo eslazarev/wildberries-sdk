@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct ModelsOptionsResultModel {
     #[serde(rename = "result")]
     pub result: Vec<models::ModelsOptionsResultModelResultInner>,
-    /// ID запроса при наличии ошибок
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
 }

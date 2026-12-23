@@ -57,10 +57,10 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $openAPITypes = [
-        'data' => 'object',
+        'data' => '\Wildberries\Sdk\Items\Model\PostV3MediaFile200ResponseData',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'object'
+        'additional_errors' => 'string'
     ];
 
     /**
@@ -295,6 +295,18 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
+        if ($this->container['error'] === null) {
+            $invalidProperties[] = "'error' can't be null";
+        }
+        if ($this->container['error_text'] === null) {
+            $invalidProperties[] = "'error_text' can't be null";
+        }
+        if ($this->container['additional_errors'] === null && !$this->isNullableSetToNull('additional_errors')) {
+            $invalidProperties[] = "'additional_errors' is required";
+        }
         return $invalidProperties;
     }
 
@@ -313,7 +325,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets data
      *
-     * @return object|null
+     * @return \Wildberries\Sdk\Items\Model\PostV3MediaFile200ResponseData
      */
     public function getData()
     {
@@ -323,7 +335,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets data
      *
-     * @param object|null $data data
+     * @param \Wildberries\Sdk\Items\Model\PostV3MediaFile200ResponseData $data data
      *
      * @return self
      */
@@ -340,7 +352,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets error
      *
-     * @return bool|null
+     * @return bool
      */
     public function getError()
     {
@@ -350,7 +362,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets error
      *
-     * @param bool|null $error Флаг ошибки
+     * @param bool $error Флаг ошибки
      *
      * @return self
      */
@@ -367,7 +379,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets error_text
      *
-     * @return string|null
+     * @return string
      */
     public function getErrorText()
     {
@@ -377,7 +389,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets error_text
      *
-     * @param string|null $error_text Описание ошибки
+     * @param string $error_text Описание ошибки
      *
      * @return self
      */
@@ -394,7 +406,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return string|null
      */
     public function getAdditionalErrors()
     {
@@ -404,7 +416,7 @@ class PostV3MediaFile200Response implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param string|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

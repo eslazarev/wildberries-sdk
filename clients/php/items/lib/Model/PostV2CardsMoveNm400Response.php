@@ -57,7 +57,7 @@ class PostV2CardsMoveNm400Response implements ModelInterface, ArrayAccess, \Json
      * @var string[]
      */
     protected static $openAPITypes = [
-        'data' => 'object',
+        'data' => 'mixed',
         'error' => 'string',
         'error_text' => 'string',
         'additional_errors' => '\Wildberries\Sdk\Items\Model\ResponseItemListAdditionalErrors'
@@ -316,7 +316,7 @@ class PostV2CardsMoveNm400Response implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -326,7 +326,7 @@ class PostV2CardsMoveNm400Response implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets data
      *
-     * @param object|null $data Данные ответа
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */

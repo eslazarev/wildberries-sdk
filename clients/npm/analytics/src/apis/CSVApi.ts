@@ -73,7 +73,7 @@ export interface GetV2NmReportDownloadsRequest {
     /**
      * ID отчёта
      */
-    filterDownloadIds?: Array<string>;
+    filterDownloadIds?: Array<string> | undefined;
 }
 
 export interface GetV2NmReportDownloadsFileDownloadIdRequest {
@@ -87,7 +87,7 @@ export interface PostV2NmReportDownloadsOperationRequest {
     /**
      * 
      */
-    postV2NmReportDownloadsRequest?: PostV2NmReportDownloadsRequest;
+    postV2NmReportDownloadsRequest?: PostV2NmReportDownloadsRequest | undefined;
 }
 
 export interface PostV2NmReportDownloadsRetryRequest {

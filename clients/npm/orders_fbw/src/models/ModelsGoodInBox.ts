@@ -22,11 +22,11 @@ export interface ModelsGoodInBox {
     /**
      * Баркод
      */
-    barcode?: string;
+    barcode?: string | undefined;
     /**
      * Количество, шт
      */
-    quantity?: number;
+    quantity?: number | undefined;
 }
 
 /**

@@ -30,15 +30,15 @@ export interface GetV2HistoryTasks200Response {
     /**
      * 
      */
-    data?: SellerTaskMetadata | null;
+    data?: SellerTaskMetadata | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

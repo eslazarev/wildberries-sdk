@@ -23,7 +23,6 @@ var _ MappedNullable = &ModelsSupplyDetails{}
 type ModelsSupplyDetails struct {
 	// Телефон пользователя, создавшего поставку
 	Phone string `json:"phone"`
-	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
 	StatusID int32 `json:"statusID"`
 	// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка 
 	VirtualTypeID *int32 `json:"virtualTypeID,omitempty"`
@@ -75,7 +74,7 @@ type ModelsSupplyDetails struct {
 	Discrepancies *int32 `json:"discrepancies,omitempty"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
 	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
-	// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если есть расхождения, зафиксированные при приёмке поставки 
+	// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается только для поставок `\"boxTypeID\": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено 
 	CorrectedQuantity *int32 `json:"correctedQuantity,omitempty"`
 }
 

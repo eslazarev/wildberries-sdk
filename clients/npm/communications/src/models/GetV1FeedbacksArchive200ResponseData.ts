@@ -30,7 +30,7 @@ export interface GetV1FeedbacksArchive200ResponseData {
     /**
      * Массив отзывов
      */
-    feedbacks?: Array<ResponseFeedbackInner>;
+    feedbacks?: Array<ResponseFeedbackInner> | undefined;
 }
 
 /**

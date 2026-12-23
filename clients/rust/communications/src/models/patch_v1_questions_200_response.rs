@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct PatchV1Questions200Response {
     #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub data: Option<Option<serde_json::Value>>,
-    /// Есть ли ошибка
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки

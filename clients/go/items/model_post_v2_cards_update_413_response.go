@@ -25,7 +25,7 @@ type PostV2CardsUpdate413Response struct {
 	Detail *string `json:"detail,omitempty"`
 	// Внутренний код ошибки
 	Code *string `json:"code,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`

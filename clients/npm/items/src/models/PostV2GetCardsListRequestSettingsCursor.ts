@@ -23,15 +23,15 @@ export interface PostV2GetCardsListRequestSettingsCursor {
     /**
      * Сколько карточек товаров выдать в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Дата и время изменения
      */
-    updatedAt?: string | null;
+    updatedAt?: string | null | undefined;
     /**
      * Артикул WB, с которого надо запрашивать следующий список карточек товаров
      */
-    nmID?: number;
+    nmID?: number | undefined;
 }
 
 /**

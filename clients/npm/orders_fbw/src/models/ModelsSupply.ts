@@ -26,7 +26,7 @@ export interface ModelsSupply {
     /**
      * ID поставки. Если `null`, это заказ, тогда используйте значение поля `preorderID`
      */
-    supplyID?: number | null;
+    supplyID?: number | null | undefined;
     /**
      * ID заказа (незапланированная поставка). Для всех виртуальных поставок будет `0`
      */
@@ -34,30 +34,23 @@ export interface ModelsSupply {
     /**
      * Дата и время создания поставки
      */
-    createDate?: string;
+    createDate?: string | undefined;
     /**
      * Плановая дата отгрузки поставки
      */
-    supplyDate?: string | null;
+    supplyDate?: string | null | undefined;
     /**
      * Дата фактической отгрузки поставки
      */
-    factDate?: string | null;
+    factDate?: string | null | undefined;
     /**
      * Дата изменения поставки
      */
-    updatedDate?: string | null;
+    updatedDate?: string | null | undefined;
     /**
-     * ID статуса поставки:
-     *   - `1` — Не запланировано
-     *   - `2` — Запланировано
-     *   - `3` — Отгрузка разрешена
-     *   - `4` — Идёт приёмка
-     *   - `5` — Принято
-     *   - `6` — Отгружено на воротах
      * 
      */
-    statusID: ModelsSupplyStatusIDEnum;
+    statusID: number;
     /**
      * ID типа поставки:
      *   - `0` — Без коробов (виртуальная поставка)
@@ -66,7 +59,7 @@ export interface ModelsSupply {
      *   - `6` — Суперсейф
      * 
      */
-    boxTypeID: any | null;
+    boxTypeID: number;
     /**
      * Тип поставки — **Поштучная палета**:
      *   - `true` — да
@@ -75,23 +68,8 @@ export interface ModelsSupply {
      *   Поле возвращается только при `"boxTypeID": 2`
      * 
      */
-    isBoxOnPallet?: boolean;
+    isBoxOnPallet?: boolean | undefined;
 }
-
-
-/**
- * @export
- */
-export const ModelsSupplyStatusIDEnum = {
-    NUMBER_1: 1,
-    NUMBER_2: 2,
-    NUMBER_3: 3,
-    NUMBER_4: 4,
-    NUMBER_5: 5,
-    NUMBER_6: 6,
-} as const;
-export type ModelsSupplyStatusIDEnum = typeof ModelsSupplyStatusIDEnum[keyof typeof ModelsSupplyStatusIDEnum];
-
 
 /**
  * Check if a given object implements the ModelsSupply interface.

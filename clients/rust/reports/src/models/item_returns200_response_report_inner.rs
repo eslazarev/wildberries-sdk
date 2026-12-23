@@ -46,7 +46,7 @@ pub struct ItemReturns200ResponseReportInner {
     /// Дата и время готовности возврата к выдаче
     #[serde(rename = "readyToReturnDt", deserialize_with = "Option::deserialize")]
     pub ready_to_return_dt: Option<String>,
-    /// Причина возврата.<br> Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
+    /// Причина возврата.<br>Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
     #[serde(rename = "returnReason", skip_serializing_if = "Option::is_none")]
     pub return_reason: Option<String>,
     /// Тип возврата

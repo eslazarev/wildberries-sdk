@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiBatchErrorResponse {
-    /// Код ошибки:   - `404`   - `409` 
+    /// Внутренний код ошибки
     #[serde(rename = "code")]
     pub code: i32,
     /// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](./orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания 

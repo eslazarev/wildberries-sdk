@@ -22,11 +22,11 @@ export interface GetV2News200ResponseDataInnerTypesInner {
     /**
      * ID тега
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Название тега
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

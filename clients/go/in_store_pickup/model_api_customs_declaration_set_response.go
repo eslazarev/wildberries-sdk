@@ -21,8 +21,8 @@ var _ MappedNullable = &ApiCustomsDeclarationSetResponse{}
 
 // ApiCustomsDeclarationSetResponse struct for ApiCustomsDeclarationSetResponse
 type ApiCustomsDeclarationSetResponse struct {
-	// Уникальный ID запроса
-	RequestId interface{} `json:"requestId"`
+	// ID запроса
+	RequestId string `json:"requestId"`
 	Results []ApiStatusSetCustomsDeclarationResponse `json:"results"`
 }
 
@@ -32,7 +32,7 @@ type _ApiCustomsDeclarationSetResponse ApiCustomsDeclarationSetResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiCustomsDeclarationSetResponse(requestId interface{}, results []ApiStatusSetCustomsDeclarationResponse) *ApiCustomsDeclarationSetResponse {
+func NewApiCustomsDeclarationSetResponse(requestId string, results []ApiStatusSetCustomsDeclarationResponse) *ApiCustomsDeclarationSetResponse {
 	this := ApiCustomsDeclarationSetResponse{}
 	this.RequestId = requestId
 	this.Results = results
@@ -48,10 +48,9 @@ func NewApiCustomsDeclarationSetResponseWithDefaults() *ApiCustomsDeclarationSet
 }
 
 // GetRequestId returns the RequestId field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *ApiCustomsDeclarationSetResponse) GetRequestId() interface{} {
+func (o *ApiCustomsDeclarationSetResponse) GetRequestId() string {
 	if o == nil {
-		var ret interface{}
+		var ret string
 		return ret
 	}
 
@@ -60,16 +59,15 @@ func (o *ApiCustomsDeclarationSetResponse) GetRequestId() interface{} {
 
 // GetRequestIdOk returns a tuple with the RequestId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ApiCustomsDeclarationSetResponse) GetRequestIdOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.RequestId) {
+func (o *ApiCustomsDeclarationSetResponse) GetRequestIdOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.RequestId, true
 }
 
 // SetRequestId sets field value
-func (o *ApiCustomsDeclarationSetResponse) SetRequestId(v interface{}) {
+func (o *ApiCustomsDeclarationSetResponse) SetRequestId(v string) {
 	o.RequestId = v
 }
 
@@ -107,9 +105,7 @@ func (o ApiCustomsDeclarationSetResponse) MarshalJSON() ([]byte, error) {
 
 func (o ApiCustomsDeclarationSetResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.RequestId != nil {
-		toSerialize["requestId"] = o.RequestId
-	}
+	toSerialize["requestId"] = o.RequestId
 	toSerialize["results"] = o.Results
 	return toSerialize, nil
 }

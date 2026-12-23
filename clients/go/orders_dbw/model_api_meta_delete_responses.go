@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiMetaDeleteResponses{}
 
 // ApiMetaDeleteResponses struct for ApiMetaDeleteResponses
 type ApiMetaDeleteResponses struct {
-	// Уникальный ID запроса. Отображается для ответов с ошибками
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Results []ApiMetaDeleteResponsesResultsInner `json:"results"`
 }

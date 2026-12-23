@@ -38,7 +38,7 @@ export interface ModelsTransitTariff {
     /**
      * С какого числа доступно транзитное направление
      */
-    activeFrom?: Date;
+    activeFrom?: Date | undefined;
     /**
      * Тариф за транзит коробов. Если `null`, транзит для коробов недоступен
      */

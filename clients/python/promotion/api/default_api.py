@@ -730,7 +730,7 @@ class DefaultApi:
             '200': "GetV0BidsRecommendations200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -805,7 +805,7 @@ class DefaultApi:
             '200': "GetV0BidsRecommendations200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -880,7 +880,7 @@ class DefaultApi:
             '200': "GetV0BidsRecommendations200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1302,7 +1302,7 @@ class DefaultApi:
             '200': None,
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1373,7 +1373,7 @@ class DefaultApi:
             '200': None,
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1444,7 +1444,7 @@ class DefaultApi:
             '200': None,
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -1581,7 +1581,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -1653,7 +1653,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -1725,7 +1725,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2214,7 +2214,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2286,7 +2286,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2358,7 +2358,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2497,7 +2497,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2569,7 +2569,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2641,7 +2641,7 @@ class DefaultApi:
             '200': None,
             '400': "Model400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -2742,7 +2742,7 @@ class DefaultApi:
     ) -> GetV1Advert200Response:
         """Информация о медиакампании
 
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
+        Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br> Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
 
         :param id: ID медиакампании (required)
         :type id: int
@@ -2781,7 +2781,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -2814,7 +2814,7 @@ class DefaultApi:
     ) -> ApiResponse[GetV1Advert200Response]:
         """Информация о медиакампании
 
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
+        Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br> Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
 
         :param id: ID медиакампании (required)
         :type id: int
@@ -2853,7 +2853,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -2886,7 +2886,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Информация о медиакампании
 
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
+        Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br> Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
 
         :param id: ID медиакампании (required)
         :type id: int
@@ -2925,7 +2925,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3030,7 +3030,7 @@ class DefaultApi:
     ) -> List[GetV1Adverts200ResponseInner]:
         """Список медиакампаний
 
-        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам. Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param status: Статус медиакампании:   - `1` — черновик   - `2` — модерация   - `3` — отклонена (с возможностью вернуть на модерацию)   - `4` — готова к запуску   - `5` — запланирована   - `6` — на показах   - `7` — завершена   - `8` — отменена   - `9` — приостановлена продавцом   - `10` — пауза по дневному лимиту   - `11` — пауза 
         :type status: str
@@ -3083,7 +3083,7 @@ class DefaultApi:
             '200': "List[GetV1Adverts200ResponseInner]",
             '204': None,
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3121,7 +3121,7 @@ class DefaultApi:
     ) -> ApiResponse[List[GetV1Adverts200ResponseInner]]:
         """Список медиакампаний
 
-        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам. Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param status: Статус медиакампании:   - `1` — черновик   - `2` — модерация   - `3` — отклонена (с возможностью вернуть на модерацию)   - `4` — готова к запуску   - `5` — запланирована   - `6` — на показах   - `7` — завершена   - `8` — отменена   - `9` — приостановлена продавцом   - `10` — пауза по дневному лимиту   - `11` — пауза 
         :type status: str
@@ -3174,7 +3174,7 @@ class DefaultApi:
             '200': "List[GetV1Adverts200ResponseInner]",
             '204': None,
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3212,7 +3212,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Список медиакампаний
 
-        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам. Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param status: Статус медиакампании:   - `1` — черновик   - `2` — модерация   - `3` — отклонена (с возможностью вернуть на модерацию)   - `4` — готова к запуску   - `5` — запланирована   - `6` — на показах   - `7` — завершена   - `8` — отменена   - `9` — приостановлена продавцом   - `10` — пауза по дневному лимиту   - `11` — пауза 
         :type status: str
@@ -3265,7 +3265,7 @@ class DefaultApi:
             '200': "List[GetV1Adverts200ResponseInner]",
             '204': None,
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3423,7 +3423,7 @@ class DefaultApi:
             '200': "GetV1Balance200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3490,7 +3490,7 @@ class DefaultApi:
             '200': "GetV1Balance200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3557,7 +3557,7 @@ class DefaultApi:
             '200': "GetV1Balance200Response",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3706,7 +3706,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3794,7 +3794,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -3882,7 +3882,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4058,7 +4058,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4130,7 +4130,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4202,7 +4202,7 @@ class DefaultApi:
             '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4350,11 +4350,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1CalendarPromotionsNomenclatures200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "GetV1CalendarPromotionsNomenclatures422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4435,11 +4435,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1CalendarPromotionsNomenclatures200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "GetV1CalendarPromotionsNomenclatures422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4520,11 +4520,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1CalendarPromotionsNomenclatures200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "GetV1CalendarPromotionsNomenclatures422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4896,7 +4896,7 @@ class DefaultApi:
     ) -> GetV1Count200Response:
         """Количество медиакампаний
 
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br> Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4930,7 +4930,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1Count200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -4962,7 +4962,7 @@ class DefaultApi:
     ) -> ApiResponse[GetV1Count200Response]:
         """Количество медиакампаний
 
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br> Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4996,7 +4996,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1Count200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5028,7 +5028,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Количество медиакампаний
 
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br> Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -5062,7 +5062,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1Count200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5199,7 +5199,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5275,7 +5275,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5351,7 +5351,7 @@ class DefaultApi:
             '204': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5506,7 +5506,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PromotionCount200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5572,7 +5572,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PromotionCount200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5638,7 +5638,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetV1PromotionCount200Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -5769,7 +5769,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[GetV1SupplierSubjects200ResponseInner]",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '404': None,
             '429': "GetV1PromotionCount401Response",
         }
@@ -5840,7 +5840,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[GetV1SupplierSubjects200ResponseInner]",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '404': None,
             '429': "GetV1PromotionCount401Response",
         }
@@ -5911,7 +5911,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[GetV1SupplierSubjects200ResponseInner]",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '404': None,
             '429': "GetV1PromotionCount401Response",
         }
@@ -6053,7 +6053,7 @@ class DefaultApi:
             '200': "List[GetV1Upd200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6128,7 +6128,7 @@ class DefaultApi:
             '200': "List[GetV1Upd200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6203,7 +6203,7 @@ class DefaultApi:
             '200': "List[GetV1Upd200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6373,7 +6373,7 @@ class DefaultApi:
             '200': "GetAdverts",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6453,7 +6453,7 @@ class DefaultApi:
             '200': "GetAdverts",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6533,7 +6533,7 @@ class DefaultApi:
             '200': "GetAdverts",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6696,7 +6696,7 @@ class DefaultApi:
             '200': "V3GetAdvertsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6783,7 +6783,7 @@ class DefaultApi:
             '200': "V3GetAdvertsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -6870,7 +6870,7 @@ class DefaultApi:
             '200': "V3GetAdvertsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7036,7 +7036,7 @@ class DefaultApi:
             '200': "List[FullStatsItem]",
             '400': "FullStatsError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7116,7 +7116,7 @@ class DefaultApi:
             '200': "List[FullStatsItem]",
             '400': "FullStatsError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7196,7 +7196,7 @@ class DefaultApi:
             '200': "List[FullStatsItem]",
             '400': "FullStatsError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7369,7 +7369,7 @@ class DefaultApi:
             '200': "V4FullStatsResponse",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7448,7 +7448,7 @@ class DefaultApi:
             '200': "V4FullStatsResponse",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7527,7 +7527,7 @@ class DefaultApi:
             '200': "V4FullStatsResponse",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7693,7 +7693,7 @@ class DefaultApi:
             '200': "PatchV0AuctionNms200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7764,7 +7764,7 @@ class DefaultApi:
             '200': "PatchV0AuctionNms200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7835,7 +7835,7 @@ class DefaultApi:
             '200': "PatchV0AuctionNms200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -7983,7 +7983,7 @@ class DefaultApi:
             '200': "PatchV1Bids200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -8054,7 +8054,7 @@ class DefaultApi:
             '200': "PatchV1Bids200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -8125,7 +8125,7 @@ class DefaultApi:
             '200': "PatchV1Bids200Response",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9143,7 +9143,7 @@ class DefaultApi:
             '200': "V0GetNormQueryListResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9214,7 +9214,7 @@ class DefaultApi:
             '200': "V0GetNormQueryListResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -9285,7 +9285,7 @@ class DefaultApi:
             '200': "V0GetNormQueryListResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10013,7 +10013,7 @@ class DefaultApi:
             '200': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -10085,7 +10085,7 @@ class DefaultApi:
             '200': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -10157,7 +10157,7 @@ class DefaultApi:
             '200': None,
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '422': "str",
             '429': "GetV1PromotionCount401Response",
         }
@@ -10306,7 +10306,7 @@ class DefaultApi:
             '200': "PostV1BidsMin200Response",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10377,7 +10377,7 @@ class DefaultApi:
             '200': "PostV1BidsMin200Response",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10448,7 +10448,7 @@ class DefaultApi:
             '200': "PostV1BidsMin200Response",
             '400': "StandardizedBatchError",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10600,7 +10600,7 @@ class DefaultApi:
             '200': "ResponseWithReturn",
             '400': "PostV1BudgetDeposit400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10675,7 +10675,7 @@ class DefaultApi:
             '200': "ResponseWithReturn",
             '400': "PostV1BudgetDeposit400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10750,7 +10750,7 @@ class DefaultApi:
             '200': "ResponseWithReturn",
             '400': "PostV1BudgetDeposit400Response",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10901,11 +10901,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostV1CalendarPromotionsUpload200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "PostV1CalendarPromotionsUpload422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -10974,11 +10974,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostV1CalendarPromotionsUpload200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "PostV1CalendarPromotionsUpload422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -11047,11 +11047,11 @@ class DefaultApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PostV1CalendarPromotionsUpload200Response",
-            '400': "GetV1CalendarPromotionsNomenclatures400Response",
+            '400': "GetV1CalendarPromotions400Response",
             '401': "GetV1PromotionCount401Response",
             '402': "GetV1CalendarPromotions402Response",
-            '403': "GetV1PromotionCount403Response",
-            '422': "PostV1CalendarPromotionsUpload422Response",
+            '403': "GetV1PromotionCount401Response",
+            '422': "GetV1CalendarPromotions400Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -11163,7 +11163,7 @@ class DefaultApi:
     ) -> PostV1MediaCampaignsStats200Response:
         """Статистика медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param media_stats_base_request: (required)
         :type media_stats_base_request: MediaStatsBaseRequest
@@ -11243,7 +11243,7 @@ class DefaultApi:
     ) -> ApiResponse[PostV1MediaCampaignsStats200Response]:
         """Статистика медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param media_stats_base_request: (required)
         :type media_stats_base_request: MediaStatsBaseRequest
@@ -11323,7 +11323,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Статистика медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param media_stats_base_request: (required)
         :type media_stats_base_request: MediaStatsBaseRequest
@@ -11490,7 +11490,7 @@ class DefaultApi:
     ) -> PostV1MediaCreativesStats200Response:
         """Статистика креативов медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_creatives_stats_request: (required)
         :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
@@ -11570,7 +11570,7 @@ class DefaultApi:
     ) -> ApiResponse[PostV1MediaCreativesStats200Response]:
         """Статистика креативов медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_creatives_stats_request: (required)
         :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
@@ -11650,7 +11650,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Статистика креативов медиакампаний
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_creatives_stats_request: (required)
         :type post_v1_media_creatives_stats_request: PostV1MediaCreativesStatsRequest
@@ -11817,7 +11817,7 @@ class DefaultApi:
     ) -> PostV1MediaGroupsStats200Response:
         """Статистика групп объявлений
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_groups_stats_request: (required)
         :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
@@ -11897,7 +11897,7 @@ class DefaultApi:
     ) -> ApiResponse[PostV1MediaGroupsStats200Response]:
         """Статистика групп объявлений
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_groups_stats_request: (required)
         :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
@@ -11977,7 +11977,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Статистика групп объявлений
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 
         :param post_v1_media_groups_stats_request: (required)
         :type post_v1_media_groups_stats_request: PostV1MediaGroupsStatsRequest
@@ -12470,7 +12470,7 @@ class DefaultApi:
             '200': "V1GetNormQueryStatsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12541,7 +12541,7 @@ class DefaultApi:
             '200': "V1GetNormQueryStatsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12612,7 +12612,7 @@ class DefaultApi:
             '200': "V1GetNormQueryStatsResponse",
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12722,7 +12722,7 @@ class DefaultApi:
     ) -> List[PostV1Stats200ResponseInner]:
         """(Deprecated) Статистика медиакампаний
 
-        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -12761,7 +12761,7 @@ class DefaultApi:
             '200': "List[PostV1Stats200ResponseInner]",
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12794,7 +12794,7 @@ class DefaultApi:
     ) -> ApiResponse[List[PostV1Stats200ResponseInner]]:
         """(Deprecated) Статистика медиакампаний
 
-        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -12833,7 +12833,7 @@ class DefaultApi:
             '200': "List[PostV1Stats200ResponseInner]",
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -12866,7 +12866,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """(Deprecated) Статистика медиакампаний
 
-        Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 
         :param post_v1_stats_request_inner: (required)
         :type post_v1_stats_request_inner: List[PostV1StatsRequestInner]
@@ -12905,7 +12905,7 @@ class DefaultApi:
             '200': "List[PostV1Stats200ResponseInner]",
             '400': "ResponseAdvError1",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13054,7 +13054,7 @@ class DefaultApi:
             '200': "V2BudgetResponse",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13125,7 +13125,7 @@ class DefaultApi:
             '200': "V2BudgetResponse",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13196,7 +13196,7 @@ class DefaultApi:
             '200': "V2BudgetResponse",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13345,7 +13345,7 @@ class DefaultApi:
             '200': "int",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13416,7 +13416,7 @@ class DefaultApi:
             '200': "int",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13487,7 +13487,7 @@ class DefaultApi:
             '200': "int",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13635,7 +13635,7 @@ class DefaultApi:
             '200': "List[PostV2SupplierNms200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13706,7 +13706,7 @@ class DefaultApi:
             '200': "List[PostV2SupplierNms200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13777,7 +13777,7 @@ class DefaultApi:
             '200': "List[PostV2SupplierNms200ResponseInner]",
             '400': "str",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13927,7 +13927,7 @@ class DefaultApi:
             '204': None,
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -13998,7 +13998,7 @@ class DefaultApi:
             '204': None,
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(
@@ -14069,7 +14069,7 @@ class DefaultApi:
             '204': None,
             '400': "Response400",
             '401': "GetV1PromotionCount401Response",
-            '403': "GetV1PromotionCount403Response",
+            '403': "GetV1PromotionCount401Response",
             '429': "GetV1PromotionCount401Response",
         }
         response_data = self.api_client.call_api(

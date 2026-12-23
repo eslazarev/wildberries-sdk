@@ -30,11 +30,11 @@ export interface UpdatedSuppliesWaybill {
     /**
      * 
      */
-    error?: UpdatedSuppliesWaybillError;
+    error?: UpdatedSuppliesWaybillError | undefined;
     /**
      * Успешна ли обработка запроса для данной поставки. Может быть только `true`
      */
-    success?: boolean;
+    success?: boolean | undefined;
     /**
      * ID поставки
      */

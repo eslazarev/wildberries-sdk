@@ -28,7 +28,7 @@ import {
  */
 export interface ApiB2bClientInfoResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

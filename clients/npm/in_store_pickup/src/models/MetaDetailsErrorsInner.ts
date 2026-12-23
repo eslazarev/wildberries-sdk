@@ -22,11 +22,11 @@ export interface MetaDetailsErrorsInner {
     /**
      * Идентификатор маркировки
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * Значение идентификатора маркировки
      */
-    value?: string | null;
+    value?: string | null | undefined;
     /**
      * Ошибки проверки идентификаторов маркировки. <br>
      * - `imei`
@@ -57,7 +57,7 @@ export interface MetaDetailsErrorsInner {
      *   - `required` — Маркировка обязательна и не закреплена за сборочным заданием
      * 
      */
-    decision?: string;
+    decision?: string | undefined;
 }
 
 /**

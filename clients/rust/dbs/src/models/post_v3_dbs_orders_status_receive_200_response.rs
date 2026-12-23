@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostV3DbsOrdersStatusReceive200Response {
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
     #[serde(rename = "results")]

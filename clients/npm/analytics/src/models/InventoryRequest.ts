@@ -22,19 +22,19 @@ export interface InventoryRequest {
     /**
      * Артикулы WB
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * ID размеров. Используется только для указанных в массиве `nmIds` артикулов
      */
-    chrtIds?: Array<number>;
+    chrtIds?: Array<number> | undefined;
     /**
-     * Количество строк в ответе
+     * Количество элементов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 /**

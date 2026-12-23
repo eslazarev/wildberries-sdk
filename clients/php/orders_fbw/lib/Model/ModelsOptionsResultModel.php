@@ -339,7 +339,7 @@ class ModelsOptionsResultModel implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets request_id
      *
-     * @param string|null $request_id ID запроса при наличии ошибок
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

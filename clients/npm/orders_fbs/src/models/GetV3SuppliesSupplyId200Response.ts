@@ -46,7 +46,7 @@ export interface GetV3SuppliesSupplyId200Response {
      */
     done: boolean;
     /**
-     * Дата создания поставки (RFC3339)
+     * Дата и время создания
      */
     createdAt: Date;
     /**
@@ -117,11 +117,11 @@ export interface GetV3SuppliesSupplyId200Response {
     /**
      * Дата и время отклонения поставки на складе в формате RFC3339
      */
-    rejectDt?: Date;
+    rejectDt?: Date | undefined;
     /**
      * Причина отклонения поставки на складе
      */
-    rejectReason?: string;
+    rejectReason?: string | undefined;
 }
 
 

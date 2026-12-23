@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +29,8 @@ class AcquiringReportListReq(BaseModel):
     """ # noqa: E501
     date_from: StrictStr = Field(description="Начальная дата отчёта.<br>Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд.<br>Дата передаётся в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339), время — в часовом поясе Москва `UTC+3`.<br>Примеры:   - `2025-06-20`   - `2025-06-20T23:59:59`   - `2025-06-20T00:00:00.12345`   - `2025-06-20T00:00:00` ", alias="dateFrom", json_schema_extra={"examples": ["2026-03-17"]})
     date_to: StrictStr = Field(description="Конечная дата отчёта.<br>Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд.<br>Время передаётся в часовом поясе Москва `UTC+3`.<br>Примеры:   - `2025-06-20`   - `2025-06-20T23:59:59`   - `2025-06-20T00:00:00.12345`   - `2025-06-20T00:00:00` ", alias="dateTo", json_schema_extra={"examples": ["2026-03-20"]})
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(default=1000, description="Количество отчётов в ответе", json_schema_extra={"examples": [211]})
-    offset: Optional[StrictInt] = Field(default=0, description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента", json_schema_extra={"examples": [345]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
+    offset: Optional[StrictInt] = Field(default=None, description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
     __properties: ClassVar[List[str]] = ["dateFrom", "dateTo", "limit", "offset"]
 
     model_config = ConfigDict(
@@ -87,8 +86,8 @@ class AcquiringReportListReq(BaseModel):
         _obj = cls.model_validate({
             "dateFrom": obj.get("dateFrom"),
             "dateTo": obj.get("dateTo"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 1000,
-            "offset": obj.get("offset") if obj.get("offset") is not None else 0
+            "limit": obj.get("limit"),
+            "offset": obj.get("offset")
         })
         return _obj
 

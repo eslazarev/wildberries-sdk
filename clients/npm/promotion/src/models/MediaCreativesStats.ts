@@ -22,7 +22,7 @@ export interface MediaCreativesStats {
     /**
      * ID креативов
      */
-    creativeIds?: Array<number>;
+    creativeIds?: Array<number> | undefined;
 }
 
 /**

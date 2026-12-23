@@ -22,7 +22,7 @@ var _ MappedNullable = &ModelsOptionsResultModel{}
 // ModelsOptionsResultModel struct for ModelsOptionsResultModel
 type ModelsOptionsResultModel struct {
 	Result []ModelsOptionsResultModelResultInner `json:"result"`
-	// ID запроса при наличии ошибок
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 }
 

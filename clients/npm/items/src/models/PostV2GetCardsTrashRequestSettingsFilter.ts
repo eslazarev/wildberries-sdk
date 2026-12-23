@@ -22,7 +22,7 @@ export interface PostV2GetCardsTrashRequestSettingsFilter {
     /**
      * Поиск по артикулу продавца, артикулу WB, баркоду
      */
-    textSearch?: string | null;
+    textSearch?: string | null | undefined;
 }
 
 /**

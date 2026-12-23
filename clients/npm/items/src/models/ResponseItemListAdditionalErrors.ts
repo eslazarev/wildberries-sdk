@@ -43,14 +43,13 @@ export function ResponseItemListAdditionalErrorsFromJSONTyped(json: any, ignoreD
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponseItemListAdditionalErrorsOneOf(json)) {
-        return ResponseItemListAdditionalErrorsOneOfFromJSONTyped(json, true);
-    }
-    if (instanceOfResponseItemListAdditionalErrorsOneOf1(json)) {
-        return ResponseItemListAdditionalErrorsOneOf1FromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponseItemListAdditionalErrorsOneOf(json)) {
+            return ResponseItemListAdditionalErrorsOneOfFromJSONTyped(json, true);
+        }
+        if (instanceOfResponseItemListAdditionalErrorsOneOf1(json)) {
+            return ResponseItemListAdditionalErrorsOneOf1FromJSONTyped(json, true);
+        }
     }
     if (typeof json === 'string') {
         return json;
@@ -66,14 +65,13 @@ export function ResponseItemListAdditionalErrorsToJSONTyped(value?: ResponseItem
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponseItemListAdditionalErrorsOneOf(value)) {
-        return ResponseItemListAdditionalErrorsOneOfToJSON(value as ResponseItemListAdditionalErrorsOneOf);
-    }
-    if (instanceOfResponseItemListAdditionalErrorsOneOf1(value)) {
-        return ResponseItemListAdditionalErrorsOneOf1ToJSON(value as ResponseItemListAdditionalErrorsOneOf1);
+    if (typeof value === 'object') {
+        if (instanceOfResponseItemListAdditionalErrorsOneOf(value)) {
+            return ResponseItemListAdditionalErrorsOneOfToJSON(value as ResponseItemListAdditionalErrorsOneOf);
+        }
+        if (instanceOfResponseItemListAdditionalErrorsOneOf1(value)) {
+            return ResponseItemListAdditionalErrorsOneOf1ToJSON(value as ResponseItemListAdditionalErrorsOneOf1);
+        }
     }
     if (typeof value === 'string') {
         return value;

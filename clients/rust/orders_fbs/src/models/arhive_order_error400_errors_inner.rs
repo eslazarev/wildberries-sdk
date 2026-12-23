@@ -16,7 +16,7 @@ pub struct ArhiveOrderError400ErrorsInner {
     /// Параметр, где произошла ошибка
     #[serde(rename = "location", skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
-    /// Текст ошибки
+    /// Описание ошибки
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
     /// Значение параметра, где произошла ошибка

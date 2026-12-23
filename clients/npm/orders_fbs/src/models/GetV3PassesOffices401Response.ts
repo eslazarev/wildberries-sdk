@@ -22,35 +22,35 @@ export interface GetV3PassesOffices401Response {
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * Внутренний код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
      * HTTP статус-код
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Расшифровка HTTP статус-кода
      */
-    statusText?: string;
+    statusText?: string | undefined;
     /**
      * Дата и время запроса
      */
-    timestamp?: Date;
+    timestamp?: Date | undefined;
 }
 
 /**

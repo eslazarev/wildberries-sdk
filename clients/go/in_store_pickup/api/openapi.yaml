@@ -2313,7 +2313,7 @@ components:
   schemas:
     api.OrdersFinalPriceResponse:
       example:
-        requestId: requestId
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         results:
         - orderId: 0
           data:
@@ -2345,7 +2345,8 @@ components:
           isError: true
       properties:
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           description: Данные ответа
@@ -2418,11 +2419,13 @@ components:
           nullable: false
           type: string
         message:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/Message"
           nullable: false
           type: string
         data:
-          description: "Дополнительные данные, обогащающие ошибку"
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: object
       required:
@@ -2445,13 +2448,17 @@ components:
       example:
         code: code
         data: {}
-        message: message
+        message: Error description
       properties:
         code:
           type: string
         data:
+          allOf:
+          - $ref: "#/components/schemas/Data"
           type: object
         message:
+          description: Описание ошибки
+          example: Error description
           type: string
       required:
       - code
@@ -2465,7 +2472,7 @@ components:
         - requiredMeta
         article: article
         rid: rid
-        createdAt: 2000-01-23T04:56:07.000+00:00
+        createdAt: 2026-05-28T18:10:43.375306+03:00
         warehouseAddress: warehouseAddress
         orderCode: orderCode
         payMode: prepaid
@@ -2522,7 +2529,8 @@ components:
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           type: string
         createdAt:
-          description: Дата и время создания сборочного задания
+          description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
           format: date-time
           type: string
         warehouseAddress:
@@ -2665,7 +2673,7 @@ components:
           - requiredMeta
           article: article
           rid: rid
-          createdAt: 2000-01-23T04:56:07.000+00:00
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           warehouseAddress: warehouseAddress
           orderCode: orderCode
           payMode: prepaid
@@ -2694,7 +2702,7 @@ components:
           - requiredMeta
           article: article
           rid: rid
-          createdAt: 2000-01-23T04:56:07.000+00:00
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           warehouseAddress: warehouseAddress
           orderCode: orderCode
           payMode: prepaid
@@ -2730,7 +2738,7 @@ components:
         article: wb6scpbwvp
         cargoType: 1
         chrtId: 12345676
-        createdAt: 2025-03-21T09:53:31Z
+        createdAt: 2026-05-28T18:10:43.375306+03:00
         price: 5000
         finalPrice: 5000
         convertedPrice: 5000
@@ -2774,8 +2782,8 @@ components:
           format: uint64
           type: integer
         createdAt:
-          description: Дата и время создания сборочного задания
-          example: 2025-03-21T09:53:31Z
+          description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
           format: date-time
           type: string
         price:
@@ -2968,7 +2976,7 @@ components:
         - article: wb6scpbwvp
           cargoType: 1
           chrtId: 12345676
-          createdAt: 2025-03-21T09:53:31Z
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           price: 5000
           finalPrice: 5000
           convertedPrice: 5000
@@ -2991,7 +2999,7 @@ components:
         - article: wb6scpbwvp
           cargoType: 1
           chrtId: 12345676
-          createdAt: 2025-03-21T09:53:31Z
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           price: 5000
           finalPrice: 5000
           convertedPrice: 5000
@@ -3150,26 +3158,25 @@ components:
     api.BatchError:
       example:
         detail: {}
-        origin: market-public-api
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
-        title: IncorrectRequest
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
-          example: {}
           nullable: true
           type: object
         origin:
           description: ID внутреннего сервиса WB
-          example: market-public-api
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
-          example: IncorrectRequest
+          example: Forbidden
           type: string
       required:
       - detail
@@ -3180,11 +3187,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-              - `400`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -3206,11 +3209,7 @@ components:
         detail: NotFound
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404` — `NotFound`
-              - `400` — `StatusMismatch`
-              - `422` — `PriceNotCalculated`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -3227,11 +3226,7 @@ components:
     api.BatchCustomsDeclarationErrorResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-              - `400`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -3249,15 +3244,12 @@ components:
     api.MetaErrorResponse:
       properties:
         code:
-          description: Код ошибки
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
-          description: |
-            - `NotFound` — сборочное задание не найдено
-            - `IncorrectRequestBody` — неправильный запрос
-            - `IncorrectRequest` — передан некорректный параметр
-          example: NotFound
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - code
@@ -3266,13 +3258,12 @@ components:
     api.OrdersErrorResponse:
       properties:
         code:
-          description: Код ошибки
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
-          description: |
-            - `NotFound` — сборочное задание не найдено
-          example: NotFound
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - code
@@ -3306,8 +3297,9 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
         results:
           items:
             $ref: "#/components/schemas/api.StatusSetResponse"
@@ -3329,8 +3321,9 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
         results:
           items:
             $ref: "#/components/schemas/api.StatusSetCustomsDeclarationResponse"
@@ -3399,8 +3392,9 @@ components:
               decision: imeiAlreadySold
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
         results:
           items:
             $ref: "#/components/schemas/api_MetaDetailsResponse_results_inner"
@@ -3427,8 +3421,9 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
         results:
           items:
             $ref: "#/components/schemas/api.OrdersResponse"
@@ -3469,8 +3464,9 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
         results:
           items:
             $ref: "#/components/schemas/api.MetaSetResponse"
@@ -3544,7 +3540,7 @@ components:
       type: object
     api.OrdersMetaDetailsResponse:
       example:
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         orders:
         - orderId: 123456
           isError: false
@@ -3568,8 +3564,8 @@ components:
             decision: imeiInvalidFormat
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         orders:
           description: Идентификаторы маркировки сборочных заданий и статусы их валидации
@@ -3606,6 +3602,18 @@ components:
       - key
       - ordersIds
       type: object
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
     Response4XX:
       properties:
         title:
@@ -3642,6 +3650,28 @@ components:
       - timestamp
       - title
       type: object
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Code:
+      description: Внутренний код ошибки
+      example: 404
+      type: integer
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Data:
+      description: Данные ответа
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
     getV3ClickCollectOrdersNew_401_response:
       properties:
         title:
@@ -3654,7 +3684,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -3795,7 +3825,8 @@ components:
     api_MetaDetailsResponse_results_inner_errors_inner:
       properties:
         code:
-          description: Код ошибки
+          description: Внутренний код ошибки
+          example: 404
           type: integer
         detail:
           description: |

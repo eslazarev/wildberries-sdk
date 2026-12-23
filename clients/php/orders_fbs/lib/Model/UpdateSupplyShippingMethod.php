@@ -383,7 +383,7 @@ class UpdateSupplyShippingMethod implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets shipping_point_id
      *
-     * @param int $shipping_point_id ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+     * @param int $shipping_point_id ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
      *
      * @return self
      */

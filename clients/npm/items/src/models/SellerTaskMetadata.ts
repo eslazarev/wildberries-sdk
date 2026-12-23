@@ -22,7 +22,7 @@ export interface SellerTaskMetadata {
     /**
      * ID загрузки
      */
-    uploadID?: number;
+    uploadID?: number | undefined;
     /**
      * Статус загрузки:
      *   * `3` — обработана, в товарах нет ошибок, цены и скидки обновились
@@ -31,23 +31,23 @@ export interface SellerTaskMetadata {
      *   * `6` — обработана, но во всех товарах есть ошибки. Их тоже можно получить с помощью метода [Детализация обработанной загрузки](./item-management#tag/pricesAndDiscounts/operation/getV2HistoryGoodsTask)
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Дата и время, когда загрузка создана
      */
-    uploadDate?: Date;
+    uploadDate?: Date | undefined;
     /**
      * Дата и время, когда загрузка отправляется в обработку
      */
-    activationDate?: Date;
+    activationDate?: Date | undefined;
     /**
      * Всего товаров
      */
-    overAllGoodsNumber?: number;
+    overAllGoodsNumber?: number | undefined;
     /**
      * Товаров без ошибок
      */
-    successGoodsNumber?: number;
+    successGoodsNumber?: number | undefined;
 }
 
 /**

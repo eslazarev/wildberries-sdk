@@ -30,11 +30,11 @@ export interface MessageResponse {
     /**
      * Ошибки загрузки файлов, если есть
      */
-    errors?: Array<string>;
+    errors?: Array<string> | undefined;
     /**
      * 
      */
-    result?: MessageResponseResult;
+    result?: MessageResponseResult | undefined;
 }
 
 /**

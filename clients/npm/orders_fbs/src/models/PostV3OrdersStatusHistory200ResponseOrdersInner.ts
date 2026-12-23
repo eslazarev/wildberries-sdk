@@ -30,7 +30,7 @@ export interface PostV3OrdersStatusHistory200ResponseOrdersInner {
     /**
      * Планируемая дата доставки, [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)
      */
-    deliveryDate?: Date;
+    deliveryDate?: Date | undefined;
     /**
      * Статусы
      */

@@ -25,7 +25,7 @@ type PostV2CardsDeleteTrash200Response struct {
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors,omitempty"`
+	AdditionalErrors interface{} `json:"additionalErrors,omitempty"`
 }
 
 // NewPostV2CardsDeleteTrash200Response instantiates a new PostV2CardsDeleteTrash200Response object
@@ -143,9 +143,9 @@ func (o *PostV2CardsDeleteTrash200Response) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PostV2CardsDeleteTrash200Response) GetAdditionalErrors() map[string]interface{} {
+func (o *PostV2CardsDeleteTrash200Response) GetAdditionalErrors() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.AdditionalErrors
@@ -154,11 +154,11 @@ func (o *PostV2CardsDeleteTrash200Response) GetAdditionalErrors() map[string]int
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PostV2CardsDeleteTrash200Response) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
+func (o *PostV2CardsDeleteTrash200Response) GetAdditionalErrorsOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return &o.AdditionalErrors, true
 }
 
 // HasAdditionalErrors returns a boolean if a field has been set.
@@ -170,8 +170,8 @@ func (o *PostV2CardsDeleteTrash200Response) HasAdditionalErrors() bool {
 	return false
 }
 
-// SetAdditionalErrors gets a reference to the given map[string]interface{} and assigns it to the AdditionalErrors field.
-func (o *PostV2CardsDeleteTrash200Response) SetAdditionalErrors(v map[string]interface{}) {
+// SetAdditionalErrors gets a reference to the given interface{} and assigns it to the AdditionalErrors field.
+func (o *PostV2CardsDeleteTrash200Response) SetAdditionalErrors(v interface{}) {
 	o.AdditionalErrors = v
 }
 

@@ -30,15 +30,15 @@ export interface GetV2BufferGoodsTask200Response {
     /**
      * 
      */
-    data?: GetV2BufferGoodsTask200ResponseData;
+    data?: GetV2BufferGoodsTask200ResponseData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

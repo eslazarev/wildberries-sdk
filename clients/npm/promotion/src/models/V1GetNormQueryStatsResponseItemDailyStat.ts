@@ -34,7 +34,7 @@ export interface V1GetNormQueryStatsResponseItemDailyStat {
     /**
      * 
      */
-    stat?: V1GetNormQueryStatsResponseItemStat;
+    stat?: V1GetNormQueryStatsResponseItemStat | undefined;
 }
 
 /**

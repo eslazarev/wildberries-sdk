@@ -30,7 +30,7 @@ export interface FeeTurkey {
     /**
      * Список комиссий
      */
-    report?: Array<FeeTurkeyReportInner>;
+    report?: Array<FeeTurkeyReportInner> | undefined;
 }
 
 /**

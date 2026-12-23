@@ -30,19 +30,19 @@ export interface GetV2CardsLimits200Response {
     /**
      * 
      */
-    data?: GetV2CardsLimits200ResponseData;
+    data?: GetV2CardsLimits200ResponseData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

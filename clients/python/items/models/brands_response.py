@@ -30,7 +30,7 @@ class BrandsResponse(BaseModel):
     """ # noqa: E501
     brands: List[BrandsResponseBrandsInner]
     next: Optional[StrictInt] = Field(default=None, description="Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные", json_schema_extra={"examples": [1212]})
-    total: StrictInt = Field(description="Общее количество брендов предмета", json_schema_extra={"examples": [344534]})
+    total: StrictInt = Field(description="Количество элементов в ответе", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["brands", "next", "total"]
 
     model_config = ConfigDict(

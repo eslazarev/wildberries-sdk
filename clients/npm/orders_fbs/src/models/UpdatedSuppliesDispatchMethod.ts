@@ -30,11 +30,11 @@ export interface UpdatedSuppliesDispatchMethod {
     /**
      * 
      */
-    error?: UpdatedSuppliesDispatchMethodError;
+    error?: UpdatedSuppliesDispatchMethodError | undefined;
     /**
      * Успешна ли обработка запроса для данной поставки. Может быть только `true`
      */
-    success?: boolean;
+    success?: boolean | undefined;
     /**
      * ID поставки
      */

@@ -22,11 +22,11 @@ export interface PatchV0AuctionNmsRequestNmsInnerNms {
     /**
      * Карточки товаров, которые необходимо добавить
      */
-    add?: Array<number>;
+    add?: Array<number> | undefined;
     /**
      * Карточки товаров, которые необходимо удалить
      */
-    _delete?: Array<number>;
+    _delete?: Array<number> | undefined;
 }
 
 /**

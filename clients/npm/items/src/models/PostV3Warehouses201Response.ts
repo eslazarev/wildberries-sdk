@@ -22,7 +22,7 @@ export interface PostV3Warehouses201Response {
     /**
      * ID склада продавца
      */
-    id?: number;
+    id?: number | undefined;
 }
 
 /**

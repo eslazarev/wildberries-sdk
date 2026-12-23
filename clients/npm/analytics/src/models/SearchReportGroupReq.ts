@@ -38,7 +38,7 @@ export interface SearchReportGroupReq {
     /**
      * Название отчёта. Если не указано, сформируется автоматически
      */
-    userReportName?: string;
+    userReportName?: string | undefined;
     /**
      * 
      */

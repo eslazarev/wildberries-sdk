@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,7 +28,7 @@ class ModelsDraftCreateResponse(BaseModel):
     """
     ModelsDraftCreateResponse
     """ # noqa: E501
-    draft_id: StrictStr = Field(description="ID черновика", alias="draftId", json_schema_extra={"examples": ["cd20d135-f13f-47a0-903c-3bd268b92047"]})
+    draft_id: UUID = Field(description="ID черновика поставки", alias="draftId", json_schema_extra={"examples": ["cd20d135-f13f-47a0-903c-3bd268b92047"]})
     __properties: ClassVar[List[str]] = ["draftId"]
 
     model_config = ConfigDict(

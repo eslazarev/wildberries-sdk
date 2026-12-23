@@ -30,11 +30,11 @@ export interface UserAccess {
     /**
      * ID пользователя
      */
-    userId?: number;
+    userId?: number | undefined;
     /**
      * Настройки доступа к разделам профиля продавца
      */
-    access?: Array<AccessInner>;
+    access?: Array<AccessInner> | undefined;
 }
 
 /**

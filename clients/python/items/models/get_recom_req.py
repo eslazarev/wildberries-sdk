@@ -29,7 +29,7 @@ class GetRecomReq(BaseModel):
     Запрос для получения рекомендаций
     """ # noqa: E501
     brand_names: Optional[Annotated[List[StrictStr], Field(max_length=30)]] = Field(default=None, description="Бренды", alias="brandNames", json_schema_extra={"examples": [["Comma"]]})
-    limit: Optional[Annotated[int, Field(le=5000, strict=True, ge=0)]] = Field(default=20, description="Количество товаров в ответе")
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
     next: Optional[StrictInt] = Field(default=0, description="Курсор. Последний `nmId` в ответе", json_schema_extra={"examples": [123]})
     search: Optional[Annotated[str, Field(strict=True, max_length=72)]] = Field(default=None, description="Поиск:   - по артикулу WB `nmId` — полное совпадение   - по артикулу продавца `vendorCode` — частичное совпадение ", json_schema_extra={"examples": ["410"]})
     subject_ids: Optional[Annotated[List[StrictInt], Field(max_length=30)]] = Field(default=None, description="ID предметов", alias="subjectIds", json_schema_extra={"examples": [[123, 5231]]})
@@ -87,7 +87,7 @@ class GetRecomReq(BaseModel):
 
         _obj = cls.model_validate({
             "brandNames": obj.get("brandNames"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 20,
+            "limit": obj.get("limit"),
             "next": obj.get("next") if obj.get("next") is not None else 0,
             "search": obj.get("search"),
             "subjectIds": obj.get("subjectIds")

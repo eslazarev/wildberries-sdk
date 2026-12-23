@@ -30,11 +30,11 @@ export interface EventsResponse {
     /**
      * 
      */
-    result?: EventsResult;
+    result?: EventsResult | undefined;
     /**
      * Ошибки, если есть
      */
-    errors?: Array<string> | null;
+    errors?: Array<string> | null | undefined;
 }
 
 /**

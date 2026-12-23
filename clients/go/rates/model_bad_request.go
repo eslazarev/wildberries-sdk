@@ -23,7 +23,7 @@ type BadRequest struct {
 	Detail *string `json:"detail,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`

@@ -23,7 +23,7 @@ var _ MappedNullable = &UpdateSupplyShippingMethod{}
 type UpdateSupplyShippingMethod struct {
 	// Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ (\"cargoType\":1) и КГТ+ (\"cargoType\":3)
 	ShippingDt *string `json:"shippingDt,omitempty"`
-	// ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+	// ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
 	ShippingPointId int32 `json:"shippingPointId"`
 	// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](./orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле `waybillUuid` 
 	ShippingType string `json:"shippingType"`

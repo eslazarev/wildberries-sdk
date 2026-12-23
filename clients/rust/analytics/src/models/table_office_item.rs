@@ -14,15 +14,21 @@ use serde::{Deserialize, Serialize};
 /// TableOfficeItem : Данные по складу
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TableOfficeItem {
-    /// [Страна отгрузки](/release-notes?id=605) 
+    /// [Регион отгрузки](/release-notes?id=628) 
     #[serde(rename = "regionName")]
     pub region_name: String,
-    /// [ID склада](/release-notes?id=605) 
+    /// Страна отгрузки
+    #[serde(rename = "countryName")]
+    pub country_name: String,
+    /// [ID склада](/release-notes?id=628) 
     #[serde(rename = "officeID")]
     pub office_id: i64,
-    /// [Название склада](/release-notes?id=605) 
+    /// [Название склада](/release-notes?id=628) 
     #[serde(rename = "officeName")]
     pub office_name: String,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Метрики склада
     #[serde(rename = "metrics")]
     pub metrics: Box<models::TableCommonMetrics>,
@@ -30,13 +36,29 @@ pub struct TableOfficeItem {
 
 impl TableOfficeItem {
     /// Данные по складу
-    pub fn new(region_name: String, office_id: i64, office_name: String, metrics: models::TableCommonMetrics) -> TableOfficeItem {
+    pub fn new(region_name: String, country_name: String, office_id: i64, office_name: String, cargo_type: CargoType, metrics: models::TableCommonMetrics) -> TableOfficeItem {
         TableOfficeItem {
             region_name,
+            country_name,
             office_id,
             office_name,
+            cargo_type,
             metrics: Box::new(metrics),
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }
 

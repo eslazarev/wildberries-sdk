@@ -33,15 +33,6 @@ type GetUsersResponseUsersInner struct {
 	Email string `json:"email"`
 	// Является ли пользователь владельцем профиля продавца
 	IsOwner bool `json:"isOwner"`
-	// Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-	// Deprecated
-	FirstName string `json:"firstName"`
-	// Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-	// Deprecated
-	SecondName string `json:"secondName"`
-	// Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-	// Deprecated
-	Patronymic string `json:"patronymic"`
 	// Может ли пользователь одобрять возвраты товаров
 	GoodsReturn bool `json:"goodsReturn"`
 	// Приглашён ли пользователь
@@ -57,7 +48,7 @@ type _GetUsersResponseUsersInner GetUsersResponseUsersInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetUsersResponseUsersInner(id int32, role string, position string, phone string, email string, isOwner bool, firstName string, secondName string, patronymic string, goodsReturn bool, isInvitee bool, inviteeInfo NullableGetUsersResponseUsersInnerInviteeInfo, access []AccessInner) *GetUsersResponseUsersInner {
+func NewGetUsersResponseUsersInner(id int32, role string, position string, phone string, email string, isOwner bool, goodsReturn bool, isInvitee bool, inviteeInfo NullableGetUsersResponseUsersInnerInviteeInfo, access []AccessInner) *GetUsersResponseUsersInner {
 	this := GetUsersResponseUsersInner{}
 	this.Id = id
 	this.Role = role
@@ -65,9 +56,6 @@ func NewGetUsersResponseUsersInner(id int32, role string, position string, phone
 	this.Phone = phone
 	this.Email = email
 	this.IsOwner = isOwner
-	this.FirstName = firstName
-	this.SecondName = secondName
-	this.Patronymic = patronymic
 	this.GoodsReturn = goodsReturn
 	this.IsInvitee = isInvitee
 	this.InviteeInfo = inviteeInfo
@@ -227,87 +215,6 @@ func (o *GetUsersResponseUsersInner) SetIsOwner(v bool) {
 	o.IsOwner = v
 }
 
-// GetFirstName returns the FirstName field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetFirstName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.FirstName
-}
-
-// GetFirstNameOk returns a tuple with the FirstName field value
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetFirstNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.FirstName, true
-}
-
-// SetFirstName sets field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetFirstName(v string) {
-	o.FirstName = v
-}
-
-// GetSecondName returns the SecondName field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetSecondName() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.SecondName
-}
-
-// GetSecondNameOk returns a tuple with the SecondName field value
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetSecondNameOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.SecondName, true
-}
-
-// SetSecondName sets field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetSecondName(v string) {
-	o.SecondName = v
-}
-
-// GetPatronymic returns the Patronymic field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetPatronymic() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.Patronymic
-}
-
-// GetPatronymicOk returns a tuple with the Patronymic field value
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetPatronymicOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Patronymic, true
-}
-
-// SetPatronymic sets field value
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetPatronymic(v string) {
-	o.Patronymic = v
-}
-
 // GetGoodsReturn returns the GoodsReturn field value
 func (o *GetUsersResponseUsersInner) GetGoodsReturn() bool {
 	if o == nil {
@@ -422,9 +329,6 @@ func (o GetUsersResponseUsersInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["phone"] = o.Phone
 	toSerialize["email"] = o.Email
 	toSerialize["isOwner"] = o.IsOwner
-	toSerialize["firstName"] = o.FirstName
-	toSerialize["secondName"] = o.SecondName
-	toSerialize["patronymic"] = o.Patronymic
 	toSerialize["goodsReturn"] = o.GoodsReturn
 	toSerialize["isInvitee"] = o.IsInvitee
 	toSerialize["inviteeInfo"] = o.InviteeInfo.Get()
@@ -443,9 +347,6 @@ func (o *GetUsersResponseUsersInner) UnmarshalJSON(data []byte) (err error) {
 		"phone",
 		"email",
 		"isOwner",
-		"firstName",
-		"secondName",
-		"patronymic",
 		"goodsReturn",
 		"isInvitee",
 		"inviteeInfo",

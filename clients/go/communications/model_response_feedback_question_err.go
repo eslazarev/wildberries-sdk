@@ -20,13 +20,13 @@ var _ MappedNullable = &ResponseFeedbackQuestionErr{}
 // ResponseFeedbackQuestionErr struct for ResponseFeedbackQuestionErr
 type ResponseFeedbackQuestionErr struct {
 	Data map[string]interface{} `json:"data,omitempty"`
-	// Есть ли ошибка
+	// Флаг ошибки
 	Error *bool `json:"error,omitempty"`
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 	// Дополнительные ошибки
 	AdditionalErrors []string `json:"additionalErrors,omitempty"`
-	// 
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 }
 

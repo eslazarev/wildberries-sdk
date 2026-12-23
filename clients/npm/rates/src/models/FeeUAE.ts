@@ -30,7 +30,7 @@ export interface FeeUAE {
     /**
      * Список комиссий
      */
-    report?: Array<FeeUAEReportInner>;
+    report?: Array<FeeUAEReportInner> | undefined;
 }
 
 /**

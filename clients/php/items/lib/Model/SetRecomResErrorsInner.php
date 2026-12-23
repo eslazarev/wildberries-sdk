@@ -380,7 +380,7 @@ class SetRecomResErrorsInner implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets message
      *
-     * @param string $message Сообщение об ошибке
+     * @param string $message Описание ошибки
      *
      * @return self
      */

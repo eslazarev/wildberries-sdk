@@ -55,24 +55,24 @@ export interface SearchReportTextReqParams {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * Артикулы WB, по которым составить отчёт. Оставьте пустым, чтобы получить отчёт по всем товарам
      * 
      */
-    nmIds?: Array<string>;
+    nmIds?: Array<string> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Фильтрация по поисковым запросам, по которым больше всего:
      *   - `openCard` — перешли в карточку
@@ -90,11 +90,11 @@ export interface SearchReportTextReqParams {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
     /**
      * 
      */

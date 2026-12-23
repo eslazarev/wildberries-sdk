@@ -461,7 +461,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getPing_403_response"
+                $ref: "#/components/schemas/getPing_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1395,9 +1395,6 @@ paths:
                       phone: "79998888888"
                       email: ""
                       isOwner: false
-                      firstName: ""
-                      secondName: ""
-                      patronymic: ""
                       goodsReturn: false
                       isInvitee: true
                       inviteeInfo:
@@ -1453,9 +1450,6 @@ paths:
                       phone: 7999XXXX102
                       email: ""
                       isOwner: false
-                      firstName: ""
-                      secondName: ""
-                      patronymic: ""
                       goodsReturn: false
                       isInvitee: true
                       inviteeInfo:
@@ -1518,9 +1512,6 @@ paths:
                       phone: "79999999999"
                       email: user1@example.com
                       isOwner: true
-                      firstName: Иван
-                      secondName: Иванов
-                      patronymic: ""
                       goodsReturn: true
                       isInvitee: false
                       inviteeInfo: null
@@ -1571,9 +1562,6 @@ paths:
                       phone: "79997777777"
                       email: user2@example.com
                       isOwner: false
-                      firstName: Владимир
-                      secondName: Смирнов
-                      patronymic: ""
                       goodsReturn: true
                       isInvitee: true
                       inviteeInfo:
@@ -2026,7 +2014,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getPing_403_response"
+            $ref: "#/components/schemas/getPing_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -2071,9 +2059,6 @@ components:
           phone: phone
           email: email
           isOwner: true
-          firstName: firstName
-          secondName: secondName
-          patronymic: patronymic
           goodsReturn: true
           isInvitee: true
           inviteeInfo:
@@ -2099,9 +2084,6 @@ components:
           phone: phone
           email: email
           isOwner: true
-          firstName: firstName
-          secondName: secondName
-          patronymic: patronymic
           goodsReturn: true
           isInvitee: true
           inviteeInfo:
@@ -2267,15 +2249,19 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
-          description: Название внутреннего сервиса
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         status:
           description: HTTP статус-код
@@ -2620,18 +2606,22 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         code:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         status:
           description: HTTP статус-код
@@ -2683,15 +2673,19 @@ components:
       properties:
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         errors:
           description: Список ошибок
@@ -2703,6 +2697,7 @@ components:
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       required:
       - code
@@ -2712,6 +2707,30 @@ components:
       - status
       - title
       type: object
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
     Response4XX:
       properties:
         title:
@@ -2763,34 +2782,6 @@ components:
           type: string
       type: object
     getPing_401_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: Уникальный ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
-      type: object
-    getPing_403_response:
       properties:
         title:
           description: Заголовок ошибки
@@ -3052,9 +3043,6 @@ components:
         phone: phone
         email: email
         isOwner: true
-        firstName: firstName
-        secondName: secondName
-        patronymic: patronymic
         goodsReturn: true
         isInvitee: true
         inviteeInfo:
@@ -3099,18 +3087,6 @@ components:
         isOwner:
           description: Является ли пользователь владельцем профиля продавца
           type: boolean
-        firstName:
-          deprecated: true
-          description: "Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
-          type: string
-        secondName:
-          deprecated: true
-          description: "Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
-          type: string
-        patronymic:
-          deprecated: true
-          description: "Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)"
-          type: string
         goodsReturn:
           description: Может ли пользователь одобрять возвраты товаров
           type: boolean
@@ -3138,17 +3114,14 @@ components:
       required:
       - access
       - email
-      - firstName
       - goodsReturn
       - id
       - inviteeInfo
       - isInvitee
       - isOwner
-      - patronymic
       - phone
       - position
       - role
-      - secondName
       type: object
     createInviteRequest_invite:
       properties:
@@ -3190,7 +3163,7 @@ components:
           type: string
         message:
           description: Описание ошибки
-          example: expected string
+          example: Error description
           type: string
       required:
       - location

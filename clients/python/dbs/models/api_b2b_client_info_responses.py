@@ -28,7 +28,7 @@ class ApiB2bClientInfoResponses(BaseModel):
     """
     ApiB2bClientInfoResponses
     """ # noqa: E501
-    request_id: StrictStr = Field(description="Уникальный ID запроса", alias="requestId")
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     results: List[ApiB2bClientInfoResponse]
     __properties: ClassVar[List[str]] = ["requestId", "results"]
 

@@ -30,7 +30,7 @@ export interface PostV3DbsOrdersStatusReceive200ResponseResultsInner {
     /**
      * Детали ошибки
      */
-    errors?: Array<PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner>;
+    errors?: Array<PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner> | undefined;
     /**
      * Есть ли ошибки
      */

@@ -22,11 +22,11 @@ export interface GetV1NewFeedbacksQuestions402Response {
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Детали ошибки. Ошибка возвращается только сервисам из [Каталога решений для бизнеса](/business-solutions)
      */
-    detail?: string;
+    detail?: string | undefined;
 }
 
 /**

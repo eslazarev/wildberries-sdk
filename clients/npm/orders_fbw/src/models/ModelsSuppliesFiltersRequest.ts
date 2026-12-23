@@ -37,7 +37,7 @@ export interface ModelsSuppliesFiltersRequest {
     /**
      * Фильтр по датам
      */
-    dates?: Array<ModelsDateFilterRequest>;
+    dates?: Array<ModelsDateFilterRequest> | undefined;
     /**
      * Фильтр поставок по статусам. Возможные значения:
      *   - `1` — Не запланировано
@@ -48,7 +48,7 @@ export interface ModelsSuppliesFiltersRequest {
      *   - `6` — Отгружено на воротах
      * 
      */
-    statusIDs?: Array<ModelsHandySupplyStatus>;
+    statusIDs?: Array<ModelsHandySupplyStatus> | undefined;
 }
 
 /**

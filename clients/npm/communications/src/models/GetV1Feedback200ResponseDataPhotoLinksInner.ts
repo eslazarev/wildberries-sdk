@@ -22,11 +22,11 @@ export interface GetV1Feedback200ResponseDataPhotoLinksInner {
     /**
      * Адрес фотографии полного размера
      */
-    fullSize?: string;
+    fullSize?: string | undefined;
     /**
      * Адрес фотографии маленького размера
      */
-    miniSize?: string;
+    miniSize?: string | undefined;
 }
 
 /**

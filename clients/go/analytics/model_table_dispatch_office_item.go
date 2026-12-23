@@ -21,11 +21,13 @@ var _ MappedNullable = &TableDispatchOfficeItem{}
 
 // TableDispatchOfficeItem Данные по региону отгрузки
 type TableDispatchOfficeItem struct {
-	// [Страна отгрузки](/release-notes?id=605) 
+	// [Регион отгрузки](/release-notes?id=628) 
 	RegionName string `json:"regionName"`
+	// Страна отгрузки
+	CountryName string `json:"countryName"`
 	// Метрики по региону
 	Metrics TableDispatchOfficeMetrics `json:"metrics"`
-	// [Данные по складам](/release-notes?id=605) 
+	// [Данные по складам](/release-notes?id=628) 
 	Offices []TableDispatchOfficeItemOfficesInner `json:"offices"`
 }
 
@@ -35,9 +37,10 @@ type _TableDispatchOfficeItem TableDispatchOfficeItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTableDispatchOfficeItem(regionName string, metrics TableDispatchOfficeMetrics, offices []TableDispatchOfficeItemOfficesInner) *TableDispatchOfficeItem {
+func NewTableDispatchOfficeItem(regionName string, countryName string, metrics TableDispatchOfficeMetrics, offices []TableDispatchOfficeItemOfficesInner) *TableDispatchOfficeItem {
 	this := TableDispatchOfficeItem{}
 	this.RegionName = regionName
+	this.CountryName = countryName
 	this.Metrics = metrics
 	this.Offices = offices
 	return &this
@@ -73,6 +76,30 @@ func (o *TableDispatchOfficeItem) GetRegionNameOk() (*string, bool) {
 // SetRegionName sets field value
 func (o *TableDispatchOfficeItem) SetRegionName(v string) {
 	o.RegionName = v
+}
+
+// GetCountryName returns the CountryName field value
+func (o *TableDispatchOfficeItem) GetCountryName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value
+// and a boolean to check if the value has been set.
+func (o *TableDispatchOfficeItem) GetCountryNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CountryName, true
+}
+
+// SetCountryName sets field value
+func (o *TableDispatchOfficeItem) SetCountryName(v string) {
+	o.CountryName = v
 }
 
 // GetMetrics returns the Metrics field value
@@ -134,6 +161,7 @@ func (o TableDispatchOfficeItem) MarshalJSON() ([]byte, error) {
 func (o TableDispatchOfficeItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["regionName"] = o.RegionName
+	toSerialize["countryName"] = o.CountryName
 	toSerialize["metrics"] = o.Metrics
 	toSerialize["offices"] = o.Offices
 	return toSerialize, nil
@@ -145,6 +173,7 @@ func (o *TableDispatchOfficeItem) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"regionName",
+		"countryName",
 		"metrics",
 		"offices",
 	}

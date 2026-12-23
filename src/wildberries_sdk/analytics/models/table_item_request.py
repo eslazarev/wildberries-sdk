@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from wildberries_sdk.analytics.models.period_inv import PeriodInv
 from wildberries_sdk.analytics.models.stock_type import StockType
 from wildberries_sdk.analytics.models.table_order_by import TableOrderBy
@@ -40,8 +39,8 @@ class TableItemRequest(BaseModel):
     skip_deleted_nm: StrictBool = Field(description="Скрыть удалённые товары", alias="skipDeletedNm", json_schema_extra={"examples": [True]})
     order_by: TableOrderBy = Field(alias="orderBy")
     availability_filters: List[StrictStr] = Field(description="Доступность товара:   - `deficient` — Дефицит   - `actual` — Актуальный   - `balanced` — Баланс   - `nonActual` — Неактуальный   - `nonLiquid` — Неликвид   - `invalidData` — Не рассчитано ", alias="availabilityFilters", json_schema_extra={"examples": [["deficient", "balanced"]]})
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(default=100, description="Количество товаров в ответе", json_schema_extra={"examples": [150]})
-    offset: StrictInt = Field(description="После какого элемента выдавать данные", json_schema_extra={"examples": [100]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
+    offset: StrictInt = Field(description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
     __properties: ClassVar[List[str]] = ["nmIDs", "subjectID", "brandName", "tagID", "currentPeriod", "stockType", "skipDeletedNm", "orderBy", "availabilityFilters", "limit", "offset"]
 
     @field_validator('availability_filters')
@@ -118,7 +117,7 @@ class TableItemRequest(BaseModel):
             "skipDeletedNm": obj.get("skipDeletedNm"),
             "orderBy": TableOrderBy.from_dict(obj["orderBy"]) if obj.get("orderBy") is not None else None,
             "availabilityFilters": obj.get("availabilityFilters"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "limit": obj.get("limit"),
             "offset": obj.get("offset")
         })
         return _obj

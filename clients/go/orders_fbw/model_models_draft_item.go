@@ -12,6 +12,7 @@ package orders_fbw
 
 import (
 	"encoding/json"
+	"time"
 	"bytes"
 	"fmt"
 )
@@ -21,14 +22,14 @@ var _ MappedNullable = &ModelsDraftItem{}
 
 // ModelsDraftItem struct for ModelsDraftItem
 type ModelsDraftItem struct {
-	// ID черновика
+	// ID черновика поставки
 	DraftId string `json:"draftId"`
 	// Телефон пользователя, создавшего черновик
 	Phone string `json:"phone"`
-	// Дата и время создания черновика
-	CreatedAt string `json:"createdAt"`
-	// Дата и время последнего обновления черновика
-	UpdatedAt string `json:"updatedAt"`
+	// Дата и время создания
+	CreatedAt time.Time `json:"createdAt"`
+	// Дата и время обновления
+	UpdatedAt time.Time `json:"updatedAt"`
 	// Количество баркодов
 	SkuQuantity int32 `json:"skuQuantity"`
 	// Количество единиц товара
@@ -41,7 +42,7 @@ type _ModelsDraftItem ModelsDraftItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsDraftItem(draftId string, phone string, createdAt string, updatedAt string, skuQuantity int32, itemQuantity int32) *ModelsDraftItem {
+func NewModelsDraftItem(draftId string, phone string, createdAt time.Time, updatedAt time.Time, skuQuantity int32, itemQuantity int32) *ModelsDraftItem {
 	this := ModelsDraftItem{}
 	this.DraftId = draftId
 	this.Phone = phone
@@ -109,9 +110,9 @@ func (o *ModelsDraftItem) SetPhone(v string) {
 }
 
 // GetCreatedAt returns the CreatedAt field value
-func (o *ModelsDraftItem) GetCreatedAt() string {
+func (o *ModelsDraftItem) GetCreatedAt() time.Time {
 	if o == nil {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 
@@ -120,7 +121,7 @@ func (o *ModelsDraftItem) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ModelsDraftItem) GetCreatedAtOk() (*string, bool) {
+func (o *ModelsDraftItem) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -128,14 +129,14 @@ func (o *ModelsDraftItem) GetCreatedAtOk() (*string, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *ModelsDraftItem) SetCreatedAt(v string) {
+func (o *ModelsDraftItem) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value
-func (o *ModelsDraftItem) GetUpdatedAt() string {
+func (o *ModelsDraftItem) GetUpdatedAt() time.Time {
 	if o == nil {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 
@@ -144,7 +145,7 @@ func (o *ModelsDraftItem) GetUpdatedAt() string {
 
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value
 // and a boolean to check if the value has been set.
-func (o *ModelsDraftItem) GetUpdatedAtOk() (*string, bool) {
+func (o *ModelsDraftItem) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -152,7 +153,7 @@ func (o *ModelsDraftItem) GetUpdatedAtOk() (*string, bool) {
 }
 
 // SetUpdatedAt sets field value
-func (o *ModelsDraftItem) SetUpdatedAt(v string) {
+func (o *ModelsDraftItem) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = v
 }
 

@@ -125,6 +125,8 @@ tags:
     Управлять медиафайлами в карточке товара можно двумя способами:
       1. Через прямую [загрузку одного медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile) в карточку товара.
       1. Через [перечисление ссылок на медиафайлы](./item-management#tag/mediaFiles/operation/postV3MediaSave). В этом случае новые медиафайлы заменяют медиафайлы, уже добавленные в карточку товара.
+
+    Также можно получить [статус загрузки файлов](./item-management#tag/mediaFiles/operation/getV3MediaTaskIdStatus).
 - description: ""
   name: Ярлыки
   x-displayName: Ярлыки
@@ -510,7 +512,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV2ObjectAll_403_response"
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1839,7 +1841,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV2ObjectAll_403_response"
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -2610,6 +2612,10 @@ paths:
                         additionalData: null
                         createdAt: 2026-05-28T18:10:43.375306+03:00
                       createdAt: 2026-05-28T18:09:25.394692+03:00
+                    issues:
+                    - code: document_missing
+                      documentTypes:
+                      - 1
                     overallVerdict:
                       isFullyChecked: true
                       status: 1
@@ -4074,7 +4080,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV2ObjectAll_403_response"
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
           description: Доступ запрещён
         "413":
           content:
@@ -4308,7 +4314,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV2ObjectAll_403_response"
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
           description: Доступ запрещён
         "413":
           content:
@@ -4358,19 +4364,19 @@ paths:
         Метод загружает и добавляет один медиафайл к карточке товара.
 
         Требования к изображениям:
-          * максимум изображений для одной карточки товара — 30
+          * максимум изображений для одной карточки товара — 30
           * минимальное разрешение — 700x900 px
-          * максимальный размер — 32 Мб
-          * минимальное качество — 65%
-          * форматы — JPG, PNG, BMP, GIF (статичные), WebP
+          * максимальный размер — 32 Мб
+          * минимальное качество — 65%
+          * форматы — JPG, PNG, BMP, GIF (статичные), WebP
 
         Требования к видео:
-          * максимум одно видео для одной карточки товара
-          * максимальный размер — 50 Мб
-          * форматы — MOV, MP4
+          * максимум одно видео для одной карточки товара
+          * максимальный размер — 50 Мб
+          * форматы — MOV, MP4
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -4396,10 +4402,10 @@ paths:
           example: "213864079"
           type: string
         style: simple
-      - description: |
-          Номер медиафайла на загрузку, начинается с `1`. При загрузке видео всегда указывайте `1`.
-
-          Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
+      - description: "Номер медиафайла на загрузку, начинается с\_`1`. При загрузк\
+          е видео всегда указывайте `1`.<br>Чтобы добавить изображение к уже загру\
+          женным, номер медиафайла должен быть больше количества уже загруженных м\
+          едиафайлов"
         explode: false
         in: header
         name: X-Photo-Number
@@ -4409,28 +4415,22 @@ paths:
           type: integer
         style: simple
       requestBody:
-        content:
-          multipart/form-data:
-            schema:
-              $ref: "#/components/schemas/postV3MediaFile_request"
-        required: true
+        $ref: "#/components/requestBodies/MediaFilesFile"
       responses:
         "200":
           content:
             application/json:
-              example:
-                data: {}
-                error: false
-                errorText: ""
-                additionalErrors: null
               schema:
                 $ref: "#/components/schemas/postV3MediaFile_200_response"
           description: Успешно
         "400":
           content:
             application/json:
+              examples:
+                MediaErrors400File:
+                  $ref: "#/components/examples/MediaErrors400File"
               schema:
-                $ref: "#/components/schemas/mediaErrors"
+                $ref: "#/components/schemas/MediaErrors"
             plain/text:
               example: Invalid 'boundary' for 'multipart/form-data' request
           description: Неправильный запрос
@@ -4463,8 +4463,11 @@ paths:
         "403":
           content:
             application/json:
+              examples:
+                MediaErrors403:
+                  $ref: "#/components/examples/MediaErrors403"
               schema:
-                $ref: "#/components/schemas/mediaErrors"
+                $ref: "#/components/schemas/MediaErrors"
             application/problem+json:
               examples:
                 Response403TokenCategory:
@@ -4517,21 +4520,21 @@ paths:
           Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.
 
         Требования к изображениям:
-          * максимум изображений для одной карточки товара — 30
-          * минимальное разрешение — 700×900 px
-          * максимальный размер — 32 Мб
-          * минимальное качество — 65%
-          * форматы — JPG, PNG, BMP, GIF (статичные), WebP
+          * максимум изображений для одной карточки товара — 30
+          * минимальное разрешение — 700x900 px
+          * максимальный размер — 32 Мб
+          * минимальное качество — 65%
+          * форматы — JPG, PNG, BMP, GIF (статичные), WebP
 
         Требования к видео:
-          * максимум одно видео для одной карточки товара
-          * максимальный размер — 50 Мб
-          * форматы — MOV, MP4
+          * максимум одно видео для одной карточки товара
+          * максимальный размер — 50 Мб
+          * форматы — MOV, MP4
 
         Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.
 
         <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:
+        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:
 
 
         | Тип | Период | Лимит | Интервал | Всплеск |
@@ -4548,33 +4551,22 @@ paths:
         </div>
       operationId: postV3MediaSave
       requestBody:
-        content:
-          application/json:
-            example:
-              nmId: 213864079
-              data:
-              - https://basket-stage-02.dasec.ru/vol669/part66964/66964260/images/big/2.jpg
-              - https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_mb.mp4
-            schema:
-              $ref: "#/components/schemas/postV3MediaSave_request"
-        required: true
+        $ref: "#/components/requestBodies/MediaFilesSave"
       responses:
         "200":
           content:
             application/json:
-              example:
-                data: {}
-                error: false
-                errorText: ""
-                additionalErrors: null
               schema:
                 $ref: "#/components/schemas/postV3MediaFile_200_response"
           description: Успешно
         "400":
           content:
             application/json:
+              examples:
+                MediaErrors400File:
+                  $ref: "#/components/examples/MediaErrors400Save"
               schema:
-                $ref: "#/components/schemas/mediaErrors"
+                $ref: "#/components/schemas/MediaErrors"
           description: Неправильный запрос
         "401":
           content:
@@ -4605,8 +4597,11 @@ paths:
         "403":
           content:
             application/json:
+              examples:
+                MediaErrors403:
+                  $ref: "#/components/examples/MediaErrors403"
               schema:
-                $ref: "#/components/schemas/mediaErrors"
+                $ref: "#/components/schemas/MediaErrors"
             application/problem+json:
               examples:
                 Response403TokenCategory:
@@ -4617,15 +4612,12 @@ paths:
         "409":
           content:
             application/json:
+              examples:
+                MediaErrors409:
+                  $ref: "#/components/examples/MediaErrors409"
               schema:
-                $ref: "#/components/schemas/mediaErrors"
-          description: Ошибка сохранения части ссылок
-        "422":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/mediaErrors"
-          description: Отсутствует параметр nmId
+                $ref: "#/components/schemas/MediaErrors"
+          description: Конфликт
         "429":
           content:
             application/problem+json:
@@ -4656,6 +4648,109 @@ paths:
     - description: |
         **Sandbox**
       url: https://content-api-sandbox.wildberries.ru
+  /api/content/v3/media/{taskId}/status:
+    get:
+      description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
+        >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
+        \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
+        \ токену <strong>с секретом</strong>\n</div>\n\nМетод возвращает статус за\
+        грузки медиафайлов.\n<br><br>\nСтатус относится ко всем файлам загрузки. М\
+        етод начнёт возвращать ответ `200` со `\"status\":\"success\"` только посл\
+        е того, как в карточке товара будет размещён последний медиафайл в запросе\
+        . Видео всегда конвертируется дольше.\n<br><br>\nСтатус может быть только\
+        \ `success`.\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
+        >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
+        ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 200 запросов | 300 мс\
+        \ | 5 запросов |\n</div>\n"
+      operationId: getV3MediaTaskIdStatus
+      parameters:
+      - description: |
+          ID задания на загрузку из ответов методов загрузки:
+            - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)
+            - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+        explode: false
+        in: path
+        name: taskId
+        required: true
+        schema:
+          example: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+          format: uuid
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getV3MediaTaskIdStatus_200_response"
+          description: Успешно
+        "401":
+          content:
+            application/problem+json:
+              example:
+                title: unauthorized
+                detail: "token problem; token is malformed: could not base64 decode\
+                  \ signature: illegal base64 data at input byte 84"
+                code: "07e4668e--a53a3d31f8b0-[UK-oWaVDUqNrKG]; 03bce=277; 84bd353bf-75"
+                requestId: 7b80742415072fe8b6b7f7761f1d1211
+                origin: ag-marketplace
+                status: 401
+                statusText: Unauthorized
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
+          description: Не авторизован
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                Response403TokenCategory:
+                  $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
+              schema:
+                $ref: "#/components/schemas/Response4XX"
+          description: Доступ запрещён
+        "404":
+          content:
+            application/json:
+              examples:
+                RequestedEntityNotFound:
+                  $ref: "#/components/examples/RequestedEntityNotFound"
+                InvalidTaskId:
+                  $ref: "#/components/examples/InvalidTaskId"
+              schema:
+                $ref: "#/components/schemas/MediaErrors"
+          description: Не найдено
+        "429":
+          content:
+            application/problem+json:
+              example:
+                title: too many requests
+                detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
+                code: "07e4668e-ac2242c5c8c5-[UK-4dx7JUdskGZ]"
+                requestId: 9d3c02cc698f8b041c661a7c28bed293
+                origin: ag-marketplace
+                status: 429
+                statusText: Too Many Requests
+                timestamp: 2024-09-30T06:52:38Z
+              schema:
+                $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
+          description: Слишком много запросов
+      security:
+      - HeaderApiKey: []
+      summary: Проверить статус загрузки медиафайлов
+      tags:
+      - Медиафайлы
+      x-readonly-method: true
+      x-category: content
+      x-token-types:
+      - personal
+      - service
+      - base-with-secret
+      x-tagKey: mediaFiles
+    servers:
+    - url: https://content-api.wildberries.ru
   /api/content/v1/recommendations/list:
     post:
       description: "\n<div class=\"description_token\">\n    Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\"\
@@ -8348,6 +8443,50 @@ components:
         error: true
         errorText: Такого ярлыка не существует
         additionalErrors: null
+    MediaErrors400File:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: Укажите `multipart/form-data` поле 'uploadfile'
+    MediaErrors400Save:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: "Failed to deserialize the JSON body into the target type: missing\
+          \ field `nmId` at line 7 column 1"
+    MediaErrors403:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: Product access forbidden nm_id=213864079
+    MediaErrors409:
+      value:
+        additionalErrors: null
+        data: null
+        error: true
+        errorText: "Ошибка сохранения товара: ошибки для некоторых ссылок: [Не уда\
+          лось выполнить загрузку медиафайла: скачивание файла по ссылке 'https://i.pinimg.com/originals/70/44/74/704474270daec4d9b311a7ed650f577.png']"
+    RequestedEntityNotFound:
+      description: |
+        Ошибка вернётся:
+          - пока загрузка медифайлов не завершена
+          - через 24 часа после того, как завершится загрузка
+          - если в запросе указано некорректное, но соответствующее формату значение `taskId`
+      value:
+        data: null
+        error: true
+        errorText: requested entity not found
+        additionalErrors: null
+    InvalidTaskId:
+      description: Некорректный формат `taskId`
+      value:
+        data: null
+        error: true
+        errorText: invalid task id
+        additionalErrors: null
     BodySizeExceedsTheGivenLimit:
       description: Превышен лимит объёма данных в запросе
       value: body size exceeds the given limit
@@ -8761,6 +8900,18 @@ components:
         type: integer
       style: form
   requestBodies:
+    MediaFilesFile:
+      content:
+        multipart/form-data:
+          schema:
+            $ref: "#/components/schemas/postV3MediaFile_request"
+      required: true
+    MediaFilesSave:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/postV3MediaSave_request"
+      required: true
     SellerTaskRequest:
       content:
         application/json:
@@ -8853,7 +9004,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getV2ObjectAll_403_response"
+            $ref: "#/components/schemas/getV2ObjectParentAll_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -8879,6 +9030,18 @@ components:
           schema:
             $ref: "#/components/schemas/Error"
       description: Не найдено
+    MediaFilesUpload:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/postV3MediaFile_200_response"
+      description: Успешно
+    MediaFilesTaskIdStatus:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/getV3MediaTaskIdStatus_200_response"
+      description: Успешно
     ResponseItemsLists:
       content:
         application/json:
@@ -8987,7 +9150,7 @@ components:
           logoUrl: logoUrl
           name: Brand
         next: 1212
-        total: 344534
+        total: 1
       properties:
         brands:
           items:
@@ -9000,8 +9163,8 @@ components:
           example: 1212
           type: integer
         total:
-          description: Общее количество брендов предмета
-          example: 344534
+          description: Количество элементов в ответе
+          example: 1
           type: integer
       required:
       - brands
@@ -9011,15 +9174,19 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         errors:
           items:
@@ -9055,21 +9222,23 @@ components:
     responseItemList:
       example:
         data: {}
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
           string: string
       properties:
         data:
-          description: Данные ответа
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
-          example: null
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           $ref: "#/components/schemas/responseItemList_additionalErrors"
@@ -9124,26 +9293,26 @@ components:
     responseBodyContentError400:
       example:
         data: {}
-        error: true
-        errorText: Bad request
+        error: false
+        errorText: Error text
         additionalErrors: {}
       properties:
         data:
-          description: Данные ошибки
-          example: {}
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
         error:
           description: Флаг ошибки
-          example: true
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: Bad request
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: {}
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: object
       type: object
@@ -9159,17 +9328,21 @@ components:
         additionalErrors: Access denied
       properties:
         data:
-          description: Данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -9181,21 +9354,25 @@ components:
         additionalErrors: null
       properties:
         data:
-          description: Данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
-    mediaErrors:
+    MediaErrors:
       example:
         additionalErrors: null
         data: null
@@ -9203,64 +9380,76 @@ components:
         errorText: Failed to deserialize the JSON body into the target type
       properties:
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
-          type: object
+          type: string
         data:
-          description: Данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
+      required:
+      - additionalErrors
+      - data
+      - error
+      - errorText
       type: object
     ResponseError:
       example:
         data: {}
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
       properties:
         data:
-          description: Данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
       type: object
     ResponseErrorV3:
       example:
-        status: 400
-        title: Bad Request
-        detail: Invalid data format
-        requestId: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
-        origin: discounts-prices
+        status: 403
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         status:
           description: HTTP статус-код
-          example: 400
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
-          example: Bad Request
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: Invalid data format
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: discounts-prices
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -9274,28 +9463,31 @@ components:
         data:
           id: 6
           alreadyExists: true
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/RequestAlreadyExistsError_data"
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
       type: object
     UpdateBlocked:
       example:
         code: code
-        message: message
+        message: Error description
       properties:
         code:
           description: Код ошибки
           type: string
         message:
-          description: Детали ошибки
+          description: Описание ошибки
+          example: Error description
           type: string
       required:
       - code
@@ -9311,7 +9503,7 @@ components:
           id: 0
           alreadyExists: false
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/TaskCreated_data"
@@ -9321,7 +9513,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       type: object
     Items:
@@ -9642,10 +9834,10 @@ components:
           example: 1
           type: integer
         errorText:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/ErrorText"
           nullable: true
           type: string
-          example: null
       type: object
     GoodHistory:
       example:
@@ -9831,13 +10023,14 @@ components:
     Error:
       example:
         code: code
-        message: message
+        message: scope is not allowed for this resource
       properties:
         code:
           description: Код ошибки
           type: string
         message:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - code
@@ -10102,20 +10295,23 @@ components:
             next: true
             updatedAt: 2000-01-23T04:56:07.000+00:00
             batchUUID: batchUUID
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors: {}
       properties:
         data:
           $ref: "#/components/schemas/models.ErrorTableListPublicRespV2"
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: object
       required:
@@ -10332,7 +10528,7 @@ components:
       example:
         brandNames:
         - Comma
-        limit: 400
+        limit: ""
         next: 123
         search: "410"
         subjectIds:
@@ -10348,11 +10544,11 @@ components:
           maxItems: 30
           type: array
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 20
-          description: Количество товаров в ответе
           maximum: 5000
           minimum: 0
-          type: integer
         next:
           default: 0
           description: Курсор. Последний `nmId` в ответе
@@ -10429,26 +10625,26 @@ components:
       type: object
     response400GetRecom:
       example:
-        requestId: a03341a9-7b2c-41fd-9902-12a2705f0d24
-        origin: recoms
-        title: Bad Request
-        detail: "Search string length limit exceeded, maximum 72 required"
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+        title: Forbidden
+        detail: scope is not allowed for this resource
       properties:
         requestId:
           description: ID запроса
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: recoms
+          example: ag-marketplace
           type: string
         title:
           description: Заголовок ошибки
-          example: Bad Request
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: "Search string length limit exceeded, maximum 72 required"
+          example: scope is not allowed for this resource
           type: string
       required:
       - detail
@@ -10546,10 +10742,10 @@ components:
         errors:
         - mainNm: "5870243"
           recomNm: "5870244"
-          message: The item has no photo
+          message: Error description
         - mainNm: "5870243"
           recomNm: "5870244"
-          message: The item has no photo
+          message: Error description
       properties:
         isError:
           description: |
@@ -10568,26 +10764,26 @@ components:
       type: object
     response208SetRecom:
       example:
-        requestId: a03341a9-7b2c-41fd-9902-12a2705f0d24
-        origin: recoms
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
         title: Already Reported
-        detail: Recommendations already set
+        detail: scope is not allowed for this resource
       properties:
         requestId:
           description: ID запроса
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: recoms
+          example: ag-marketplace
           type: string
         title:
           description: Заголовок ответа
           example: Already Reported
           type: string
         detail:
-          description: Детали ответа
-          example: Recommendations already set
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - detail
@@ -10597,26 +10793,26 @@ components:
       type: object
     response400SetRecom:
       example:
-        requestId: a03341a9-7b2c-41fd-9902-12a2705f0d24
-        origin: recoms
-        title: Bad Request
-        detail: incorrect request body format
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+        title: Forbidden
+        detail: scope is not allowed for this resource
       properties:
         requestId:
           description: ID запроса
-          example: a03341a9-7b2c-41fd-9902-12a2705f0d24
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: recoms
+          example: ag-marketplace
           type: string
         title:
           description: Заголовок ошибки
-          example: Bad Request
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: incorrect request body format
+          example: scope is not allowed for this resource
           type: string
       required:
       - detail
@@ -10696,6 +10892,19 @@ components:
           - `kiz_certificate_missing` — Нет подтверждения, что на товар нанесена необходимая маркировка
       nullable: true
       type: string
+    fieldsErrors_Error:
+      description: Флаг ошибки
+      example: false
+      type: boolean
+    ErrorText:
+      description: Описание ошибки
+      example: Error text
+      type: string
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
+    Data:
+      description: Данные ответа
     Response4XX:
       properties:
         title:
@@ -10732,6 +10941,52 @@ components:
       - timestamp
       - title
       type: object
+    Total:
+      description: Количество элементов в ответе
+      example: 1
+      type: integer
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    UpdatedAt:
+      description: Дата и время обновления
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    StatusText:
+      description: Расшифровка HTTP статус-кода
+      example: Forbidden
+      type: string
+    Limit:
+      description: Количество элементов на одной странице (пагинация)
+      example: 1000
+      type: integer
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
     getV2ObjectParentAll_200_response_data_inner:
       example:
         name: Электроника
@@ -10761,24 +11016,24 @@ components:
           id: 479
           isVisible: true
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           items:
             $ref: "#/components/schemas/getV2ObjectParentAll_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -10794,7 +11049,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -10841,8 +11096,8 @@ components:
           parentID: 6
           subjectName: subjectName
           parentName: parentName
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
@@ -10851,42 +11106,17 @@ components:
             $ref: "#/components/schemas/getV2ObjectAll_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
-          type: string
-      type: object
-    getV2ObjectAll_403_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
           type: string
       type: object
     getV2ObjectCharcsSubjectId_200_response_data_inner:
@@ -10976,13 +11206,16 @@ components:
             $ref: "#/components/schemas/getV2ObjectCharcsSubjectId_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11012,8 +11245,8 @@ components:
         - name: персиковый мелок
           parentName: оранжевый
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           items:
@@ -11025,11 +11258,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11039,8 +11272,8 @@ components:
         - Мужской
         - Мужской
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           description: Массив значений для хар-ки Пол
@@ -11054,11 +11287,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11091,8 +11324,8 @@ components:
           name: Китай
           fullName: Китайская Народная Республика
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           items:
@@ -11104,11 +11337,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11118,8 +11351,8 @@ components:
         - демисезон
         - демисезон
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           description: Массив значений для хар-ки Сезон
@@ -11133,11 +11366,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11146,8 +11379,8 @@ components:
         data:
         - data
         - data
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
@@ -11155,13 +11388,16 @@ components:
             type: string
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11187,7 +11423,7 @@ components:
         - tnved: tnved
           isKiz: true
         error: false
-        errorText: errorText
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
@@ -11196,14 +11432,16 @@ components:
             $ref: "#/components/schemas/getV2DirectoryTnved_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11232,7 +11470,7 @@ components:
         - tnved: "6106903001"
           description: Бумага для офисной техники прочая
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
@@ -11241,18 +11479,18 @@ components:
             $ref: "#/components/schemas/getV2DirectoryTnvedAll_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
-          description: Текст ошибки
-          example: ""
+          description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
-          example: null
       required:
       - additionalErrors
       - data
@@ -11284,7 +11522,7 @@ components:
         - okpd2: 61.06.90.300
           description: Бумага для офисной техники прочая
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
@@ -11293,18 +11531,18 @@ components:
             $ref: "#/components/schemas/getV2DirectoryOkpd_200_response_data_inner"
           type: array
         error:
-          description: Флаг наличия ошибки
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
-          description: Текст ошибки
-          example: ""
+          description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
-          example: null
       required:
       - additionalErrors
       - data
@@ -11333,8 +11571,8 @@ components:
           color: color
           name: name
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           $ref: "#/components/schemas/getV2Tags_200_response_data"
@@ -11344,11 +11582,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -11692,7 +11930,7 @@ components:
         isFullyChecked: true
         status: 4
         reason: reason
-        createdAt: 2000-01-23T04:56:07.000+00:00
+        createdAt: ""
       properties:
         isFullyChecked:
           description: |
@@ -11721,8 +11959,31 @@ components:
           type: string
         createdAt:
           description: Дата и время проверки карточки товара
-          format: date-time
+      type: object
+    postV2GetCardsList_200_response_cards_inner_documents_issues_inner:
+      example:
+        code: code
+        documentTypes:
+        - 7
+        - 7
+      properties:
+        code:
+          description: Ошибка
           type: string
+        documentTypes:
+          description: |
+            Типы документов, к которым относится ошибка:
+              - `1` — Сертификат соответствия
+              - `2` — Декларация о соответствии
+              - `3` — Свидетельство о государственной регистрации (СГР)
+              - `4` — Регистрационное удостоверение (РУ) на медицинские изделия
+              - `5` — Регистрационное удостоверение Республики Беларусь
+              - `7` — Данные о регистрации пестицида
+              - `8` — Данные о регистрации агрохимиката
+              - `9` — Регистрационное удостоверение (РУ) на лекарственные препараты
+          items:
+            type: integer
+          type: array
       type: object
     postV2GetCardsList_200_response_cards_inner_documents:
       description: |
@@ -11767,7 +12028,16 @@ components:
           isFullyChecked: true
           status: 4
           reason: reason
-          createdAt: 2000-01-23T04:56:07.000+00:00
+          createdAt: ""
+        issues:
+        - code: code
+          documentTypes:
+          - 7
+          - 7
+        - code: code
+          documentTypes:
+          - 7
+          - 7
         excludeDocuments: true
       properties:
         items:
@@ -11777,6 +12047,11 @@ components:
           type: array
         overallVerdict:
           $ref: "#/components/schemas/postV2GetCardsList_200_response_cards_inner_documents_overallVerdict"
+        issues:
+          description: Список документов с ошибками
+          items:
+            $ref: "#/components/schemas/postV2GetCardsList_200_response_cards_inner_documents_issues_inner"
+          type: array
         excludeDocuments:
           description: |
             Подтверждение продавца, что для товара не требуются разрешительные документы:
@@ -11788,7 +12063,7 @@ components:
       type: object
     postV2GetCardsList_200_response_cards_inner_characteristics_inner:
       example:
-        id: 7
+        id: 1
         name: name
         value: ""
       properties:
@@ -11924,13 +12199,22 @@ components:
             isFullyChecked: true
             status: 4
             reason: reason
-            createdAt: 2000-01-23T04:56:07.000+00:00
+            createdAt: ""
+          issues:
+          - code: code
+            documentTypes:
+            - 7
+            - 7
+          - code: code
+            documentTypes:
+            - 7
+            - 7
           excludeDocuments: true
         characteristics:
-        - id: 7
+        - id: 1
           name: name
           value: ""
-        - id: 7
+        - id: 1
           name: name
           value: ""
         sizes:
@@ -11953,8 +12237,8 @@ components:
         - id: 1
           name: name
           color: color
-        createdAt: createdAt
-        updatedAt: updatedAt
+        createdAt: 2026-05-28T18:10:43.375306+03:00
+        updatedAt: 2026-05-28T18:10:43.375306+03:00
       properties:
         nmID:
           description: Артикул WB
@@ -12039,17 +12323,21 @@ components:
           type: array
         createdAt:
           description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
+          format: date-time
           type: string
         updatedAt:
-          description: Дата и время изменения
+          description: Дата и время обновления
+          example: 2026-05-28T18:10:43.375306+03:00
+          format: date-time
           type: string
       type: object
     postV2GetCardsList_200_response_cursor:
       description: Пагинатор
       example:
         updatedAt: updatedAt
-        nmID: 1
-        total: 6
+        nmID: 6
+        total: 7
       properties:
         updatedAt:
           description: "Дата и время, с которых надо запрашивать следующий список\
@@ -12137,13 +12425,22 @@ components:
               isFullyChecked: true
               status: 4
               reason: reason
-              createdAt: 2000-01-23T04:56:07.000+00:00
+              createdAt: ""
+            issues:
+            - code: code
+              documentTypes:
+              - 7
+              - 7
+            - code: code
+              documentTypes:
+              - 7
+              - 7
             excludeDocuments: true
           characteristics:
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          - id: 7
+          - id: 1
             name: name
             value: ""
           sizes:
@@ -12166,8 +12463,8 @@ components:
           - id: 1
             name: name
             color: color
-          createdAt: createdAt
-          updatedAt: updatedAt
+          createdAt: 2026-05-28T18:10:43.375306+03:00
+          updatedAt: 2026-05-28T18:10:43.375306+03:00
         - nmID: 0
           imtID: 6
           nmUUID: nmUUID
@@ -12239,13 +12536,22 @@ components:
               isFullyChecked: true
               status: 4
               reason: reason
-              createdAt: 2000-01-23T04:56:07.000+00:00
+              createdAt: ""
+            issues:
+            - code: code
+              documentTypes:
+              - 7
+              - 7
+            - code: code
+              documentTypes:
+              - 7
+              - 7
             excludeDocuments: true
           characteristics:
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          - id: 7
+          - id: 1
             name: name
             value: ""
           sizes:
@@ -12268,12 +12574,12 @@ components:
           - id: 1
             name: name
             color: color
-          createdAt: createdAt
-          updatedAt: updatedAt
+          createdAt: 2026-05-28T18:10:43.375306+03:00
+          updatedAt: 2026-05-28T18:10:43.375306+03:00
         cursor:
           updatedAt: updatedAt
-          nmID: 1
-          total: 6
+          nmID: 6
+          total: 7
       properties:
         cards:
           description: Список карточек товаров
@@ -12438,34 +12744,39 @@ components:
       type: object
     postV2CardsUpdate_413_response:
       example:
-        title: title
-        detail: detail
+        title: Forbidden
+        detail: scope is not allowed for this resource
         code: code
-        requestId: requestId
-        origin: origin
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
         status: 0.8008281904610115
-        statusText: statusText
+        statusText: Forbidden
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         code:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         status:
           description: HTTP статус-код
           type: number
         statusText:
           description: Расшифровка HTTP статус-кода
+          example: Forbidden
           type: string
       type: object
     postV2CardsMoveNm_request:
@@ -12489,8 +12800,8 @@ components:
     postV2CardsDeleteTrash_200_response:
       example:
         data: {}
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors: {}
       properties:
         data:
@@ -12498,12 +12809,15 @@ components:
           type: object
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: object
       type: object
@@ -12630,13 +12944,13 @@ components:
           weightBrutto: 9.301444243932576
           isValid: true
         characteristics:
-        - id: 7
+        - id: 1
           name: name
           value: ""
-        - id: 7
+        - id: 1
           name: name
           value: ""
-        createdAt: createdAt
+        createdAt: 2026-05-28T18:10:43.375306+03:00
         trashedAt: trashedAt
       properties:
         nmID:
@@ -12685,7 +12999,9 @@ components:
           nullable: true
           type: array
         createdAt:
-          description: Date and time the item was listed
+          description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
+          format: date-time
           type: string
         trashedAt:
           description: Дата и время помещения в корзину
@@ -12753,13 +13069,13 @@ components:
             weightBrutto: 9.301444243932576
             isValid: true
           characteristics:
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          createdAt: createdAt
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           trashedAt: trashedAt
         - nmID: 0
           vendorCode: vendorCode
@@ -12801,13 +13117,13 @@ components:
             weightBrutto: 9.301444243932576
             isValid: true
           characteristics:
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          - id: 7
+          - id: 1
             name: name
             value: ""
-          createdAt: createdAt
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           trashedAt: trashedAt
         cursor:
           trashedAt: trashedAt
@@ -12839,20 +13155,23 @@ components:
         data:
           freeLimits: 0
           paidLimits: 6
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors: additionalErrors
       properties:
         data:
           $ref: "#/components/schemas/getV2CardsLimits_200_response_data"
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -12870,8 +13189,8 @@ components:
         - "5032781145187"
         - "5032781145187"
         error: false
-        errorText: ""
-        additionalErrors: ""
+        errorText: Error text
+        additionalErrors: additionalErrors
       properties:
         data:
           description: Массив сгенерированных баркодов
@@ -12885,11 +13204,11 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
-          description: Дополнительные ошибки
-          example: ""
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: string
       type: object
@@ -13177,43 +13496,118 @@ components:
           type: array
       type: object
     postV3MediaFile_request:
-      additionalProperties: true
       properties:
         uploadfile:
           format: binary
           type: string
+      required:
+      - uploadfile
+      type: object
+    postV3MediaFile_200_response_data:
+      example:
+        taskId: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+      properties:
+        taskId:
+          description: ID задания на загрузку
+          example: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+          format: uuid
+          type: string
+      required:
+      - taskId
       type: object
     postV3MediaFile_200_response:
       example:
-        data: {}
-        error: true
-        errorText: errorText
-        additionalErrors: {}
+        data:
+          taskId: 556ea173-41d7-4711-bf8a-14b0b669a7fe
+        error: false
+        errorText: ""
+        additionalErrors: additionalErrors
       properties:
         data:
-          type: object
+          $ref: "#/components/schemas/postV3MediaFile_200_response_data"
         error:
           description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: ""
           type: string
         additionalErrors:
           description: Дополнительные ошибки
           nullable: true
-          type: object
+          type: string
+          example: null
+      required:
+      - additionalErrors
+      - data
+      - error
+      - errorText
       type: object
     postV3MediaSave_request:
       properties:
         nmId:
           description: Артикул WB
+          example: 213864079
           type: integer
         data:
-          description: "Ссылки на изображения в том порядке, в котором они будут в\
-            \_карточке товара, и на видео, на любой позиции массива"
+          description: |
+            Список ссылок:
+              - на изображения — в том порядке, в котором они будут в карточке товара
+              - на видео — на любой позиции массива
+          example:
+          - https://basket-stage-02.dasec.ru/vol669/part66964/66964260/images/big/2.jpg
+          - https://sample-videos.com/video321/mp4/720/big_buck_bunny_720p_mb.mp4
           items:
             type: string
           type: array
+      required:
+      - data
+      - nmId
+      type: object
+    getV3MediaTaskIdStatus_200_response_data:
+      example:
+        status: success
+      properties:
+        status:
+          description: |
+            Статус загрузки:
+              - `success` — успешно
+          enum:
+          - success
+          example: success
+          type: string
+      required:
+      - status
+      type: object
+    getV3MediaTaskIdStatus_200_response:
+      example:
+        data:
+          status: success
+        error: false
+        errorText: ""
+        additionalErrors: additionalErrors
+      properties:
+        data:
+          $ref: "#/components/schemas/getV3MediaTaskIdStatus_200_response_data"
+        error:
+          description: Флаг ошибки
+          example: false
+          type: boolean
+        errorText:
+          description: Описание ошибки
+          example: ""
+          type: string
+        additionalErrors:
+          description: Дополнительные ошибки
+          nullable: true
+          type: string
+          example: null
+      required:
+      - additionalErrors
+      - data
+      - error
+      - errorText
       type: object
     postV2UploadTask_request:
       properties:
@@ -13354,31 +13748,31 @@ components:
       type: object
     postV1UploadTaskB2bWholesale_208_response:
       example:
-        status: 208
+        status: 403
         title: Already Reported
-        detail: This task already exists
-        requestId: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
-        origin: discounts-prices
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         status:
           description: HTTP статус-код
-          example: 208
+          example: 403
           type: integer
         title:
           description: Заголовок ответа
           example: Already Reported
           type: string
         detail:
-          description: Детали ответа
-          example: This task already exists
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: 4b387d2e-13b0-4be7-a34c-be01fb35fd2d
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: discounts-prices
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -13397,7 +13791,7 @@ components:
           overAllGoodsNumber: 0
           successGoodsNumber: 6
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/SellerTaskMetadata"
@@ -13407,7 +13801,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       type: object
     getV2HistoryGoodsTask_200_response_data:
@@ -13491,7 +13885,7 @@ components:
           overAllGoodsNumber: 100
           successGoodsNumber: 0
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/SellerTaskMetadataBuffer"
@@ -13501,7 +13895,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       type: object
     getV2BufferGoodsTask_200_response_data:
@@ -13568,7 +13962,7 @@ components:
             status: 1
             errorText: errorText
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/getV2BufferGoodsTask_200_response_data"
@@ -13578,7 +13972,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       type: object
     getV2ListGoodsFilter_200_response_data:
@@ -13695,7 +14089,7 @@ components:
               wholesaleDiscount: 10
               level: 1
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/getV2ListGoodsFilter_200_response_data"
@@ -13705,7 +14099,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       required:
       - data
@@ -13785,7 +14179,7 @@ components:
             techSizeName: "42"
             editableSizePrice: true
         error: false
-        errorText: errorText
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/getV2ListGoodsSizeNm_200_response_data"
@@ -13795,6 +14189,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
       type: object
     getV2QuarantineGoods_200_response_data:
@@ -13850,7 +14245,7 @@ components:
             oldDiscount: 25
             priceDiff: -2899.5
         error: false
-        errorText: ""
+        errorText: Error text
       properties:
         data:
           $ref: "#/components/schemas/getV2QuarantineGoods_200_response_data"
@@ -13860,7 +14255,7 @@ components:
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
       type: object
     putV3StocksWarehouseId_request_stocks_inner:
@@ -14054,7 +14449,8 @@ components:
     BrandsResponseError_errors_inner:
       properties:
         message:
-          description: Текст ошибки
+          description: Описание ошибки
+          example: Error description
           type: string
         location:
           description: "Параметр, где произошла ошибка"
@@ -14152,7 +14548,7 @@ components:
           chrtId: 0
           amount: 6
         code: code
-        message: message
+        message: Error description
       properties:
         data:
           description: Дополнительная информация об ошибке
@@ -14163,7 +14559,8 @@ components:
           description: Код ошибки
           type: string
         message:
-          description: Детали ошибки
+          description: Описание ошибки
+          example: Error description
           type: string
       required:
       - code
@@ -14392,7 +14789,7 @@ components:
       example:
         mainNm: "5870243"
         recomNm: "5870244"
-        message: The item has no photo
+        message: Error description
       properties:
         mainNm:
           description: Значение параметра `nmId`
@@ -14403,8 +14800,8 @@ components:
           example: "5870244"
           type: string
         message:
-          description: Сообщение об ошибке
-          example: The item has no photo
+          description: Описание ошибки
+          example: Error description
           type: string
       required:
       - mainNm

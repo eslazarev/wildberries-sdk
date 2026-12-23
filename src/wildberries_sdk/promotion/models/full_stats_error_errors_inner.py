@@ -27,7 +27,7 @@ class FullStatsErrorErrorsInner(BaseModel):
     """
     FullStatsErrorErrorsInner
     """ # noqa: E501
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     var_field: Optional[StrictStr] = Field(default=None, description="Параметр с ошибкой", alias="field")
     __properties: ClassVar[List[str]] = ["detail", "field"]
 

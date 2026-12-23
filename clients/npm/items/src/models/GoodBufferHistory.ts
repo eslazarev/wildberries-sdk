@@ -22,44 +22,44 @@ export interface GoodBufferHistory {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * ID размера. В методах Контента это поле `chrtID`
      */
-    sizeID?: number;
+    sizeID?: number | undefined;
     /**
      * Размер
      */
-    techSizeName?: string;
+    techSizeName?: string | undefined;
     /**
      * Цена
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Валюта, по стандарту ISO 4217
      */
-    currencyIsoCode4217?: string;
+    currencyIsoCode4217?: string | undefined;
     /**
      * Скидка, %
      */
-    discount?: number;
+    discount?: number | undefined;
     /**
      * Скидка WB Клуба, %
      */
-    clubDiscount?: number;
+    clubDiscount?: number | undefined;
     /**
      * Статус товара: `1` — в обработке
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string | null;
+    errorText?: string | null | undefined;
 }
 
 /**

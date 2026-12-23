@@ -22,11 +22,11 @@ export interface GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner {
     /**
      * Комментарий
      */
-    comment?: string;
+    comment?: string | undefined;
     /**
      * Номер телефона
      */
-    phone?: string;
+    phone?: string | undefined;
 }
 
 /**

@@ -112,6 +112,7 @@ go get github.com/eslazarev/wildberries-sdk/clients/go/orders_fbs
 - `items.DefaultApiService.GetV2QuarantineGoods` — `GET /api/v2/quarantine/goods` — Получить товары в карантине
 - `items.DefaultApiService.GetV2Tags` — `GET /content/v2/tags` — Список ярлыков
 - `items.DefaultApiService.GetV3DbwWarehousesWarehouseIdContacts` — `GET /api/v3/dbw/warehouses/{warehouseId}/contacts` — Список контактов
+- `items.DefaultApiService.GetV3MediaTaskIdStatus` — `GET /api/content/v3/media/{taskId}/status` — Проверить статус загрузки медиафайлов
 - `items.DefaultApiService.GetV3Offices` — `GET /api/v3/offices` — Получить список складов WB
 - `items.DefaultApiService.GetV3Warehouses` — `GET /api/v3/warehouses` — Получить список складов продавца
 - `items.DefaultApiService.PatchV2TagId` — `PATCH /content/v2/tag/{id}` — Изменение ярлыка

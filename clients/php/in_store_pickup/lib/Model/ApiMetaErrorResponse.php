@@ -315,7 +315,7 @@ class ApiMetaErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets code
      *
-     * @param int $code Код ошибки
+     * @param int $code Внутренний код ошибки
      *
      * @return self
      */
@@ -342,7 +342,7 @@ class ApiMetaErrorResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets detail
      *
-     * @param string $detail - `NotFound` — сборочное задание не найдено - `IncorrectRequestBody` — неправильный запрос - `IncorrectRequest` — передан некорректный параметр
+     * @param string $detail Детали ошибки
      *
      * @return self
      */

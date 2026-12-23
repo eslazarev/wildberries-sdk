@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.206"
+__version__ = "0.1.207"
 
 # Define package exports
 __all__ = [
@@ -42,7 +42,6 @@ __all__ = [
     "ErrorResponse",
     "GetPing200Response",
     "GetPing401Response",
-    "GetPing403Response",
     "GetUsersResponse",
     "GetUsersResponseUsersInner",
     "GetUsersResponseUsersInnerInviteeInfo",
@@ -99,7 +98,6 @@ from wildberries_sdk.general.models.create_invite_response import CreateInviteRe
 from wildberries_sdk.general.models.error_response import ErrorResponse as ErrorResponse
 from wildberries_sdk.general.models.get_ping200_response import GetPing200Response as GetPing200Response
 from wildberries_sdk.general.models.get_ping401_response import GetPing401Response as GetPing401Response
-from wildberries_sdk.general.models.get_ping403_response import GetPing403Response as GetPing403Response
 from wildberries_sdk.general.models.get_users_response import GetUsersResponse as GetUsersResponse
 from wildberries_sdk.general.models.get_users_response_users_inner import GetUsersResponseUsersInner as GetUsersResponseUsersInner
 from wildberries_sdk.general.models.get_users_response_users_inner_invitee_info import GetUsersResponseUsersInnerInviteeInfo as GetUsersResponseUsersInnerInviteeInfo

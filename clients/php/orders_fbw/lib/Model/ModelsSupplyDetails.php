@@ -58,7 +58,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $openAPITypes = [
         'phone' => 'string',
-        'status_id' => 'int',
+        'status_id' => 'IntFloat',
         'virtual_type_id' => 'int',
         'box_type_id' => 'int',
         'create_date' => 'string',
@@ -390,29 +390,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-    public const STATUS_ID_NUMBER_1 = 1;
-    public const STATUS_ID_NUMBER_2 = 2;
-    public const STATUS_ID_NUMBER_3 = 3;
-    public const STATUS_ID_NUMBER_4 = 4;
-    public const STATUS_ID_NUMBER_5 = 5;
-    public const STATUS_ID_NUMBER_6 = 6;
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getStatusIdAllowableValues()
-    {
-        return [
-            self::STATUS_ID_NUMBER_1,
-            self::STATUS_ID_NUMBER_2,
-            self::STATUS_ID_NUMBER_3,
-            self::STATUS_ID_NUMBER_4,
-            self::STATUS_ID_NUMBER_5,
-            self::STATUS_ID_NUMBER_6,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -492,15 +469,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['status_id'] === null) {
             $invalidProperties[] = "'status_id' can't be null";
         }
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!is_null($this->container['status_id']) && !in_array($this->container['status_id'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'status_id', must be one of '%s'",
-                $this->container['status_id'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['box_type_id'] === null) {
             $invalidProperties[] = "'box_type_id' can't be null";
         }
@@ -579,7 +547,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets status_id
      *
-     * @return int
+     * @return IntFloat
      */
     public function getStatusId()
     {
@@ -589,7 +557,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets status_id
      *
-     * @param int $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+     * @param IntFloat $status_id status_id
      *
      * @return self
      */
@@ -597,16 +565,6 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         if (is_null($status_id)) {
             throw new \InvalidArgumentException('non-nullable status_id cannot be null');
-        }
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!in_array($status_id, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status_id', must be one of '%s'",
-                    $status_id,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['status_id'] = $status_id;
 
@@ -1385,7 +1343,7 @@ class ModelsSupplyDetails implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets corrected_quantity
      *
-     * @param int|null $corrected_quantity Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+     * @param int|null $corrected_quantity Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается только для поставок `\"boxTypeID\": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено
      *
      * @return self
      */

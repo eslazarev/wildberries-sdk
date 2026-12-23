@@ -44,7 +44,7 @@ export interface GetV3FbsOrdersArchive403Response {
     /**
      * Внутренний код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Детали ошибки
      */
@@ -52,7 +52,7 @@ export interface GetV3FbsOrdersArchive403Response {
     /**
      * Информация об ошибке
      */
-    errors?: Array<ArhiveOrderError400ErrorsInner>;
+    errors?: Array<ArhiveOrderError400ErrorsInner> | undefined;
     /**
      * ID внутреннего сервиса WB
      */

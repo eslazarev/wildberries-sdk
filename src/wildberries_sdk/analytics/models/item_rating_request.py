@@ -40,8 +40,8 @@ class ItemRatingRequest(BaseModel):
     is_not_include_nms_without_sales: Optional[StrictBool] = Field(default=False, description="Не возвращать товары без продаж:   - `true` — да, возвращаются только товары с продажами за период, указанный в объекте `currentPeriod`   - `false` — нет, возвращаются все товары, если не указаны другие параметры ", alias="isNotIncludeNmsWithoutSales", json_schema_extra={"examples": [True]})
     only_shadowed_nms: Optional[StrictBool] = Field(default=False, description="Возвращаются ли в ответе только скрытые товары:   - `true` — да, возвращаются только скрытые из каталога товары   - `false` — нет, возвращаются все товары, если не указаны другие параметры ", alias="onlyShadowedNms", json_schema_extra={"examples": [True]})
     order_by: OrderByItemRating = Field(alias="orderBy")
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(default=100, description="Количество товаров в ответе", json_schema_extra={"examples": [130]})
-    offset: StrictInt = Field(description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента", json_schema_extra={"examples": [50]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
+    offset: StrictInt = Field(description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
     __properties: ClassVar[List[str]] = ["currentPeriod", "pastPeriod", "nmIds", "subjectIds", "brandNames", "tagIds", "isNotIncludeNmsWithoutSales", "onlyShadowedNms", "orderBy", "limit", "offset"]
 
     model_config = ConfigDict(
@@ -113,7 +113,7 @@ class ItemRatingRequest(BaseModel):
             "isNotIncludeNmsWithoutSales": obj.get("isNotIncludeNmsWithoutSales") if obj.get("isNotIncludeNmsWithoutSales") is not None else False,
             "onlyShadowedNms": obj.get("onlyShadowedNms") if obj.get("onlyShadowedNms") is not None else False,
             "orderBy": OrderByItemRating.from_dict(obj["orderBy"]) if obj.get("orderBy") is not None else None,
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100,
+            "limit": obj.get("limit"),
             "offset": obj.get("offset")
         })
         return _obj

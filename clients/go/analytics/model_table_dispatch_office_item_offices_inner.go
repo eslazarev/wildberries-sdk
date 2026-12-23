@@ -21,10 +21,12 @@ var _ MappedNullable = &TableDispatchOfficeItemOfficesInner{}
 
 // TableDispatchOfficeItemOfficesInner struct for TableDispatchOfficeItemOfficesInner
 type TableDispatchOfficeItemOfficesInner struct {
-	// [ID склада](/release-notes?id=605) 
+	// [ID склада](/release-notes?id=628) 
 	OfficeID int64 `json:"officeID"`
-	// [Название склада](/release-notes?id=605) 
+	// [Название склада](/release-notes?id=628) 
 	OfficeName string `json:"officeName"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+	CargoType string `json:"cargoType"`
 	// Метрики по складу
 	Metrics TableDispatchOfficeMetrics `json:"metrics"`
 }
@@ -35,10 +37,11 @@ type _TableDispatchOfficeItemOfficesInner TableDispatchOfficeItemOfficesInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTableDispatchOfficeItemOfficesInner(officeID int64, officeName string, metrics TableDispatchOfficeMetrics) *TableDispatchOfficeItemOfficesInner {
+func NewTableDispatchOfficeItemOfficesInner(officeID int64, officeName string, cargoType string, metrics TableDispatchOfficeMetrics) *TableDispatchOfficeItemOfficesInner {
 	this := TableDispatchOfficeItemOfficesInner{}
 	this.OfficeID = officeID
 	this.OfficeName = officeName
+	this.CargoType = cargoType
 	this.Metrics = metrics
 	return &this
 }
@@ -99,6 +102,30 @@ func (o *TableDispatchOfficeItemOfficesInner) SetOfficeName(v string) {
 	o.OfficeName = v
 }
 
+// GetCargoType returns the CargoType field value
+func (o *TableDispatchOfficeItemOfficesInner) GetCargoType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value
+// and a boolean to check if the value has been set.
+func (o *TableDispatchOfficeItemOfficesInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CargoType, true
+}
+
+// SetCargoType sets field value
+func (o *TableDispatchOfficeItemOfficesInner) SetCargoType(v string) {
+	o.CargoType = v
+}
+
 // GetMetrics returns the Metrics field value
 func (o *TableDispatchOfficeItemOfficesInner) GetMetrics() TableDispatchOfficeMetrics {
 	if o == nil {
@@ -135,6 +162,7 @@ func (o TableDispatchOfficeItemOfficesInner) ToMap() (map[string]interface{}, er
 	toSerialize := map[string]interface{}{}
 	toSerialize["officeID"] = o.OfficeID
 	toSerialize["officeName"] = o.OfficeName
+	toSerialize["cargoType"] = o.CargoType
 	toSerialize["metrics"] = o.Metrics
 	return toSerialize, nil
 }
@@ -146,6 +174,7 @@ func (o *TableDispatchOfficeItemOfficesInner) UnmarshalJSON(data []byte) (err er
 	requiredProperties := []string{
 		"officeID",
 		"officeName",
+		"cargoType",
 		"metrics",
 	}
 

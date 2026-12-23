@@ -302,10 +302,6 @@ class AcquiringReportListReq implements ModelInterface, ArrayAccess, \JsonSerial
         if ($this->container['date_to'] === null) {
             $invalidProperties[] = "'date_to' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 1000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 1000.";
-        }
-
         return $invalidProperties;
     }
 
@@ -388,7 +384,7 @@ class AcquiringReportListReq implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество отчётов в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -397,10 +393,6 @@ class AcquiringReportListReq implements ModelInterface, ArrayAccess, \JsonSerial
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling AcquiringReportListReq., must be smaller than or equal to 1000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -419,7 +411,7 @@ class AcquiringReportListReq implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets offset
      *
-     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

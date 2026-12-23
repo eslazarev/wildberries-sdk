@@ -63,7 +63,7 @@ export interface GetV1AcceptanceCoefficientsRequest {
     /**
      * ID складов.<br>По умолчанию возвращаются данные по всем складам
      */
-    warehouseIDs?: string;
+    warehouseIDs?: string | undefined;
 }
 
 export interface GetV1TariffsBoxRequest {
@@ -81,7 +81,7 @@ export interface GetV1TariffsCommissionRequest {
      *   - `zh` — китайский
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV1TariffsPalletRequest {

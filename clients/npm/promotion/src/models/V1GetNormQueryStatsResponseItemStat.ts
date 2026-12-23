@@ -29,7 +29,7 @@ export interface V1GetNormQueryStatsResponseItemStat {
      * Для кампаний с типом оплаты `cpc` — за клики — значение будет `null`
      * 
      */
-    views?: number | null;
+    views?: number | null | undefined;
     /**
      * Количество кликов
      */
@@ -48,7 +48,7 @@ export interface V1GetNormQueryStatsResponseItemStat {
      * Для кампаний с типом оплаты `cpc` — за клики — значение будет `null`
      * 
      */
-    ctr?: number | null;
+    ctr?: number | null | undefined;
     /**
      * Средняя стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
@@ -59,7 +59,7 @@ export interface V1GetNormQueryStatsResponseItemStat {
      * Для кампаний с типом оплаты `cpc` — за клики — значение будет `null`
      * 
      */
-    cpm?: number | null;
+    cpm?: number | null | undefined;
     /**
      * Средняя позиция товара на страницах поисковой выдачи
      */

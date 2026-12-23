@@ -63,9 +63,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => 'string',
         'email' => 'string',
         'is_owner' => 'bool',
-        'first_name' => 'string',
-        'second_name' => 'string',
-        'patronymic' => 'string',
         'goods_return' => 'bool',
         'is_invitee' => 'bool',
         'invitee_info' => '\Wildberries\Sdk\General\Model\GetUsersResponseUsersInnerInviteeInfo',
@@ -86,9 +83,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => null,
         'email' => null,
         'is_owner' => null,
-        'first_name' => null,
-        'second_name' => null,
-        'patronymic' => null,
         'goods_return' => null,
         'is_invitee' => null,
         'invitee_info' => null,
@@ -107,9 +101,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => false,
         'email' => false,
         'is_owner' => false,
-        'first_name' => false,
-        'second_name' => false,
-        'patronymic' => false,
         'goods_return' => false,
         'is_invitee' => false,
         'invitee_info' => true,
@@ -208,9 +199,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => 'phone',
         'email' => 'email',
         'is_owner' => 'isOwner',
-        'first_name' => 'firstName',
-        'second_name' => 'secondName',
-        'patronymic' => 'patronymic',
         'goods_return' => 'goodsReturn',
         'is_invitee' => 'isInvitee',
         'invitee_info' => 'inviteeInfo',
@@ -229,9 +217,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => 'setPhone',
         'email' => 'setEmail',
         'is_owner' => 'setIsOwner',
-        'first_name' => 'setFirstName',
-        'second_name' => 'setSecondName',
-        'patronymic' => 'setPatronymic',
         'goods_return' => 'setGoodsReturn',
         'is_invitee' => 'setIsInvitee',
         'invitee_info' => 'setInviteeInfo',
@@ -250,9 +235,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         'phone' => 'getPhone',
         'email' => 'getEmail',
         'is_owner' => 'getIsOwner',
-        'first_name' => 'getFirstName',
-        'second_name' => 'getSecondName',
-        'patronymic' => 'getPatronymic',
         'goods_return' => 'getGoodsReturn',
         'is_invitee' => 'getIsInvitee',
         'invitee_info' => 'getInviteeInfo',
@@ -337,9 +319,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('is_owner', $data ?? [], null);
-        $this->setIfExists('first_name', $data ?? [], null);
-        $this->setIfExists('second_name', $data ?? [], null);
-        $this->setIfExists('patronymic', $data ?? [], null);
         $this->setIfExists('goods_return', $data ?? [], null);
         $this->setIfExists('is_invitee', $data ?? [], null);
         $this->setIfExists('invitee_info', $data ?? [], null);
@@ -399,15 +378,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['is_owner'] === null) {
             $invalidProperties[] = "'is_owner' can't be null";
-        }
-        if ($this->container['first_name'] === null) {
-            $invalidProperties[] = "'first_name' can't be null";
-        }
-        if ($this->container['second_name'] === null) {
-            $invalidProperties[] = "'second_name' can't be null";
-        }
-        if ($this->container['patronymic'] === null) {
-            $invalidProperties[] = "'patronymic' can't be null";
         }
         if ($this->container['goods_return'] === null) {
             $invalidProperties[] = "'goods_return' can't be null";
@@ -604,93 +574,6 @@ class GetUsersResponseUsersInner implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable is_owner cannot be null');
         }
         $this->container['is_owner'] = $is_owner;
-
-        return $this;
-    }
-
-    /**
-     * Gets first_name
-     *
-     * @return string
-     * @deprecated
-     */
-    public function getFirstName()
-    {
-        return $this->container['first_name'];
-    }
-
-    /**
-     * Sets first_name
-     *
-     * @param string $first_name Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setFirstName($first_name)
-    {
-        if (is_null($first_name)) {
-            throw new \InvalidArgumentException('non-nullable first_name cannot be null');
-        }
-        $this->container['first_name'] = $first_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets second_name
-     *
-     * @return string
-     * @deprecated
-     */
-    public function getSecondName()
-    {
-        return $this->container['second_name'];
-    }
-
-    /**
-     * Sets second_name
-     *
-     * @param string $second_name Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setSecondName($second_name)
-    {
-        if (is_null($second_name)) {
-            throw new \InvalidArgumentException('non-nullable second_name cannot be null');
-        }
-        $this->container['second_name'] = $second_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets patronymic
-     *
-     * @return string
-     * @deprecated
-     */
-    public function getPatronymic()
-    {
-        return $this->container['patronymic'];
-    }
-
-    /**
-     * Sets patronymic
-     *
-     * @param string $patronymic Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setPatronymic($patronymic)
-    {
-        if (is_null($patronymic)) {
-            throw new \InvalidArgumentException('non-nullable patronymic cannot be null');
-        }
-        $this->container['patronymic'] = $patronymic;
 
         return $this;
     }

@@ -28,7 +28,7 @@ export interface Response429DownloadDaily {
      */
     detail: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

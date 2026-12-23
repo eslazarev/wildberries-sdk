@@ -33,19 +33,19 @@ export interface GetV1PromotionCount200ResponseAdvertsInner {
      *   - `9` — кампания с единой или ручной ставкой
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Статус кампании
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Количество кампаний
      */
-    count?: number;
+    count?: number | undefined;
     /**
      * Список кампаний
      */
-    advertList?: Array<GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner>;
+    advertList?: Array<GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner> | undefined;
 }
 
 /**

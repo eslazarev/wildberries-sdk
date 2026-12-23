@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Item information
+ * Информация о товаре
  * @export
  * @interface GetV1Feedback200ResponseDataProductDetails
  */
@@ -22,31 +22,31 @@ export interface GetV1Feedback200ResponseDataProductDetails {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
      */
-    imtId?: number;
+    imtId?: number | undefined;
     /**
      * Название товара
      */
-    productName?: string;
+    productName?: string | undefined;
     /**
      * Артикул продавца
      */
-    supplierArticle?: string | null;
+    supplierArticle?: string | null | undefined;
     /**
      * Имя продавца
      */
-    supplierName?: string | null;
+    supplierName?: string | null | undefined;
     /**
      * Бренд товара
      */
-    brandName?: string | null;
+    brandName?: string | null | undefined;
     /**
      * Размер товара (`techSize` в КТ)
      */
-    size?: string;
+    size?: string | undefined;
 }
 
 /**

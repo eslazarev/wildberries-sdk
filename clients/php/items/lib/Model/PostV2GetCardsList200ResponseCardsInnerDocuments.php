@@ -60,6 +60,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static $openAPITypes = [
         'items' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner[]',
         'overall_verdict' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict',
+        'issues' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner[]',
         'exclude_documents' => 'bool'
     ];
 
@@ -73,6 +74,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static $openAPIFormats = [
         'items' => null,
         'overall_verdict' => null,
+        'issues' => null,
         'exclude_documents' => null
     ];
 
@@ -84,6 +86,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static array $openAPINullables = [
         'items' => false,
         'overall_verdict' => false,
+        'issues' => false,
         'exclude_documents' => false
     ];
 
@@ -175,6 +178,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static $attributeMap = [
         'items' => 'items',
         'overall_verdict' => 'overallVerdict',
+        'issues' => 'issues',
         'exclude_documents' => 'excludeDocuments'
     ];
 
@@ -186,6 +190,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static $setters = [
         'items' => 'setItems',
         'overall_verdict' => 'setOverallVerdict',
+        'issues' => 'setIssues',
         'exclude_documents' => 'setExcludeDocuments'
     ];
 
@@ -197,6 +202,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     protected static $getters = [
         'items' => 'getItems',
         'overall_verdict' => 'getOverallVerdict',
+        'issues' => 'getIssues',
         'exclude_documents' => 'getExcludeDocuments'
     ];
 
@@ -259,6 +265,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
     {
         $this->setIfExists('items', $data ?? [], null);
         $this->setIfExists('overall_verdict', $data ?? [], null);
+        $this->setIfExists('issues', $data ?? [], null);
         $this->setIfExists('exclude_documents', $data ?? [], null);
     }
 
@@ -354,6 +361,33 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments implements ModelInterface
             throw new \InvalidArgumentException('non-nullable overall_verdict cannot be null');
         }
         $this->container['overall_verdict'] = $overall_verdict;
+
+        return $this;
+    }
+
+    /**
+     * Gets issues
+     *
+     * @return \Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner[]|null
+     */
+    public function getIssues()
+    {
+        return $this->container['issues'];
+    }
+
+    /**
+     * Sets issues
+     *
+     * @param \Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner[]|null $issues Список документов с ошибками
+     *
+     * @return self
+     */
+    public function setIssues($issues)
+    {
+        if (is_null($issues)) {
+            throw new \InvalidArgumentException('non-nullable issues cannot be null');
+        }
+        $this->container['issues'] = $issues;
 
         return $this;
     }

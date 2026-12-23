@@ -27,7 +27,7 @@ type Response208SetRecom struct {
 	Origin string `json:"origin"`
 	// Заголовок ответа
 	Title string `json:"title"`
-	// Детали ответа
+	// Детали ошибки
 	Detail string `json:"detail"`
 }
 

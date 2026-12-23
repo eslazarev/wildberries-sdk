@@ -399,7 +399,7 @@ class PostV1UploadTaskB2bWholesale208Response implements ModelInterface, ArrayAc
     /**
      * Sets detail
      *
-     * @param string $detail Детали ответа
+     * @param string $detail Детали ошибки
      *
      * @return self
      */

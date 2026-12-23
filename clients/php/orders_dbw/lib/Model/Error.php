@@ -59,7 +59,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'code' => 'string',
         'message' => 'string',
-        'data' => 'object'
+        'data' => 'mixed'
     ];
 
     /**
@@ -360,7 +360,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -370,7 +370,7 @@ class Error implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param object|null $data Дополнительные данные ошибки
+     * @param mixed|null $data Дополнительные ошибки
      *
      * @return self
      */

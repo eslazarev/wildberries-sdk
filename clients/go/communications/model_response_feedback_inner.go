@@ -35,7 +35,7 @@ type ResponseFeedbackInner struct {
 	Answer NullableResponseFeedbackInnerAnswer `json:"answer,omitempty"`
 	// Статус отзыва:   - `none` - не обработан (новый)   - `wbRu` - обработан 
 	State *string `json:"state,omitempty"`
-	ProductDetails *ResponseFeedbackInnerProductDetails `json:"productDetails,omitempty"`
+	ProductDetails *GetV1Feedback200ResponseDataProductDetails `json:"productDetails,omitempty"`
 	// Массив структур фотографий
 	PhotoLinks []GetV1Feedback200ResponseDataPhotoLinksInner `json:"photoLinks,omitempty"`
 	Video NullableResponseFeedbackInnerVideo `json:"video,omitempty"`
@@ -361,9 +361,9 @@ func (o *ResponseFeedbackInner) SetState(v string) {
 }
 
 // GetProductDetails returns the ProductDetails field value if set, zero value otherwise.
-func (o *ResponseFeedbackInner) GetProductDetails() ResponseFeedbackInnerProductDetails {
+func (o *ResponseFeedbackInner) GetProductDetails() GetV1Feedback200ResponseDataProductDetails {
 	if o == nil || IsNil(o.ProductDetails) {
-		var ret ResponseFeedbackInnerProductDetails
+		var ret GetV1Feedback200ResponseDataProductDetails
 		return ret
 	}
 	return *o.ProductDetails
@@ -371,7 +371,7 @@ func (o *ResponseFeedbackInner) GetProductDetails() ResponseFeedbackInnerProduct
 
 // GetProductDetailsOk returns a tuple with the ProductDetails field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ResponseFeedbackInner) GetProductDetailsOk() (*ResponseFeedbackInnerProductDetails, bool) {
+func (o *ResponseFeedbackInner) GetProductDetailsOk() (*GetV1Feedback200ResponseDataProductDetails, bool) {
 	if o == nil || IsNil(o.ProductDetails) {
 		return nil, false
 	}
@@ -387,8 +387,8 @@ func (o *ResponseFeedbackInner) HasProductDetails() bool {
 	return false
 }
 
-// SetProductDetails gets a reference to the given ResponseFeedbackInnerProductDetails and assigns it to the ProductDetails field.
-func (o *ResponseFeedbackInner) SetProductDetails(v ResponseFeedbackInnerProductDetails) {
+// SetProductDetails gets a reference to the given GetV1Feedback200ResponseDataProductDetails and assigns it to the ProductDetails field.
+func (o *ResponseFeedbackInner) SetProductDetails(v GetV1Feedback200ResponseDataProductDetails) {
 	o.ProductDetails = &v
 }
 

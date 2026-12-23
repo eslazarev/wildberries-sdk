@@ -22,7 +22,7 @@ export interface CommonResponseProperties {
     /**
      * Данные ответа
      */
-    data?: object;
+    data?: any | null | undefined;
 }
 
 /**
@@ -42,7 +42,7 @@ export function CommonResponsePropertiesFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'data': json['data'] == null ? undefined : json['data'],
+        'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
     };
 }
 

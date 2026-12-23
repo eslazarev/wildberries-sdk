@@ -27,6 +27,13 @@ import {
     PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerToJSON,
     PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerToJSONTyped,
 } from './PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner';
+import type { PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner } from './PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner';
+import {
+    PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerFromJSON,
+    PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerFromJSONTyped,
+    PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerToJSON,
+    PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerToJSONTyped,
+} from './PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner';
 
 /**
  * Документы, прикреплённые к карточке товара.<br>
@@ -40,11 +47,15 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocuments {
     /**
      * Список документов и результаты проверки каждого документа
      */
-    items?: Array<PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner>;
+    items?: Array<PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner> | undefined;
     /**
      * 
      */
-    overallVerdict?: PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict;
+    overallVerdict?: PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict | undefined;
+    /**
+     * Список документов с ошибками
+     */
+    issues?: Array<PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner> | undefined;
     /**
      * Подтверждение продавца, что для товара не требуются разрешительные документы:
      *   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения
@@ -53,7 +64,7 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocuments {
      * Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку
      * 
      */
-    excludeDocuments?: boolean;
+    excludeDocuments?: boolean | undefined;
 }
 
 /**
@@ -75,6 +86,7 @@ export function PostV2GetCardsList200ResponseCardsInnerDocumentsFromJSONTyped(js
         
         'items': json['items'] == null ? undefined : ((json['items'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerFromJSON)),
         'overallVerdict': json['overallVerdict'] == null ? undefined : PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdictFromJSON(json['overallVerdict']),
+        'issues': json['issues'] == null ? undefined : ((json['issues'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerFromJSON)),
         'excludeDocuments': json['excludeDocuments'] == null ? undefined : json['excludeDocuments'],
     };
 }
@@ -92,6 +104,7 @@ export function PostV2GetCardsList200ResponseCardsInnerDocumentsToJSONTyped(valu
         
         'items': value['items'] == null ? undefined : ((value['items'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerToJSON)),
         'overallVerdict': PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdictToJSON(value['overallVerdict']),
+        'issues': value['issues'] == null ? undefined : ((value['issues'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInnerToJSON)),
         'excludeDocuments': value['excludeDocuments'],
     };
 }

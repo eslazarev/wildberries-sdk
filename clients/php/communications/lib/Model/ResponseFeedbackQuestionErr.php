@@ -364,7 +364,7 @@ class ResponseFeedbackQuestionErr implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */
@@ -452,7 +452,7 @@ class ResponseFeedbackQuestionErr implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets request_id
      *
-     * @param string|null $request_id 
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

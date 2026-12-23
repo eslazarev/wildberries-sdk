@@ -22,19 +22,19 @@ export interface GetV2ObjectAll200ResponseDataInner {
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * ID родительской категории
      */
-    parentID?: number;
+    parentID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Название родительской категории
      */
-    parentName?: string;
+    parentName?: string | undefined;
 }
 
 /**

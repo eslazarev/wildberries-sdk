@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +29,7 @@ class SalesReportsDetailedReq(BaseModel):
     """ # noqa: E501
     date_from: StrictStr = Field(description="Начальная дата отчёта.<br>Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд.<br>Дата передаётся в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339), время — в часовом поясе Москва `UTC+3`.<br>Примеры:   - `2025-06-20`   - `2025-06-20T23:59:59`   - `2025-06-20T00:00:00.12345`   - `2025-06-20T00:00:00` ", alias="dateFrom", json_schema_extra={"examples": ["2026-03-17"]})
     date_to: StrictStr = Field(description="Конечная дата отчёта.<br>Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд.<br>Время передаётся в часовом поясе Москва `UTC+3`.<br>Примеры:   - `2025-06-20`   - `2025-06-20T23:59:59`   - `2025-06-20T00:00:00.12345`   - `2025-06-20T00:00:00` ", alias="dateTo", json_schema_extra={"examples": ["2026-03-20"]})
-    limit: Optional[Annotated[int, Field(le=100000, strict=True)]] = Field(default=100000, description="Количество строк в ответе", json_schema_extra={"examples": [21100]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
     rrd_id: Optional[StrictInt] = Field(default=0, description="ID строки ответа. Необходим для получения отчёта частями.<br>Начинайте загрузку отчёта с `\"rrdid\":0`. В последующих запросах передавайте значение `rrdId` из последней строки предыдущего ответа.<br>Повторяйте запрос, пока не получите ответ `204` ", alias="rrdId")
     period: Optional[StrictStr] = Field(default='weekly', description="Периодичность отчётов:   - `weekly` — еженедельные   - `daily` — ежедневные ", json_schema_extra={"examples": ["daily"]})
     fields: Optional[List[StrictStr]] = Field(default=None, description="Список полей, которые вернутся в ответе. Если параметр не указан, возвращаются все поля", json_schema_extra={"examples": [["rrdId", "nmId", "docTypeName", "retailAmount", "acquiringFee", "srid"]]})
@@ -99,7 +98,7 @@ class SalesReportsDetailedReq(BaseModel):
         _obj = cls.model_validate({
             "dateFrom": obj.get("dateFrom"),
             "dateTo": obj.get("dateTo"),
-            "limit": obj.get("limit") if obj.get("limit") is not None else 100000,
+            "limit": obj.get("limit"),
             "rrdId": obj.get("rrdId") if obj.get("rrdId") is not None else 0,
             "period": obj.get("period") if obj.get("period") is not None else 'weekly',
             "fields": obj.get("fields")

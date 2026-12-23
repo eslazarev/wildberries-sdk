@@ -22,11 +22,11 @@ export interface ModelsErrorBrand {
     /**
      * ID бренда
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Бренд
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

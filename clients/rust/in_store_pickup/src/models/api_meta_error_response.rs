@@ -13,10 +13,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiMetaErrorResponse {
-    /// Код ошибки
+    /// Внутренний код ошибки
     #[serde(rename = "code")]
     pub code: i32,
-    /// - `NotFound` — сборочное задание не найдено - `IncorrectRequestBody` — неправильный запрос - `IncorrectRequest` — передан некорректный параметр 
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
 }

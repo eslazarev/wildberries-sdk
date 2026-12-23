@@ -13,10 +13,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
-    /// Краткое описание ошибки
+    /// Заголовок ошибки
     #[serde(rename = "title")]
     pub title: String,
-    /// Подробное описание ошибки
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
     /// Внутренний код ошибки
@@ -25,10 +25,10 @@ pub struct GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
     /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
-    /// Сервис, в котором произошла ошибка
+    /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
-    /// HTTP-статус код
+    /// HTTP статус-код
     #[serde(rename = "status")]
     pub status: i32,
     /// Расшифровка HTTP статус-кода

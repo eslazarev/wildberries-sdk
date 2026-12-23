@@ -28,7 +28,7 @@ export interface Response400 {
      */
     origin: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

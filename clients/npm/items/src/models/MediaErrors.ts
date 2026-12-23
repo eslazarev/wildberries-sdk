@@ -22,25 +22,29 @@ export interface MediaErrors {
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: object | null;
+    additionalErrors: any | null;
     /**
-     * Данные ошибки
+     * Данные ответа
      */
-    data?: object | null;
+    data: any | null;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error: boolean;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText: string;
 }
 
 /**
  * Check if a given object implements the MediaErrors interface.
  */
 export function instanceOfMediaErrors(value: object): value is MediaErrors {
+    if (!('additionalErrors' in value) || value['additionalErrors'] === undefined) return false;
+    if (!('data' in value) || value['data'] === undefined) return false;
+    if (!('error' in value) || value['error'] === undefined) return false;
+    if (!('errorText' in value) || value['errorText'] === undefined) return false;
     return true;
 }
 
@@ -54,10 +58,10 @@ export function MediaErrorsFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'additionalErrors': json['additionalErrors'] === undefined ? undefined : json['additionalErrors'] === null ? null : json['additionalErrors'],
-        'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
-        'error': json['error'] == null ? undefined : json['error'],
-        'errorText': json['errorText'] == null ? undefined : json['errorText'],
+        'additionalErrors': json['additionalErrors'],
+        'data': json['data'],
+        'error': json['error'],
+        'errorText': json['errorText'],
     };
 }
 

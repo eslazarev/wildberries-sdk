@@ -29,7 +29,7 @@ class GetV1Claims200Response(BaseModel):
     GetV1Claims200Response
     """ # noqa: E501
     claims: Optional[List[GetV1Claims200ResponseClaimsInner]] = Field(default=None, description="Заявки")
-    total: Optional[StrictInt] = Field(default=None, description="Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`")
+    total: Optional[StrictInt] = Field(default=None, description="Количество элементов в ответе", json_schema_extra={"examples": [1]})
     __properties: ClassVar[List[str]] = ["claims", "total"]
 
     model_config = ConfigDict(

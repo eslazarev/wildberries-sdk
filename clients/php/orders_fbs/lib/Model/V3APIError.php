@@ -59,7 +59,7 @@ class V3APIError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'code' => 'string',
         'message' => 'string',
-        'data' => 'object'
+        'data' => 'mixed'
     ];
 
     /**
@@ -83,7 +83,7 @@ class V3APIError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'code' => false,
         'message' => false,
-        'data' => false
+        'data' => true
     ];
 
     /**
@@ -360,7 +360,7 @@ class V3APIError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -370,14 +370,21 @@ class V3APIError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param object|null $data Дополнительные данные ошибки
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */
     public function setData($data)
     {
         if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['data'] = $data;
 

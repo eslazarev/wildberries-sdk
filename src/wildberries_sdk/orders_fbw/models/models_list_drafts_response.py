@@ -28,7 +28,7 @@ class ModelsListDraftsResponse(BaseModel):
     """
     ModelsListDraftsResponse
     """ # noqa: E501
-    total: StrictInt = Field(description="Общее количество черновиков")
+    total: StrictInt = Field(description="Количество элементов в ответе", json_schema_extra={"examples": [1]})
     drafts: List[ModelsDraftItem] = Field(description="Список черновиков")
     __properties: ClassVar[List[str]] = ["total", "drafts"]
 

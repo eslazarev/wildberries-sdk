@@ -57,20 +57,19 @@ export function PostV1Stats200ResponseInnerFromJSONTyped(json: any, ignoreDiscri
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfStat(json)) {
-        return StatFromJSONTyped(json, true);
-    }
-    if (instanceOfStatCampaignNotFound(json)) {
-        return StatCampaignNotFoundFromJSONTyped(json, true);
-    }
-    if (instanceOfStatDate(json)) {
-        return StatDateFromJSONTyped(json, true);
-    }
-    if (instanceOfStatInterval(json)) {
-        return StatIntervalFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfStat(json)) {
+            return StatFromJSONTyped(json, true);
+        }
+        if (instanceOfStatCampaignNotFound(json)) {
+            return StatCampaignNotFoundFromJSONTyped(json, true);
+        }
+        if (instanceOfStatDate(json)) {
+            return StatDateFromJSONTyped(json, true);
+        }
+        if (instanceOfStatInterval(json)) {
+            return StatIntervalFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -83,20 +82,19 @@ export function PostV1Stats200ResponseInnerToJSONTyped(value?: PostV1Stats200Res
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfStat(value)) {
-        return StatToJSON(value as Stat);
-    }
-    if (instanceOfStatCampaignNotFound(value)) {
-        return StatCampaignNotFoundToJSON(value as StatCampaignNotFound);
-    }
-    if (instanceOfStatDate(value)) {
-        return StatDateToJSON(value as StatDate);
-    }
-    if (instanceOfStatInterval(value)) {
-        return StatIntervalToJSON(value as StatInterval);
+    if (typeof value === 'object') {
+        if (instanceOfStat(value)) {
+            return StatToJSON(value as Stat);
+        }
+        if (instanceOfStatCampaignNotFound(value)) {
+            return StatCampaignNotFoundToJSON(value as StatCampaignNotFound);
+        }
+        if (instanceOfStatDate(value)) {
+            return StatDateToJSON(value as StatDate);
+        }
+        if (instanceOfStatInterval(value)) {
+            return StatIntervalToJSON(value as StatInterval);
+        }
     }
     return {};
 }

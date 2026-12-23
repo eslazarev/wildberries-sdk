@@ -60,7 +60,7 @@ class PostV2CardsDeleteTrash200Response implements ModelInterface, ArrayAccess, 
         'data' => 'object',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'object'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -401,7 +401,7 @@ class PostV2CardsDeleteTrash200Response implements ModelInterface, ArrayAccess, 
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -411,7 +411,7 @@ class PostV2CardsDeleteTrash200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

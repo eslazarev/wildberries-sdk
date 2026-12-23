@@ -183,7 +183,7 @@ export interface PostV3ClickCollectOrdersFinalPriceRequest {
     /**
      * 
      */
-    apiOrdersRequest?: ApiOrdersRequest;
+    apiOrdersRequest?: ApiOrdersRequest | undefined;
 }
 
 export interface PostV3ClickCollectOrdersMetaCustomsDeclarationOperationRequest {
@@ -239,14 +239,14 @@ export interface PostV3ClickCollectOrdersStatusCancelRequest {
     /**
      * 
      */
-    apiOrdersRequestV2?: ApiOrdersRequestV2;
+    apiOrdersRequestV2?: ApiOrdersRequestV2 | undefined;
 }
 
 export interface PostV3ClickCollectOrdersStatusConfirmRequest {
     /**
      * 
      */
-    apiOrdersRequestV2?: ApiOrdersRequestV2;
+    apiOrdersRequestV2?: ApiOrdersRequestV2 | undefined;
 }
 
 export interface PostV3ClickCollectOrdersStatusInfoRequest {
@@ -260,21 +260,21 @@ export interface PostV3ClickCollectOrdersStatusPrepareRequest {
     /**
      * 
      */
-    apiOrdersRequestV2?: ApiOrdersRequestV2;
+    apiOrdersRequestV2?: ApiOrdersRequestV2 | undefined;
 }
 
 export interface PostV3ClickCollectOrdersStatusReceiveRequest {
     /**
      * 
      */
-    apiOrdersRequestV2?: ApiOrdersRequestV2;
+    apiOrdersRequestV2?: ApiOrdersRequestV2 | undefined;
 }
 
 export interface PostV3ClickCollectOrdersStatusRejectRequest {
     /**
      * 
      */
-    apiOrdersRequestV2?: ApiOrdersRequestV2;
+    apiOrdersRequestV2?: ApiOrdersRequestV2 | undefined;
 }
 
 /**

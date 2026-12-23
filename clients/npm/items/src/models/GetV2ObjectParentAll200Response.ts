@@ -30,19 +30,19 @@ export interface GetV2ObjectParentAll200Response {
     /**
      * 
      */
-    data?: Array<GetV2ObjectParentAll200ResponseDataInner>;
+    data?: Array<GetV2ObjectParentAll200ResponseDataInner> | undefined;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

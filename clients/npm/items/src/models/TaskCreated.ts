@@ -30,15 +30,15 @@ export interface TaskCreated {
     /**
      * 
      */
-    data?: TaskCreatedData;
+    data?: TaskCreatedData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

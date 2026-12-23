@@ -44,19 +44,19 @@ export interface CommonItemFilters {
     /**
      * Список артикулов WB для фильтрации
      */
-    nmIDs?: Array<number>;
+    nmIDs?: Array<number> | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Бренд
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * ID ярлыка
      */
-    tagID?: number;
+    tagID?: number | undefined;
     /**
      * 
      */

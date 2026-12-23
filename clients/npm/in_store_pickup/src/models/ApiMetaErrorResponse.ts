@@ -20,14 +20,11 @@ import { mapValues } from '../runtime';
  */
 export interface ApiMetaErrorResponse {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      */
     code: number;
     /**
-     * - `NotFound` — сборочное задание не найдено
-     * - `IncorrectRequestBody` — неправильный запрос
-     * - `IncorrectRequest` — передан некорректный параметр
-     * 
+     * Детали ошибки
      */
     detail: string;
 }

@@ -17,7 +17,6 @@ import pprint
 import re  # noqa: F401
 import json
 
-from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -31,7 +30,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict(BaseModel):
     is_fully_checked: Optional[StrictBool] = Field(default=None, description="- `true` — карточка товара проверена - `false` — карточка товара не проверена ", alias="isFullyChecked")
     status: Optional[StrictInt] = Field(default=None, description="Результат проверки карточки товара:   - `1` — проверка пройдена   - `2` — проверка не пройдена ")
     reason: Optional[StrictStr] = Field(default=None, description="Ошибка при проверке, возвращается для `status: 2`. <br> Указывается только 1 причина. Если карточка не прошла проверку по нескольким причинам, то после исправления первой причины, вернётся следующая.<br> Возможные значения:   - `tnved_missing` — Не указан код ТН ВЭД   - `supplier_inn_missing` — Не указан ИНН   - `supplier_not_registered` — Поставщик не найден в реестре   - `supplier_inactive` — Ошибка в статусе поставщика, проверьте его в реестре   - `product_group_not_registered` — Добавлена неверная товарная группа в системе маркировки   - `kiz_required` — Этот товар нельзя продавать в России без кода маркировки Честного Знака   - `kiz_certificate_missing` — Нет подтверждения, что на товар нанесена необходимая маркировка ")
-    created_at: Optional[datetime] = Field(default=None, description="Дата и время проверки карточки товара", alias="createdAt")
+    created_at: Optional[Any] = Field(default=None, description="Дата и время проверки карточки товара", alias="createdAt")
     __properties: ClassVar[List[str]] = ["isFullyChecked", "status", "reason", "createdAt"]
 
     model_config = ConfigDict(
@@ -77,6 +76,11 @@ class PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict(BaseModel):
         # and model_fields_set contains the field
         if self.reason is None and "reason" in self.model_fields_set:
             _dict['reason'] = None
+
+        # set to None if created_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.created_at is None and "created_at" in self.model_fields_set:
+            _dict['createdAt'] = None
 
         return _dict
 

@@ -16,7 +16,7 @@ pub struct StatsErrorErrorsInner {
     /// Параметр, где произошла ошибка
     #[serde(rename = "location")]
     pub location: String,
-    /// Текст ошибки
+    /// Описание ошибки
     #[serde(rename = "message")]
     pub message: String,
     /// Значение параметра, где произошла ошибка

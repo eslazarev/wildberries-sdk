@@ -37,15 +37,15 @@ export interface EventAttachments {
     /**
      * 
      */
-    goodCard?: Listing;
+    goodCard?: Listing | undefined;
     /**
      * Файлы
      */
-    files?: Array<any>;
+    files?: Array<any> | undefined;
     /**
      * Изображения
      */
-    images?: Array<Image>;
+    images?: Array<Image> | undefined;
 }
 
 /**

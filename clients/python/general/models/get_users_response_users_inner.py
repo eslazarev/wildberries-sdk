@@ -35,14 +35,11 @@ class GetUsersResponseUsersInner(BaseModel):
     phone: StrictStr = Field(description="Номер телефона пользователя")
     email: StrictStr = Field(description="Email пользователя")
     is_owner: StrictBool = Field(description="Является ли пользователь владельцем профиля продавца", alias="isOwner")
-    first_name: StrictStr = Field(description="Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)", alias="firstName")
-    second_name: StrictStr = Field(description="Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)", alias="secondName")
-    patronymic: StrictStr = Field(description="Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)")
     goods_return: StrictBool = Field(description="Может ли пользователь одобрять возвраты товаров", alias="goodsReturn")
     is_invitee: StrictBool = Field(description="Приглашён ли пользователь", alias="isInvitee")
     invitee_info: Optional[GetUsersResponseUsersInnerInviteeInfo] = Field(alias="inviteeInfo")
     access: List[AccessInner] = Field(description="Настройки доступа к разделам профиля продавца", json_schema_extra={"examples": [[{"code": "balance", "disabled": False}, {"code": "pointsForReviews", "disabled": False}, {"code": "brands", "disabled": True}, {"code": "finance", "disabled": True}, {"code": "supply", "disabled": True}]]})
-    __properties: ClassVar[List[str]] = ["id", "role", "position", "phone", "email", "isOwner", "firstName", "secondName", "patronymic", "goodsReturn", "isInvitee", "inviteeInfo", "access"]
+    __properties: ClassVar[List[str]] = ["id", "role", "position", "phone", "email", "isOwner", "goodsReturn", "isInvitee", "inviteeInfo", "access"]
 
     @field_validator('role')
     def role_validate_enum(cls, value):
@@ -122,9 +119,6 @@ class GetUsersResponseUsersInner(BaseModel):
             "phone": obj.get("phone"),
             "email": obj.get("email"),
             "isOwner": obj.get("isOwner"),
-            "firstName": obj.get("firstName"),
-            "secondName": obj.get("secondName"),
-            "patronymic": obj.get("patronymic"),
             "goodsReturn": obj.get("goodsReturn"),
             "isInvitee": obj.get("isInvitee"),
             "inviteeInfo": GetUsersResponseUsersInnerInviteeInfo.from_dict(obj["inviteeInfo"]) if obj.get("inviteeInfo") is not None else None,

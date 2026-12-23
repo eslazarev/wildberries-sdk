@@ -30,11 +30,11 @@ export interface ChatsResponse {
     /**
      * 
      */
-    result?: Array<Chat>;
+    result?: Array<Chat> | undefined;
     /**
      * Ошибки, если есть
      */
-    errors?: Array<string> | null;
+    errors?: Array<string> | null | undefined;
 }
 
 /**

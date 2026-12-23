@@ -30,15 +30,15 @@ export interface GetV2BufferTasks200Response {
     /**
      * 
      */
-    data?: SellerTaskMetadataBuffer | null;
+    data?: SellerTaskMetadataBuffer | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

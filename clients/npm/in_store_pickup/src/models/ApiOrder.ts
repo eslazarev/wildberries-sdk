@@ -44,7 +44,7 @@ export interface ApiOrder {
      */
     chrtId: number;
     /**
-     * Дата и время создания сборочного задания
+     * Дата и время создания
      */
     createdAt: Date;
     /**
@@ -146,7 +146,7 @@ export interface ApiOrder {
      *   - `true` — да, услуга шиномонтажа требуется
      * 
      */
-    tireService?: boolean;
+    tireService?: boolean | undefined;
     /**
      * 
      */

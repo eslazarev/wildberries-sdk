@@ -57,8 +57,8 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $openAPITypes = [
-        'from' => 'string',
-        'till' => 'string',
+        'from' => '\DateTime',
+        'till' => '\DateTime',
         'type' => 'string'
     ];
 
@@ -70,8 +70,8 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'from' => 'ISO 8601',
-        'till' => 'ISO 8601',
+        'from' => 'date',
+        'till' => 'date',
         'type' => null
     ];
 
@@ -337,7 +337,7 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets from
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getFrom()
     {
@@ -347,7 +347,7 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets from
      *
-     * @param string|null $from Дата начала периода
+     * @param \DateTime|null $from Дата начала периода
      *
      * @return self
      */
@@ -364,7 +364,7 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets till
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getTill()
     {
@@ -374,7 +374,7 @@ class ModelsDateFilterRequest implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets till
      *
-     * @param string|null $till Дата окончания периода
+     * @param \DateTime|null $till Дата окончания периода
      *
      * @return self
      */

@@ -22,7 +22,7 @@ export interface MediaGroupStats {
     /**
      * ID групп объявлений
      */
-    groupIds?: Array<number>;
+    groupIds?: Array<number> | undefined;
 }
 
 /**

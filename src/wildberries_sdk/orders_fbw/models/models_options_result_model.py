@@ -29,7 +29,7 @@ class ModelsOptionsResultModel(BaseModel):
     ModelsOptionsResultModel
     """ # noqa: E501
     result: List[ModelsOptionsResultModelResultInner]
-    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса при наличии ошибок", alias="requestId")
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     __properties: ClassVar[List[str]] = ["result", "requestId"]
 
     model_config = ConfigDict(

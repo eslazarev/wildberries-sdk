@@ -22,7 +22,7 @@ export interface PatchV3SuppliesSupplyIdOrdersRequest {
     /**
      * ID сборочных заданий
      */
-    orders?: Array<number>;
+    orders?: Array<number> | undefined;
 }
 
 /**

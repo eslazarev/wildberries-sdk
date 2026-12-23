@@ -22,18 +22,18 @@ export interface PostV1CalendarPromotionsUploadRequestData {
     /**
      * ID акции
      */
-    promotionID?: number;
+    promotionID?: number | undefined;
     /**
      * Установить скидку:
      *   - `true` — сейчас
      *   - `false` — в момент старта акции
      * 
      */
-    uploadNow?: boolean;
+    uploadNow?: boolean | undefined;
     /**
      * Артикулы WB, которые можно добавить в акцию
      */
-    nomenclatures?: Set<number>;
+    nomenclatures?: Set<number> | undefined;
 }
 
 /**

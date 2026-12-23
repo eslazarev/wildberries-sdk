@@ -28,7 +28,7 @@ class StatsErrorErrorsInner(BaseModel):
     StatsErrorErrorsInner
     """ # noqa: E501
     location: StrictStr = Field(description="Параметр, где произошла ошибка")
-    message: StrictStr = Field(description="Текст ошибки")
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     value: Optional[Any] = Field(default=None, description="Значение параметра, где произошла ошибка")
     __properties: ClassVar[List[str]] = ["location", "message", "value"]
 

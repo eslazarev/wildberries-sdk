@@ -38,7 +38,7 @@ export interface ApiStatusSetCustomsDeclarationResponse {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiBatchCustomsDeclarationErrorResponse>;
+    errors?: Array<ApiBatchCustomsDeclarationErrorResponse> | undefined;
 }
 
 /**

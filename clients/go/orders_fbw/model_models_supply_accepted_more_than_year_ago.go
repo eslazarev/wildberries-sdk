@@ -21,15 +21,15 @@ var _ MappedNullable = &ModelsSupplyAcceptedMoreThanYearAgo{}
 
 // ModelsSupplyAcceptedMoreThanYearAgo struct for ModelsSupplyAcceptedMoreThanYearAgo
 type ModelsSupplyAcceptedMoreThanYearAgo struct {
-	// HTTP-статус код
+	// HTTP статус-код
 	Status int32 `json:"status"`
-	// Краткое описание ошибки
+	// Заголовок ошибки
 	Title string `json:"title"`
-	// Подробное описание ошибки
+	// Детали ошибки
 	Detail string `json:"detail"`
 	// ID запроса
 	RequestId string `json:"requestId"`
-	// Сервис, в котором произошла ошибка
+	// ID внутреннего сервиса WB
 	Origin string `json:"origin"`
 }
 

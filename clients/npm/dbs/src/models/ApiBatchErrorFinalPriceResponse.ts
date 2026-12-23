@@ -20,11 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ApiBatchErrorFinalPriceResponse {
     /**
-     * Код ошибки:
-     *   - `404` — `NotFound`
-     *   - `400` — `StatusMismatch`
-     *   - `422` — `PriceNotCalculated`
-     * 
+     * Внутренний код ошибки
      */
     code: number;
     /**

@@ -39,7 +39,7 @@ type ModelsAcceptanceCoefficient struct {
 	DeliveryBaseLiter NullableString `json:"deliveryBaseLiter,omitempty"`
 	// Стоимость логистики каждого следующего литра
 	DeliveryAdditionalLiter NullableString `json:"deliveryAdditionalLiter,omitempty"`
-	// Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр 
+	// Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр 
 	StorageBaseLiter NullableString `json:"storageBaseLiter,omitempty"`
 	// Стоимость хранения каждого последующего литра:   - для паллет — всегда будет `null`, т.к. стоимость хранения за единицу паллеты определяется в `StorageBaseLiter`   - для коробов — стоимость хранения за каждый последующий литр 
 	StorageAdditionalLiter NullableString `json:"storageAdditionalLiter,omitempty"`

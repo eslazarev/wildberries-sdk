@@ -40,17 +40,17 @@ pub struct TableGroupRequest {
     /// Показать данные по поисковым запросам без учёта подменного артикула
     #[serde(rename = "includeSearchTexts", skip_serializing_if = "Option::is_none")]
     pub include_search_texts: Option<bool>,
-    /// Количество групп товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit")]
-    pub limit: u32,
-    /// После какого элемента выдавать данные
+    pub limit: i32,
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
-    pub offset: u32,
+    pub offset: i32,
 }
 
 impl TableGroupRequest {
     /// Параметры запроса для пагинации по группам:   - `currentPeriod` — текущий период   - `pastPeriod` — предыдущий период для сравнения 
-    pub fn new(current_period: models::Period, order_by: models::OrderByGrTe, position_cluster: models::PositionCluster, limit: u32, offset: u32) -> TableGroupRequest {
+    pub fn new(current_period: models::Period, order_by: models::OrderByGrTe, position_cluster: models::PositionCluster, limit: i32, offset: i32) -> TableGroupRequest {
         TableGroupRequest {
             current_period: Box::new(current_period),
             past_period: None,

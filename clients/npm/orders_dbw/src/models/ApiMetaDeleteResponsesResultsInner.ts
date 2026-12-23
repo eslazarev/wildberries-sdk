@@ -30,7 +30,7 @@ export interface ApiMetaDeleteResponsesResultsInner {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiMetaDeleteResponsesResultsInnerErrorsInner>;
+    errors?: Array<ApiMetaDeleteResponsesResultsInnerErrorsInner> | undefined;
     /**
      * Есть ли ошибки
      */

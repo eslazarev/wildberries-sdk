@@ -19,7 +19,7 @@ pub struct ApiBatchError {
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
     /// Заголовок ошибки

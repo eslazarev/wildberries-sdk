@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,9 +31,18 @@ class InventorySellerResponseItemsInner(BaseModel):
     chrt_id: StrictInt = Field(description="ID размера", alias="chrtId", json_schema_extra={"examples": [91663228]})
     warehouse_id: StrictInt = Field(description="ID склада", alias="warehouseId", json_schema_extra={"examples": [123456]})
     warehouse_name: StrictStr = Field(description="Название склада", alias="warehouseName", json_schema_extra={"examples": ["склад продавца Иркутск"]})
-    region_name: StrictStr = Field(description="Регион отгрузки", alias="regionName", json_schema_extra={"examples": ["Дальневосточный и Сибирский"]})
+    region_name: StrictStr = Field(description="Регион отгрузки", alias="regionName", json_schema_extra={"examples": ["Сибирский"]})
+    country_name: StrictStr = Field(description="Страна отгрузки", alias="countryName", json_schema_extra={"examples": ["Россия"]})
+    cargo_type: StrictStr = Field(description="Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ ", alias="cargoType")
     quantity: StrictInt = Field(description="Количество товара на складе, доступное покупателям для добавления в корзину", json_schema_extra={"examples": [43]})
-    __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "quantity"]
+    __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "countryName", "cargoType", "quantity"]
+
+    @field_validator('cargo_type')
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['XLRG', '']):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +100,8 @@ class InventorySellerResponseItemsInner(BaseModel):
             "warehouseId": obj.get("warehouseId"),
             "warehouseName": obj.get("warehouseName"),
             "regionName": obj.get("regionName"),
+            "countryName": obj.get("countryName"),
+            "cargoType": obj.get("cargoType"),
             "quantity": obj.get("quantity")
         })
         return _obj

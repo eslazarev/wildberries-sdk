@@ -29,21 +29,21 @@ export interface V0PositionsRange {
      * Только для CPM-кампаний
      * 
      */
-    views?: number;
+    views?: number | undefined;
     /**
      * Доля показов диапазона от всех показов карточки товара за день, %.
      * <br>
      * Только для CPM-кампаний
      * 
      */
-    viewsShare?: number;
+    viewsShare?: number | undefined;
     /**
      * Количество показов в диапазоне без учёта буста.
      * <br>
      * Только для CPM-кампаний
      * 
      */
-    viewsNoBoost?: number;
+    viewsNoBoost?: number | undefined;
     /**
      * Количество кликов в диапазоне
      */

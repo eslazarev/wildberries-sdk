@@ -22,11 +22,11 @@ export interface PostV2GetCardsList200ResponseCardsInnerTagsInner {
     /**
      * ID ярлыка
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Название ярлыка
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Цвет ярлыка. <br>
      * Доступные цвета:
@@ -38,7 +38,7 @@ export interface PostV2GetCardsList200ResponseCardsInnerTagsInner {
      * - `FFECC7` — желтый
      * 
      */
-    color?: string;
+    color?: string | undefined;
 }
 
 /**

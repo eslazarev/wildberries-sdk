@@ -29,7 +29,7 @@ class SetRecomResErrorsInner(BaseModel):
     """ # noqa: E501
     main_nm: StrictStr = Field(description="Значение параметра `nmId`", alias="mainNm", json_schema_extra={"examples": ["5870243"]})
     recom_nm: StrictStr = Field(description="Значение параметра `recomNm`", alias="recomNm", json_schema_extra={"examples": ["5870244"]})
-    message: StrictStr = Field(description="Сообщение об ошибке", json_schema_extra={"examples": ["The item has no photo"]})
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     __properties: ClassVar[List[str]] = ["mainNm", "recomNm", "message"]
 
     model_config = ConfigDict(

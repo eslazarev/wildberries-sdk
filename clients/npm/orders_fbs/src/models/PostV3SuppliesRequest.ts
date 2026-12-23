@@ -22,7 +22,7 @@ export interface PostV3SuppliesRequest {
     /**
      * Наименование поставки
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

@@ -30,7 +30,7 @@ export interface GetV2HistoryGoodsTask200Response {
     /**
      * 
      */
-    data?: GetV2HistoryGoodsTask200ResponseData;
+    data?: GetV2HistoryGoodsTask200ResponseData | undefined;
 }
 
 /**

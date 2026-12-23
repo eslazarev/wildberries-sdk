@@ -22,11 +22,11 @@ export interface PatchV2TagIdRequest {
     /**
      * Цвет ярлыка
      */
-    color?: string;
+    color?: string | undefined;
     /**
      * Имя ярлыка
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

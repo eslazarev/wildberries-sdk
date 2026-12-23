@@ -28,7 +28,7 @@ class ArhiveOrderError400ErrorsInner(BaseModel):
     ArhiveOrderError400ErrorsInner
     """ # noqa: E501
     location: Optional[StrictStr] = Field(default=None, description="Параметр, где произошла ошибка")
-    message: Optional[StrictStr] = Field(default=None, description="Текст ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     value: Optional[Any] = Field(default=None, description="Значение параметра, где произошла ошибка")
     __properties: ClassVar[List[str]] = ["location", "message", "value"]
 

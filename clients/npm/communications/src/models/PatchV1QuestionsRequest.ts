@@ -43,14 +43,13 @@ export function PatchV1QuestionsRequestFromJSONTyped(json: any, ignoreDiscrimina
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfPatchV1QuestionsRequestOneOf(json)) {
-        return PatchV1QuestionsRequestOneOfFromJSONTyped(json, true);
-    }
-    if (instanceOfPatchV1QuestionsRequestOneOf1(json)) {
-        return PatchV1QuestionsRequestOneOf1FromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfPatchV1QuestionsRequestOneOf(json)) {
+            return PatchV1QuestionsRequestOneOfFromJSONTyped(json, true);
+        }
+        if (instanceOfPatchV1QuestionsRequestOneOf1(json)) {
+            return PatchV1QuestionsRequestOneOf1FromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function PatchV1QuestionsRequestToJSONTyped(value?: PatchV1QuestionsReque
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfPatchV1QuestionsRequestOneOf(value)) {
-        return PatchV1QuestionsRequestOneOfToJSON(value as PatchV1QuestionsRequestOneOf);
-    }
-    if (instanceOfPatchV1QuestionsRequestOneOf1(value)) {
-        return PatchV1QuestionsRequestOneOf1ToJSON(value as PatchV1QuestionsRequestOneOf1);
+    if (typeof value === 'object') {
+        if (instanceOfPatchV1QuestionsRequestOneOf(value)) {
+            return PatchV1QuestionsRequestOneOfToJSON(value as PatchV1QuestionsRequestOneOf);
+        }
+        if (instanceOfPatchV1QuestionsRequestOneOf1(value)) {
+            return PatchV1QuestionsRequestOneOf1ToJSON(value as PatchV1QuestionsRequestOneOf1);
+        }
     }
     return {};
 }

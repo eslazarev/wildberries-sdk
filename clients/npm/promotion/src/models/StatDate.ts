@@ -34,7 +34,7 @@ export interface StatDate {
     /**
      * Блок статистики
      */
-    stats?: Array<StatsBlok2>;
+    stats?: Array<StatsBlok2> | undefined;
 }
 
 /**

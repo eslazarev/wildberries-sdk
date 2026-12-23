@@ -22,19 +22,19 @@ export interface GetV2DirectoryVat200Response {
     /**
      * 
      */
-    data?: Array<string>;
+    data?: Array<string> | undefined;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

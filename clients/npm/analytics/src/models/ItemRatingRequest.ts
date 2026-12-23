@@ -48,47 +48,47 @@ export interface ItemRatingRequest {
     /**
      * 
      */
-    pastPeriod?: PastPeriodItemRating;
+    pastPeriod?: PastPeriodItemRating | undefined;
     /**
      * Список артикулов WB для фильтрации
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Не возвращать товары без продаж:
      *   - `true` — да, возвращаются только товары с продажами за период, указанный в объекте `currentPeriod`
      *   - `false` — нет, возвращаются все товары, если не указаны другие параметры
      * 
      */
-    isNotIncludeNmsWithoutSales?: boolean;
+    isNotIncludeNmsWithoutSales?: boolean | undefined;
     /**
      * Возвращаются ли в ответе только скрытые товары:
      *   - `true` — да, возвращаются только скрытые из каталога товары
      *   - `false` — нет, возвращаются все товары, если не указаны другие параметры
      * 
      */
-    onlyShadowedNms?: boolean;
+    onlyShadowedNms?: boolean | undefined;
     /**
      * 
      */
     orderBy: OrderByItemRating;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
     offset: number;
 }

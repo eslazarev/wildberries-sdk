@@ -45,7 +45,7 @@ export interface ApiOrdersMetaDetailsResponseOrdersInner {
     /**
      * Информация об ошибке
      */
-    errors?: Array<ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner>;
+    errors?: Array<ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner> | undefined;
     /**
      * Идентификаторы маркировки и статусы их валидации
      */

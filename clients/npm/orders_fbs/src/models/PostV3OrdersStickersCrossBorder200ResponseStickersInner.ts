@@ -33,23 +33,23 @@ export interface PostV3OrdersStickersCrossBorder200ResponseStickersInner {
     /**
      * Трек-номер в стикере для отслеживания сборочного задания
      */
-    parcelId?: string;
+    parcelId?: string | undefined;
     /**
      * Стикер в формате PDF, кодировка base64
      */
-    file?: string;
+    file?: string | undefined;
     /**
      * Первая часть ID стикера для печати подписи
      */
-    partA?: string;
+    partA?: string | undefined;
     /**
      * Вторая часть ID стикера для печати подписи
      */
-    partB?: string;
+    partB?: string | undefined;
     /**
      * Закодированное значение стикера
      */
-    barcode?: string;
+    barcode?: string | undefined;
 }
 
 

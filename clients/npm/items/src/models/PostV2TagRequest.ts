@@ -31,11 +31,11 @@ export interface PostV2TagRequest {
      *   - `FFECC7` — желтый
      * 
      */
-    color?: string;
+    color?: string | undefined;
     /**
      * Имя ярлыка
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

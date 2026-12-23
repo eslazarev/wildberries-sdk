@@ -59,6 +59,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $openAPITypes = [
         'region_name' => 'string',
+        'country_name' => 'string',
         'metrics' => '\Wildberries\Sdk\Analytics\Model\TableDispatchOfficeMetrics',
         'offices' => '\Wildberries\Sdk\Analytics\Model\TableDispatchOfficeItemOfficesInner[]'
     ];
@@ -72,6 +73,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $openAPIFormats = [
         'region_name' => null,
+        'country_name' => null,
         'metrics' => null,
         'offices' => null
     ];
@@ -83,6 +85,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static array $openAPINullables = [
         'region_name' => false,
+        'country_name' => false,
         'metrics' => false,
         'offices' => false
     ];
@@ -174,6 +177,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'region_name' => 'regionName',
+        'country_name' => 'countryName',
         'metrics' => 'metrics',
         'offices' => 'offices'
     ];
@@ -185,6 +189,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'region_name' => 'setRegionName',
+        'country_name' => 'setCountryName',
         'metrics' => 'setMetrics',
         'offices' => 'setOffices'
     ];
@@ -196,6 +201,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'region_name' => 'getRegionName',
+        'country_name' => 'getCountryName',
         'metrics' => 'getMetrics',
         'offices' => 'getOffices'
     ];
@@ -258,6 +264,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(?array $data = null)
     {
         $this->setIfExists('region_name', $data ?? [], null);
+        $this->setIfExists('country_name', $data ?? [], null);
         $this->setIfExists('metrics', $data ?? [], null);
         $this->setIfExists('offices', $data ?? [], null);
     }
@@ -291,6 +298,9 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
 
         if ($this->container['region_name'] === null) {
             $invalidProperties[] = "'region_name' can't be null";
+        }
+        if ($this->container['country_name'] === null) {
+            $invalidProperties[] = "'country_name' can't be null";
         }
         if ($this->container['metrics'] === null) {
             $invalidProperties[] = "'metrics' can't be null";
@@ -326,7 +336,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets region_name
      *
-     * @param string $region_name [Страна отгрузки](/release-notes?id=605)
+     * @param string $region_name [Регион отгрузки](/release-notes?id=628)
      *
      * @return self
      */
@@ -336,6 +346,33 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable region_name cannot be null');
         }
         $this->container['region_name'] = $region_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets country_name
+     *
+     * @return string
+     */
+    public function getCountryName()
+    {
+        return $this->container['country_name'];
+    }
+
+    /**
+     * Sets country_name
+     *
+     * @param string $country_name Страна отгрузки
+     *
+     * @return self
+     */
+    public function setCountryName($country_name)
+    {
+        if (is_null($country_name)) {
+            throw new \InvalidArgumentException('non-nullable country_name cannot be null');
+        }
+        $this->container['country_name'] = $country_name;
 
         return $this;
     }
@@ -380,7 +417,7 @@ class TableDispatchOfficeItem implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets offices
      *
-     * @param \Wildberries\Sdk\Analytics\Model\TableDispatchOfficeItemOfficesInner[] $offices [Данные по складам](/release-notes?id=605)
+     * @param \Wildberries\Sdk\Analytics\Model\TableDispatchOfficeItemOfficesInner[] $offices [Данные по складам](/release-notes?id=628)
      *
      * @return self
      */

@@ -22,11 +22,11 @@ export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
     /**
      * Идентификатор маркировки
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * Значение идентификатора маркировки
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Статус проверки:
      * - `sgtin`
@@ -43,7 +43,7 @@ export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
      *   - `pending` — Маркировка на проверке
      * 
      */
-    decision?: string;
+    decision?: string | undefined;
 }
 
 /**

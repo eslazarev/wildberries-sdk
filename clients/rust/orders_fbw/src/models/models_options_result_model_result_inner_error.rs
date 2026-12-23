@@ -14,10 +14,10 @@ use serde::{Deserialize, Serialize};
 /// ModelsOptionsResultModelResultInnerError : Данные ошибки. При наличии
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsOptionsResultModelResultInnerError {
-    /// ID ошибки
+    /// Заголовок ошибки
     #[serde(rename = "title")]
     pub title: String,
-    /// Описание ошибки
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
 }

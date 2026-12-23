@@ -25,7 +25,7 @@ export interface V3GetAdvertsRestrictions {
      *   - `false` — нет
      * 
      */
-    canChangeNms?: boolean;
+    canChangeNms?: boolean | undefined;
 }
 
 /**

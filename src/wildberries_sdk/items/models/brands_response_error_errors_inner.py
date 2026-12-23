@@ -27,7 +27,7 @@ class BrandsResponseErrorErrorsInner(BaseModel):
     """
     BrandsResponseErrorErrorsInner
     """ # noqa: E501
-    message: Optional[StrictStr] = Field(default=None, description="Текст ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     location: Optional[StrictStr] = Field(default=None, description="Параметр, где произошла ошибка")
     value: Optional[Any] = Field(default=None, description="Значение параметра, где произошла ошибка")
     __properties: ClassVar[List[str]] = ["message", "location", "value"]

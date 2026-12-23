@@ -37,7 +37,7 @@ pub struct ResponseFeedbackInner {
     #[serde(rename = "state", skip_serializing_if = "Option::is_none")]
     pub state: Option<String>,
     #[serde(rename = "productDetails", skip_serializing_if = "Option::is_none")]
-    pub product_details: Option<Box<models::ResponseFeedbackInnerProductDetails>>,
+    pub product_details: Option<Box<models::GetV1Feedback200ResponseDataProductDetails>>,
     /// Массив структур фотографий
     #[serde(rename = "photoLinks", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub photo_links: Option<Option<Vec<models::GetV1Feedback200ResponseDataPhotoLinksInner>>>,

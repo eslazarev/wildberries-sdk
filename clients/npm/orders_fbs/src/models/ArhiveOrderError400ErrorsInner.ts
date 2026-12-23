@@ -22,15 +22,15 @@ export interface ArhiveOrderError400ErrorsInner {
     /**
      * Параметр, где произошла ошибка
      */
-    location?: string;
+    location?: string | undefined;
     /**
-     * Текст ошибки
+     * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * Значение параметра, где произошла ошибка
      */
-    value?: any | null;
+    value?: any | null | undefined;
 }
 
 /**

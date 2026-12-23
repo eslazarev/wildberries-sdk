@@ -25,8 +25,8 @@ type Error struct {
 	Code string `json:"code"`
 	// Описание ошибки
 	Message string `json:"message"`
-	// Дополнительные данные, обогащающие ошибку
-	Data map[string]interface{} `json:"data,omitempty"`
+	// Дополнительные ошибки
+	Data interface{} `json:"data,omitempty"`
 }
 
 type _Error Error
@@ -99,9 +99,9 @@ func (o *Error) SetMessage(v string) {
 }
 
 // GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Error) GetData() map[string]interface{} {
+func (o *Error) GetData() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -110,11 +110,11 @@ func (o *Error) GetData() map[string]interface{} {
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Error) GetDataOk() (map[string]interface{}, bool) {
+func (o *Error) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -126,8 +126,8 @@ func (o *Error) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *Error) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *Error) SetData(v interface{}) {
 	o.Data = v
 }
 

@@ -28,7 +28,7 @@ export interface ApiBatchError {
      */
     origin: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

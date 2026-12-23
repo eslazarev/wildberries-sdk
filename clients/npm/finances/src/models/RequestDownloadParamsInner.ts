@@ -22,11 +22,11 @@ export interface RequestDownloadParamsInner {
     /**
      * Формат документа
      */
-    extension?: string;
+    extension?: string | undefined;
     /**
      * Уникальный ID документа
      */
-    serviceName?: string;
+    serviceName?: string | undefined;
 }
 
 /**

@@ -314,7 +314,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -498,7 +498,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -630,7 +630,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -841,7 +841,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -950,7 +950,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -1104,7 +1104,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -1215,6 +1215,9 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                Response400Retentions:
+                  $ref: "#/components/examples/Response400Retentions"
               schema:
                 $ref: "#/components/schemas/Response400Retentions"
           description: Неправильный запрос
@@ -1247,6 +1250,9 @@ paths:
         "403":
           content:
             application/json:
+              examples:
+                Response403Retentions:
+                  $ref: "#/components/examples/Response403Retentions"
               schema:
                 $ref: "#/components/schemas/Response403Retentions"
             application/problem+json:
@@ -1354,6 +1360,9 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                Response400Retentions:
+                  $ref: "#/components/examples/Response400Retentions"
               schema:
                 $ref: "#/components/schemas/Response400Retentions"
           description: Неправильный запрос
@@ -1386,6 +1395,9 @@ paths:
         "403":
           content:
             application/json:
+              examples:
+                Response403Retentions:
+                  $ref: "#/components/examples/Response403Retentions"
               schema:
                 $ref: "#/components/schemas/Response403Retentions"
             application/problem+json:
@@ -1524,6 +1536,9 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                Response400Retentions:
+                  $ref: "#/components/examples/Response400Retentions"
               schema:
                 $ref: "#/components/schemas/Response400Retentions"
           description: Неправильный запрос
@@ -1556,6 +1571,9 @@ paths:
         "403":
           content:
             application/json:
+              examples:
+                Response403Retentions:
+                  $ref: "#/components/examples/Response403Retentions"
               schema:
                 $ref: "#/components/schemas/Response403Retentions"
             application/problem+json:
@@ -1680,7 +1698,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1828,7 +1846,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1963,7 +1981,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2072,7 +2090,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -2203,7 +2221,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -2361,7 +2379,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2470,7 +2488,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -2623,7 +2641,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -2730,7 +2748,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2901,7 +2919,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3075,7 +3093,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3216,7 +3234,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+                $ref: "#/components/schemas/getV1SupplierOrders_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3640,6 +3658,20 @@ components:
             - https://static-basket-03.wb.ru/vol54/handheld-goods-measurements-photo/8906416_ff93b7c4-19d6-e0a2-4dba-7c2f09f06b3.jpg
             dt: 2025-04-01T00:06:00Z
           total: 2
+    Response403Retentions:
+      value:
+        title: access denied
+        status: 403
+        detail: "abac: access denied"
+        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+        origin: dimension-penalty
+    Response400Retentions:
+      value:
+        title: bad request
+        status: 400
+        detail: "invalid parameter: dateTo"
+        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+        origin: dimension-penalty
     Response403TokenCategory:
       description: Неверная категория токена
       value:
@@ -3779,7 +3811,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getV1SupplierOrders_403_response"
+            $ref: "#/components/schemas/getV1SupplierOrders_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -4479,44 +4511,15 @@ components:
       type: object
     Response400Retentions:
       example:
-        title: bad request
-        status: 400
-        detail: "invalid parameter: dateTo"
-        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
-        origin: dimension-penalty
-      properties:
-        title:
-          description: Заголовок ошибки
-          example: bad request
-          type: string
-        status:
-          description: HTTP статус-код
-          example: 400
-          type: integer
-        detail:
-          description: Детали ошибки
-          example: "invalid parameter: dateTo"
-          type: string
-        requestId:
-          description: Уникальный ID запроса
-          example: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          example: dimension-penalty
-          type: string
-      type: object
-    Response403Retentions:
-      example:
-        title: access denied
+        title: Forbidden
         status: 403
-        detail: "abac: access denied"
-        requestId: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
-        origin: dimension-penalty
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
-          example: access denied
+          example: Forbidden
           type: string
         status:
           description: HTTP статус-код
@@ -4524,15 +4527,44 @@ components:
           type: integer
         detail:
           description: Детали ошибки
-          example: "abac: access denied"
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: 31db50b5-14c0-4f4e-965e-6e1f9607ee78
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: dimension-penalty
+          example: ag-marketplace
+          type: string
+      type: object
+    Response403Retentions:
+      example:
+        title: Forbidden
+        status: 403
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+      properties:
+        title:
+          description: Заголовок ошибки
+          example: Forbidden
+          type: string
+        status:
+          description: HTTP статус-код
+          example: 403
+          type: integer
+        detail:
+          description: Детали ошибки
+          example: scope is not allowed for this resource
+          type: string
+        requestId:
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
+        origin:
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       type: object
     ResponsePaidStorage:
@@ -4617,24 +4649,48 @@ components:
       type: object
     Model4XXResponse:
       example:
-        detail: detail
-        origin: origin
-        requestId: requestId
-        title: title
+        detail: scope is not allowed for this resource
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
       type: object
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
     Response4XX:
       properties:
         title:
@@ -4687,7 +4743,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -4711,34 +4767,6 @@ components:
         detail:
           description: "Детали ошибки. Ошибка возвращается только сервисам из [Кат\
             алога решений для бизнеса](/business-solutions)"
-          type: string
-      type: object
-    getV1SupplierOrders_403_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
           type: string
       type: object
     getV1WarehouseRemainsTasksTaskIdDownload_200_response_inner_warehouses_inner:
@@ -5370,26 +5398,30 @@ components:
       type: object
     getV1AnalyticsBannedProducsBlocked_400_response:
       example:
-        title: title
+        title: Forbidden
         status: 0.8008281904610115
-        detail: detail
-        requestId: requestId
-        origin: origin
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         status:
           description: HTTP статус-код
           type: number
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       type: object
     ItemReturns200Response_report_inner:
@@ -5466,7 +5498,7 @@ components:
           nullable: true
           type: string
         returnReason:
-          description: Причина возврата.<br> Поле возвращается только при `"returnType":"Возврат
+          description: Причина возврата.<br>Поле возвращается только при `"returnType":"Возврат
             неопознанного товара"`
           example: Цвет
           type: string

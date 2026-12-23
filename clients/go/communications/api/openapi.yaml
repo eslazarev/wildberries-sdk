@@ -1555,7 +1555,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1669,7 +1669,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1794,7 +1794,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -1971,7 +1971,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -2321,7 +2321,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2523,7 +2523,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2827,7 +2827,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2919,7 +2919,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3011,7 +3011,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3207,7 +3207,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3356,7 +3356,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3489,7 +3489,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3650,7 +3650,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3746,7 +3746,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+                $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4045,7 +4045,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/postV1FeedbacksAnswer_403_response"
+            $ref: "#/components/schemas/getV1NewFeedbacksQuestions_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -4083,42 +4083,48 @@ components:
   schemas:
     standardizedFQError:
       example:
-        title: title
-        requestId: requestId
-        origin: origin
-        detail: detail
+        title: Forbidden
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+        detail: scope is not allowed for this resource
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       type: object
     responseFeedbackQuestionErr:
       example:
         data: {}
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
-        requestId: requestId
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
       properties:
         data:
           nullable: true
           type: object
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -4127,7 +4133,8 @@ components:
           nullable: true
           type: array
         requestId:
-          description: ""
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       type: object
     responseFeedback:
@@ -4852,13 +4859,15 @@ components:
       properties:
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: req-12345
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
           description: Статус
@@ -4879,7 +4888,7 @@ components:
           type: string
         title:
           description: Заголовок ошибки
-          example: feedbackNotFound
+          example: Forbidden
           type: string
       required:
       - origin
@@ -4927,26 +4936,31 @@ components:
       type: object
     respond.ResultErr:
       example:
-        detail: detail
-        origin: origin
-        requestId: requestId
-        status: 0
-        title: title
+        detail: scope is not allowed for this resource
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        status: 403
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
       required:
       - origin
@@ -4957,10 +4971,24 @@ components:
     respond.SuccessResponse:
       properties:
         data:
+          allOf:
+          - $ref: "#/components/schemas/Data"
           type: object
       required:
       - data
       type: object
+    Error:
+      description: Флаг ошибки
+      example: false
+      type: boolean
+    ErrorText:
+      description: Описание ошибки
+      example: Error text
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
     Response4XX:
       properties:
         title:
@@ -4997,6 +5025,28 @@ components:
       - timestamp
       - title
       type: object
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Data:
+      description: Данные ответа
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
+    Total:
+      description: Количество элементов в ответе
+      example: 1
+      type: integer
     getV1NewFeedbacksQuestions_200_response_data:
       example:
         hasNewQuestions: true
@@ -5023,7 +5073,7 @@ components:
           hasNewQuestions: true
           hasNewFeedbacks: false
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5031,12 +5081,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1NewFeedbacksQuestions_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5058,7 +5108,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -5104,7 +5154,7 @@ components:
           countUnanswered: 24
           countUnansweredToday: 0
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5112,12 +5162,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1QuestionsCountUnanswered_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5131,7 +5181,7 @@ components:
       example:
         data: 77
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5141,12 +5191,12 @@ components:
           example: 77
           type: integer
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5349,7 +5399,7 @@ components:
             wasViewed: true
             isWarned: true
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5357,12 +5407,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1Questions_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5370,6 +5420,7 @@ components:
             type: string
           nullable: true
           type: array
+          example: null
       type: object
     patchV1Questions_request_oneOf:
       properties:
@@ -5420,8 +5471,8 @@ components:
     patchV1Questions_200_response:
       example:
         data: {}
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5430,10 +5481,12 @@ components:
           nullable: true
           type: object
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5441,6 +5494,7 @@ components:
             type: string
           nullable: true
           type: array
+          example: null
       type: object
     getV1Question_200_response_data_answer:
       description: Ответ
@@ -5563,7 +5617,7 @@ components:
           wasViewed: true
           isWarned: true
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5571,12 +5625,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1Question_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5606,7 +5660,7 @@ components:
           countUnanswered: 1
           countUnansweredToday: 0
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5614,12 +5668,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1FeedbacksCountUnanswered_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5633,7 +5687,7 @@ components:
       example:
         data: 724583
         error: false
-        errorText: ""
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5643,12 +5697,12 @@ components:
           example: 724583
           type: integer
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
           example: false
           type: boolean
         errorText:
           description: Описание ошибки
-          example: ""
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5874,8 +5928,8 @@ components:
             subjectName: subjectName
             parentFeedbackId: parentFeedbackId
             childFeedbackId: childFeedbackId
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -5883,10 +5937,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1Feedbacks_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -5894,6 +5950,7 @@ components:
             type: string
           nullable: true
           type: array
+          example: null
       type: object
     postV1FeedbacksAnswer_request:
       properties:
@@ -5910,34 +5967,6 @@ components:
       required:
       - id
       - text
-      type: object
-    postV1FeedbacksAnswer_403_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
       type: object
     patchV1FeedbacksAnswer_request:
       properties:
@@ -5988,10 +6017,10 @@ components:
           type: boolean
       type: object
     getV1Feedback_200_response_data_productDetails:
-      description: Item information
+      description: Информация о товаре
       example:
-        nmId: 6
-        imtId: 1
+        nmId: 5
+        imtId: 5
         productName: productName
         supplierArticle: supplierArticle
         supplierName: supplierName
@@ -6041,7 +6070,7 @@ components:
       example:
         previewImage: previewImage
         link: link
-        durationSec: 5
+        durationSec: 6
       nullable: true
       properties:
         previewImage:
@@ -6069,8 +6098,8 @@ components:
           editable: true
         state: state
         productDetails:
-          nmId: 6
-          imtId: 1
+          nmId: 5
+          imtId: 5
           productName: productName
           supplierArticle: supplierArticle
           supplierName: supplierName
@@ -6086,21 +6115,21 @@ components:
         video:
           previewImage: previewImage
           link: link
-          durationSec: 5
+          durationSec: 6
         wasViewed: true
         isAbleSupplierFeedbackValuation: true
-        supplierFeedbackValuation: 5
+        supplierFeedbackValuation: 1
         isAbleSupplierProductValuation: true
-        supplierProductValuation: 2
+        supplierProductValuation: 5
         isAbleReturnProductOrders: true
         returnProductOrdersDate: returnProductOrdersDate
         bables:
         - bables
         - bables
-        lastOrderShkId: 7
+        lastOrderShkId: 5
         lastOrderCreatedAt: lastOrderCreatedAt
         color: color
-        subjectId: 9
+        subjectId: 2
         subjectName: subjectName
         parentFeedbackId: parentFeedbackId
         childFeedbackId: childFeedbackId
@@ -6245,8 +6274,8 @@ components:
             editable: true
           state: state
           productDetails:
-            nmId: 6
-            imtId: 1
+            nmId: 5
+            imtId: 5
             productName: productName
             supplierArticle: supplierArticle
             supplierName: supplierName
@@ -6262,26 +6291,26 @@ components:
           video:
             previewImage: previewImage
             link: link
-            durationSec: 5
+            durationSec: 6
           wasViewed: true
           isAbleSupplierFeedbackValuation: true
-          supplierFeedbackValuation: 5
+          supplierFeedbackValuation: 1
           isAbleSupplierProductValuation: true
-          supplierProductValuation: 2
+          supplierProductValuation: 5
           isAbleReturnProductOrders: true
           returnProductOrdersDate: returnProductOrdersDate
           bables:
           - bables
           - bables
-          lastOrderShkId: 7
+          lastOrderShkId: 5
           lastOrderCreatedAt: lastOrderCreatedAt
           color: color
-          subjectId: 9
+          subjectId: 2
           subjectName: subjectName
           parentFeedbackId: parentFeedbackId
           childFeedbackId: childFeedbackId
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -6289,10 +6318,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1Feedback_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -6300,6 +6331,7 @@ components:
             type: string
           nullable: true
           type: array
+          example: null
       type: object
     getV1FeedbacksArchive_200_response_data:
       example:
@@ -6507,8 +6539,8 @@ components:
             subjectName: subjectName
             parentFeedbackId: parentFeedbackId
             childFeedbackId: childFeedbackId
-        error: true
-        errorText: errorText
+        error: false
+        errorText: Error text
         additionalErrors:
         - additionalErrors
         - additionalErrors
@@ -6516,10 +6548,12 @@ components:
         data:
           $ref: "#/components/schemas/getV1FeedbacksArchive_200_response_data"
         error:
-          description: Есть ли ошибка
+          description: Флаг ошибки
+          example: false
           type: boolean
         errorText:
           description: Описание ошибки
+          example: Error text
           type: string
         additionalErrors:
           description: Дополнительные ошибки
@@ -6527,6 +6561,7 @@ components:
             type: string
           nullable: true
           type: array
+          example: null
       type: object
     getV1Pins_200_response:
       allOf:
@@ -6633,10 +6668,10 @@ components:
     getV1SellerEvents_400_response:
       example:
         status: 5.637376656633329
-        title: title
-        origin: origin
-        detail: detail
-        requestId: requestId
+        title: Forbidden
+        origin: ag-marketplace
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         error: error
       properties:
         status:
@@ -6644,15 +6679,19 @@ components:
           type: number
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         error:
           description: Текст ошибки
@@ -6700,23 +6739,23 @@ components:
       properties:
         status:
           description: HTTP статус-код
-          example: 451
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
-          example: Unavailable for Legal Reasons
+          example: Forbidden
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: proxy-chats
+          example: ag-marketplace
           type: string
         detail:
           description: Детали ошибки
-          example: moderation error
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: 62f59a4ce21064f20b1bbc28c85f38d8
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       type: object
     getV1Claims_200_response_claims_inner:
@@ -6868,8 +6907,8 @@ components:
             $ref: "#/components/schemas/getV1Claims_200_response_claims_inner"
           type: array
         total:
-          description: "Количество заявок, соответствующих параметрам запроса. Без\
-            \ учёта `limit` и `offset`"
+          description: Количество элементов в ответе
+          example: 1
           type: integer
       type: object
     getV1Claims_400_response:
@@ -6879,12 +6918,12 @@ components:
           example: Invalid query params
           type: string
         detail:
-          description: Описание ошибки
-          example: "Failed to deserialize query string: missing field `is_archive`"
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: e0aedc10-9789-49c1-9a83-d8422b4703dc
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       type: object
     patchV1Claim_request:
@@ -6913,20 +6952,20 @@ components:
     patchV1Claim_400_response:
       example:
         title: Validation error
-        detail: "Input model is not valid; Details: The Action field is required."
-        requestId: 0HN3PI6JUGFSL:00000004
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
       properties:
         title:
           description: ID ошибки
           example: Validation error
           type: string
         detail:
-          description: Описание ошибки
-          example: "Input model is not valid; Details: The Action field is required."
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: 0HN3PI6JUGFSL:00000004
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       type: object
     responseFeedback_inner_answer:
@@ -6954,43 +6993,6 @@ components:
               - `false` — нет
               - `true` — да
           type: boolean
-      type: object
-    responseFeedback_inner_productDetails:
-      description: Информация о товаре
-      example:
-        nmId: 5
-        imtId: 5
-        productName: productName
-        supplierArticle: supplierArticle
-        supplierName: supplierName
-        brandName: brandName
-        size: size
-      properties:
-        nmId:
-          description: Артикул WB
-          type: integer
-        imtId:
-          description: "ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov)\
-            \ карточек товаров"
-          type: integer
-        productName:
-          description: Название товара
-          type: string
-        supplierArticle:
-          description: Артикул продавца
-          nullable: true
-          type: string
-        supplierName:
-          description: Имя продавца
-          nullable: true
-          type: string
-        brandName:
-          description: Бренд товара
-          nullable: true
-          type: string
-        size:
-          description: Размер товара (`techSize` в КТ)
-          type: string
       type: object
     responseFeedback_inner_video:
       description: Структура видео
@@ -7092,7 +7094,7 @@ components:
               - `wbRu` - обработан
           type: string
         productDetails:
-          $ref: "#/components/schemas/responseFeedback_inner_productDetails"
+          $ref: "#/components/schemas/getV1Feedback_200_response_data_productDetails"
         photoLinks:
           description: Массив структур фотографий
           items:

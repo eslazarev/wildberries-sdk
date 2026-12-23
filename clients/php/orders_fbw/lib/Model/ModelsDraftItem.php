@@ -59,8 +59,8 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'draft_id' => 'string',
         'phone' => 'string',
-        'created_at' => 'string',
-        'updated_at' => 'string',
+        'created_at' => '\DateTime',
+        'updated_at' => '\DateTime',
         'sku_quantity' => 'int',
         'item_quantity' => 'int'
     ];
@@ -73,10 +73,10 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'draft_id' => null,
+        'draft_id' => 'uuid',
         'phone' => null,
-        'created_at' => 'ISO 8601',
-        'updated_at' => 'ISO 8601',
+        'created_at' => 'date-time',
+        'updated_at' => 'date-time',
         'sku_quantity' => null,
         'item_quantity' => null
     ];
@@ -355,7 +355,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets draft_id
      *
-     * @param string $draft_id ID черновика
+     * @param string $draft_id ID черновика поставки
      *
      * @return self
      */
@@ -399,7 +399,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return string
+     * @return \DateTime
      */
     public function getCreatedAt()
     {
@@ -409,7 +409,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param string $created_at Дата и время создания черновика
+     * @param \DateTime $created_at Дата и время создания
      *
      * @return self
      */
@@ -426,7 +426,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets updated_at
      *
-     * @return string
+     * @return \DateTime
      */
     public function getUpdatedAt()
     {
@@ -436,7 +436,7 @@ class ModelsDraftItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets updated_at
      *
-     * @param string $updated_at Дата и время последнего обновления черновика
+     * @param \DateTime $updated_at Дата и время обновления
      *
      * @return self
      */

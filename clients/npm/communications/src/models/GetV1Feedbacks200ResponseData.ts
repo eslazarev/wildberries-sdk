@@ -30,15 +30,15 @@ export interface GetV1Feedbacks200ResponseData {
     /**
      * Количество необработанных отзывов
      */
-    countUnanswered?: number;
+    countUnanswered?: number | undefined;
     /**
      * Количество обработанных отзывов
      */
-    countArchive?: number;
+    countArchive?: number | undefined;
     /**
      * Массив отзывов
      */
-    feedbacks?: Array<ResponseFeedbackInner>;
+    feedbacks?: Array<ResponseFeedbackInner> | undefined;
 }
 
 /**

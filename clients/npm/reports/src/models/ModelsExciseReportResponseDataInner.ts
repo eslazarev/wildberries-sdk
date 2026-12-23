@@ -22,7 +22,7 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Баркод
      */
-    barcode?: string;
+    barcode?: string | undefined;
     /**
      * Валюта
      */
@@ -34,11 +34,11 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Номер фискального документа (чека полного расчёта), если есть
      */
-    fiscalDocNumber?: number;
+    fiscalDocNumber?: number | undefined;
     /**
      * Номер фискального накопителя, если есть
      */
-    fiscalDriveNumber?: string;
+    fiscalDriveNumber?: string | undefined;
     /**
      * Дата фискализации (дата в чеке), если есть, `ГГГГ-ММ-ДД`
      */
@@ -50,7 +50,7 @@ export interface ModelsExciseReportResponseDataInner {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Тип операции, если есть:
      * 
@@ -58,7 +58,7 @@ export interface ModelsExciseReportResponseDataInner {
      *   * `2` — возврат в оборот
      * 
      */
-    operationTypeId?: number;
+    operationTypeId?: number | undefined;
     /**
      * Цена товара, с НДС
      */
@@ -67,7 +67,7 @@ export interface ModelsExciseReportResponseDataInner {
      * `Rid`
      * 
      */
-    rid?: number;
+    rid?: number | undefined;
     /**
      * `Srid`
      * 

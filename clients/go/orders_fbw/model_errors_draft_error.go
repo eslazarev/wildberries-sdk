@@ -27,7 +27,7 @@ type ErrorsDraftError struct {
 	Title string `json:"title"`
 	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	// ID внутреннего сервиса WB
 	Origin string `json:"origin"`

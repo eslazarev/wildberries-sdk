@@ -37,7 +37,7 @@ export interface SetRecomRes {
     /**
      * Ошибки. При `"isError":true`
      */
-    errors?: Array<SetRecomResErrorsInner>;
+    errors?: Array<SetRecomResErrorsInner> | undefined;
 }
 
 /**

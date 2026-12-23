@@ -39,8 +39,8 @@ class ItemsRequest(BaseModel):
     tag_ids: Optional[List[StrictInt]] = Field(default=None, description="Список ID ярлыков для фильтрации", alias="tagIds", json_schema_extra={"examples": [[32, 53]]})
     skip_deleted_nm: Optional[StrictBool] = Field(default=None, description="Скрыть удалённые товары", alias="skipDeletedNm", json_schema_extra={"examples": [False]})
     order_by: Optional[OrderBy] = Field(default=None, alias="orderBy")
-    limit: Optional[Annotated[int, Field(le=1000, strict=True)]] = Field(default=50, description="Количество карточек товара в ответе", json_schema_extra={"examples": [231]})
-    offset: Optional[StrictInt] = Field(default=0, description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента", json_schema_extra={"examples": [10]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
+    offset: Optional[StrictInt] = Field(default=None, description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
     __properties: ClassVar[List[str]] = ["selectedPeriod", "pastPeriod", "nmIds", "brandNames", "subjectIds", "tagIds", "skipDeletedNm", "orderBy", "limit", "offset"]
 
     model_config = ConfigDict(
@@ -111,8 +111,8 @@ class ItemsRequest(BaseModel):
             "tagIds": obj.get("tagIds"),
             "skipDeletedNm": obj.get("skipDeletedNm"),
             "orderBy": OrderBy.from_dict(obj["orderBy"]) if obj.get("orderBy") is not None else None,
-            "limit": obj.get("limit") if obj.get("limit") is not None else 50,
-            "offset": obj.get("offset") if obj.get("offset") is not None else 0
+            "limit": obj.get("limit"),
+            "offset": obj.get("offset")
         })
         return _obj
 

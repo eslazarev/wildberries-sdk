@@ -22,15 +22,15 @@ export interface GetV2DirectoryCountries200ResponseDataInner {
     /**
      * ID страны
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Значение характеристики Страны
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Полное название страны
      */
-    fullName?: string;
+    fullName?: string | undefined;
 }
 
 /**

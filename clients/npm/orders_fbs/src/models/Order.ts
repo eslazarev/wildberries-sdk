@@ -80,7 +80,7 @@ export interface Order {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
+     * Дата и время создания
      */
     createdAt: Date;
     /**
@@ -163,7 +163,7 @@ export interface Order {
      * Не используется
      * 
      */
-    isPickupPointShipmentAllowed?: boolean;
+    isPickupPointShipmentAllowed?: boolean | undefined;
     /**
      * 
      */

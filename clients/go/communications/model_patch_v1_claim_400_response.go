@@ -21,7 +21,7 @@ var _ MappedNullable = &PatchV1Claim400Response{}
 type PatchV1Claim400Response struct {
 	// ID ошибки
 	Title *string `json:"title,omitempty"`
-	// Описание ошибки
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
 	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`

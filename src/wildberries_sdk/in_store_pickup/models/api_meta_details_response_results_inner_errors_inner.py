@@ -28,7 +28,7 @@ class ApiMetaDetailsResponseResultsInnerErrorsInner(BaseModel):
     """
     ApiMetaDetailsResponseResultsInnerErrorsInner
     """ # noqa: E501
-    code: StrictInt = Field(description="Код ошибки")
+    code: StrictInt = Field(description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
     detail: StrictStr = Field(description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `MetaValidationFail` — идентификаторы маркировки не прошли проверку ")
     meta_details: Optional[List[MetaDetailsErrorsInner]] = Field(default=None, description="Ошибки проверки идентификаторов маркировки", alias="metaDetails")
     __properties: ClassVar[List[str]] = ["code", "detail", "metaDetails"]

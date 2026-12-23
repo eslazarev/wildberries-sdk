@@ -22,15 +22,15 @@ export interface SalesFunnelGroupReqParams {
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Начало периода
      */
@@ -42,7 +42,7 @@ export interface SalesFunnelGroupReqParams {
     /**
      * Временная зона по формату [IANA](https://nodatime.org/TimeZones)
      */
-    timezone?: string;
+    timezone?: string | undefined;
     /**
      * Как сгруппировать данные (по умолчанию по дням):
      * 
@@ -51,11 +51,11 @@ export interface SalesFunnelGroupReqParams {
      *   * `month` — по месяцам
      * 
      */
-    aggregationLevel?: string;
+    aggregationLevel?: string | undefined;
     /**
      * Скрыть удалённые товары
      */
-    skipDeletedNm?: boolean;
+    skipDeletedNm?: boolean | undefined;
 }
 
 /**

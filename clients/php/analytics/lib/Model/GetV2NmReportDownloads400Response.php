@@ -389,7 +389,7 @@ class GetV2NmReportDownloads400Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets request_id
      *
-     * @param string $request_id Уникальный ID запроса
+     * @param string $request_id ID запроса
      *
      * @return self
      */

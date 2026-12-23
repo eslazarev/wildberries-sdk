@@ -349,7 +349,7 @@ class StatsErrorErrorsInner implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets message
      *
-     * @param string $message Текст ошибки
+     * @param string $message Описание ошибки
      *
      * @return self
      */

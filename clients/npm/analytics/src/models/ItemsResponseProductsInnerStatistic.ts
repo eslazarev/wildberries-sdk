@@ -48,11 +48,11 @@ export interface ItemsResponseProductsInnerStatistic {
     /**
      * 
      */
-    past?: StatisticsPast;
+    past?: StatisticsPast | undefined;
     /**
      * 
      */
-    comparison?: StatisticsComparison;
+    comparison?: StatisticsComparison | undefined;
 }
 
 /**

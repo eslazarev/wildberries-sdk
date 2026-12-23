@@ -39,7 +39,7 @@ class ItemReturns200ResponseReportInner(BaseModel):
     order_dt: date = Field(description="Дата заказа на возврат", alias="orderDt", json_schema_extra={"examples": ["2026-09-06"]})
     order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId", json_schema_extra={"examples": [5662461427]})
     ready_to_return_dt: Optional[StrictStr] = Field(description="Дата и время готовности возврата к выдаче", alias="readyToReturnDt", json_schema_extra={"examples": ["2026-09-08 09:14:04"]})
-    return_reason: Optional[StrictStr] = Field(default=None, description="Причина возврата.<br> Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`", alias="returnReason", json_schema_extra={"examples": ["Цвет"]})
+    return_reason: Optional[StrictStr] = Field(default=None, description="Причина возврата.<br>Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`", alias="returnReason", json_schema_extra={"examples": ["Цвет"]})
     return_type: StrictStr = Field(description="Тип возврата", alias="returnType", json_schema_extra={"examples": ["Возврат товара, который приехал по МП, продавцу"]})
     shk_id: StrictInt = Field(description="Штрихкод", alias="shkId", json_schema_extra={"examples": [57583414023]})
     srid: StrictStr = Field(description="ID заказа на возврат", json_schema_extra={"examples": ["mp.1b4fc35bfe3f4b799cf01f8e11ffd2cb.r"]})

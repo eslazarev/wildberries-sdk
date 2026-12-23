@@ -30,11 +30,11 @@ export interface GetV2BufferGoodsTask200ResponseData {
     /**
      * ID загрузки
      */
-    uploadID?: number | null;
+    uploadID?: number | null | undefined;
     /**
      * Информация о товарах в загрузке
      */
-    bufferGoods?: Array<GoodBufferHistory> | null;
+    bufferGoods?: Array<GoodBufferHistory> | null | undefined;
 }
 
 /**

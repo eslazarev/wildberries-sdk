@@ -57,7 +57,7 @@ export interface Order {
      *   - `other` — иное
      * 
      */
-    cancelType?: OrderCancelTypeEnum;
+    cancelType?: OrderCancelTypeEnum | undefined;
     /**
      * Название склада. Для складов WB в России может быть только `Склад WB РФ` или `Склад WB СГТ РФ`
      */

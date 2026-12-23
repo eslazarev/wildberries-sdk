@@ -22,11 +22,11 @@ export interface PostV1CalendarPromotionsUpload200ResponseData {
     /**
      * Загрузка с такими данными уже существует
      */
-    alreadyExists?: boolean;
+    alreadyExists?: boolean | undefined;
     /**
      * ID загрузки
      */
-    uploadID?: number;
+    uploadID?: number | undefined;
 }
 
 /**

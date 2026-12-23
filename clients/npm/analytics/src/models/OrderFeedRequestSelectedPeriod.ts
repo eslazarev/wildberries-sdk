@@ -26,7 +26,7 @@ export interface OrderFeedRequestSelectedPeriod {
     /**
      * Дата и время конца периода. Не ранее 31 суток от текущей даты
      */
-    end?: Date;
+    end?: Date | undefined;
 }
 
 /**

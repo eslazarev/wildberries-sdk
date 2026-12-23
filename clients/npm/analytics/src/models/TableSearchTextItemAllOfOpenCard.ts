@@ -26,7 +26,7 @@ export interface TableSearchTextItemAllOfOpenCard {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
     /**
      * Процент, на который показатель количества открытий карточки товара выше, чем у карточек других продавцов по поисковому запросу
      */

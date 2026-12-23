@@ -2017,7 +2017,7 @@ paths:
                 statusText: Unauthorized
                 timestamp: 2024-09-30T06:52:38Z
               schema:
-                $ref: "#/components/schemas/getV3PassesOffices_401_response"
+                $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
           description: Не авторизован
         "402":
           content:
@@ -2053,7 +2053,7 @@ paths:
                 statusText: Too Many Requests
                 timestamp: 2024-09-30T06:52:38Z
               schema:
-                $ref: "#/components/schemas/getV3PassesOffices_401_response"
+                $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
           description: Слишком много запросов
       summary: Получить список архивных сборочных заданий
       tags:
@@ -4177,7 +4177,7 @@ paths:
                 statusText: Unauthorized
                 timestamp: 2024-09-30T06:52:38Z
               schema:
-                $ref: "#/components/schemas/getV3PassesOffices_401_response"
+                $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
           description: Не авторизован
         "403":
           content:
@@ -4194,7 +4194,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV3FbsSuppliesSupplyIdShippingPoints_403_response"
+                $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -4230,7 +4230,7 @@ paths:
                 statusText: Too Many Requests
                 timestamp: 2024-09-30T06:52:38Z
               schema:
-                $ref: "#/components/schemas/getV3PassesOffices_401_response"
+                $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
           description: Слишком много запросов
       security:
       - HeaderApiKey: []
@@ -6353,7 +6353,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getV3FbsSuppliesSupplyIdShippingPoints_403_response"
+            $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -6393,7 +6393,7 @@ components:
             statusText: Unauthorized
             timestamp: 2024-09-30T06:52:38Z
           schema:
-            $ref: "#/components/schemas/getV3PassesOffices_401_response"
+            $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
       description: Не авторизован
     "429-2":
       content:
@@ -6408,7 +6408,7 @@ components:
             statusText: Too Many Requests
             timestamp: 2024-09-30T06:52:38Z
           schema:
-            $ref: "#/components/schemas/getV3PassesOffices_401_response"
+            $ref: "#/components/schemas/getV3FbsOrdersArchive_401_response"
       description: Слишком много запросов
   schemas:
     v3.TransferOrdersToAssemblyResponse:
@@ -6476,7 +6476,7 @@ components:
         orders:
         - cargoType: mgt
           colorCode: RAL 3017
-          createdAt: 2022-05-04
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           crossBorder:
             parcel: 1Z999AA10123456784
           crossBorderType: crossBorder
@@ -6509,7 +6509,7 @@ components:
           warehouseId: 55684681
         - cargoType: mgt
           colorCode: RAL 3017
-          createdAt: 2022-05-04
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           crossBorder:
             parcel: 1Z999AA10123456784
           crossBorderType: crossBorder
@@ -6561,7 +6561,7 @@ components:
       example:
         cargoType: mgt
         colorCode: RAL 3017
-        createdAt: 2022-05-04
+        createdAt: 2026-05-28T18:10:43.375306+03:00
         crossBorder:
           parcel: 1Z999AA10123456784
         crossBorderType: crossBorder
@@ -6607,8 +6607,9 @@ components:
           nullable: true
           type: string
         createdAt:
-          description: Дата создания заказа
-          example: 2022-05-04
+          description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
+          format: date-time
           type: string
         crossBorder:
           $ref: "#/components/schemas/v3_ArchiveOrder_crossBorder"
@@ -6762,11 +6763,13 @@ components:
           nullable: false
           type: string
         message:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/Message"
           nullable: false
           type: string
         data:
-          description: Дополнительные данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
       type: object
@@ -6777,6 +6780,7 @@ components:
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         errors:
           description: Информация об ошибке
@@ -6785,15 +6789,19 @@ components:
           type: array
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
-          description: HTTP статус-код ответа
+          description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
       required:
       - detail
@@ -6801,14 +6809,16 @@ components:
       type: object
     ApiErrorV3:
       example:
-        title: title
-        detail: detail
+        title: Forbidden
+        detail: scope is not allowed for this resource
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - detail
@@ -6843,7 +6853,8 @@ components:
           nullable: false
           type: string
         message:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/Message"
           nullable: false
           type: string
         data:
@@ -6870,7 +6881,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         offices:
         - Калуга
         - Калуга
@@ -6949,10 +6960,8 @@ components:
           nullable: false
           type: string
         createdAt:
-          description: Дата создания сборочного задания (RFC3339). Часовой пояс —
-            UTC
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         offices:
@@ -7105,7 +7114,7 @@ components:
         isB2b: true
         isPickupPointShipmentAllowed: true
         done: true
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         closedAt: 2022-05-04T07:56:29Z
         scanDt: 2022-05-04T07:56:29Z
         name: Тестовая поставка
@@ -7148,9 +7157,8 @@ components:
           nullable: false
           type: boolean
         createdAt:
-          description: Дата создания поставки (RFC3339)
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         closedAt:
@@ -7285,7 +7293,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         offices:
         - Калуга
         - Калуга
@@ -7406,9 +7414,8 @@ components:
           nullable: false
           type: string
         createdAt:
-          description: Дата создания сборочного задания (RFC3339)
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         offices:
@@ -7805,18 +7812,18 @@ components:
     v3.APIError:
       example:
         code: code
-        message: message
-        data: {}
+        message: Error description
+        data: ""
       properties:
         code:
           description: Код ошибки
           type: string
         message:
           description: Описание ошибки
+          example: Error description
           type: string
         data:
-          description: Дополнительные данные ошибки
-          type: object
+          description: Данные ответа
       type: object
     UpdateSuppliesDispatchMethodRequest:
       example:
@@ -7947,8 +7954,8 @@ components:
           example: 2026-08-31
           type: string
         shippingPointId:
-          description: "ID пункта отгрузки. Можно получить с помощью [отдельного м\
-            етода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)"
+          description: "ID пункта отгрузки. Можно получить в [списке пунктов отгру\
+            зки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)"
           example: 100
           type: integer
         shippingType:
@@ -8202,6 +8209,37 @@ components:
       required:
       - supplyId
       type: object
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    StatusText:
+      description: Расшифровка HTTP статус-кода
+      example: Forbidden
+      type: string
+    Timestamp:
+      description: Дата и время запроса
+      example: 2024-09-30T06:52:38Z
+      format: date-time
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    Data:
+      description: Данные ответа
     Response4XX:
       properties:
         title:
@@ -8238,40 +8276,55 @@ components:
       - timestamp
       - title
       type: object
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
     getV3PassesOffices_401_response:
       example:
-        title: title
-        detail: detail
+        title: Forbidden
+        detail: scope is not allowed for this resource
         code: code
-        requestId: requestId
-        origin: origin
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
         status: 0.8008281904610115
-        statusText: statusText
-        timestamp: 2000-01-23T04:56:07.000+00:00
+        statusText: Forbidden
+        timestamp: 2024-09-30T06:52:38Z
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         code:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         status:
           description: HTTP статус-код
           type: number
         statusText:
           description: Расшифровка HTTP статус-кода
+          example: Forbidden
           type: string
         timestamp:
           description: Дата и время запроса
+          example: 2024-09-30T06:52:38Z
           format: date-time
           type: string
       type: object
@@ -8402,7 +8455,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           offices:
           - Калуга
           - Калуга
@@ -8445,7 +8498,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           offices:
           - Калуга
           - Калуга
@@ -8497,7 +8550,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           offices:
           - Калуга
           - Калуга
@@ -8533,7 +8586,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           offices:
           - Калуга
           - Калуга
@@ -9011,6 +9064,34 @@ components:
       required:
       - orders
       type: object
+    getV3FbsOrdersArchive_401_response:
+      properties:
+        title:
+          description: Заголовок ошибки
+          type: string
+        detail:
+          description: Детали ошибки
+          type: string
+        code:
+          description: Внутренний код ошибки
+          type: string
+        requestId:
+          description: ID запроса
+          type: string
+        origin:
+          description: ID внутреннего сервиса WB
+          type: string
+        status:
+          description: HTTP статус-код
+          type: number
+        statusText:
+          description: Расшифровка HTTP статус-кода
+          type: string
+        timestamp:
+          description: Дата и время запроса
+          format: date-time
+          type: string
+      type: object
     getV3FbsOrdersArchive_403_response:
       anyOf:
       - $ref: "#/components/schemas/ArhiveOrderError400"
@@ -9100,7 +9181,7 @@ components:
           isB2b: true
           isPickupPointShipmentAllowed: true
           done: true
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           closedAt: 2022-05-04T07:56:29Z
           scanDt: 2022-05-04T07:56:29Z
           name: Тестовая поставка
@@ -9117,7 +9198,7 @@ components:
           isB2b: true
           isPickupPointShipmentAllowed: true
           done: true
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           closedAt: 2022-05-04T07:56:29Z
           scanDt: 2022-05-04T07:56:29Z
           name: Тестовая поставка
@@ -9219,7 +9300,7 @@ components:
         isB2b: true
         isPickupPointShipmentAllowed: true
         done: true
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         closedAt: 2022-05-04T07:56:29Z
         scanDt: 2022-05-04T07:56:29Z
         name: Тестовая поставка
@@ -9234,34 +9315,6 @@ components:
         spotAvailable: true
         rejectDt: 2000-01-23T04:56:07.000+00:00
         rejectReason: Вес короба более 25 кг
-    getV3FbsSuppliesSupplyIdShippingPoints_403_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
-      type: object
     getV3SuppliesSupplyIdBarcode_200_response:
       example:
         barcode: WB-GI-12345678
@@ -9734,7 +9787,8 @@ components:
           description: "Параметр, где произошла ошибка"
           type: string
         message:
-          description: Текст ошибки
+          description: Описание ошибки
+          example: Error description
           type: string
         value:
           description: "Значение параметра, где произошла ошибка"

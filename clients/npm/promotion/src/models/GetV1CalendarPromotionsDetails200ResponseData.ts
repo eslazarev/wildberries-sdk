@@ -30,7 +30,7 @@ export interface GetV1CalendarPromotionsDetails200ResponseData {
     /**
      * Список акций
      */
-    promotions?: Array<GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner>;
+    promotions?: Array<GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner> | undefined;
 }
 
 /**

@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiBatchErrorFinalPriceResponse{}
 
 // ApiBatchErrorFinalPriceResponse struct for ApiBatchErrorFinalPriceResponse
 type ApiBatchErrorFinalPriceResponse struct {
-	// Код ошибки:   - `404` — `NotFound`   - `400` — `StatusMismatch`   - `422` — `PriceNotCalculated` 
+	// Внутренний код ошибки
 	Code int32 `json:"code"`
 	// - `NotFound` — сборочное задание не найдено (`404`) - `StatusMismatch` — операция невозможна для этого статуса сборочного задания (`400`) - `PriceNotCalculated` — операция невозможна для сборочных заданий, созданных ранее 23.07.2026 (`422`) 
 	Detail string `json:"detail"`

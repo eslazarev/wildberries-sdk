@@ -40,13 +40,13 @@ export interface BrandsResponseError {
      */
     origin: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**
      * 
      */
-    errors?: Array<BrandsResponseErrorErrorsInner>;
+    errors?: Array<BrandsResponseErrorErrorsInner> | undefined;
 }
 
 /**

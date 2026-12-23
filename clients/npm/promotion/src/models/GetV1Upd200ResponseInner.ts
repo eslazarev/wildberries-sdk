@@ -22,27 +22,27 @@ export interface GetV1Upd200ResponseInner {
     /**
      * Номер выставленного документа
      */
-    updNum?: number;
+    updNum?: number | undefined;
     /**
      * Время списания
      */
-    updTime?: string | null;
+    updTime?: string | null | undefined;
     /**
      * Выставленная сумма в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    updSum?: number;
+    updSum?: number | undefined;
     /**
      * ID кампании
      */
-    advertId?: number;
+    advertId?: number | undefined;
     /**
      * Название кампании
      */
-    campName?: string;
+    campName?: string | undefined;
     /**
      * Тип кампании
      */
-    advertType?: number;
+    advertType?: number | undefined;
     /**
      * Источник списания:
      *  - `Баланс`
@@ -51,7 +51,7 @@ export interface GetV1Upd200ResponseInner {
      *  - `Кэшбэк`
      * 
      */
-    paymentType?: string;
+    paymentType?: string | undefined;
     /**
      * Статус кампании:
      * - `-1` — удалена, процесс удаления будет завершён в течение 10 минут
@@ -62,7 +62,7 @@ export interface GetV1Upd200ResponseInner {
      * - `11` — на паузе
      * 
      */
-    advertStatus?: number;
+    advertStatus?: number | undefined;
 }
 
 /**

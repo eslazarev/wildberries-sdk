@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from wildberries_sdk.analytics.models.order_by_gr_te import OrderByGrTe
 from wildberries_sdk.analytics.models.past_period import PastPeriod
 from wildberries_sdk.analytics.models.period import Period
@@ -42,8 +41,8 @@ class TableGroupRequest(BaseModel):
     position_cluster: PositionCluster = Field(alias="positionCluster")
     include_substituted_skus: Optional[StrictBool] = Field(default=True, description="Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)", alias="includeSubstitutedSKUs", json_schema_extra={"examples": [True]})
     include_search_texts: Optional[StrictBool] = Field(default=True, description="Показать данные по поисковым запросам без учёта подменного артикула", alias="includeSearchTexts", json_schema_extra={"examples": [False]})
-    limit: Annotated[int, Field(le=1000, strict=True)] = Field(description="Количество групп товаров в ответе", json_schema_extra={"examples": [130]})
-    offset: StrictInt = Field(description="После какого элемента выдавать данные", json_schema_extra={"examples": [50]})
+    limit: StrictInt = Field(description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
+    offset: StrictInt = Field(description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
     __properties: ClassVar[List[str]] = ["currentPeriod", "pastPeriod", "nmIds", "subjectIds", "brandNames", "tagIds", "orderBy", "positionCluster", "includeSubstitutedSKUs", "includeSearchTexts", "limit", "offset"]
 
     model_config = ConfigDict(

@@ -60,7 +60,7 @@ class GetV2DirectorySeasons200Response implements ModelInterface, ArrayAccess, \
         'data' => 'string[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -394,7 +394,7 @@ class GetV2DirectorySeasons200Response implements ModelInterface, ArrayAccess, \
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -404,7 +404,7 @@ class GetV2DirectorySeasons200Response implements ModelInterface, ArrayAccess, \
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

@@ -25,7 +25,7 @@ type GetV2NmReportDownloads400Response struct {
 	Title string `json:"title"`
 	// Детали ошибки
 	Detail string `json:"detail"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	// ID внутреннего сервиса WB
 	Origin string `json:"origin"`

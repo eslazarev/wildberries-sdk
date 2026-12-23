@@ -17,7 +17,7 @@ import (
 // checks if the GetV1Feedback200ResponseDataProductDetails type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetV1Feedback200ResponseDataProductDetails{}
 
-// GetV1Feedback200ResponseDataProductDetails Item information
+// GetV1Feedback200ResponseDataProductDetails Информация о товаре
 type GetV1Feedback200ResponseDataProductDetails struct {
 	// Артикул WB
 	NmId *int32 `json:"nmId,omitempty"`

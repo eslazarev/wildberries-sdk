@@ -26,15 +26,15 @@ export interface GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRan
      *   - `allProducts` — продвижение получат все товары продавца
      * 
      */
-    condition?: string;
+    condition?: string | undefined;
     /**
      * Количество товаров продавца для перехода на следующий уровень ранжирования, %
      */
-    participationRate?: number;
+    participationRate?: number | undefined;
     /**
      * Текущий уровень поднятия в поиске, %
      */
-    boost?: number;
+    boost?: number | undefined;
 }
 
 /**

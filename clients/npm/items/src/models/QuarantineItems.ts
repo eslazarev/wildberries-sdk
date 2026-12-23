@@ -22,39 +22,39 @@ export interface QuarantineItems {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Не используется
      */
-    sizeID?: number | null;
+    sizeID?: number | null | undefined;
     /**
      * Не используется
      */
-    techSizeName?: string;
+    techSizeName?: string | undefined;
     /**
      * Валюта по стандарту ISO 4217
      */
-    currencyIsoCode4217?: string;
+    currencyIsoCode4217?: string | undefined;
     /**
      * Новая цена продавца до скидки
      */
-    newPrice?: number | null;
+    newPrice?: number | null | undefined;
     /**
      * Текущая цена продавца до скидки
      */
-    oldPrice?: number;
+    oldPrice?: number | undefined;
     /**
      * Новая скидка продавца, %
      */
-    newDiscount?: number | null;
+    newDiscount?: number | null | undefined;
     /**
      * Текущая скидка продавца, %
      */
-    oldDiscount?: number;
+    oldDiscount?: number | undefined;
     /**
      * Разница: `newPrice` * (1 - `newDiscount` / 100) - `oldPrice` * (1 - `oldDiscount` / 100)
      */
-    priceDiff?: number;
+    priceDiff?: number | undefined;
 }
 
 /**

@@ -11,16 +11,13 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-use serde_repr::{Serialize_repr,Deserialize_repr};
-
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsSupplyDetails {
     /// Телефон пользователя, создавшего поставку
     #[serde(rename = "phone")]
     pub phone: String,
-    /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
     #[serde(rename = "statusID")]
-    pub status_id: StatusId,
+    pub status_id: Box<i32>,
     /// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка 
     #[serde(rename = "virtualTypeID", skip_serializing_if = "Option::is_none")]
     pub virtual_type_id: Option<i32>,
@@ -96,16 +93,16 @@ pub struct ModelsSupplyDetails {
     /// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
     #[serde(rename = "isBoxOnPallet", skip_serializing_if = "Option::is_none")]
     pub is_box_on_pallet: Option<bool>,
-    /// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если есть расхождения, зафиксированные при приёмке поставки 
+    /// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается только для поставок `\"boxTypeID\": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено 
     #[serde(rename = "correctedQuantity", skip_serializing_if = "Option::is_none")]
     pub corrected_quantity: Option<i32>,
 }
 
 impl ModelsSupplyDetails {
-    pub fn new(phone: String, status_id: StatusId, box_type_id: i32, create_date: String, warehouse_id: i32, warehouse_name: String, actual_warehouse_name: String, transit_warehouse_name: String, quantity: i32, ready_for_sale_quantity: i32, accepted_quantity: i32, unloading_quantity: i32, depersonalized_quantity: Option<i32>) -> ModelsSupplyDetails {
+    pub fn new(phone: String, status_id: i32, box_type_id: i32, create_date: String, warehouse_id: i32, warehouse_name: String, actual_warehouse_name: String, transit_warehouse_name: String, quantity: i32, ready_for_sale_quantity: i32, accepted_quantity: i32, unloading_quantity: i32, depersonalized_quantity: Option<i32>) -> ModelsSupplyDetails {
         ModelsSupplyDetails {
             phone,
-            status_id,
+            status_id: Box::new(status_id),
             virtual_type_id: None,
             box_type_id,
             create_date,
@@ -133,36 +130,6 @@ impl ModelsSupplyDetails {
             is_box_on_pallet: None,
             corrected_quantity: None,
         }
-    }
-}
-/// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-#[repr(i64)]
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr)]
-pub enum StatusId {
-    Variant1 = 1,
-    Variant2 = 2,
-    Variant3 = 3,
-    Variant4 = 4,
-    Variant5 = 5,
-    Variant6 = 6,
-}
-
-impl std::fmt::Display for StatusId {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", match self {
-            Self::Variant1 => "1",
-            Self::Variant2 => "2",
-            Self::Variant3 => "3",
-            Self::Variant4 => "4",
-            Self::Variant5 => "5",
-            Self::Variant6 => "6",
-        })
-    }
-}
-
-impl Default for StatusId {
-    fn default() -> StatusId {
-        Self::Variant1
     }
 }
 

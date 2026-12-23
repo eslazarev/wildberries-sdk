@@ -22,15 +22,15 @@ export interface GetV1AccountBalance200Response {
     /**
      * Валюта
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * Текущий баланс продавца
      */
-    current?: number;
+    current?: number | undefined;
     /**
      * Сумма, доступная к выводу
      */
-    forWithdraw?: number;
+    forWithdraw?: number | undefined;
 }
 
 /**

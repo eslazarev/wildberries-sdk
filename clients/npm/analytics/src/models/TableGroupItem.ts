@@ -41,23 +41,23 @@ export interface TableGroupItem {
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * ID предмета
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Бренд
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * Название ярлыка
      */
-    tagName?: string;
+    tagName?: string | undefined;
     /**
      * ID ярлыка
      */
-    tagId?: number;
+    tagId?: number | undefined;
     /**
      * 
      */

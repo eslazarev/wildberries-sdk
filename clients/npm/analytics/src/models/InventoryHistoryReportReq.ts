@@ -38,7 +38,7 @@ export interface InventoryHistoryReportReq {
     /**
      * Название отчёта. Если не указано, сформируется автоматически
      */
-    userReportName?: string;
+    userReportName?: string | undefined;
     /**
      * 
      */

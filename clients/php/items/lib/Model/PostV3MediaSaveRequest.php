@@ -281,6 +281,12 @@ class PostV3MediaSaveRequest implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
+        if ($this->container['nm_id'] === null) {
+            $invalidProperties[] = "'nm_id' can't be null";
+        }
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -299,7 +305,7 @@ class PostV3MediaSaveRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets nm_id
      *
-     * @return int|null
+     * @return int
      */
     public function getNmId()
     {
@@ -309,7 +315,7 @@ class PostV3MediaSaveRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets nm_id
      *
-     * @param int|null $nm_id Артикул WB
+     * @param int $nm_id Артикул WB
      *
      * @return self
      */
@@ -326,7 +332,7 @@ class PostV3MediaSaveRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets data
      *
-     * @return string[]|null
+     * @return string[]
      */
     public function getData()
     {
@@ -336,7 +342,7 @@ class PostV3MediaSaveRequest implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets data
      *
-     * @param string[]|null $data Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
+     * @param string[] $data Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива
      *
      * @return self
      */

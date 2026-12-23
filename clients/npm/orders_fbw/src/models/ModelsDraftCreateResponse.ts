@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ModelsDraftCreateResponse {
     /**
-     * ID черновика
+     * ID черновика поставки
      */
     draftId: string;
 }

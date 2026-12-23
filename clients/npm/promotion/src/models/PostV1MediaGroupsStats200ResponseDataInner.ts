@@ -67,7 +67,7 @@ export interface PostV1MediaGroupsStats200ResponseDataInner {
     /**
      * 
      */
-    video?: VideoStats;
+    video?: VideoStats | undefined;
 }
 
 /**

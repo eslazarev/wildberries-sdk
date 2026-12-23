@@ -22,7 +22,7 @@ export interface PostV1FeedbacksOrderReturnRequest {
     /**
      * ID отзыва
      */
-    feedbackId?: string;
+    feedbackId?: string | undefined;
 }
 
 /**

@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,10 +29,10 @@ class ModelsDraftItem(BaseModel):
     """
     ModelsDraftItem
     """ # noqa: E501
-    draft_id: StrictStr = Field(description="ID черновика", alias="draftId")
+    draft_id: UUID = Field(description="ID черновика поставки", alias="draftId", json_schema_extra={"examples": ["cd20d135-f13f-47a0-903c-3bd268b92047"]})
     phone: StrictStr = Field(description="Телефон пользователя, создавшего черновик")
-    created_at: StrictStr = Field(description="Дата и время создания черновика", alias="createdAt")
-    updated_at: StrictStr = Field(description="Дата и время последнего обновления черновика", alias="updatedAt")
+    created_at: datetime = Field(description="Дата и время создания", alias="createdAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
+    updated_at: datetime = Field(description="Дата и время обновления", alias="updatedAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
     sku_quantity: StrictInt = Field(description="Количество баркодов", alias="skuQuantity")
     item_quantity: StrictInt = Field(description="Количество единиц товара", alias="itemQuantity")
     __properties: ClassVar[List[str]] = ["draftId", "phone", "createdAt", "updatedAt", "skuQuantity", "itemQuantity"]

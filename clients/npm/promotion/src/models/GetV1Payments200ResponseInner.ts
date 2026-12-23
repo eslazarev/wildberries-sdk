@@ -22,15 +22,15 @@ export interface GetV1Payments200ResponseInner {
     /**
      * ID платежа
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Дата платежа
      */
-    date?: string;
+    date?: string | undefined;
     /**
      * Сумма платежа
      */
-    sum?: number;
+    sum?: number | undefined;
     /**
      * Тип источника списания:
      * - `0` — Счёт
@@ -38,14 +38,14 @@ export interface GetV1Payments200ResponseInner {
      * - `3` — Картой
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Статус:
      * - `0` — ошибка
      * - `1` — обработано
      * 
      */
-    statusId?: number;
+    statusId?: number | undefined;
     /**
      * Статус операции при оплате картой:
      * - `success` — успех
@@ -54,11 +54,11 @@ export interface GetV1Payments200ResponseInner {
      * - `unknown` — неизвестно
      * 
      */
-    cardStatus?: string;
+    cardStatus?: string | undefined;
     /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    currency?: string;
+    currency?: string | undefined;
 }
 
 /**

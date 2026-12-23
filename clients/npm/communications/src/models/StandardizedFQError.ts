@@ -22,19 +22,19 @@ export interface StandardizedFQError {
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
 }
 
 /**

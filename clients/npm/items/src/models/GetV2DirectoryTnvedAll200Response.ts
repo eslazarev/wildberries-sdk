@@ -32,17 +32,17 @@ export interface GetV2DirectoryTnvedAll200Response {
      */
     data: Array<GetV2DirectoryTnvedAll200ResponseDataInner>;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      */
     error: boolean;
     /**
-     * Текст ошибки
+     * Описание ошибки
      */
     errorText: string;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors: string | null;
+    additionalErrors: any | null;
 }
 
 /**

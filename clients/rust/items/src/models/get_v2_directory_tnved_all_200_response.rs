@@ -16,19 +16,19 @@ pub struct GetV2DirectoryTnvedAll200Response {
     /// Данные
     #[serde(rename = "data")]
     pub data: Vec<models::GetV2DirectoryTnvedAll200ResponseDataInner>,
-    /// Флаг наличия ошибки
+    /// Флаг ошибки
     #[serde(rename = "error")]
     pub error: bool,
-    /// Текст ошибки
+    /// Описание ошибки
     #[serde(rename = "errorText")]
     pub error_text: String,
     /// Дополнительные ошибки
     #[serde(rename = "additionalErrors", deserialize_with = "Option::deserialize")]
-    pub additional_errors: Option<String>,
+    pub additional_errors: Option<serde_json::Value>,
 }
 
 impl GetV2DirectoryTnvedAll200Response {
-    pub fn new(data: Vec<models::GetV2DirectoryTnvedAll200ResponseDataInner>, error: bool, error_text: String, additional_errors: Option<String>) -> GetV2DirectoryTnvedAll200Response {
+    pub fn new(data: Vec<models::GetV2DirectoryTnvedAll200ResponseDataInner>, error: bool, error_text: String, additional_errors: Option<serde_json::Value>) -> GetV2DirectoryTnvedAll200Response {
         GetV2DirectoryTnvedAll200Response {
             data,
             error,

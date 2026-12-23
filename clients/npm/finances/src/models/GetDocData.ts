@@ -22,15 +22,15 @@ export interface GetDocData {
     /**
      * Название документа
      */
-    fileName?: string;
+    fileName?: string | undefined;
     /**
      * Формат документа
      */
-    extension?: string;
+    extension?: string | undefined;
     /**
      * Документ в кодировке base64
      */
-    document?: string;
+    document?: string | undefined;
 }
 
 /**

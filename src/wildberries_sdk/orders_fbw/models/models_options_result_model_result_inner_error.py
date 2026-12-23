@@ -27,8 +27,8 @@ class ModelsOptionsResultModelResultInnerError(BaseModel):
     """
     Данные ошибки. При наличии
     """ # noqa: E501
-    title: StrictStr = Field(description="ID ошибки")
-    detail: StrictStr = Field(description="Описание ошибки")
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     __properties: ClassVar[List[str]] = ["title", "detail"]
 
     model_config = ConfigDict(

@@ -38,17 +38,17 @@ pub struct TableItemRequest {
     /// Доступность товара:   - `deficient` — Дефицит   - `actual` — Актуальный   - `balanced` — Баланс   - `nonActual` — Неактуальный   - `nonLiquid` — Неликвид   - `invalidData` — Не рассчитано 
     #[serde(rename = "availabilityFilters")]
     pub availability_filters: Vec<AvailabilityFilters>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
-    pub limit: Option<u32>,
-    /// После какого элемента выдавать данные
+    pub limit: Option<i32>,
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
-    pub offset: u32,
+    pub offset: i32,
 }
 
 impl TableItemRequest {
     /// Параметры запроса об остатках по товарам
-    pub fn new(current_period: models::PeriodInv, stock_type: models::StockType, skip_deleted_nm: bool, order_by: models::TableOrderBy, availability_filters: Vec<AvailabilityFilters>, offset: u32) -> TableItemRequest {
+    pub fn new(current_period: models::PeriodInv, stock_type: models::StockType, skip_deleted_nm: bool, order_by: models::TableOrderBy, availability_filters: Vec<AvailabilityFilters>, offset: i32) -> TableItemRequest {
         TableItemRequest {
             nm_ids: None,
             subject_id: None,

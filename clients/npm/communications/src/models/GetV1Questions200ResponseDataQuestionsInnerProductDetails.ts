@@ -22,27 +22,27 @@ export interface GetV1Questions200ResponseDataQuestionsInnerProductDetails {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
      */
-    imtId?: number;
+    imtId?: number | undefined;
     /**
      * Название товара
      */
-    productName?: string;
+    productName?: string | undefined;
     /**
      * Артикул продавца
      */
-    supplierArticle?: string;
+    supplierArticle?: string | undefined;
     /**
      * Имя продавца
      */
-    supplierName?: string;
+    supplierName?: string | undefined;
     /**
      * Название бренда
      */
-    brandName?: string;
+    brandName?: string | undefined;
 }
 
 /**

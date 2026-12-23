@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 /**
  * 
  * @export
@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ModelsDraftItem {
     /**
-     * ID черновика
+     * ID черновика поставки
      */
     draftId: string;
     /**
@@ -28,13 +28,13 @@ export interface ModelsDraftItem {
      */
     phone: string;
     /**
-     * Дата и время создания черновика
+     * Дата и время создания
      */
-    createdAt: string;
+    createdAt: Date;
     /**
-     * Дата и время последнего обновления черновика
+     * Дата и время обновления
      */
-    updatedAt: string;
+    updatedAt: Date;
     /**
      * Количество баркодов
      */
@@ -70,8 +70,8 @@ export function ModelsDraftItemFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'draftId': json['draftId'],
         'phone': json['phone'],
-        'createdAt': json['createdAt'],
-        'updatedAt': json['updatedAt'],
+        'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
+        'updatedAt': (json['updatedAt'] == null ? json['updatedAt'] : parseDateTime(json['updatedAt'])),
         'skuQuantity': json['skuQuantity'],
         'itemQuantity': json['itemQuantity'],
     };
@@ -90,8 +90,8 @@ export function ModelsDraftItemToJSONTyped(value?: ModelsDraftItem | null, ignor
         
         'draftId': value['draftId'],
         'phone': value['phone'],
-        'createdAt': value['createdAt'],
-        'updatedAt': value['updatedAt'],
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
+        'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : serializeDateTime(value['updatedAt']),
         'skuQuantity': value['skuQuantity'],
         'itemQuantity': value['itemQuantity'],
     };

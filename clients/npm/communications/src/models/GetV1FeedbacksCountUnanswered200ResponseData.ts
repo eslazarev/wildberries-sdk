@@ -22,11 +22,11 @@ export interface GetV1FeedbacksCountUnanswered200ResponseData {
     /**
      * Количество необработанных отзывов
      */
-    countUnanswered?: number;
+    countUnanswered?: number | undefined;
     /**
      * Количество необработанных отзывов за сегодня
      */
-    countUnansweredToday?: number;
+    countUnansweredToday?: number | undefined;
 }
 
 /**

@@ -55,24 +55,24 @@ export interface SearchReportItemReqParams {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * ID предмета. Используйте значение `0`, чтобы получить отчёт по всем предметам
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Бренд
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * ID ярлыка. Чтобы получить отчёт по всем ярлыкам, укажите значение 0
      */
-    tagId?: number;
+    tagId?: number | undefined;
     /**
      * Артикулы WB, по которым составить отчёт. Оставьте пустым, чтобы получить отчёт обо всех товарах
      * 
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * 
      */
@@ -84,11 +84,11 @@ export interface SearchReportItemReqParams {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
 }
 
 

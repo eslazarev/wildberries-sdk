@@ -30,15 +30,15 @@ export interface GetV2ListGoodsSizeNm200Response {
     /**
      * 
      */
-    data?: GetV2ListGoodsSizeNm200ResponseData;
+    data?: GetV2ListGoodsSizeNm200ResponseData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

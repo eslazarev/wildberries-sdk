@@ -22,42 +22,42 @@ export interface GetV1Advert200ResponseExtended {
     /**
      * Комментарий модератора
      */
-    reason?: string | null;
+    reason?: string | null | undefined;
     /**
      * Затраты
      */
-    expenses?: number;
+    expenses?: number | undefined;
     /**
      * Дата и время начала показа медиакампании
      */
-    from?: Date;
+    from?: Date | undefined;
     /**
      * Дата и время окончания показа медиакампании
      */
-    to?: Date;
+    to?: Date | undefined;
     /**
      * Дата и время изменения кампании
      */
-    updatedAt?: Date;
+    updatedAt?: Date | undefined;
     /**
      * Стоимость размещения по дням для типа `1`
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Остаток бюджета для типа `2`
      */
-    budget?: number;
+    budget?: number | undefined;
     /**
      * Источник списания:
      *   - `1` — баланс
      *   - `2` — счёт
      * 
      */
-    operation?: number;
+    operation?: number | undefined;
     /**
      * ID контракта, для продавцов на контракте
      */
-    contractId?: number;
+    contractId?: number | undefined;
 }
 
 /**

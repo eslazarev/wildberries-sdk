@@ -25,7 +25,7 @@ export interface GetV1Count200ResponseAdverts {
      * - `2` — размещение по просмотрам
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Статус медиакампании:
      *   - `1` — черновик
@@ -41,11 +41,11 @@ export interface GetV1Count200ResponseAdverts {
      *   - `11` — пауза
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Количество медиакампаний
      */
-    count?: number;
+    count?: number | undefined;
 }
 
 /**

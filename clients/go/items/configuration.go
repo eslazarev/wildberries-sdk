@@ -89,7 +89,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader:    make(map[string]string),
-		UserAgent:        "OpenAPI-Generator/0.1.206/go",
+		UserAgent:        "OpenAPI-Generator/0.1.207/go",
 		Debug:            false,
 		Servers:          ServerConfigurations{
 			{
@@ -335,6 +335,12 @@ func NewConfiguration() *Configuration {
 			"DefaultApiService.GetV3DbwWarehousesWarehouseIdContacts": {
 				{
 					URL: "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"DefaultApiService.GetV3MediaTaskIdStatus": {
+				{
+					URL: "https://content-api.wildberries.ru",
 					Description: "No description provided",
 				},
 			},

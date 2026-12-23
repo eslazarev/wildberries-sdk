@@ -30,64 +30,64 @@ export interface GetV1CalendarPromotionsDetails200ResponseDataPromotionsInner {
     /**
      * ID акции
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Название акции
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Описание акции
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Преимущества акции
      */
-    advantages?: Array<string>;
+    advantages?: Array<string> | undefined;
     /**
      * Начало акции
      */
-    startDateTime?: string;
+    startDateTime?: string | undefined;
     /**
      * Конец акции
      */
-    endDateTime?: string;
+    endDateTime?: string | undefined;
     /**
      * Количество товаров с остатками, участвующих в акции
      */
-    inPromoActionLeftovers?: number;
+    inPromoActionLeftovers?: number | undefined;
     /**
      * Общее количество товаров, участвующих в акции
      */
-    inPromoActionTotal?: number;
+    inPromoActionTotal?: number | undefined;
     /**
      * Количество товаров с остатками, не участвующих в акции
      */
-    notInPromoActionLeftovers?: number;
+    notInPromoActionLeftovers?: number | undefined;
     /**
      * Общее количество товаров, не участвующих в акции
      */
-    notInPromoActionTotal?: number;
+    notInPromoActionTotal?: number | undefined;
     /**
      * Уже участвующие в акции товары, %. Рассчитывается по товарам в акции и с остатком
      */
-    participationPercentage?: number;
+    participationPercentage?: number | undefined;
     /**
      * Тип акции:
      *   - `regular` — акция
      *   - `auto` — автоакция
      * 
      */
-    type?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerTypeEnum;
+    type?: GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerTypeEnum | undefined;
     /**
      * Количество товаров, исключенных из автоакции до её старта. Только при `"type": "auto"`.
      * <br>В момент старта акции эти товары автоматически будут без скидки
      * 
      */
-    exceptionProductsCount?: number;
+    exceptionProductsCount?: number | undefined;
     /**
      * Ранжирование (если подключено)
      */
-    ranging?: Array<GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInner>;
+    ranging?: Array<GetV1CalendarPromotionsDetails200ResponseDataPromotionsInnerRangingInner> | undefined;
 }
 
 

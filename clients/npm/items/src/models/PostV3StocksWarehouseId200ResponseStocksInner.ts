@@ -22,11 +22,11 @@ export interface PostV3StocksWarehouseId200ResponseStocksInner {
     /**
      * ID размера товара
      */
-    chrtId?: number;
+    chrtId?: number | undefined;
     /**
      * Остаток
      */
-    amount?: number;
+    amount?: number | undefined;
 }
 
 /**

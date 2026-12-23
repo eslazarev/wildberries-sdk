@@ -28,8 +28,8 @@ class Error(BaseModel):
     Error
     """ # noqa: E501
     code: StrictStr = Field(description="Код ошибки")
-    message: StrictStr = Field(description="Описание ошибки")
-    data: Optional[Dict[str, Any]] = Field(default=None, description="Дополнительные данные, обогащающие ошибку")
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
+    data: Optional[Any] = Field(default=None, description="Дополнительные ошибки", json_schema_extra={"examples": ["Additional errors"]})
     __properties: ClassVar[List[str]] = ["code", "message", "data"]
 
     model_config = ConfigDict(

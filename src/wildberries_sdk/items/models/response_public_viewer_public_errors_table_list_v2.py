@@ -29,9 +29,9 @@ class ResponsePublicViewerPublicErrorsTableListV2(BaseModel):
     ResponsePublicViewerPublicErrorsTableListV2
     """ # noqa: E501
     data: ModelsErrorTableListPublicRespV2
-    error: StrictBool = Field(description="Флаг ошибки")
-    error_text: StrictStr = Field(description="Описание ошибки", alias="errorText")
-    additional_errors: Optional[Dict[str, Any]] = Field(description="Дополнительные ошибки", alias="additionalErrors")
+    error: StrictBool = Field(description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: StrictStr = Field(description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
+    additional_errors: Optional[Any] = Field(description="Дополнительные ошибки", alias="additionalErrors", json_schema_extra={"examples": ["Additional errors"]})
     __properties: ClassVar[List[str]] = ["data", "error", "errorText", "additionalErrors"]
 
     model_config = ConfigDict(

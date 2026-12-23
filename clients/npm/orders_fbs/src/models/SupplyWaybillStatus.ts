@@ -30,7 +30,7 @@ export interface SupplyWaybillStatus {
     /**
      * 
      */
-    error?: SupplyWaybillStatusError;
+    error?: SupplyWaybillStatusError | undefined;
     /**
      * Статус обработки ЭТрН:
      *   - `processing` — в обработке
@@ -39,11 +39,11 @@ export interface SupplyWaybillStatus {
      *   - `inconsistentTareType` — заявленный тип грузомест не соответствует фактическому на приёмке
      * 
      */
-    status?: SupplyWaybillStatusStatusEnum;
+    status?: SupplyWaybillStatusStatusEnum | undefined;
     /**
      * Успешна ли обработка запроса для данной поставки. Может быть только `true`
      */
-    success?: boolean;
+    success?: boolean | undefined;
     /**
      * ID поставки
      */
@@ -51,7 +51,7 @@ export interface SupplyWaybillStatus {
     /**
      * ID ЭТрН
      */
-    waybillUuid?: string;
+    waybillUuid?: string | undefined;
 }
 
 

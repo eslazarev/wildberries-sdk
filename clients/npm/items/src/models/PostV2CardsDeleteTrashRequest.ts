@@ -22,7 +22,7 @@ export interface PostV2CardsDeleteTrashRequest {
     /**
      * Артикулы WB
      */
-    nmIDs?: Array<number>;
+    nmIDs?: Array<number> | undefined;
 }
 
 /**

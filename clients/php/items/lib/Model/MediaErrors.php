@@ -49,7 +49,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
      *
      * @var string
      */
-    protected static $openAPIModelName = 'mediaErrors';
+    protected static $openAPIModelName = 'MediaErrors';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -57,8 +57,8 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'additional_errors' => 'object',
-        'data' => 'object',
+        'additional_errors' => 'mixed',
+        'data' => 'mixed',
         'error' => 'bool',
         'error_text' => 'string'
     ];
@@ -295,6 +295,18 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['additional_errors'] === null && !$this->isNullableSetToNull('additional_errors')) {
+            $invalidProperties[] = "'additional_errors' is required";
+        }
+        if ($this->container['data'] === null && !$this->isNullableSetToNull('data')) {
+            $invalidProperties[] = "'data' is required";
+        }
+        if ($this->container['error'] === null) {
+            $invalidProperties[] = "'error' can't be null";
+        }
+        if ($this->container['error_text'] === null) {
+            $invalidProperties[] = "'error_text' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -313,7 +325,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -323,7 +335,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */
@@ -347,7 +359,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -357,7 +369,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param object|null $data Данные ошибки
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */
@@ -381,7 +393,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets error
      *
-     * @return bool|null
+     * @return bool
      */
     public function getError()
     {
@@ -391,7 +403,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets error
      *
-     * @param bool|null $error Флаг ошибки
+     * @param bool $error Флаг ошибки
      *
      * @return self
      */
@@ -408,7 +420,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets error_text
      *
-     * @return string|null
+     * @return string
      */
     public function getErrorText()
     {
@@ -418,7 +430,7 @@ class MediaErrors implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets error_text
      *
-     * @param string|null $error_text Описание ошибки
+     * @param string $error_text Описание ошибки
      *
      * @return self
      */

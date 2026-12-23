@@ -30,7 +30,7 @@ export interface GetV1CalendarPromotionsNomenclatures200ResponseData {
     /**
      * Список товаров
      */
-    nomenclatures?: Array<PromoItemsList>;
+    nomenclatures?: Array<PromoItemsList> | undefined;
 }
 
 /**

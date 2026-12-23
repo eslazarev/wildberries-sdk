@@ -124,11 +124,6 @@ import {
     PostV1AcceptanceOptions402ResponseToJSON,
 } from '../models/PostV1AcceptanceOptions402Response';
 import {
-    type PostV1AcceptanceOptions403Response,
-    PostV1AcceptanceOptions403ResponseFromJSON,
-    PostV1AcceptanceOptions403ResponseToJSON,
-} from '../models/PostV1AcceptanceOptions403Response';
-import {
     type Response4XX,
     Response4XXFromJSON,
     Response4XXToJSON,
@@ -156,25 +151,25 @@ export interface GetV1DraftsRequest {
     /**
      * Количество черновиков в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Сортировка:
      *   - `createdDt` — по дате создания черновика
      *   - `updatedDt` — по дате обновления черновика
      * 
      */
-    sort?: GetV1DraftsSortEnum;
+    sort?: GetV1DraftsSortEnum | undefined;
     /**
      * Порядок выдачи:
      *   - `desc` — по убыванию
      *   - `asc` — по возрастанию
      * 
      */
-    order?: GetV1DraftsOrderEnum;
+    order?: GetV1DraftsOrderEnum | undefined;
 }
 
 export interface GetV1DraftsDraftIdItemsRequest {
@@ -195,7 +190,7 @@ export interface GetV1SuppliesIdRequest {
      *   - `false` — ID поставки, если в `ID` передаёте ID поставки
      * 
      */
-    isPreorderID?: boolean;
+    isPreorderID?: boolean | undefined;
 }
 
 export interface GetV1SuppliesIdGoodsRequest {
@@ -206,18 +201,18 @@ export interface GetV1SuppliesIdGoodsRequest {
     /**
      * Количество записей в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * После какого элемента выдавать данные
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Поиск по:
      *   - `true` — ID заказа, если в `ID` передаёте ID заказа
      *   - `false` — ID поставки, если в `ID` передаёте ID поставки
      * 
      */
-    isPreorderID?: boolean;
+    isPreorderID?: boolean | undefined;
 }
 
 export interface GetV1SuppliesIdPackageRequest {
@@ -242,7 +237,7 @@ export interface PostV1AcceptanceOptionsRequest {
     /**
      * ID склада. <br> Если параметр не указан, возвращаются данные по всем складам.<br> **Максимум одно значение**
      */
-    warehouseID?: number;
+    warehouseID?: number | undefined;
 }
 
 export interface PostV1DraftsDraftIdItemsRequest {
@@ -264,11 +259,11 @@ export interface PostV1SuppliesRequest {
     /**
      * Количество записей в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * После какого элемента выдавать данные
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 /**
@@ -698,7 +693,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
      * Расхождения в поставке
      */
     async getV1SuppliesSupplyIdDiscrepanciesQuantityRaw(requestParameters: GetV1SuppliesSupplyIdDiscrepanciesQuantityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ModelsItemDiscrepancyResponse>>> {
@@ -709,7 +704,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
      * Расхождения в поставке
      */
     async getV1SuppliesSupplyIdDiscrepanciesQuantity(requestParameters: GetV1SuppliesSupplyIdDiscrepanciesQuantityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ModelsItemDiscrepancyResponse>> {

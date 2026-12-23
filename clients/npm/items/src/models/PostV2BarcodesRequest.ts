@@ -22,7 +22,7 @@ export interface PostV2BarcodesRequest {
     /**
      * Кол-во баркодов которые надо сгенерировать, максимальное доступное количество баркодов для генерации - `5 000`
      */
-    count?: number;
+    count?: number | undefined;
 }
 
 /**

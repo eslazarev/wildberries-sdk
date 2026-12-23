@@ -28,10 +28,10 @@ class BrandsResponseError(BaseModel):
     """
     BrandsResponseError
     """ # noqa: E501
-    title: StrictStr = Field(description="Заголовок ошибки")
-    detail: StrictStr = Field(description="Детали ошибки")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
-    request_id: StrictStr = Field(description="Уникальный ID запроса", alias="requestId")
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     errors: Optional[List[BrandsResponseErrorErrorsInner]] = None
     __properties: ClassVar[List[str]] = ["title", "detail", "origin", "requestId", "errors"]
 

@@ -30,7 +30,7 @@ class StocksWarehouseErrorInner(BaseModel):
     """ # noqa: E501
     data: Optional[List[StocksWarehouseErrorInnerDataInner]] = Field(default=None, description="Дополнительная информация об ошибке")
     code: StrictStr = Field(description="Код ошибки")
-    message: StrictStr = Field(description="Детали ошибки")
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     __properties: ClassVar[List[str]] = ["data", "code", "message"]
 
     model_config = ConfigDict(

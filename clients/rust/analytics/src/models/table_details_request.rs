@@ -41,17 +41,17 @@ pub struct TableDetailsRequest {
     /// Показать данные по поисковым запросам без учёта подменного артикула
     #[serde(rename = "includeSearchTexts", skip_serializing_if = "Option::is_none")]
     pub include_search_texts: Option<bool>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit")]
-    pub limit: u32,
-    /// После какого элемента выдавать данные
+    pub limit: i32,
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
-    pub offset: u32,
+    pub offset: i32,
 }
 
 impl TableDetailsRequest {
     /// Параметры запроса для пагинации по товарам в группе:   - `currentPeriod` — текущий период   - `pastPeriod` — предыдущий период для сравнения 
-    pub fn new(current_period: models::Period, order_by: models::OrderByMainAndDetails, position_cluster: PositionCluster, limit: u32, offset: u32) -> TableDetailsRequest {
+    pub fn new(current_period: models::Period, order_by: models::OrderByMainAndDetails, position_cluster: PositionCluster, limit: i32, offset: i32) -> TableDetailsRequest {
         TableDetailsRequest {
             current_period: Box::new(current_period),
             past_period: None,

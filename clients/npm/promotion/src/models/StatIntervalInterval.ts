@@ -22,11 +22,11 @@ export interface StatIntervalInterval {
     /**
      * Начало периода
      */
-    begin?: Date;
+    begin?: Date | undefined;
     /**
      * Конец периода
      */
-    end?: Date;
+    end?: Date | undefined;
 }
 
 /**

@@ -27,10 +27,10 @@ class MediaErrors(BaseModel):
     """
     MediaErrors
     """ # noqa: E501
-    additional_errors: Optional[Dict[str, Any]] = Field(default=None, description="Дополнительные ошибки", alias="additionalErrors")
-    data: Optional[Dict[str, Any]] = Field(default=None, description="Данные ошибки")
-    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
-    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText")
+    additional_errors: Optional[Any] = Field(description="Дополнительные ошибки", alias="additionalErrors", json_schema_extra={"examples": ["Additional errors"]})
+    data: Optional[Any] = Field(description="Данные ответа")
+    error: StrictBool = Field(description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: StrictStr = Field(description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
     __properties: ClassVar[List[str]] = ["additionalErrors", "data", "error", "errorText"]
 
     model_config = ConfigDict(

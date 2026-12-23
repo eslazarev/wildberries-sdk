@@ -22,11 +22,11 @@ export interface GetV1Advert200ResponseItemsInnerShowHoursInner {
     /**
      * Начало показа
      */
-    from?: number;
+    from?: number | undefined;
     /**
      * Конец показа
      */
-    to?: number;
+    to?: number | undefined;
 }
 
 /**

@@ -28,11 +28,11 @@ class StatsError(BaseModel):
     """
     Неправильный запрос
     """ # noqa: E501
-    title: StrictStr = Field(description="Заголовок ошибки")
-    status: StrictInt = Field(description="HTTP статус-код")
-    detail: StrictStr = Field(description="Детали ошибки")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
-    request_id: StrictStr = Field(description="ID запроса", alias="requestId")
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    status: StrictInt = Field(description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     errors: Optional[List[StatsErrorErrorsInner]] = None
     __properties: ClassVar[List[str]] = ["title", "status", "detail", "origin", "requestId", "errors"]
 

@@ -22,23 +22,23 @@ export interface PostV2GetCardsList200ResponseCardsInnerPhotosInner {
     /**
      * URL фото `900x1200`
      */
-    big?: string;
+    big?: string | undefined;
     /**
      * URL фото `248x328`
      */
-    c246x328?: string;
+    c246x328?: string | undefined;
     /**
      * URL фото `516x688`
      */
-    c516x688?: string;
+    c516x688?: string | undefined;
     /**
      * URL фото `600x600`
      */
-    square?: string;
+    square?: string | undefined;
     /**
      * URL фото `75x100`
      */
-    tm?: string;
+    tm?: string | undefined;
 }
 
 /**

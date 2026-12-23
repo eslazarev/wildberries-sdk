@@ -30,15 +30,15 @@ export interface RequestAlreadyExistsError {
     /**
      * 
      */
-    data?: RequestAlreadyExistsErrorData;
+    data?: RequestAlreadyExistsErrorData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

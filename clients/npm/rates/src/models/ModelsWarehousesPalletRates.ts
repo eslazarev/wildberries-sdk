@@ -30,19 +30,19 @@ export interface ModelsWarehousesPalletRates {
     /**
      * Валюта тарифов
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * Дата начала следующего тарифа
      */
-    dtNextPallet?: string;
+    dtNextPallet?: string | undefined;
     /**
      * Дата окончания последнего установленного тарифа
      */
-    dtTillMax?: string;
+    dtTillMax?: string | undefined;
     /**
      * Тарифы для монопаллет, сгруппированные по складам
      */
-    warehouseList?: Array<ModelsWarehousePalletRates> | null;
+    warehouseList?: Array<ModelsWarehousePalletRates> | null | undefined;
 }
 
 /**

@@ -30,11 +30,11 @@ export interface GetV1Claims200Response {
     /**
      * Заявки
      */
-    claims?: Array<GetV1Claims200ResponseClaimsInner>;
+    claims?: Array<GetV1Claims200ResponseClaimsInner> | undefined;
     /**
-     * Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+     * Количество элементов в ответе
      */
-    total?: number;
+    total?: number | undefined;
 }
 
 /**

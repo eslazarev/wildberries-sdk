@@ -27,7 +27,7 @@ type BrandsResponseError struct {
 	Detail string `json:"detail"`
 	// ID внутреннего сервиса WB
 	Origin string `json:"origin"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Errors []BrandsResponseErrorErrorsInner `json:"errors,omitempty"`
 }

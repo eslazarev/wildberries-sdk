@@ -42,7 +42,7 @@ export interface ResponsePublicViewerPublicErrorsTableListV2 {
     /**
      * Дополнительные ошибки
      */
-    additionalErrors: object | null;
+    additionalErrors: any | null;
 }
 
 /**

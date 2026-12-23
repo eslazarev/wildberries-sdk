@@ -55,12 +55,12 @@ export interface SearchReportGroupReqParams {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * Артикулы WB, по которым составить отчёт. Оставьте пустым, чтобы получить отчёт обо всех товарах
      * 
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации. Оставьте пустым, чтобы получить отчёт по всем предметам
      */
@@ -68,11 +68,11 @@ export interface SearchReportGroupReqParams {
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * 
      */
@@ -84,11 +84,11 @@ export interface SearchReportGroupReqParams {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
 }
 
 

@@ -22,15 +22,15 @@ export interface GetV1Question200ResponseDataAnswer {
     /**
      * Текст ответа
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Можно ли отредактировать ответ (`false` - нельзя, `true` - можно)
      */
-    editable?: boolean;
+    editable?: boolean | undefined;
     /**
      * Дата и время создания ответа
      */
-    createDate?: Date;
+    createDate?: Date | undefined;
 }
 
 /**

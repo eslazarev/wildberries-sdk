@@ -22,15 +22,15 @@ export interface SwaggerPublicErrorsCursorInput {
     /**
      * Количество пакетов в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Дата и время формирования последнего пакета в ответе на предыдущий запрос
      */
-    updatedAt?: Date;
+    updatedAt?: Date | undefined;
     /**
      * ID последнего пакета в ответе на предыдущий запрос
      */
-    batchUUID?: string;
+    batchUUID?: string | undefined;
 }
 
 /**

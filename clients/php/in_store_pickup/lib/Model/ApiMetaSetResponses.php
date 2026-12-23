@@ -57,7 +57,7 @@ class ApiMetaSetResponses implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $openAPITypes = [
-        'request_id' => 'mixed',
+        'request_id' => 'string',
         'results' => '\Wildberries\Sdk\InStorePickup\Model\ApiMetaSetResponse[]'
     ];
 
@@ -79,7 +79,7 @@ class ApiMetaSetResponses implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'request_id' => true,
+        'request_id' => false,
         'results' => false
     ];
 
@@ -281,8 +281,8 @@ class ApiMetaSetResponses implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['request_id'] === null && !$this->isNullableSetToNull('request_id')) {
-            $invalidProperties[] = "'request_id' is required";
+        if ($this->container['request_id'] === null) {
+            $invalidProperties[] = "'request_id' can't be null";
         }
         if ($this->container['results'] === null) {
             $invalidProperties[] = "'results' can't be null";
@@ -305,7 +305,7 @@ class ApiMetaSetResponses implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets request_id
      *
-     * @return mixed|null
+     * @return string
      */
     public function getRequestId()
     {
@@ -315,21 +315,14 @@ class ApiMetaSetResponses implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets request_id
      *
-     * @param mixed|null $request_id Уникальный ID запроса
+     * @param string $request_id ID запроса
      *
      * @return self
      */
     public function setRequestId($request_id)
     {
         if (is_null($request_id)) {
-            array_push($this->openAPINullablesSetToNull, 'request_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('request_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable request_id cannot be null');
         }
         $this->container['request_id'] = $request_id;
 

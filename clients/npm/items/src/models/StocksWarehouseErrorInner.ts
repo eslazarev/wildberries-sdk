@@ -30,13 +30,13 @@ export interface StocksWarehouseErrorInner {
     /**
      * Дополнительная информация об ошибке
      */
-    data?: Array<StocksWarehouseErrorInnerDataInner>;
+    data?: Array<StocksWarehouseErrorInnerDataInner> | undefined;
     /**
      * Код ошибки
      */
     code: string;
     /**
-     * Детали ошибки
+     * Описание ошибки
      */
     message: string;
 }

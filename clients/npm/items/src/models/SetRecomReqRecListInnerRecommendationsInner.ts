@@ -22,7 +22,7 @@ export interface SetRecomReqRecListInnerRecommendationsInner {
     /**
      * Артикул WB рекомендуемого товара
      */
-    recomNm?: number;
+    recomNm?: number | undefined;
     /**
      * Позиция товара в списке рекомендаций.
      * 
@@ -35,7 +35,7 @@ export interface SetRecomReqRecListInnerRecommendationsInner {
      *    - при добавлении (`replace: false`) — в конец списка существующих рекомендаций, сохраняя порядок из массива `recommendations`
      * 
      */
-    sort?: number;
+    sort?: number | undefined;
 }
 
 /**

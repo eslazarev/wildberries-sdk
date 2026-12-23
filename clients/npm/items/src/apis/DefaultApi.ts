@@ -119,11 +119,6 @@ import {
     GetV2ObjectAll200ResponseToJSON,
 } from '../models/GetV2ObjectAll200Response';
 import {
-    type GetV2ObjectAll403Response,
-    GetV2ObjectAll403ResponseFromJSON,
-    GetV2ObjectAll403ResponseToJSON,
-} from '../models/GetV2ObjectAll403Response';
-import {
     type GetV2ObjectCharcsSubjectId200Response,
     GetV2ObjectCharcsSubjectId200ResponseFromJSON,
     GetV2ObjectCharcsSubjectId200ResponseToJSON,
@@ -163,6 +158,11 @@ import {
     GetV3DbwWarehousesWarehouseIdContacts200ResponseFromJSON,
     GetV3DbwWarehousesWarehouseIdContacts200ResponseToJSON,
 } from '../models/GetV3DbwWarehousesWarehouseIdContacts200Response';
+import {
+    type GetV3MediaTaskIdStatus200Response,
+    GetV3MediaTaskIdStatus200ResponseFromJSON,
+    GetV3MediaTaskIdStatus200ResponseToJSON,
+} from '../models/GetV3MediaTaskIdStatus200Response';
 import {
     type MediaErrors,
     MediaErrorsFromJSON,
@@ -467,7 +467,7 @@ export interface GetV1BrandsRequest {
     /**
      * Параметр пагинации. Используйте значение `next` из ответа, чтобы получить следующий пакет данных
      */
-    next?: number;
+    next?: number | undefined;
 }
 
 export interface GetV2BufferGoodsTaskRequest {
@@ -482,7 +482,7 @@ export interface GetV2BufferGoodsTaskRequest {
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV2BufferTasksRequest {
@@ -502,7 +502,7 @@ export interface GetV2DirectoryColorsRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2DirectoryCountriesRequest {
@@ -515,7 +515,7 @@ export interface GetV2DirectoryCountriesRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2DirectoryKindsRequest {
@@ -528,7 +528,7 @@ export interface GetV2DirectoryKindsRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2DirectoryOkpdRequest {
@@ -539,26 +539,26 @@ export interface GetV2DirectoryOkpdRequest {
     /**
      * Поиск по фрагменту кода ОКПД2. Работает только в паре с `subjectId`. Укажите первые цифры кода через точку, чтобы найти код по этому фрагменту
      */
-    search?: string;
+    search?: string | undefined;
     /**
      * Язык полей ответа:
      *   - `ru` — русский
      * 
      */
-    locale?: GetV2DirectoryOkpdLocaleEnum;
+    locale?: GetV2DirectoryOkpdLocaleEnum | undefined;
 }
 
 export interface GetV2DirectoryOkpdAllRequest {
     /**
      * Поиск по фрагменту кода ОКПД2. Укажите первые цифры кода через точку, чтобы найти код по этому фрагменту
      */
-    search?: number;
+    search?: number | undefined;
     /**
      * Язык полей ответа:
      *   - `ru` — русский
      * 
      */
-    locale?: GetV2DirectoryOkpdAllLocaleEnum;
+    locale?: GetV2DirectoryOkpdAllLocaleEnum | undefined;
 }
 
 export interface GetV2DirectorySeasonsRequest {
@@ -571,7 +571,7 @@ export interface GetV2DirectorySeasonsRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2DirectoryTnvedRequest {
@@ -582,7 +582,7 @@ export interface GetV2DirectoryTnvedRequest {
     /**
      * Поиск по коду ТН ВЭД. Работает только в паре с `subjectID`
      */
-    search?: number;
+    search?: number | undefined;
     /**
      * Язык полей ответа:
      *   - `ru` — русский
@@ -592,21 +592,21 @@ export interface GetV2DirectoryTnvedRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2DirectoryTnvedAllRequest {
     /**
      * Поиск по первым цифрам кода ТН ВЭД. Укажите не более 10 символов
      */
-    search?: number;
+    search?: number | undefined;
     /**
      * Язык полей ответа:
      *   - `ru` — русский
      *   - `en` — английский
      * 
      */
-    locale?: GetV2DirectoryTnvedAllLocaleEnum;
+    locale?: GetV2DirectoryTnvedAllLocaleEnum | undefined;
 }
 
 export interface GetV2DirectoryVatRequest {
@@ -619,7 +619,7 @@ export interface GetV2DirectoryVatRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2HistoryGoodsTaskRequest {
@@ -634,7 +634,7 @@ export interface GetV2HistoryGoodsTaskRequest {
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV2HistoryTasksRequest {
@@ -652,11 +652,11 @@ export interface GetV2ListGoodsFilterRequest {
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Артикул WB для поиска товара
      */
-    filterNmID?: number;
+    filterNmID?: number | undefined;
 }
 
 export interface GetV2ListGoodsSizeNmRequest {
@@ -671,7 +671,7 @@ export interface GetV2ListGoodsSizeNmRequest {
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV2ObjectAllRequest {
@@ -684,23 +684,23 @@ export interface GetV2ObjectAllRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
     /**
      * Поиск по названию предмета (Носки), поиск работает по подстроке, искать можно на любом из поддерживаемых языков
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Количество предметов, максимум 1000
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * ID родительской категории предмета
      */
-    parentID?: number;
+    parentID?: number | undefined;
 }
 
 export interface GetV2ObjectCharcsSubjectIdRequest {
@@ -717,7 +717,7 @@ export interface GetV2ObjectCharcsSubjectIdRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2ObjectParentAllRequest {
@@ -730,7 +730,7 @@ export interface GetV2ObjectParentAllRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV2QuarantineGoodsRequest {
@@ -741,7 +741,7 @@ export interface GetV2QuarantineGoodsRequest {
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV3DbwWarehousesWarehouseIdContactsRequest {
@@ -749,6 +749,16 @@ export interface GetV3DbwWarehousesWarehouseIdContactsRequest {
      * ID склада продавца
      */
     warehouseId: number;
+}
+
+export interface GetV3MediaTaskIdStatusRequest {
+    /**
+     * ID задания на загрузку из ответов методов загрузки:
+     *   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)
+     *   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+     * 
+     */
+    taskId: string;
 }
 
 export interface PatchV2TagIdOperationRequest {
@@ -766,7 +776,7 @@ export interface PostV1RecommendationsListRequest {
     /**
      * 
      */
-    getRecomReq?: GetRecomReq;
+    getRecomReq?: GetRecomReq | undefined;
 }
 
 export interface PostV1RecommendationsSetRequest {
@@ -811,14 +821,14 @@ export interface PostV2CardsErrorListRequest {
      * Не используется в песочнице
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface PostV2CardsMoveNmOperationRequest {
     /**
      * 
      */
-    postV2CardsMoveNmRequest?: PostV2CardsMoveNmRequest;
+    postV2CardsMoveNmRequest?: PostV2CardsMoveNmRequest | undefined;
 }
 
 export interface PostV2CardsRecoverRequest {
@@ -832,21 +842,21 @@ export interface PostV2CardsUpdateRequest {
     /**
      * 
      */
-    postV2CardsUpdateRequestInner?: Array<PostV2CardsUpdateRequestInner>;
+    postV2CardsUpdateRequestInner?: Array<PostV2CardsUpdateRequestInner> | undefined;
 }
 
 export interface PostV2CardsUploadRequest {
     /**
      * 
      */
-    postV2CardsUploadRequestInner?: Array<PostV2CardsUploadRequestInner>;
+    postV2CardsUploadRequestInner?: Array<PostV2CardsUploadRequestInner> | undefined;
 }
 
 export interface PostV2CardsUploadAddOperationRequest {
     /**
      * 
      */
-    postV2CardsUploadAddRequest?: PostV2CardsUploadAddRequest;
+    postV2CardsUploadAddRequest?: PostV2CardsUploadAddRequest | undefined;
 }
 
 export interface PostV2GetCardsListOperationRequest {
@@ -863,7 +873,7 @@ export interface PostV2GetCardsListOperationRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface PostV2GetCardsTrashOperationRequest {
@@ -880,7 +890,7 @@ export interface PostV2GetCardsTrashOperationRequest {
      * Не используется в песочнице. Данные песочницы возвращаются только на русском языке
      * 
      */
-    locale?: PostV2GetCardsTrashOperationLocaleEnum;
+    locale?: PostV2GetCardsTrashOperationLocaleEnum | undefined;
 }
 
 export interface PostV2ListGoodsFilterOperationRequest {
@@ -931,16 +941,13 @@ export interface PostV3MediaFileRequest {
      */
     xNmId: string;
     /**
-     * Номер медиафайла на загрузку, начинается с `1`. При загрузке видео всегда указывайте `1`.
-     * 
-     * Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
-     * 
+     * Номер медиафайла на загрузку, начинается с `1`. При загрузке видео всегда указывайте `1`.<br>Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
      */
     xPhotoNumber: number;
     /**
      * 
      */
-    uploadfile?: Blob;
+    uploadfile: Blob;
 }
 
 export interface PostV3MediaSaveOperationRequest {
@@ -987,7 +994,7 @@ export interface PutV3StocksWarehouseIdOperationRequest {
     /**
      * 
      */
-    putV3StocksWarehouseIdRequest?: PutV3StocksWarehouseIdRequest;
+    putV3StocksWarehouseIdRequest?: PutV3StocksWarehouseIdRequest | undefined;
 }
 
 export interface PutV3WarehousesWarehouseIdOperationRequest {
@@ -2424,6 +2431,57 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getV3MediaTaskIdStatus without sending the request
+     */
+    async getV3MediaTaskIdStatusRequestOpts(requestParameters: GetV3MediaTaskIdStatusRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['taskId'] == null) {
+            throw new runtime.RequiredError(
+                'taskId',
+                'Required parameter "taskId" was null or undefined when calling getV3MediaTaskIdStatus().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["Authorization"] = await this.configuration.apiKey("Authorization"); // HeaderApiKey authentication
+        }
+
+
+        let urlPath = `/api/content/v3/media/{taskId}/status`;
+        urlPath = urlPath.replace('{taskId}', encodeURIComponent(String(requestParameters['taskId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает статус загрузки медиафайлов. <br><br> Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше. <br><br> Статус может быть только `success`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов | </div> 
+     * Проверить статус загрузки медиафайлов
+     */
+    async getV3MediaTaskIdStatusRaw(requestParameters: GetV3MediaTaskIdStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetV3MediaTaskIdStatus200Response>> {
+        const requestOptions = await this.getV3MediaTaskIdStatusRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GetV3MediaTaskIdStatus200ResponseFromJSON(jsonValue));
+    }
+
+    /**
+     *  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает статус загрузки медиафайлов. <br><br> Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше. <br><br> Статус может быть только `success`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов | </div> 
+     * Проверить статус загрузки медиафайлов
+     */
+    async getV3MediaTaskIdStatus(requestParameters: GetV3MediaTaskIdStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetV3MediaTaskIdStatus200Response> {
+        const response = await this.getV3MediaTaskIdStatusRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getV3Offices without sending the request
      */
     async getV3OfficesRequestOpts(): Promise<runtime.RequestOpts> {
@@ -3572,6 +3630,13 @@ export class DefaultApi extends runtime.BaseAPI {
             );
         }
 
+        if (requestParameters['uploadfile'] == null) {
+            throw new runtime.RequiredError(
+                'uploadfile',
+                'Required parameter "uploadfile" was null or undefined when calling postV3MediaFile().'
+            );
+        }
+
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -3617,7 +3682,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+     * Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
      * Загрузить медиафайл
      */
     async postV3MediaFileRaw(requestParameters: PostV3MediaFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV3MediaFile200Response>> {
@@ -3628,7 +3693,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+     * Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
      * Загрузить медиафайл
      */
     async postV3MediaFile(requestParameters: PostV3MediaFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3MediaFile200Response> {
@@ -3670,7 +3735,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700×900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
      * Загрузить медиафайлы по ссылкам
      */
     async postV3MediaSaveRaw(requestParameters: PostV3MediaSaveOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostV3MediaFile200Response>> {
@@ -3681,7 +3746,7 @@ export class DefaultApi extends runtime.BaseAPI {
     }
 
     /**
-     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700×900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+     * Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href=\'/sandbox\'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
      * Загрузить медиафайлы по ссылкам
      */
     async postV3MediaSave(requestParameters: PostV3MediaSaveOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostV3MediaFile200Response> {

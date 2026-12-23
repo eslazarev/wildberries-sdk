@@ -22,7 +22,7 @@ export interface Model400Response {
     /**
      * 
      */
-    error?: string;
+    error?: string | undefined;
 }
 
 /**

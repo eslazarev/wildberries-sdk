@@ -44,19 +44,19 @@ export interface TableGroupRequestSt {
     /**
      * Список артикулов WB для фильтрации
      */
-    nmIDs?: Array<number>;
+    nmIDs?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIDs?: Array<number>;
+    subjectIDs?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIDs?: Array<number>;
+    tagIDs?: Array<number> | undefined;
     /**
      * 
      */
@@ -85,11 +85,11 @@ export interface TableGroupRequestSt {
      */
     orderBy: TableOrderBy;
     /**
-     * Количество групп в ответе
+     * Количество элементов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
-     * После какого элемента выдавать данные
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
     offset: number;
 }

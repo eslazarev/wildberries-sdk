@@ -28,7 +28,7 @@ class UpdateBlocked(BaseModel):
     UpdateBlocked
     """ # noqa: E501
     code: StrictStr = Field(description="Код ошибки")
-    message: StrictStr = Field(description="Детали ошибки")
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     __properties: ClassVar[List[str]] = ["code", "message"]
 
     model_config = ConfigDict(

@@ -38,7 +38,7 @@ export interface GetRecomResDataInner {
     /**
      * Дата и время последнего обновления рекомендаций
      */
-    updatedAt?: Date | null;
+    updatedAt?: Date | null | undefined;
     /**
      * Количество изображений в карточке товара
      */

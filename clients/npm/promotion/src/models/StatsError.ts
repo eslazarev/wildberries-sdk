@@ -50,7 +50,7 @@ export interface StatsError {
     /**
      * 
      */
-    errors?: Array<StatsErrorErrorsInner>;
+    errors?: Array<StatsErrorErrorsInner> | undefined;
 }
 
 /**

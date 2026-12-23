@@ -44,15 +44,15 @@ export interface V0BidRecommendationBase {
     /**
      * 
      */
-    competitiveBid?: V0BidRecommendationBaseBidCompetitiveBid;
+    competitiveBid?: V0BidRecommendationBaseBidCompetitiveBid | undefined;
     /**
      * 
      */
-    leadersBid?: V0BidRecommendationBaseBidLeadersBid;
+    leadersBid?: V0BidRecommendationBaseBidLeadersBid | undefined;
     /**
      * 
      */
-    top2?: V0BidRecommendationBaseBidTop2;
+    top2?: V0BidRecommendationBaseBidTop2 | undefined;
 }
 
 /**

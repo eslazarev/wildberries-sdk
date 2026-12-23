@@ -22,15 +22,15 @@ export interface Warehouse {
     /**
      * Название склада продавца
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * ID склада WB
      */
-    officeId?: number;
+    officeId?: number | undefined;
     /**
      * ID склада продавца
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Тип товара:
      *   - `1` — малогабаритный товар (МГТ)
@@ -38,7 +38,7 @@ export interface Warehouse {
      *   - `3` — крупногабаритный товар (КГТ+)
      * 
      */
-    cargoType?: WarehouseCargoTypeEnum;
+    cargoType?: WarehouseCargoTypeEnum | undefined;
     /**
      * Тип доставки, который принимает склад:
      *   - `1` — доставка на склад WB (FBS)
@@ -48,7 +48,7 @@ export interface Warehouse {
      *   - `6` — экспресс-доставка силами продавца (ЕDBS)
      * 
      */
-    deliveryType?: WarehouseDeliveryTypeEnum;
+    deliveryType?: WarehouseDeliveryTypeEnum | undefined;
     /**
      * Склад удаляется:
      *   - `false` — нет
@@ -57,7 +57,7 @@ export interface Warehouse {
      * После удаления склад пропадёт из списка
      * 
      */
-    isDeleting?: boolean;
+    isDeleting?: boolean | undefined;
     /**
      * Данные склада обновляются:
      *   - `false` — нет
@@ -66,7 +66,7 @@ export interface Warehouse {
      * Обновление данных может занимать несколько минут
      * 
      */
-    isProcessing?: boolean;
+    isProcessing?: boolean | undefined;
 }
 
 

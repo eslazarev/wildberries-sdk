@@ -25,7 +25,7 @@ type StocksWarehouseErrorInner struct {
 	Data []StocksWarehouseErrorInnerDataInner `json:"data,omitempty"`
 	// Код ошибки
 	Code string `json:"code"`
-	// Детали ошибки
+	// Описание ошибки
 	Message string `json:"message"`
 }
 

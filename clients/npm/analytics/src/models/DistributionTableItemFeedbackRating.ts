@@ -26,7 +26,7 @@ export interface DistributionTableItemFeedbackRating {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
     /**
      * Сколько процентов товаров этого предмета у других продавцов имеют рейтинг ниже, чем у этого товара
      */

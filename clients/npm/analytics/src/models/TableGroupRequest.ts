@@ -58,23 +58,23 @@ export interface TableGroupRequest {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * Список артикулов WB для фильтрации
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * 
      */
@@ -86,17 +86,17 @@ export interface TableGroupRequest {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
     /**
-     * Количество групп товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      */
     limit: number;
     /**
-     * После какого элемента выдавать данные
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
     offset: number;
 }

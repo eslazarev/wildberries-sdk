@@ -24,7 +24,7 @@ export interface SwaggerPublicErrorsOrderV2 {
      * - `true` — сортировка по возрастанию
      * 
      */
-    ascending?: boolean;
+    ascending?: boolean | undefined;
 }
 
 /**

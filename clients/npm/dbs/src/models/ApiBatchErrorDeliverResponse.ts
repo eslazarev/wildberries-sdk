@@ -28,12 +28,9 @@ import {
  */
 export interface ApiBatchErrorDeliverResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     * 
+     * Внутренний код ошибки
      */
-    code?: number;
+    code?: number | undefined;
     /**
      * - `NotFound` — сборочное задание не найдено
      * - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
@@ -41,11 +38,11 @@ export interface ApiBatchErrorDeliverResponse {
      * - `MetaValidationFail` — ошибки валидации идентификатора маркировки
      * 
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * Детали ошибки валидации идентификаторов маркировки
      */
-    metaDetails?: Array<ApiBatchErrorDeliverResponseMetaDetailsInner>;
+    metaDetails?: Array<ApiBatchErrorDeliverResponseMetaDetailsInner> | undefined;
 }
 
 /**

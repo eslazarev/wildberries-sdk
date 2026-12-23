@@ -34,7 +34,7 @@ export interface ModelsBox {
     /**
      * ID стикера упаковки
      */
-    packageId?: string;
+    packageId?: string | undefined;
     /**
      * Суммарное количество товара в упаковке, шт
      */

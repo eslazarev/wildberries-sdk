@@ -22,11 +22,11 @@ export interface GetV2CardsLimits200ResponseData {
     /**
      * Количество бесплатных лимитов
      */
-    freeLimits?: number;
+    freeLimits?: number | undefined;
     /**
      * Количество оплаченных лимитов
      */
-    paidLimits?: number;
+    paidLimits?: number | undefined;
 }
 
 /**

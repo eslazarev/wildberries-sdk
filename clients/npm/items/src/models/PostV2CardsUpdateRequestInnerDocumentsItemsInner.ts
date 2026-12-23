@@ -33,45 +33,45 @@ export interface PostV2CardsUpdateRequestInnerDocumentsItemsInner {
      *   - `9` — Регистрационное удостоверение (РУ) на лекарственные препараты. Можно указать для `charcID`: 1897013, 15004284
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Номер документа
      */
-    number?: string;
+    number?: string | undefined;
     /**
      * Дополнительный номер документа
      */
-    productNumber?: string;
+    productNumber?: string | undefined;
     /**
      * Торговое наименование
      */
-    tradeName?: string;
+    tradeName?: string | undefined;
     /**
      * Представитель изготовителя медицинского изделия
      */
-    applicant?: string;
+    applicant?: string | undefined;
     /**
      * Дата и время начала срока действия документа
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Дата и время окончания срока действия документа
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Бессрочный ли документ:
      *   - `true` — да, документ бессрочный
      *   - `false` — нет, у документа есть срок действия
      * 
      */
-    isEndless?: boolean;
+    isEndless?: boolean | undefined;
     /**
      * ID документа, прикреплённого к карточке. <br>
      * Укажите `id`, чтобы внести изменения в прикреплённый ранее документ. ID документа указан в [списке карточек товаров](/item-management#tag/listings/operation/postV2GetCardsList). <br>
      * Чтобы добавить новый документ, указывать `id` не нужно.
      * 
      */
-    id?: string;
+    id?: string | undefined;
 }
 
 /**

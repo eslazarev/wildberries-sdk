@@ -22,11 +22,11 @@ export interface Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner {
     /**
      * Идентификатор маркировки
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * Значение идентификатора маркировки
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * [Статус проверки](/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs):
      * - `imei`
@@ -72,7 +72,7 @@ export interface Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner {
      *   - `required` — Маркировка обязательна и не закреплена за сборочным заданием
      * 
      */
-    decision?: string;
+    decision?: string | undefined;
 }
 
 /**

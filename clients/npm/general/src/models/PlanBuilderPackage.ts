@@ -30,15 +30,15 @@ export interface PlanBuilderPackage {
     /**
      * ID пакета
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Код пакета
      */
-    slug?: string;
+    slug?: string | undefined;
     /**
      * Название пакета на языке из параметра `locale`
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Статус пакета:
      *   - `active` — активен
@@ -46,27 +46,27 @@ export interface PlanBuilderPackage {
      *   - `pendingDeactivation` — отключён, перестанет работать с 00:00 следующего дня
      * 
      */
-    status?: PlanBuilderPackageStatusEnum;
+    status?: PlanBuilderPackageStatusEnum | undefined;
     /**
      * Дата активации пакета
      */
-    activatedAt?: Date;
+    activatedAt?: Date | undefined;
     /**
      * Дата окончания минимального срока действия пакета. До этого дня пакет опций нельзя отключить
      */
-    expiresAt?: Date;
+    expiresAt?: Date | undefined;
     /**
      * Комиссия за пакет, % от оборота
      */
-    commissionRate?: number;
+    commissionRate?: number | undefined;
     /**
      * Минимальный срок действия пакета в днях
      */
-    periodDuration?: number;
+    periodDuration?: number | undefined;
     /**
      * Опции, которые входят в пакет
      */
-    options?: Array<PlanBuilderOptionShort>;
+    options?: Array<PlanBuilderOptionShort> | undefined;
 }
 
 

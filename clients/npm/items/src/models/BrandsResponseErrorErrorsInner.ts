@@ -20,17 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface BrandsResponseErrorErrorsInner {
     /**
-     * Текст ошибки
+     * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * Параметр, где произошла ошибка
      */
-    location?: string;
+    location?: string | undefined;
     /**
      * Значение параметра, где произошла ошибка
      */
-    value?: any | null;
+    value?: any | null | undefined;
 }
 
 /**

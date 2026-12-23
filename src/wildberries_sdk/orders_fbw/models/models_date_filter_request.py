@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -27,8 +28,8 @@ class ModelsDateFilterRequest(BaseModel):
     """
     ModelsDateFilterRequest
     """ # noqa: E501
-    var_from: Optional[StrictStr] = Field(default=None, description="Дата начала периода", alias="from")
-    till: Optional[StrictStr] = Field(default=None, description="Дата окончания периода")
+    var_from: Optional[date] = Field(default=None, description="Дата начала периода", alias="from", json_schema_extra={"examples": ["2024-10-01"]})
+    till: Optional[date] = Field(default=None, description="Дата окончания периода", json_schema_extra={"examples": ["2024-10-31"]})
     type: StrictStr = Field(description="Тип дат:   - `factDate` — дата фактической отгрузки поставки   - `createDate` — дата создания поставки   - `supplyDate` — плановая дата отгрузки поставки   - `updatedDate` — дата изменения поставки ")
     __properties: ClassVar[List[str]] = ["from", "till", "type"]
 

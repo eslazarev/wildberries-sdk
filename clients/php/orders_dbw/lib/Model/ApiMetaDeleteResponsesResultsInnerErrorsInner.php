@@ -315,7 +315,7 @@ class ApiMetaDeleteResponsesResultsInnerErrorsInner implements ModelInterface, A
     /**
      * Sets code
      *
-     * @param int $code Код ошибки:   - `404`   - `409`
+     * @param int $code Внутренний код ошибки
      *
      * @return self
      */

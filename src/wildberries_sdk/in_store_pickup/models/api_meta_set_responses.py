@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List
 from wildberries_sdk.in_store_pickup.models.api_meta_set_response import ApiMetaSetResponse
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +28,7 @@ class ApiMetaSetResponses(BaseModel):
     """
     ApiMetaSetResponses
     """ # noqa: E501
-    request_id: Optional[Any] = Field(description="Уникальный ID запроса", alias="requestId", json_schema_extra={"examples": ["f1787bd2d1fdс35d6f537316514у4a05"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     results: List[ApiMetaSetResponse]
     __properties: ClassVar[List[str]] = ["requestId", "results"]
 
@@ -77,11 +77,6 @@ class ApiMetaSetResponses(BaseModel):
             for _item_results in self.results:
                 _items.append(_item_results.to_dict() if _item_results is not None else None)
             _dict['results'] = _items
-        # set to None if request_id (nullable) is None
-        # and model_fields_set contains the field
-        if self.request_id is None and "request_id" in self.model_fields_set:
-            _dict['requestId'] = None
-
         return _dict
 
     @classmethod

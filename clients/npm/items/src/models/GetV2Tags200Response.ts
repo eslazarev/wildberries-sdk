@@ -30,19 +30,19 @@ export interface GetV2Tags200Response {
     /**
      * 
      */
-    data?: GetV2Tags200ResponseData;
+    data?: GetV2Tags200ResponseData | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

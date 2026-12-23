@@ -27,11 +27,11 @@ class Response400(BaseModel):
     """
     Response400
     """ # noqa: E501
-    detail: StrictStr = Field(description="Детали ошибки")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["camp-api-public-cache"]})
-    request_id: StrictStr = Field(description="Уникальный ID запроса", json_schema_extra={"examples": ["6023d2950af564838f9b44a279d2140c"]})
-    status: StrictInt = Field(description="HTTP статус-код", json_schema_extra={"examples": [400]})
-    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["invalid payload"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: StrictStr = Field(description="ID запроса", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    status: StrictInt = Field(description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["detail", "origin", "request_id", "status", "title"]
 
     model_config = ConfigDict(

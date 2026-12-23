@@ -29,9 +29,9 @@ type ArhiveOrderError400 struct {
 	Errors []ArhiveOrderError400ErrorsInner `json:"errors,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
-	// HTTP статус-код ответа
+	// HTTP статус-код
 	Status *int32 `json:"status,omitempty"`
 	// Заголовок ошибки
 	Title string `json:"title"`

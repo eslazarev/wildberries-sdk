@@ -34,9 +34,9 @@ type ItemsRequest struct {
 	// Скрыть удалённые товары
 	SkipDeletedNm *bool `json:"skipDeletedNm,omitempty"`
 	OrderBy *OrderBy `json:"orderBy,omitempty"`
-	// Количество карточек товара в ответе
+	// Количество элементов на одной странице (пагинация)
 	Limit *int32 `json:"limit,omitempty"`
-	// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+	// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
 	Offset *int32 `json:"offset,omitempty"`
 }
 

@@ -30,19 +30,19 @@ export interface ResponseItemList {
     /**
      * Данные ответа
      */
-    data?: object | null;
+    data?: any | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * 
      */
-    additionalErrors?: ResponseItemListAdditionalErrors;
+    additionalErrors?: ResponseItemListAdditionalErrors | undefined;
 }
 
 /**

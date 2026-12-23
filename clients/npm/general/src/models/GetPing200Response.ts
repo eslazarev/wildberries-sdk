@@ -22,11 +22,11 @@ export interface GetPing200Response {
     /**
      * Timestamp запроса
      */
-    tS?: string;
+    tS?: string | undefined;
     /**
      * Статус
      */
-    status?: GetPing200ResponseStatusEnum;
+    status?: GetPing200ResponseStatusEnum | undefined;
 }
 
 

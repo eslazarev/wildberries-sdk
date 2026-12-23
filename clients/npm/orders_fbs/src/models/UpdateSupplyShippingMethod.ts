@@ -22,9 +22,9 @@ export interface UpdateSupplyShippingMethod {
     /**
      * Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)
      */
-    shippingDt?: string;
+    shippingDt?: string | undefined;
     /**
-     * ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+     * ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
      */
     shippingPointId: number;
     /**

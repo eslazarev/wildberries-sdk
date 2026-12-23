@@ -43,14 +43,13 @@ export function GetV1Notifications403ResponseFromJSONTyped(json: any, ignoreDisc
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponse4XX(json)) {
-        return Response4XXFromJSONTyped(json, true);
-    }
-    if (instanceOfSellerNotificationsError(json)) {
-        return SellerNotificationsErrorFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponse4XX(json)) {
+            return Response4XXFromJSONTyped(json, true);
+        }
+        if (instanceOfSellerNotificationsError(json)) {
+            return SellerNotificationsErrorFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function GetV1Notifications403ResponseToJSONTyped(value?: GetV1Notificati
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponse4XX(value)) {
-        return Response4XXToJSON(value as Response4XX);
-    }
-    if (instanceOfSellerNotificationsError(value)) {
-        return SellerNotificationsErrorToJSON(value as SellerNotificationsError);
+    if (typeof value === 'object') {
+        if (instanceOfResponse4XX(value)) {
+            return Response4XXToJSON(value as Response4XX);
+        }
+        if (instanceOfSellerNotificationsError(value)) {
+            return SellerNotificationsErrorToJSON(value as SellerNotificationsError);
+        }
     }
     return {};
 }

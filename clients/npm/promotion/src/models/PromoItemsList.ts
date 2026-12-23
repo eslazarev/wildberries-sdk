@@ -22,34 +22,34 @@ export interface PromoItemsList {
     /**
      * Артикул WB
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Участвует в акции:
      *   - `true` — да
      *   - `false` — нет
      * 
      */
-    inAction?: boolean;
+    inAction?: boolean | undefined;
     /**
      * Текущая розничная цена
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Валюта в формате ISO 4217
      */
-    currencyCode?: string;
+    currencyCode?: string | undefined;
     /**
      * Плановая цена (цена во время акции)
      */
-    planPrice?: number;
+    planPrice?: number | undefined;
     /**
      * Текущая скидка
      */
-    discount?: number;
+    discount?: number | undefined;
     /**
      * Рекомендуемая скидка для участия в акции
      */
-    planDiscount?: number;
+    planDiscount?: number | undefined;
 }
 
 /**

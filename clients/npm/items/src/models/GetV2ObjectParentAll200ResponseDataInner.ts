@@ -22,15 +22,15 @@ export interface GetV2ObjectParentAll200ResponseDataInner {
     /**
      * Название категории
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * ID родительской категории
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Виден на сайте
      */
-    isVisible?: boolean;
+    isVisible?: boolean | undefined;
 }
 
 /**

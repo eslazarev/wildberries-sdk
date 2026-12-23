@@ -1273,8 +1273,8 @@ paths:
                   | BrandName | string | string  | Бренд |\n| SizeName | string\t\
                   | string | Название размера |\n| ChrtID | integer | uint64 | ID\
                   \ размера |\n| RegionName | string\t| string | [Страна отгрузки\
-                  ](/release-notes?id=605) |\n| OfficeName | string\t| string | [Н\
-                  азвание склада](/release-notes?id=605) |\n| Availability | string\t\
+                  ](/release-notes?id=628) |\n| OfficeName | string\t| string | [Н\
+                  азвание склада](/release-notes?id=628) |\n| Availability | string\t\
                   | enum | Доступность товара |\n| OrdersCount | integer\t| uint64\
                   \ | Заказы, шт. |\n| OrdersSum | integer\t| uint64 | Заказы, сум\
                   ма |\n| BuyoutCount | integer\t| uint64 | Выкупы, шт. |\n| BuyoutSum\
@@ -1308,7 +1308,7 @@ paths:
                   вание предмета |\n| BrandName | string | string  | Бренд |\n| SizeName\
                   \ | string\t| string | Название размера |\n| ChrtID | integer |\
                   \ uint64 | ID размера |\n| OfficeName | string\t| string | [Назв\
-                  ание склада](/release-notes?id=605) |\n| DD.MM.YYYY | integer| uint64\
+                  ание склада](/release-notes?id=628) |\n| DD.MM.YYYY | integer| uint64\
                   \ | Остаток по состоянию на 23:59 дня в заголовке. Столбцы форми\
                   руются динамически в зависимости от переданного в запросе период\
                   а. Каждому дню периода соответствует один столбец. Если товара н\
@@ -2342,9 +2342,13 @@ paths:
         1. Товар имеет размеры и `"includeOffice":true`, тогда в ответе будут данные об остатках по каждому из размеров с вложенной детализацией по складам.
         2. Товар имеет размеры и `"includeOffice":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам.
         3. Товар не имеет размера и `"includeOffice":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров.
-        4. Товар не имеет размера и `"includeOffice":false`, тогда тело ответа будет пустым.<br></br>
-        Товар не имеет размера, если у него единственный размер с `"techSize":"0"`. В ответах метода получения данных по [товарам](/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `"hasSizes":false`.<br></br>
-        Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"officeName":""`.<br><br>
+        4. Товар не имеет размера и `"includeOffice":false`, тогда тело ответа будет пустым.
+        <br><br>
+        Товар не имеет размера, если у него единственный размер с `"techSize":"0"`. В ответах метода получения данных по [товарам](/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `"hasSizes":false`.
+
+        Данные возвращаются без детализации по конкретным складам:
+          - по складам продавца — `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"officeName":""`
+          - по ПФЦ — `"regionName":"Склад ПФЦ"` и `"officeName":"Склад ПФЦ"`
 
         Данные отчёта обновляются 1 раз в 2 часа.
 
@@ -2445,7 +2449,9 @@ paths:
       description: |
         Метод формирует набор данных об остатках по складам.
         <br><br>
-        Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"offices":[]`.<br><br>
+        Данные возвращаются без детализации по конкретным складам:
+          - по складам продавца — `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"offices":[]`
+          - по ПФЦ — `"regionName":"Склад ПФЦ"` и `"offices":[]`
 
         Данные отчёта обновляются 1 раз в 2 часа.
 
@@ -2791,8 +2797,8 @@ components:
       description: ""
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,RegionName,OfficeName,Availability,OrdersCount,OrdersSum,BuyoutCount,BuyoutSum,BuyoutPercent,AvgOrders,StockCount,StockSum,SaleRate,AvgStockTurnover,ToClientCount,FromClientCount,Price,OfficeMissingTime,LostOrdersCount,LostOrdersSum,LostBuyoutsCount,LostBuyoutsSum,AvgOrdersByMonth_11.2013,AvgOrdersByMonth_12.2013,AvgOrdersByMonth_01.2014,AvgOrdersByMonth_02.2014,AvgOrdersByMonth_03.2014,AvgOrdersByMonth_04.2014,AvgOrdersByMonth_05.2014,AvgOrdersByMonth_06.2014,AvgOrdersByMonth_07.2014,Currency
-        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Россия,Склад WB СГТ РФ,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
-        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Россия,Склад WB РФ,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
+        037456337500,Robust High-Performance Robot,1031126854494603033,Термокомплекты,Amazon Web Services,67-69,987654321,Россия,Склад ПФЦ РФ,nonLiquid,521124,521124000,123,123000,10,0.57,20,20000,-3,5,111,222,14008,-3,0.71,0.77,0.93,0.68,74067.12,29935.79,8895.27,37019.65,37934.89,62412.64,29857.97,0.00,72465.85,RUB
+        089201683406,Luxe Blender Nexus,8904325039176595105,Термокомплекты,iRecycle,54-56,987654071,Россия,Склад WB РФ ЦФО,nonLiquid,1231,1231000,456,456000,20,0.71,30,30000,2,-3,333,444,85162,-2,0.90,0.96,0.31,0.93,,,,,,2628.77,0.00,70534.86,0.00,RUB
         059509746730,Pure Quartz Speaker,6780550382946145952,Термокомплекты,Next Step Living,60-62,984574321,Свой склад,Свой склад,balanced,3214,3214000,789,789000,30,0.30,40,40000,1,11,555,666,66484,-3,0.03,0.08,0.71,0.48,,,47297.22,55308.71,6463.43,48664.95,0.00,0.00,74502.72,RUB
         058266400986,Modular Stainless Monitor,3475827302459171321,Термокомплекты,TagniFi,65-67,926554321,Свой склад СГТ,Свой склад СГТ,nonActual,312,312000,123,123000,40,0.71,50,50000,13,-2,666,888,53254,-3,0.96,0.01,0.97,0.92,,67227.50,4608.98,90300.06,15890.52,0.00,0.00,41891.11,0.00,RUB
         070198970053,Microwave Quick Eco-Friendly,4734922922328623947,Термокомплекты,Boston Consulting Group,46-48,983234321,Армения,СЦ Ереван,nonLiquid,343,343000,456,456000,50,0.92,60,60000,17,-2,777,101010,43823,-1,0.84,0.14,0.26,0.75,30463.57,8073.43,26678.35,0.00,339.99,56237.24,2172.75,74665.30,14296.76,RUB
@@ -2800,16 +2806,16 @@ components:
       description: ""
       value: |
         VendorCode,Name,NmID,SubjectName,BrandName,SizeName,ChrtID,OfficeName,13.12.2025,14.12.2025,15.12.2025
-        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB РФ,1,1,1
+        41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Склад WB РФ ЦФО,1,1,1
         41058/прозрачный,Чехол для телефона прозрачный111,5870243,Чехлы для телефонов,Arizona.kz,-,20964883,Свой склад СГТ,1000,997,923
         wb59toaotq,Брюки,12862180,Болеро,,O,39533928,Свой склад,6,8,4
         451263124,Брюки 123,12862181,Брюки,DUB,A,39533929,Свой склад,11,10,11
         wb33q6504x,ПАЗЛ,13088345,Пазлы,CoolPuzzles,-,40030565,Свой склад,2,28,54
         4854554654/0,Альбом,13480414,Альбомы для коллекционирования,Эконом,-,40873579,Свой склад СГТ,25,20,19
         14053651Черный,Дубленка 333334,14652473,Дубленки,SARTORI DODICI,48,43253666,Свой склад,30,30,30
-        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB СГТ РФ,154,254,223
+        HGF56X,Чай,14986284,Чай,Lipton,-,43804848,Склад WB РФ ЦФО СГТ,154,254,223
         123401,Кроссовки,14917832,Кофе молотый,,-,43807552,СЦ Ереван,0,0,0
-        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB РФ,4,0,23
+        123401,Кроссовки,14917832,Кофе молотый,,-,43807553,Склад WB РФ ЦФО,4,0,23
     AuthorizationErrorResponse:
       value:
         title: Authorization error
@@ -2925,8 +2931,8 @@ components:
           mode: asc
         includeSubstitutedSKUs: true
         includeSearchTexts: false
-        limit: 130
-        offset: 50
+        limit: ""
+        offset: ""
       properties:
         currentPeriod:
           $ref: "#/components/schemas/Period"
@@ -2985,16 +2991,14 @@ components:
           example: false
           type: boolean
         limit:
-          description: Количество групп товаров в ответе
-          example: 130
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           format: uint32
           maximum: 1000
-          type: integer
         offset:
-          description: После какого элемента выдавать данные
-          example: 50
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           format: uint32
-          type: integer
       required:
       - currentPeriod
       - limit
@@ -3759,8 +3763,8 @@ components:
         positionCluster: all
         includeSubstitutedSKUs: true
         includeSearchTexts: false
-        limit: 130
-        offset: 50
+        limit: ""
+        offset: ""
       properties:
         currentPeriod:
           $ref: "#/components/schemas/Period"
@@ -3818,16 +3822,14 @@ components:
           example: false
           type: boolean
         limit:
-          description: Количество групп товаров в ответе
-          example: 130
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           format: uint32
           maximum: 1000
-          type: integer
         offset:
-          description: После какого элемента выдавать данные
-          example: 50
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           format: uint32
-          type: integer
       required:
       - currentPeriod
       - limit
@@ -4074,8 +4076,8 @@ components:
         positionCluster: all
         includeSubstitutedSKUs: true
         includeSearchTexts: false
-        limit: 150
-        offset: 100
+        limit: ""
+        offset: ""
       properties:
         currentPeriod:
           $ref: "#/components/schemas/Period"
@@ -4133,16 +4135,14 @@ components:
           example: false
           type: boolean
         limit:
-          description: Количество товаров в ответе
-          example: 150
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           format: uint32
           maximum: 1000
-          type: integer
         offset:
-          description: После какого элемента выдавать данные
-          example: 100
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           format: uint32
-          type: integer
       required:
       - currentPeriod
       - limit
@@ -4882,7 +4882,6 @@ components:
       properties:
         data:
           description: Данные ответа
-          type: object
       type: object
     ErrorObject400:
       example:
@@ -4895,21 +4894,19 @@ components:
       properties:
         title:
           description: Заголовок ошибки
-          example: Invalid request body
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: "code=400, message=invalid: positionCluster (field required), limit\
-            \ (field required), offset (field required), internal=invalid: positionCluster\
-            \ (field required), limit (field required), offset (field required"
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: analytic-open-api
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -4919,26 +4916,26 @@ components:
       type: object
     ErrorObject403:
       example:
-        title: Authorization error
-        detail: Authorization error
-        requestId: fb25c9e9-cae8-52db-b68e-736c1466a3f5
-        origin: analytic-open-api
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
-          example: Authorization error
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: Authorization error
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: analytic-open-api
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -5166,27 +5163,33 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         code:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         status:
           description: HTTP статус-код
           type: number
         statusText:
           description: Расшифровка HTTP статус-кода
+          example: Forbidden
           type: string
         timestamp:
           description: Дата и время запроса
+          example: 2024-09-30T06:52:38Z
           format: date-time
           type: string
       type: object
@@ -5200,15 +5203,19 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -5221,17 +5228,15 @@ components:
       - $ref: "#/components/schemas/CommonReportFilters"
       - properties:
           limit:
+            allOf:
+            - $ref: "#/components/schemas/Limit"
             default: 100
-            description: Количество групп в ответе
-            example: 150
             format: uint32
             maximum: 1000
-            type: integer
           offset:
-            description: После какого элемента выдавать данные
-            example: 100
+            allOf:
+            - $ref: "#/components/schemas/Offset"
             format: uint32
-            type: integer
         required:
         - offset
         type: object
@@ -5260,8 +5265,8 @@ components:
         orderBy:
           field: avgOrders
           mode: asc
-        limit: 150
-        offset: 100
+        limit: ""
+        offset: ""
     CommonReportFilters:
       description: Общие фильтры по отчёту
       properties:
@@ -6051,17 +6056,15 @@ components:
       - $ref: "#/components/schemas/CommonItemFilters"
       - properties:
           limit:
+            allOf:
+            - $ref: "#/components/schemas/Limit"
             default: 100
-            description: Количество товаров в ответе
-            example: 150
             format: uint32
             maximum: 1000
-            type: integer
           offset:
-            description: После какого элемента выдавать данные
-            example: 100
+            allOf:
+            - $ref: "#/components/schemas/Offset"
             format: uint32
-            type: integer
         required:
         - offset
         type: object
@@ -6084,8 +6087,8 @@ components:
         availabilityFilters:
         - deficient
         - balanced
-        limit: 150
-        offset: 100
+        limit: ""
+        offset: ""
     CommonItemFilters:
       description: Общие фильтры по товару
       properties:
@@ -6297,25 +6300,33 @@ components:
     TableSizeResponse:
       example:
         offices:
-        - regionName: Россия
-          officeID: -999999
-          officeName: Склад WB РФ
+        - regionName: Центральный
+          countryName: Россия
+          officeID: -1000070
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
-        - regionName: Россия
-          officeID: -999999
-          officeName: Склад WB РФ
+        - regionName: Центральный
+          countryName: Россия
+          officeID: -1000070
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
         sizes:
         - name: "50"
           chrtID: 123321
           offices:
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
           metrics:
             ordersCount: 100
@@ -6354,13 +6365,17 @@ components:
         - name: "50"
           chrtID: 123321
           offices:
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
           metrics:
             ordersCount: 100
@@ -6418,32 +6433,49 @@ components:
     TableOfficeItem:
       description: Данные по складу
       example:
-        regionName: Россия
-        officeID: -999999
-        officeName: Склад WB РФ
+        regionName: Центральный
+        countryName: Россия
+        officeID: -1000070
+        officeName: Склад WB
+        cargoType: XLRG
         metrics: ""
       properties:
         regionName:
           description: |
-            [Страна отгрузки](/release-notes?id=605)
+            [Регион отгрузки](/release-notes?id=628)
+          example: Центральный
+          type: string
+        countryName:
+          description: Страна отгрузки
           example: Россия
           type: string
         officeID:
           description: |
-            [ID склада](/release-notes?id=605)
-          example: -999999
+            [ID склада](/release-notes?id=628)
+          example: -1000070
           format: int64
           type: integer
         officeName:
           description: |
-            [Название склада](/release-notes?id=605)
-          example: Склад WB РФ
+            [Название склада](/release-notes?id=628)
+          example: Склад WB
+          type: string
+        cargoType:
+          description: |
+            Тип товара:
+              - `XLRG` — сверхгабаритный товар (СГТ)
+              - `""` — другие товары, кроме СГТ
+          enum:
+          - XLRG
+          - ""
           type: string
         metrics:
           allOf:
           - $ref: "#/components/schemas/TableCommonMetrics"
           description: Метрики склада
       required:
+      - cargoType
+      - countryName
       - metrics
       - officeID
       - officeName
@@ -6531,23 +6563,29 @@ components:
     TableDispatchOfficeResponse:
       example:
         regions:
-        - regionName: Россия
+        - regionName: Уральский
+          countryName: Россия
           metrics: ""
           offices:
-          - officeID: -999999
-            officeName: Склад WB РФ
+          - officeID: -1000075
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-          - officeID: -999999
-            officeName: Склад WB РФ
+          - officeID: -1000075
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-        - regionName: Россия
+        - regionName: Уральский
+          countryName: Россия
           metrics: ""
           offices:
-          - officeID: -999999
-            officeName: Склад WB РФ
+          - officeID: -1000075
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-          - officeID: -999999
-            officeName: Склад WB РФ
+          - officeID: -1000075
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
         currency: RUB
       properties:
@@ -6567,19 +6605,26 @@ components:
     TableDispatchOfficeItem:
       description: Данные по региону отгрузки
       example:
-        regionName: Россия
+        regionName: Уральский
+        countryName: Россия
         metrics: ""
         offices:
-        - officeID: -999999
-          officeName: Склад WB РФ
+        - officeID: -1000075
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
-        - officeID: -999999
-          officeName: Склад WB РФ
+        - officeID: -1000075
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
       properties:
         regionName:
           description: |
-            [Страна отгрузки](/release-notes?id=605)
+            [Регион отгрузки](/release-notes?id=628)
+          example: Уральский
+          type: string
+        countryName:
+          description: Страна отгрузки
           example: Россия
           type: string
         metrics:
@@ -6588,11 +6633,12 @@ components:
           description: Метрики по региону
         offices:
           description: |
-            [Данные по складам](/release-notes?id=605)
+            [Данные по складам](/release-notes?id=628)
           items:
             $ref: "#/components/schemas/TableDispatchOfficeItem_offices_inner"
           type: array
       required:
+      - countryName
       - metrics
       - offices
       - regionName
@@ -6652,8 +6698,8 @@ components:
         orderBy:
           field: openCard
           mode: desc
-        limit: 231
-        offset: 10
+        limit: ""
+        offset: ""
       properties:
         selectedPeriod:
           $ref: "#/components/schemas/ItemsRequest_selectedPeriod"
@@ -6703,19 +6749,16 @@ components:
         orderBy:
           $ref: "#/components/schemas/OrderBy"
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 50
-          description: Количество карточек товара в ответе
-          example: 231
           format: uint32
           maximum: 1000
-          type: integer
         offset:
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           default: 0
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 10
           format: uint32
-          type: integer
       required:
       - selectedPeriod
       type: object
@@ -7483,8 +7526,8 @@ components:
         chrtIds:
         - 111222333
         - 91663228
-        limit: 250000
-        offset: 0
+        limit: ""
+        offset: ""
       properties:
         nmIds:
           description: Артикулы WB
@@ -7508,19 +7551,16 @@ components:
             type: integer
           type: array
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 250000
-          description: Количество строк в ответе
-          example: 250000
           format: uint32
           maximum: 250000
-          type: integer
         offset:
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           default: 0
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 0
           format: uint32
-          type: integer
       type: object
     InventoryWbResponse:
       description: Текущие остатки товаров на складах WB
@@ -7528,17 +7568,21 @@ components:
         items:
         - nmId: 47254354
           chrtId: 91663228
-          warehouseId: -999999
-          warehouseName: Склад WB РФ
-          regionName: Россия
+          warehouseId: -1000071
+          warehouseName: Склад WB
+          regionName: Приволжский
+          countryName: Россия
+          cargoType: XLRG
           quantity: 43
           inWayToClient: 14
           inWayFromClient: 11
         - nmId: 47254354
           chrtId: 91663228
-          warehouseId: -999999
-          warehouseName: Склад WB РФ
-          regionName: Россия
+          warehouseId: -1000071
+          warehouseName: Склад WB
+          regionName: Приволжский
+          countryName: Россия
+          cargoType: XLRG
           quantity: 43
           inWayToClient: 14
           inWayFromClient: 11
@@ -7559,13 +7603,17 @@ components:
           chrtId: 91663228
           warehouseId: 123456
           warehouseName: склад продавца Иркутск
-          regionName: Дальневосточный и Сибирский
+          regionName: Сибирский
+          countryName: Россия
+          cargoType: XLRG
           quantity: 43
         - nmId: 47254354
           chrtId: 91663228
           warehouseId: 123456
           warehouseName: склад продавца Иркутск
-          regionName: Дальневосточный и Сибирский
+          regionName: Сибирский
+          countryName: Россия
+          cargoType: XLRG
           quantity: 43
       properties:
         items:
@@ -7603,8 +7651,8 @@ components:
         orderBy:
           field: feedbackCount
           mode: desc
-        limit: 130
-        offset: 50
+        limit: ""
+        offset: ""
       properties:
         currentPeriod:
           $ref: "#/components/schemas/PeriodItemRating"
@@ -7669,18 +7717,15 @@ components:
         orderBy:
           $ref: "#/components/schemas/OrderByItemRating"
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 100
-          description: Количество товаров в ответе
-          example: 130
           format: uint32
           maximum: 1000
-          type: integer
         offset:
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 50
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           format: uint32
-          type: integer
       required:
       - currentPeriod
       - offset
@@ -8089,26 +8134,26 @@ components:
       type: object
     ErrorObject:
       example:
-        title: SKU not found
-        detail: SKU xxx doesn't exist
-        requestId: fb25c9e9-cae8-52db-b68e-736c1466a3f5
-        origin: analytic-open-api
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
-          example: SKU not found
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: SKU xxx doesn't exist
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: fb25c9e9-cae8-52db-b68e-736c1466a3f5
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: analytic-open-api
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -8140,8 +8185,8 @@ components:
         - 6
         pagination:
           snapshotTime: 2026-07-28T15:04:05Z
-          offset: 211
-          limit: 4030
+          offset: ""
+          limit: ""
       properties:
         selectedPeriod:
           $ref: "#/components/schemas/OrderFeedRequest_selectedPeriod"
@@ -8372,6 +8417,31 @@ components:
       - warehouseName
       - warehouseRegion
       type: object
+    Limit:
+      description: Количество элементов на одной странице (пагинация)
+      example: 1000
+      type: integer
+    Offset:
+      description: "Сколько элементов пропустить. Например, для значения `10` отве\
+        т начнется с 11 элемента"
+      example: 10
+      type: integer
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
     Response4XX:
       properties:
         title:
@@ -8408,6 +8478,17 @@ components:
       - timestamp
       - title
       type: object
+    StatusText:
+      description: Расшифровка HTTP статус-кода
+      example: Forbidden
+      type: string
+    Timestamp:
+      description: Дата и время запроса
+      example: 2024-09-30T06:52:38Z
+      format: date-time
+      type: string
+    Data:
+      description: Данные ответа
     postV3SalesFunnelProducts_200_response_data:
       allOf:
       - description: Статистика
@@ -8907,7 +8988,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -9008,22 +9089,26 @@ components:
       - data
     getV2NmReportDownloads_400_response:
       example:
-        title: title
-        detail: detail
-        requestId: requestId
-        origin: origin
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -9761,17 +9846,21 @@ components:
           items:
           - nmId: 47254354
             chrtId: 91663228
-            warehouseId: -999999
-            warehouseName: Склад WB РФ
-            regionName: Россия
+            warehouseId: -1000071
+            warehouseName: Склад WB
+            regionName: Приволжский
+            countryName: Россия
+            cargoType: XLRG
             quantity: 43
             inWayToClient: 14
             inWayFromClient: 11
           - nmId: 47254354
             chrtId: 91663228
-            warehouseId: -999999
-            warehouseName: Склад WB РФ
-            regionName: Россия
+            warehouseId: -1000071
+            warehouseName: Склад WB
+            regionName: Приволжский
+            countryName: Россия
+            cargoType: XLRG
             quantity: 43
             inWayToClient: 14
             inWayFromClient: 11
@@ -9789,13 +9878,17 @@ components:
             chrtId: 91663228
             warehouseId: 123456
             warehouseName: склад продавца Иркутск
-            regionName: Дальневосточный и Сибирский
+            regionName: Сибирский
+            countryName: Россия
+            cargoType: XLRG
             quantity: 43
           - nmId: 47254354
             chrtId: 91663228
             warehouseId: 123456
             warehouseName: склад продавца Иркутск
-            regionName: Дальневосточный и Сибирский
+            regionName: Сибирский
+            countryName: Россия
+            cargoType: XLRG
             quantity: 43
       properties:
         data:
@@ -10102,25 +10195,33 @@ components:
       example:
         data:
           offices:
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
-          - regionName: Россия
-            officeID: -999999
-            officeName: Склад WB РФ
+          - regionName: Центральный
+            countryName: Россия
+            officeID: -1000070
+            officeName: Склад WB
+            cargoType: XLRG
             metrics: ""
           sizes:
           - name: "50"
             chrtID: 123321
             offices:
-            - regionName: Россия
-              officeID: -999999
-              officeName: Склад WB РФ
+            - regionName: Центральный
+              countryName: Россия
+              officeID: -1000070
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
-            - regionName: Россия
-              officeID: -999999
-              officeName: Склад WB РФ
+            - regionName: Центральный
+              countryName: Россия
+              officeID: -1000070
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
             metrics:
               ordersCount: 100
@@ -10159,13 +10260,17 @@ components:
           - name: "50"
             chrtID: 123321
             offices:
-            - regionName: Россия
-              officeID: -999999
-              officeName: Склад WB РФ
+            - regionName: Центральный
+              countryName: Россия
+              officeID: -1000070
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
-            - regionName: Россия
-              officeID: -999999
-              officeName: Склад WB РФ
+            - regionName: Центральный
+              countryName: Россия
+              officeID: -1000070
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
             metrics:
               ordersCount: 100
@@ -10212,23 +10317,29 @@ components:
       example:
         data:
           regions:
-          - regionName: Россия
+          - regionName: Уральский
+            countryName: Россия
             metrics: ""
             offices:
-            - officeID: -999999
-              officeName: Склад WB РФ
+            - officeID: -1000075
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
-            - officeID: -999999
-              officeName: Склад WB РФ
+            - officeID: -1000075
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
-          - regionName: Россия
+          - regionName: Уральский
+            countryName: Россия
             metrics: ""
             offices:
-            - officeID: -999999
-              officeName: Склад WB РФ
+            - officeID: -1000075
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
-            - officeID: -999999
-              officeName: Склад WB РФ
+            - officeID: -1000075
+              officeName: Склад WB
+              cargoType: XLRG
               metrics: ""
           currency: RUB
       properties:
@@ -11561,13 +11672,17 @@ components:
         name: "50"
         chrtID: 123321
         offices:
-        - regionName: Россия
-          officeID: -999999
-          officeName: Склад WB РФ
+        - regionName: Центральный
+          countryName: Россия
+          officeID: -1000070
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
-        - regionName: Россия
-          officeID: -999999
-          officeName: Склад WB РФ
+        - regionName: Центральный
+          countryName: Россия
+          officeID: -1000070
+          officeName: Склад WB
+          cargoType: XLRG
           metrics: ""
         metrics:
           ordersCount: 100
@@ -11627,26 +11742,37 @@ components:
       type: object
     TableDispatchOfficeItem_offices_inner:
       example:
-        officeID: -999999
-        officeName: Склад WB РФ
+        officeID: -1000075
+        officeName: Склад WB
+        cargoType: XLRG
         metrics: ""
       properties:
         officeID:
           description: |
-            [ID склада](/release-notes?id=605)
-          example: -999999
+            [ID склада](/release-notes?id=628)
+          example: -1000075
           format: int64
           type: integer
         officeName:
           description: |
-            [Название склада](/release-notes?id=605)
-          example: Склад WB РФ
+            [Название склада](/release-notes?id=628)
+          example: Склад WB
+          type: string
+        cargoType:
+          description: |
+            Тип товара:
+              - `XLRG` — сверхгабаритный товар (СГТ)
+              - `""` — другие товары, кроме СГТ
+          enum:
+          - XLRG
+          - ""
           type: string
         metrics:
           allOf:
           - $ref: "#/components/schemas/TableDispatchOfficeMetrics"
           description: Метрики по складу
       required:
+      - cargoType
       - metrics
       - officeID
       - officeName
@@ -12187,9 +12313,11 @@ components:
       example:
         nmId: 47254354
         chrtId: 91663228
-        warehouseId: -999999
-        warehouseName: Склад WB РФ
-        regionName: Россия
+        warehouseId: -1000071
+        warehouseName: Склад WB
+        regionName: Приволжский
+        countryName: Россия
+        cargoType: XLRG
         quantity: 43
         inWayToClient: 14
         inWayFromClient: 11
@@ -12206,19 +12334,32 @@ components:
           type: integer
         warehouseId:
           description: |
-            [ID склада](/release-notes?id=605)
-          example: -999999
+            [ID склада](/release-notes?id=628)
+          example: -1000071
           format: int64
           type: integer
         warehouseName:
           description: |
-            [Название склада](/release-notes?id=605)
-          example: Склад WB РФ
+            [Название склада](/release-notes?id=628)
+          example: Склад WB
           type: string
         regionName:
           description: |
-            [Страна отгрузки](/release-notes?id=605)
+            [Регион отгрузки](/release-notes?id=628)
+          example: Приволжский
+          type: string
+        countryName:
+          description: Страна отгрузки
           example: Россия
+          type: string
+        cargoType:
+          description: |
+            Тип товара:
+              - `XLRG` — сверхгабаритный товар (СГТ)
+              - `""` — другие товары, кроме СГТ
+          enum:
+          - XLRG
+          - ""
           type: string
         quantity:
           description: "Количество товара на складе, доступное покупателям для доб\
@@ -12237,7 +12378,9 @@ components:
           format: uint64
           type: integer
       required:
+      - cargoType
       - chrtId
+      - countryName
       - inWayFromClient
       - inWayToClient
       - nmId
@@ -12252,7 +12395,9 @@ components:
         chrtId: 91663228
         warehouseId: 123456
         warehouseName: склад продавца Иркутск
-        regionName: Дальневосточный и Сибирский
+        regionName: Сибирский
+        countryName: Россия
+        cargoType: XLRG
         quantity: 43
       properties:
         nmId:
@@ -12276,7 +12421,20 @@ components:
           type: string
         regionName:
           description: Регион отгрузки
-          example: Дальневосточный и Сибирский
+          example: Сибирский
+          type: string
+        countryName:
+          description: Страна отгрузки
+          example: Россия
+          type: string
+        cargoType:
+          description: |
+            Тип товара:
+              - `XLRG` — сверхгабаритный товар (СГТ)
+              - `""` — другие товары, кроме СГТ
+          enum:
+          - XLRG
+          - ""
           type: string
         quantity:
           description: "Количество товара на складе, доступное покупателям для доб\
@@ -12285,7 +12443,9 @@ components:
           format: uint64
           type: integer
       required:
+      - cargoType
       - chrtId
+      - countryName
       - nmId
       - quantity
       - regionName
@@ -12561,8 +12721,8 @@ components:
       description: Пагинация
       example:
         snapshotTime: 2026-07-28T15:04:05Z
-        offset: 211
-        limit: 4030
+        offset: ""
+        limit: ""
       properties:
         snapshotTime:
           description: "Метка снимка данных, в рамках которого выполняется пагинац\
@@ -12577,19 +12737,16 @@ components:
           format: date-time
           type: string
         offset:
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           default: 0
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 211
           format: int32
-          type: integer
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 50
-          description: Количество заказов в ответе
-          example: 4030
           format: int32
           maximum: 10000
-          type: integer
       type: object
   securitySchemes:
     HeaderApiKey:

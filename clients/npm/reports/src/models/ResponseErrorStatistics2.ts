@@ -22,7 +22,7 @@ export interface ResponseErrorStatistics2 {
     /**
      * 
      */
-    errors?: string;
+    errors?: string | undefined;
 }
 
 /**

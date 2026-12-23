@@ -20,17 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface ResponseError {
     /**
-     * Данные ошибки
+     * Данные ответа
      */
-    data?: object | null;
+    data?: any | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

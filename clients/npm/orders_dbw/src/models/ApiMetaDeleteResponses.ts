@@ -28,7 +28,7 @@ import {
  */
 export interface ApiMetaDeleteResponses {
     /**
-     * Уникальный ID запроса. Отображается для ответов с ошибками
+     * ID запроса
      */
     requestId: string;
     /**

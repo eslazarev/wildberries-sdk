@@ -315,7 +315,7 @@ class ApiMetaDeleteResponses implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets request_id
      *
-     * @param string $request_id Уникальный ID запроса. Отображается для ответов с ошибками
+     * @param string $request_id ID запроса
      *
      * @return self
      */

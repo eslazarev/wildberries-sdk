@@ -32,7 +32,7 @@ export interface Response208SetRecom {
      */
     title: string;
     /**
-     * Детали ответа
+     * Детали ошибки
      */
     detail: string;
 }

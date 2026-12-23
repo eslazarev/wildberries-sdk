@@ -40,10 +40,32 @@ export interface InventorySellerResponseItemsInner {
      */
     regionName: string;
     /**
+     * Страна отгрузки
+     */
+    countryName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     * 
+     */
+    cargoType: InventorySellerResponseItemsInnerCargoTypeEnum;
+    /**
      * Количество товара на складе, доступное покупателям для добавления в корзину
      */
     quantity: number;
 }
+
+
+/**
+ * @export
+ */
+export const InventorySellerResponseItemsInnerCargoTypeEnum = {
+    Xlrg: 'XLRG',
+    Empty: '',
+} as const;
+export type InventorySellerResponseItemsInnerCargoTypeEnum = typeof InventorySellerResponseItemsInnerCargoTypeEnum[keyof typeof InventorySellerResponseItemsInnerCargoTypeEnum];
+
 
 /**
  * Check if a given object implements the InventorySellerResponseItemsInner interface.
@@ -54,6 +76,8 @@ export function instanceOfInventorySellerResponseItemsInner(value: object): valu
     if (!('warehouseId' in value) || value['warehouseId'] === undefined) return false;
     if (!('warehouseName' in value) || value['warehouseName'] === undefined) return false;
     if (!('regionName' in value) || value['regionName'] === undefined) return false;
+    if (!('countryName' in value) || value['countryName'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
     if (!('quantity' in value) || value['quantity'] === undefined) return false;
     return true;
 }
@@ -73,6 +97,8 @@ export function InventorySellerResponseItemsInnerFromJSONTyped(json: any, ignore
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
     };
 }
@@ -93,6 +119,8 @@ export function InventorySellerResponseItemsInnerToJSONTyped(value?: InventorySe
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
     };
 }

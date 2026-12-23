@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,13 +29,22 @@ class InventoryWbResponseItemsInner(BaseModel):
     """ # noqa: E501
     nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [47254354]})
     chrt_id: StrictInt = Field(description="ID размера", alias="chrtId", json_schema_extra={"examples": [91663228]})
-    warehouse_id: StrictInt = Field(description="[ID склада](/release-notes?id=605) ", alias="warehouseId", json_schema_extra={"examples": [-999999]})
-    warehouse_name: StrictStr = Field(description="[Название склада](/release-notes?id=605) ", alias="warehouseName", json_schema_extra={"examples": ["Склад WB РФ"]})
-    region_name: StrictStr = Field(description="[Страна отгрузки](/release-notes?id=605) ", alias="regionName", json_schema_extra={"examples": ["Россия"]})
+    warehouse_id: StrictInt = Field(description="[ID склада](/release-notes?id=628) ", alias="warehouseId", json_schema_extra={"examples": [-1000071]})
+    warehouse_name: StrictStr = Field(description="[Название склада](/release-notes?id=628) ", alias="warehouseName", json_schema_extra={"examples": ["Склад WB"]})
+    region_name: StrictStr = Field(description="[Регион отгрузки](/release-notes?id=628) ", alias="regionName", json_schema_extra={"examples": ["Приволжский"]})
+    country_name: StrictStr = Field(description="Страна отгрузки", alias="countryName", json_schema_extra={"examples": ["Россия"]})
+    cargo_type: StrictStr = Field(description="Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ ", alias="cargoType")
     quantity: StrictInt = Field(description="Количество товара на складе, доступное покупателям для добавления в корзину", json_schema_extra={"examples": [43]})
     in_way_to_client: StrictInt = Field(description="В пути к покупателю", alias="inWayToClient", json_schema_extra={"examples": [14]})
     in_way_from_client: StrictInt = Field(description="В пути от покупателя", alias="inWayFromClient", json_schema_extra={"examples": [11]})
-    __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "quantity", "inWayToClient", "inWayFromClient"]
+    __properties: ClassVar[List[str]] = ["nmId", "chrtId", "warehouseId", "warehouseName", "regionName", "countryName", "cargoType", "quantity", "inWayToClient", "inWayFromClient"]
+
+    @field_validator('cargo_type')
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['XLRG', '']):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +102,8 @@ class InventoryWbResponseItemsInner(BaseModel):
             "warehouseId": obj.get("warehouseId"),
             "warehouseName": obj.get("warehouseName"),
             "regionName": obj.get("regionName"),
+            "countryName": obj.get("countryName"),
+            "cargoType": obj.get("cargoType"),
             "quantity": obj.get("quantity"),
             "inWayToClient": obj.get("inWayToClient"),
             "inWayFromClient": obj.get("inWayFromClient")

@@ -30,7 +30,7 @@ export interface GetDocs {
     /**
      * 
      */
-    data?: GetDocsData;
+    data?: GetDocsData | undefined;
 }
 
 /**

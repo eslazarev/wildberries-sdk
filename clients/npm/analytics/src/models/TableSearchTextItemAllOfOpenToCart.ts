@@ -26,7 +26,7 @@ export interface TableSearchTextItemAllOfOpenToCart {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
     /**
      * Процент, на который показатель конверсии в корзину выше, чем у карточек других продавцов по поисковому запросу
      */

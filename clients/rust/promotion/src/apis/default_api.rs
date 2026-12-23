@@ -43,7 +43,7 @@ pub enum GetV0AutobidError {
 pub enum GetV0BidsRecommendationsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -65,7 +65,7 @@ pub enum GetV0DailyLimitsError {
 pub enum GetV0DeleteError {
     Status400(models::ResponseAdvError1),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -76,7 +76,7 @@ pub enum GetV0DeleteError {
 pub enum GetV0PauseError {
     Status400(models::Model400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -99,7 +99,7 @@ pub enum GetV0PositionsError {
 pub enum GetV0StartError {
     Status400(models::Model400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -111,7 +111,7 @@ pub enum GetV0StartError {
 pub enum GetV0StopError {
     Status400(models::Model400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -123,7 +123,7 @@ pub enum GetV0StopError {
 pub enum GetV1AdvertError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -133,7 +133,7 @@ pub enum GetV1AdvertError {
 #[serde(untagged)]
 pub enum GetV1AdvertsError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -144,7 +144,7 @@ pub enum GetV1AdvertsError {
 pub enum GetV1BalanceError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -156,7 +156,7 @@ pub enum GetV1CalendarPromotionsError {
     Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -168,7 +168,7 @@ pub enum GetV1CalendarPromotionsDetailsError {
     Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -177,11 +177,11 @@ pub enum GetV1CalendarPromotionsDetailsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetV1CalendarPromotionsNomenclaturesError {
-    Status400(models::GetV1CalendarPromotionsNomenclatures400Response),
+    Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
-    Status422(models::GetV1CalendarPromotionsNomenclatures422Response),
+    Status403(models::GetV1PromotionCount401Response),
+    Status422(models::GetV1CalendarPromotions400Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -201,7 +201,7 @@ pub enum GetV1ConfigError {
 #[serde(untagged)]
 pub enum GetV1CountError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -212,7 +212,7 @@ pub enum GetV1CountError {
 pub enum GetV1PaymentsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -222,7 +222,7 @@ pub enum GetV1PaymentsError {
 #[serde(untagged)]
 pub enum GetV1PromotionCountError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -232,7 +232,7 @@ pub enum GetV1PromotionCountError {
 #[serde(untagged)]
 pub enum GetV1SupplierSubjectsError {
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status404(),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -244,7 +244,7 @@ pub enum GetV1SupplierSubjectsError {
 pub enum GetV1UpdError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -255,7 +255,7 @@ pub enum GetV1UpdError {
 pub enum GetV2AdvertsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -266,7 +266,7 @@ pub enum GetV2AdvertsError {
 pub enum GetV3AdvertsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -277,7 +277,7 @@ pub enum GetV3AdvertsError {
 pub enum GetV3FullstatsError {
     Status400(models::FullStatsError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -288,7 +288,7 @@ pub enum GetV3FullstatsError {
 pub enum GetV4FullstatsError {
     Status400(models::StandardizedBatchError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -299,7 +299,7 @@ pub enum GetV4FullstatsError {
 pub enum PatchV0AuctionNmsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -310,7 +310,7 @@ pub enum PatchV0AuctionNmsError {
 pub enum PatchV1BidsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -354,7 +354,7 @@ pub enum PostV0NormqueryGetMinusError {
 pub enum PostV0NormqueryListError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -387,7 +387,7 @@ pub enum PostV0NormqueryStatsError {
 pub enum PostV0RenameError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status422(String),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
@@ -399,7 +399,7 @@ pub enum PostV0RenameError {
 pub enum PostV1BidsMinError {
     Status400(models::StandardizedBatchError),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -410,7 +410,7 @@ pub enum PostV1BidsMinError {
 pub enum PostV1BudgetDepositError {
     Status400(models::PostV1BudgetDeposit400Response),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -419,11 +419,11 @@ pub enum PostV1BudgetDepositError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1CalendarPromotionsUploadError {
-    Status400(models::GetV1CalendarPromotionsNomenclatures400Response),
+    Status400(models::GetV1CalendarPromotions400Response),
     Status401(models::GetV1PromotionCount401Response),
     Status402(models::GetV1CalendarPromotions402Response),
-    Status403(models::GetV1PromotionCount403Response),
-    Status422(models::PostV1CalendarPromotionsUpload422Response),
+    Status403(models::GetV1PromotionCount401Response),
+    Status422(models::GetV1CalendarPromotions400Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -481,7 +481,7 @@ pub enum PostV1NormqueryBidsError {
 pub enum PostV1NormqueryStatsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -492,7 +492,7 @@ pub enum PostV1NormqueryStatsError {
 pub enum PostV1StatsError {
     Status400(models::ResponseAdvError1),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -503,7 +503,7 @@ pub enum PostV1StatsError {
 pub enum PostV2BudgetError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -514,7 +514,7 @@ pub enum PostV2BudgetError {
 pub enum PostV2SeacatSaveAdError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -525,7 +525,7 @@ pub enum PostV2SeacatSaveAdError {
 pub enum PostV2SupplierNmsError {
     Status400(String),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -536,7 +536,7 @@ pub enum PostV2SupplierNmsError {
 pub enum PutV0AuctionPlacementsError {
     Status400(models::Response400),
     Status401(models::GetV1PromotionCount401Response),
-    Status403(models::GetV1PromotionCount403Response),
+    Status403(models::GetV1PromotionCount401Response),
     Status429(models::GetV1PromotionCount401Response),
     UnknownValue(serde_json::Value),
 }
@@ -939,7 +939,7 @@ pub async fn get_v0_stop(configuration: &configuration::Configuration, id: i32) 
     }
 }
 
-/// Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
+/// Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br> Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос | </div> 
 pub async fn get_v1_advert(configuration: &configuration::Configuration, id: i32) -> Result<models::GetV1Advert200Response, Error<GetV1AdvertError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_id = id;
@@ -985,7 +985,7 @@ pub async fn get_v1_advert(configuration: &configuration::Configuration, id: i32
     }
 }
 
-/// Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+/// Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам. Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 pub async fn get_v1_adverts(configuration: &configuration::Configuration, status: Option<&str>, r#type: Option<i32>, limit: Option<i32>, offset: Option<i32>, order: Option<&str>, direction: Option<&str>) -> Result<Vec<models::GetV1Adverts200ResponseInner>, Error<GetV1AdvertsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_status = status;
@@ -1302,7 +1302,7 @@ pub async fn get_v1_config(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-/// Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+/// Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br> Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 pub async fn get_v1_count(configuration: &configuration::Configuration, ) -> Result<models::GetV1Count200Response, Error<GetV1CountError>> {
 
     let uri_str = format!("{}/adv/v1/count", configuration.base_path);
@@ -2282,7 +2282,7 @@ pub async fn post_v1_calendar_promotions_upload(configuration: &configuration::C
     }
 }
 
-///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 pub async fn post_v1_media_campaigns_stats(configuration: &configuration::Configuration, media_stats_base_request: models::MediaStatsBaseRequest, next: Option<&str>, limit: Option<i32>) -> Result<models::PostV1MediaCampaignsStats200Response, Error<PostV1MediaCampaignsStatsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_media_stats_base_request = media_stats_base_request;
@@ -2336,7 +2336,7 @@ pub async fn post_v1_media_campaigns_stats(configuration: &configuration::Config
     }
 }
 
-///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 pub async fn post_v1_media_creatives_stats(configuration: &configuration::Configuration, post_v1_media_creatives_stats_request: models::PostV1MediaCreativesStatsRequest, next: Option<&str>, limit: Option<i32>) -> Result<models::PostV1MediaCreativesStats200Response, Error<PostV1MediaCreativesStatsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_post_v1_media_creatives_stats_request = post_v1_media_creatives_stats_request;
@@ -2390,7 +2390,7 @@ pub async fn post_v1_media_creatives_stats(configuration: &configuration::Config
     }
 }
 
-///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 10 запросов | 6 сек | 10 запросов | </div> 
 pub async fn post_v1_media_groups_stats(configuration: &configuration::Configuration, post_v1_media_groups_stats_request: models::PostV1MediaGroupsStatsRequest, next: Option<&str>, limit: Option<i32>) -> Result<models::PostV1MediaGroupsStats200Response, Error<PostV1MediaGroupsStatsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_post_v1_media_groups_stats_request = post_v1_media_groups_stats_request;
@@ -2536,7 +2536,7 @@ pub async fn post_v1_normquery_stats(configuration: &configuration::Configuratio
     }
 }
 
-/// Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
+/// Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br> Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов | | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос | </div> 
 #[deprecated]
 pub async fn post_v1_stats(configuration: &configuration::Configuration, post_v1_stats_request_inner: Vec<models::PostV1StatsRequestInner>) -> Result<Vec<models::PostV1Stats200ResponseInner>, Error<PostV1StatsError>> {
     // add a prefix to parameters to efficiently prevent name collisions

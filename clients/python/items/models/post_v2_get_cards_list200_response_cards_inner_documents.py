@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
+from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_issues_inner import PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_items_inner import PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_overall_verdict import PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict
 from typing import Optional, Set
@@ -31,8 +32,9 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments(BaseModel):
     """ # noqa: E501
     items: Optional[List[PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner]] = Field(default=None, description="Список документов и результаты проверки каждого документа")
     overall_verdict: Optional[PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict] = Field(default=None, alias="overallVerdict")
+    issues: Optional[List[PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner]] = Field(default=None, description="Список документов с ошибками")
     exclude_documents: Optional[StrictBool] = Field(default=None, description="Подтверждение продавца, что для товара не требуются разрешительные документы:   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения   - `false` —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку ", alias="excludeDocuments")
-    __properties: ClassVar[List[str]] = ["items", "overallVerdict", "excludeDocuments"]
+    __properties: ClassVar[List[str]] = ["items", "overallVerdict", "issues", "excludeDocuments"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +84,12 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of overall_verdict
         if self.overall_verdict:
             _dict['overallVerdict'] = self.overall_verdict.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in issues (list)
+        _items = []
+        if self.issues:
+            for _item_issues in self.issues:
+                _items.append(_item_issues.to_dict() if _item_issues is not None else None)
+            _dict['issues'] = _items
         return _dict
 
     @classmethod
@@ -96,6 +104,7 @@ class PostV2GetCardsList200ResponseCardsInnerDocuments(BaseModel):
         _obj = cls.model_validate({
             "items": [PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner.from_dict(_item) for _item in obj["items"]] if obj.get("items") is not None else None,
             "overallVerdict": PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict.from_dict(obj["overallVerdict"]) if obj.get("overallVerdict") is not None else None,
+            "issues": [PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner.from_dict(_item) for _item in obj["issues"]] if obj.get("issues") is not None else None,
             "excludeDocuments": obj.get("excludeDocuments")
         })
         return _obj

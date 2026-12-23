@@ -62,7 +62,7 @@ export interface GetV0BidsRecommendations200Response {
     /**
      * 
      */
-    base?: V0BidRecommendationBase;
+    base?: V0BidRecommendationBase | undefined;
     /**
      * Артикул WB
      */

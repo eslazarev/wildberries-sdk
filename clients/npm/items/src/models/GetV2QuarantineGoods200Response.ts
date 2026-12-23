@@ -30,15 +30,15 @@ export interface GetV2QuarantineGoods200Response {
     /**
      * 
      */
-    data?: GetV2QuarantineGoods200ResponseData | null;
+    data?: GetV2QuarantineGoods200ResponseData | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

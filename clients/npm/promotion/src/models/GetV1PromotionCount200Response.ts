@@ -30,11 +30,11 @@ export interface GetV1PromotionCount200Response {
     /**
      * Данные по кампаниям
      */
-    adverts?: Array<GetV1PromotionCount200ResponseAdvertsInner> | null;
+    adverts?: Array<GetV1PromotionCount200ResponseAdvertsInner> | null | undefined;
     /**
      * Общее количество кампаний всех статусов и типов
      */
-    all?: number;
+    all?: number | undefined;
 }
 
 /**

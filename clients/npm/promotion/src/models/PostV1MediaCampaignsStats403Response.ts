@@ -43,14 +43,13 @@ export function PostV1MediaCampaignsStats403ResponseFromJSONTyped(json: any, ign
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponse4XX(json)) {
-        return Response4XXFromJSONTyped(json, true);
-    }
-    if (instanceOfStatsError(json)) {
-        return StatsErrorFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponse4XX(json)) {
+            return Response4XXFromJSONTyped(json, true);
+        }
+        if (instanceOfStatsError(json)) {
+            return StatsErrorFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function PostV1MediaCampaignsStats403ResponseToJSONTyped(value?: PostV1Me
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponse4XX(value)) {
-        return Response4XXToJSON(value as Response4XX);
-    }
-    if (instanceOfStatsError(value)) {
-        return StatsErrorToJSON(value as StatsError);
+    if (typeof value === 'object') {
+        if (instanceOfResponse4XX(value)) {
+            return Response4XXToJSON(value as Response4XX);
+        }
+        if (instanceOfStatsError(value)) {
+            return StatsErrorToJSON(value as StatsError);
+        }
     }
     return {};
 }

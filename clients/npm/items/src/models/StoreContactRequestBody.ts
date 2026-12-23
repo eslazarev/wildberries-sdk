@@ -30,7 +30,7 @@ export interface StoreContactRequestBody {
     /**
      * 
      */
-    contacts?: Array<StoreContactRequestBodyContactsInner>;
+    contacts?: Array<StoreContactRequestBodyContactsInner> | undefined;
 }
 
 /**

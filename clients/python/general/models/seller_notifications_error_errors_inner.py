@@ -28,7 +28,7 @@ class SellerNotificationsErrorErrorsInner(BaseModel):
     SellerNotificationsErrorErrorsInner
     """ # noqa: E501
     location: StrictStr = Field(description="Параметр запроса, вызвавший ошибку", json_schema_extra={"examples": ["body.name"]})
-    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["expected string"]})
+    message: StrictStr = Field(description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     __properties: ClassVar[List[str]] = ["location", "message"]
 
     model_config = ConfigDict(

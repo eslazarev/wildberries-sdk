@@ -60,7 +60,7 @@ class GetV2DirectoryTnvedAll200Response implements ModelInterface, ArrayAccess, 
         'data' => '\Wildberries\Sdk\Items\Model\GetV2DirectoryTnvedAll200ResponseDataInner[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -362,7 +362,7 @@ class GetV2DirectoryTnvedAll200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets error
      *
-     * @param bool $error Флаг наличия ошибки
+     * @param bool $error Флаг ошибки
      *
      * @return self
      */
@@ -389,7 +389,7 @@ class GetV2DirectoryTnvedAll200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets error_text
      *
-     * @param string $error_text Текст ошибки
+     * @param string $error_text Описание ошибки
      *
      * @return self
      */
@@ -406,7 +406,7 @@ class GetV2DirectoryTnvedAll200Response implements ModelInterface, ArrayAccess, 
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -416,7 +416,7 @@ class GetV2DirectoryTnvedAll200Response implements ModelInterface, ArrayAccess, 
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

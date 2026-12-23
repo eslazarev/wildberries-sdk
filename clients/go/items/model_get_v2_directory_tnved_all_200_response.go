@@ -23,12 +23,12 @@ var _ MappedNullable = &GetV2DirectoryTnvedAll200Response{}
 type GetV2DirectoryTnvedAll200Response struct {
 	// Данные
 	Data []GetV2DirectoryTnvedAll200ResponseDataInner `json:"data"`
-	// Флаг наличия ошибки
+	// Флаг ошибки
 	Error bool `json:"error"`
-	// Текст ошибки
+	// Описание ошибки
 	ErrorText string `json:"errorText"`
 	// Дополнительные ошибки
-	AdditionalErrors NullableString `json:"additionalErrors"`
+	AdditionalErrors interface{} `json:"additionalErrors"`
 }
 
 type _GetV2DirectoryTnvedAll200Response GetV2DirectoryTnvedAll200Response
@@ -37,7 +37,7 @@ type _GetV2DirectoryTnvedAll200Response GetV2DirectoryTnvedAll200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetV2DirectoryTnvedAll200Response(data []GetV2DirectoryTnvedAll200ResponseDataInner, error_ bool, errorText string, additionalErrors NullableString) *GetV2DirectoryTnvedAll200Response {
+func NewGetV2DirectoryTnvedAll200Response(data []GetV2DirectoryTnvedAll200ResponseDataInner, error_ bool, errorText string, additionalErrors interface{}) *GetV2DirectoryTnvedAll200Response {
 	this := GetV2DirectoryTnvedAll200Response{}
 	this.Data = data
 	this.Error = error_
@@ -127,29 +127,29 @@ func (o *GetV2DirectoryTnvedAll200Response) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value
-// If the value is explicit nil, the zero value for string will be returned
-func (o *GetV2DirectoryTnvedAll200Response) GetAdditionalErrors() string {
-	if o == nil || o.AdditionalErrors.Get() == nil {
-		var ret string
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *GetV2DirectoryTnvedAll200Response) GetAdditionalErrors() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
 
-	return *o.AdditionalErrors.Get()
+	return o.AdditionalErrors
 }
 
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetV2DirectoryTnvedAll200Response) GetAdditionalErrorsOk() (*string, bool) {
-	if o == nil {
+func (o *GetV2DirectoryTnvedAll200Response) GetAdditionalErrorsOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.AdditionalErrors) {
 		return nil, false
 	}
-	return o.AdditionalErrors.Get(), o.AdditionalErrors.IsSet()
+	return &o.AdditionalErrors, true
 }
 
 // SetAdditionalErrors sets field value
-func (o *GetV2DirectoryTnvedAll200Response) SetAdditionalErrors(v string) {
-	o.AdditionalErrors.Set(&v)
+func (o *GetV2DirectoryTnvedAll200Response) SetAdditionalErrors(v interface{}) {
+	o.AdditionalErrors = v
 }
 
 func (o GetV2DirectoryTnvedAll200Response) MarshalJSON() ([]byte, error) {
@@ -165,7 +165,9 @@ func (o GetV2DirectoryTnvedAll200Response) ToMap() (map[string]interface{}, erro
 	toSerialize["data"] = o.Data
 	toSerialize["error"] = o.Error
 	toSerialize["errorText"] = o.ErrorText
-	toSerialize["additionalErrors"] = o.AdditionalErrors.Get()
+	if o.AdditionalErrors != nil {
+		toSerialize["additionalErrors"] = o.AdditionalErrors
+	}
 	return toSerialize, nil
 }
 

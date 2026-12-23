@@ -30,11 +30,11 @@ export interface DailyStats1Inner {
     /**
      * Дата
      */
-    date?: Date;
+    date?: Date | undefined;
     /**
      * Статистика по платформам
      */
-    appTypeStats?: Array<DailyStats1InnerAppTypeStatsInner>;
+    appTypeStats?: Array<DailyStats1InnerAppTypeStatsInner> | undefined;
 }
 
 /**

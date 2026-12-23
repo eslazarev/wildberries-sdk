@@ -27,7 +27,7 @@ class ApiMetaDeleteResponsesResultsInnerErrorsInner(BaseModel):
     """
     ApiMetaDeleteResponsesResultsInnerErrorsInner
     """ # noqa: E501
-    code: StrictInt = Field(description="Код ошибки:   - `404`   - `409` ")
+    code: StrictInt = Field(description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
     detail: StrictStr = Field(description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI ")
     __properties: ClassVar[List[str]] = ["code", "detail"]
 

@@ -43,14 +43,13 @@ export function PostV2NmReportDownloads429ResponseFromJSONTyped(json: any, ignor
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponse429Download(json)) {
-        return Response429DownloadFromJSONTyped(json, true);
-    }
-    if (instanceOfResponse429DownloadDaily(json)) {
-        return Response429DownloadDailyFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponse429Download(json)) {
+            return Response429DownloadFromJSONTyped(json, true);
+        }
+        if (instanceOfResponse429DownloadDaily(json)) {
+            return Response429DownloadDailyFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function PostV2NmReportDownloads429ResponseToJSONTyped(value?: PostV2NmRe
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponse429Download(value)) {
-        return Response429DownloadToJSON(value as Response429Download);
-    }
-    if (instanceOfResponse429DownloadDaily(value)) {
-        return Response429DownloadDailyToJSON(value as Response429DownloadDaily);
+    if (typeof value === 'object') {
+        if (instanceOfResponse429Download(value)) {
+            return Response429DownloadToJSON(value as Response429Download);
+        }
+        if (instanceOfResponse429DownloadDaily(value)) {
+            return Response429DownloadDailyToJSON(value as Response429DownloadDaily);
+        }
     }
     return {};
 }

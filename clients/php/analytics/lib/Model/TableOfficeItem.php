@@ -59,8 +59,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPITypes = [
         'region_name' => 'string',
+        'country_name' => 'string',
         'office_id' => 'int',
         'office_name' => 'string',
+        'cargo_type' => 'string',
         'metrics' => '\Wildberries\Sdk\Analytics\Model\TableCommonMetrics'
     ];
 
@@ -73,8 +75,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $openAPIFormats = [
         'region_name' => null,
+        'country_name' => null,
         'office_id' => 'int64',
         'office_name' => null,
+        'cargo_type' => null,
         'metrics' => null
     ];
 
@@ -85,8 +89,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static array $openAPINullables = [
         'region_name' => false,
+        'country_name' => false,
         'office_id' => false,
         'office_name' => false,
+        'cargo_type' => false,
         'metrics' => false
     ];
 
@@ -177,8 +183,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'region_name' => 'regionName',
+        'country_name' => 'countryName',
         'office_id' => 'officeID',
         'office_name' => 'officeName',
+        'cargo_type' => 'cargoType',
         'metrics' => 'metrics'
     ];
 
@@ -189,8 +197,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'region_name' => 'setRegionName',
+        'country_name' => 'setCountryName',
         'office_id' => 'setOfficeId',
         'office_name' => 'setOfficeName',
+        'cargo_type' => 'setCargoType',
         'metrics' => 'setMetrics'
     ];
 
@@ -201,8 +211,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'region_name' => 'getRegionName',
+        'country_name' => 'getCountryName',
         'office_id' => 'getOfficeId',
         'office_name' => 'getOfficeName',
+        'cargo_type' => 'getCargoType',
         'metrics' => 'getMetrics'
     ];
 
@@ -247,6 +259,21 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const CARGO_TYPE_XLRG = 'XLRG';
+    public const CARGO_TYPE_EMPTY = '';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCargoTypeAllowableValues()
+    {
+        return [
+            self::CARGO_TYPE_XLRG,
+            self::CARGO_TYPE_EMPTY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -264,8 +291,10 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('region_name', $data ?? [], null);
+        $this->setIfExists('country_name', $data ?? [], null);
         $this->setIfExists('office_id', $data ?? [], null);
         $this->setIfExists('office_name', $data ?? [], null);
+        $this->setIfExists('cargo_type', $data ?? [], null);
         $this->setIfExists('metrics', $data ?? [], null);
     }
 
@@ -299,12 +328,27 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['region_name'] === null) {
             $invalidProperties[] = "'region_name' can't be null";
         }
+        if ($this->container['country_name'] === null) {
+            $invalidProperties[] = "'country_name' can't be null";
+        }
         if ($this->container['office_id'] === null) {
             $invalidProperties[] = "'office_id' can't be null";
         }
         if ($this->container['office_name'] === null) {
             $invalidProperties[] = "'office_name' can't be null";
         }
+        if ($this->container['cargo_type'] === null) {
+            $invalidProperties[] = "'cargo_type' can't be null";
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!is_null($this->container['cargo_type']) && !in_array($this->container['cargo_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cargo_type', must be one of '%s'",
+                $this->container['cargo_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['metrics'] === null) {
             $invalidProperties[] = "'metrics' can't be null";
         }
@@ -336,7 +380,7 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets region_name
      *
-     * @param string $region_name [Страна отгрузки](/release-notes?id=605)
+     * @param string $region_name [Регион отгрузки](/release-notes?id=628)
      *
      * @return self
      */
@@ -346,6 +390,33 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable region_name cannot be null');
         }
         $this->container['region_name'] = $region_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets country_name
+     *
+     * @return string
+     */
+    public function getCountryName()
+    {
+        return $this->container['country_name'];
+    }
+
+    /**
+     * Sets country_name
+     *
+     * @param string $country_name Страна отгрузки
+     *
+     * @return self
+     */
+    public function setCountryName($country_name)
+    {
+        if (is_null($country_name)) {
+            throw new \InvalidArgumentException('non-nullable country_name cannot be null');
+        }
+        $this->container['country_name'] = $country_name;
 
         return $this;
     }
@@ -363,7 +434,7 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets office_id
      *
-     * @param int $office_id [ID склада](/release-notes?id=605)
+     * @param int $office_id [ID склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -390,7 +461,7 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets office_name
      *
-     * @param string $office_name [Название склада](/release-notes?id=605)
+     * @param string $office_name [Название склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -400,6 +471,43 @@ class TableOfficeItem implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable office_name cannot be null');
         }
         $this->container['office_name'] = $office_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets cargo_type
+     *
+     * @return string
+     */
+    public function getCargoType()
+    {
+        return $this->container['cargo_type'];
+    }
+
+    /**
+     * Sets cargo_type
+     *
+     * @param string $cargo_type Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+     *
+     * @return self
+     */
+    public function setCargoType($cargo_type)
+    {
+        if (is_null($cargo_type)) {
+            throw new \InvalidArgumentException('non-nullable cargo_type cannot be null');
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!in_array($cargo_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'cargo_type', must be one of '%s'",
+                    $cargo_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['cargo_type'] = $cargo_type;
 
         return $this;
     }

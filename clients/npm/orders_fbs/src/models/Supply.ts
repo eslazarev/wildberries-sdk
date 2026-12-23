@@ -46,7 +46,7 @@ export interface Supply {
      */
     done: boolean;
     /**
-     * Дата создания поставки (RFC3339)
+     * Дата и время создания
      */
     createdAt: Date;
     /**

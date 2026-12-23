@@ -21,7 +21,7 @@ var _ MappedNullable = &StandardizedFQError{}
 type StandardizedFQError struct {
 	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`

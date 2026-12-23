@@ -19,7 +19,7 @@ var _ MappedNullable = &BrandsResponseErrorErrorsInner{}
 
 // BrandsResponseErrorErrorsInner struct for BrandsResponseErrorErrorsInner
 type BrandsResponseErrorErrorsInner struct {
-	// Текст ошибки
+	// Описание ошибки
 	Message *string `json:"message,omitempty"`
 	// Параметр, где произошла ошибка
 	Location *string `json:"location,omitempty"`

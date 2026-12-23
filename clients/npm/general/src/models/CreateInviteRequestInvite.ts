@@ -28,7 +28,7 @@ export interface CreateInviteRequestInvite {
     /**
      * Должность пользователя
      */
-    position?: string;
+    position?: string | undefined;
 }
 
 /**

@@ -28,7 +28,7 @@ class Error(BaseModel):
     Error
     """ # noqa: E501
     code: StrictStr = Field(description="Код ошибки")
-    message: StrictStr = Field(description="Детали ошибки")
+    message: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     __properties: ClassVar[List[str]] = ["code", "message"]
 
     model_config = ConfigDict(

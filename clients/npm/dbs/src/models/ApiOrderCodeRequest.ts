@@ -22,11 +22,11 @@ export interface ApiOrderCodeRequest {
     /**
      * Код подтверждения. <br> Отображается у покупателя на сайте и в приложении Wildberries
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * ID сборочного задания
      */
-    orderId?: number;
+    orderId?: number | undefined;
 }
 
 /**

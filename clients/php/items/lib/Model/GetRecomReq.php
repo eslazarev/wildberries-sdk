@@ -307,14 +307,6 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'brand_names', number of items must be less than or equal to 30.";
         }
 
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 5000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 5000.";
-        }
-
-        if (!is_null($this->container['limit']) && ($this->container['limit'] < 0)) {
-            $invalidProperties[] = "invalid value for 'limit', must be bigger than or equal to 0.";
-        }
-
         if (!is_null($this->container['search']) && (mb_strlen($this->container['search']) > 72)) {
             $invalidProperties[] = "invalid value for 'search', the character length must be smaller than or equal to 72.";
         }
@@ -381,7 +373,7 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество товаров в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -390,13 +382,6 @@ class GetRecomReq implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 5000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling GetRecomReq., must be smaller than or equal to 5000.');
-        }
-        if (($limit < 0)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling GetRecomReq., must be bigger than or equal to 0.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

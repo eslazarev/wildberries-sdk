@@ -22,29 +22,29 @@ export interface GetV2ObjectCharcsSubjectId200ResponseDataInner {
     /**
      * ID характеристики
      */
-    charcID?: number;
+    charcID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название характеристики
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * - `true` — характеристику необходимо обязательно указать в карточке товара
      * - `false` — характеристику необязательно указывать
      * 
      */
-    required?: boolean;
+    required?: boolean | undefined;
     /**
      * Единица измерения
      */
-    unitName?: string;
+    unitName?: string | undefined;
     /**
      * Максимальное количество значений, которое можно присвоить характеристике при [создании](./item-management#tag/listingItems) или [редактировании](./item-management#tag/listings/operation/postV2CardsUpdate) карточек товаров.
      * <br>
@@ -55,11 +55,11 @@ export interface GetV2ObjectCharcsSubjectId200ResponseDataInner {
      * Если `"maxCount":0`, количество значений не ограничено
      * 
      */
-    maxCount?: number;
+    maxCount?: number | undefined;
     /**
      * Характеристика популярна у пользователей (true - да, false - нет)
      */
-    popular?: boolean;
+    popular?: boolean | undefined;
     /**
      * Тип данных характеристики, который необходимо использовать при [создании](./item-management#tag/listingItems) или [редактировании](./item-management#tag/listings/operation/postV2CardsUpdate) карточек товаров:
      *   -  `1` — массив строк
@@ -67,28 +67,28 @@ export interface GetV2ObjectCharcsSubjectId200ResponseDataInner {
      *   -  `0` — характеристика не используется
      * 
      */
-    charcType?: number;
+    charcType?: number | undefined;
     /**
      * Ключевая характеристика. Является ли характеристика значимой для покупателей:
      *   - `true` — да
      *   - `false` — нет
      * 
      */
-    hasFilter?: boolean;
+    hasFilter?: boolean | undefined;
     /**
      * Признак [меняющейся характеристики](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov). Значение размечает характеристики, по которым варианты отличаются друг от друга:
      *   -  `true` — варианты товара отличаются по этой характеристике
      *   -  `false` — варианты товара не отличаются по этой характеристике
      * 
      */
-    isVariable?: boolean;
+    isVariable?: boolean | undefined;
     /**
      * Как передать характеристику в запросах на [cоздание](./item-management#tag/listingItems/operation/postV2CardsUpload), [создание с присоединением](./item-management#tag/listingItems/operation/postV2CardsUploadAdd) и [редактирование](./item-management#tag/listings/operation/postV2CardsUpdate) карточек товара:
      *   -  `true` — в соответствующем параметре запроса
      *   -  `false` — внутри массива `characteristics`
      * 
      */
-    existNamedField?: boolean;
+    existNamedField?: boolean | undefined;
 }
 
 /**

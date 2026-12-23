@@ -22,7 +22,7 @@ pub struct Response208SetRecom {
     /// Заголовок ответа
     #[serde(rename = "title")]
     pub title: String,
-    /// Детали ответа
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
 }

@@ -13,15 +13,15 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiCustomsDeclarationSetResponse {
-    /// Уникальный ID запроса
-    #[serde(rename = "requestId", deserialize_with = "Option::deserialize")]
-    pub request_id: Option<serde_json::Value>,
+    /// ID запроса
+    #[serde(rename = "requestId")]
+    pub request_id: String,
     #[serde(rename = "results")]
     pub results: Vec<models::ApiStatusSetCustomsDeclarationResponse>,
 }
 
 impl ApiCustomsDeclarationSetResponse {
-    pub fn new(request_id: Option<serde_json::Value>, results: Vec<models::ApiStatusSetCustomsDeclarationResponse>) -> ApiCustomsDeclarationSetResponse {
+    pub fn new(request_id: String, results: Vec<models::ApiStatusSetCustomsDeclarationResponse>) -> ApiCustomsDeclarationSetResponse {
         ApiCustomsDeclarationSetResponse {
             request_id,
             results,

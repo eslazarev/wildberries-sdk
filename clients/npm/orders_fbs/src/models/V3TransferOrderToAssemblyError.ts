@@ -22,11 +22,11 @@ export interface V3TransferOrderToAssemblyError {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * Внутренний код ошибки
      */
-    code?: number;
+    code?: number | undefined;
 }
 
 /**

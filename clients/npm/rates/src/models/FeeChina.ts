@@ -30,7 +30,7 @@ export interface FeeChina {
     /**
      * Список комиссий
      */
-    report?: Array<FeeChinaReportInner>;
+    report?: Array<FeeChinaReportInner> | undefined;
 }
 
 /**

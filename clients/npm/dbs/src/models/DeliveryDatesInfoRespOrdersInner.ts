@@ -46,11 +46,11 @@ export interface DeliveryDatesInfoRespOrdersInner {
     /**
      * Не используется
      */
-    dDateFrom?: string | null;
+    dDateFrom?: string | null | undefined;
     /**
      * Не используется
      */
-    dDateTo?: string | null;
+    dDateTo?: string | null | undefined;
     /**
      * ID сборочного задания
      */

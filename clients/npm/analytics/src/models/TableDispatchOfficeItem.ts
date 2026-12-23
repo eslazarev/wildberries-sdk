@@ -35,16 +35,20 @@ import {
  */
 export interface TableDispatchOfficeItem {
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      * 
      */
     regionName: string;
+    /**
+     * Страна отгрузки
+     */
+    countryName: string;
     /**
      * Метрики по региону
      */
     metrics: TableDispatchOfficeMetrics;
     /**
-     * [Данные по складам](/release-notes?id=605)
+     * [Данные по складам](/release-notes?id=628)
      * 
      */
     offices: Array<TableDispatchOfficeItemOfficesInner>;
@@ -55,6 +59,7 @@ export interface TableDispatchOfficeItem {
  */
 export function instanceOfTableDispatchOfficeItem(value: object): value is TableDispatchOfficeItem {
     if (!('regionName' in value) || value['regionName'] === undefined) return false;
+    if (!('countryName' in value) || value['countryName'] === undefined) return false;
     if (!('metrics' in value) || value['metrics'] === undefined) return false;
     if (!('offices' in value) || value['offices'] === undefined) return false;
     return true;
@@ -71,6 +76,7 @@ export function TableDispatchOfficeItemFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
         'metrics': TableDispatchOfficeMetricsFromJSON(json['metrics']),
         'offices': ((json['offices'] as Array<any>).map(TableDispatchOfficeItemOfficesInnerFromJSON)),
     };
@@ -88,6 +94,7 @@ export function TableDispatchOfficeItemToJSONTyped(value?: TableDispatchOfficeIt
     return {
         
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
         'metrics': TableDispatchOfficeMetricsToJSON(value['metrics']),
         'offices': ((value['offices'] as Array<any>).map(TableDispatchOfficeItemOfficesInnerToJSON)),
     };

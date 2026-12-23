@@ -30,11 +30,11 @@ export interface Model409SupplyDeliverErrorDataOrdersInner {
     /**
      * ID сборочного задания
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Информация об ошибках
      */
-    metaDetails?: Array<Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner>;
+    metaDetails?: Array<Model409SupplyDeliverErrorDataOrdersInnerMetaDetailsInner> | undefined;
 }
 
 /**

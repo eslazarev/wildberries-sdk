@@ -22,47 +22,47 @@ export interface ModelsWarehouseBoxRates {
     /**
      * Логистика, первый литр, ₽
      */
-    boxDeliveryBase?: string;
+    boxDeliveryBase?: string | undefined;
     /**
      * Коэффициент **Логистика**, %. На него умножается стоимость логистики. Уже учтён в тарифах
      */
-    boxDeliveryCoefExpr?: string;
+    boxDeliveryCoefExpr?: string | undefined;
     /**
      * Логистика, дополнительный литр, ₽
      */
-    boxDeliveryLiter?: string;
+    boxDeliveryLiter?: string | undefined;
     /**
      * Логистика FBS, первый литр, ₽
      */
-    boxDeliveryMarketplaceBase?: string;
+    boxDeliveryMarketplaceBase?: string | undefined;
     /**
      * Коэффициент **FBS**, %. На него умножается стоимость логистики FBS. Уже учтён в тарифах
      */
-    boxDeliveryMarketplaceCoefExpr?: string;
+    boxDeliveryMarketplaceCoefExpr?: string | undefined;
     /**
      * Логистика FBS, дополнительный литр, ₽
      */
-    boxDeliveryMarketplaceLiter?: string;
+    boxDeliveryMarketplaceLiter?: string | undefined;
     /**
      * Хранение в день, первый литр, ₽
      */
-    boxStorageBase?: string;
+    boxStorageBase?: string | undefined;
     /**
      * Коэффициент **Хранение**, %. На него умножается стоимость хранения в день. Уже учтён в тарифах
      */
-    boxStorageCoefExpr?: string;
+    boxStorageCoefExpr?: string | undefined;
     /**
      * Хранение в день, дополнительный литр, ₽
      */
-    boxStorageLiter?: string;
+    boxStorageLiter?: string | undefined;
     /**
      * Местонахождение склада
      */
-    geoName?: string;
+    geoName?: string | undefined;
     /**
      * Название склада
      */
-    warehouseName?: string;
+    warehouseName?: string | undefined;
 }
 
 /**

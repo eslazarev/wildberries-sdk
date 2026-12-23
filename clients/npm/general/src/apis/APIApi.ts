@@ -48,26 +48,26 @@ export interface GetV1NotificationsRequest {
      *   2. В следующих запросах передайте в параметре `from` значение `date` последнего уведомления в ответе.
      * 
      */
-    from?: Date;
+    from?: Date | undefined;
     /**
      * Временная зона в формате [IANA](https://nodatime.org/TimeZones)
      */
-    timezone?: string;
+    timezone?: string | undefined;
     /**
      * Количество уведомлений в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
 }
 
 export interface GetV2NewsRequest {
     /**
      * Дата, от которой необходимо выдать новости
      */
-    from?: Date;
+    from?: Date | undefined;
     /**
      * ID новости, начиная с которой — включая её — нужно получить список новостей
      */
-    fromID?: number;
+    fromID?: number | undefined;
 }
 
 /**

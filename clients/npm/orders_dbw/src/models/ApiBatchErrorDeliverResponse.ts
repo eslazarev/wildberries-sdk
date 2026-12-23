@@ -28,10 +28,7 @@ import {
  */
 export interface ApiBatchErrorDeliverResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     * 
+     * Внутренний код ошибки
      */
     code: number;
     /**
@@ -45,7 +42,7 @@ export interface ApiBatchErrorDeliverResponse {
     /**
      * Детали ошибки валидации идентификаторов маркировки
      */
-    metaDetails?: Array<ApiBatchErrorDeliverResponseMetaDetailsInner>;
+    metaDetails?: Array<ApiBatchErrorDeliverResponseMetaDetailsInner> | undefined;
 }
 
 /**

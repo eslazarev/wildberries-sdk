@@ -28,20 +28,31 @@ export interface InventoryWbResponseItemsInner {
      */
     chrtId: number;
     /**
-     * [ID склада](/release-notes?id=605)
+     * [ID склада](/release-notes?id=628)
      * 
      */
     warehouseId: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      * 
      */
     warehouseName: string;
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      * 
      */
     regionName: string;
+    /**
+     * Страна отгрузки
+     */
+    countryName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     * 
+     */
+    cargoType: InventoryWbResponseItemsInnerCargoTypeEnum;
     /**
      * Количество товара на складе, доступное покупателям для добавления в корзину
      */
@@ -56,6 +67,17 @@ export interface InventoryWbResponseItemsInner {
     inWayFromClient: number;
 }
 
+
+/**
+ * @export
+ */
+export const InventoryWbResponseItemsInnerCargoTypeEnum = {
+    Xlrg: 'XLRG',
+    Empty: '',
+} as const;
+export type InventoryWbResponseItemsInnerCargoTypeEnum = typeof InventoryWbResponseItemsInnerCargoTypeEnum[keyof typeof InventoryWbResponseItemsInnerCargoTypeEnum];
+
+
 /**
  * Check if a given object implements the InventoryWbResponseItemsInner interface.
  */
@@ -65,6 +87,8 @@ export function instanceOfInventoryWbResponseItemsInner(value: object): value is
     if (!('warehouseId' in value) || value['warehouseId'] === undefined) return false;
     if (!('warehouseName' in value) || value['warehouseName'] === undefined) return false;
     if (!('regionName' in value) || value['regionName'] === undefined) return false;
+    if (!('countryName' in value) || value['countryName'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
     if (!('quantity' in value) || value['quantity'] === undefined) return false;
     if (!('inWayToClient' in value) || value['inWayToClient'] === undefined) return false;
     if (!('inWayFromClient' in value) || value['inWayFromClient'] === undefined) return false;
@@ -86,6 +110,8 @@ export function InventoryWbResponseItemsInnerFromJSONTyped(json: any, ignoreDisc
         'warehouseId': json['warehouseId'],
         'warehouseName': json['warehouseName'],
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
+        'cargoType': json['cargoType'],
         'quantity': json['quantity'],
         'inWayToClient': json['inWayToClient'],
         'inWayFromClient': json['inWayFromClient'],
@@ -108,6 +134,8 @@ export function InventoryWbResponseItemsInnerToJSONTyped(value?: InventoryWbResp
         'warehouseId': value['warehouseId'],
         'warehouseName': value['warehouseName'],
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
+        'cargoType': value['cargoType'],
         'quantity': value['quantity'],
         'inWayToClient': value['inWayToClient'],
         'inWayFromClient': value['inWayFromClient'],

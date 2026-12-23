@@ -19,15 +19,21 @@ pub struct InventoryWbResponseItemsInner {
     /// ID размера
     #[serde(rename = "chrtId")]
     pub chrt_id: u64,
-    /// [ID склада](/release-notes?id=605) 
+    /// [ID склада](/release-notes?id=628) 
     #[serde(rename = "warehouseId")]
     pub warehouse_id: i64,
-    /// [Название склада](/release-notes?id=605) 
+    /// [Название склада](/release-notes?id=628) 
     #[serde(rename = "warehouseName")]
     pub warehouse_name: String,
-    /// [Страна отгрузки](/release-notes?id=605) 
+    /// [Регион отгрузки](/release-notes?id=628) 
     #[serde(rename = "regionName")]
     pub region_name: String,
+    /// Страна отгрузки
+    #[serde(rename = "countryName")]
+    pub country_name: String,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity")]
     pub quantity: u64,
@@ -40,17 +46,33 @@ pub struct InventoryWbResponseItemsInner {
 }
 
 impl InventoryWbResponseItemsInner {
-    pub fn new(nm_id: i64, chrt_id: u64, warehouse_id: i64, warehouse_name: String, region_name: String, quantity: u64, in_way_to_client: u64, in_way_from_client: u64) -> InventoryWbResponseItemsInner {
+    pub fn new(nm_id: i64, chrt_id: u64, warehouse_id: i64, warehouse_name: String, region_name: String, country_name: String, cargo_type: CargoType, quantity: u64, in_way_to_client: u64, in_way_from_client: u64) -> InventoryWbResponseItemsInner {
         InventoryWbResponseItemsInner {
             nm_id,
             chrt_id,
             warehouse_id,
             warehouse_name,
             region_name,
+            country_name,
+            cargo_type,
             quantity,
             in_way_to_client,
             in_way_from_client,
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }
 

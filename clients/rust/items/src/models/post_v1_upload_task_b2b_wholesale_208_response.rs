@@ -19,7 +19,7 @@ pub struct PostV1UploadTaskB2bWholesale208Response {
     /// Заголовок ответа
     #[serde(rename = "title")]
     pub title: String,
-    /// Детали ответа
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
     /// ID запроса

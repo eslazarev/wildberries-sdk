@@ -22,14 +22,14 @@ export interface PostV2TagNomenclatureLinkRequest {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Массив числовых ID ярлыков.<br>
      * Что бы снять ярлыки с карточки товара, необходимо передать пустой массив.<br>
      * Чтобы добавить ярлыки к уже имеющимся в карточке товара, необходимо в запросе передать новые ярлыки и ярлыки, которые уже есть в карточке товара.
      * 
      */
-    tagsIDs?: Array<number>;
+    tagsIDs?: Array<number> | undefined;
 }
 
 /**

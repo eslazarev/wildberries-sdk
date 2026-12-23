@@ -35,7 +35,7 @@ export interface V0PutDailyLimitsRequest {
      * Минимально допустимая сумма указана в поле `minDailyLimit` метода получения [конфигурационных значений продвижения](./promotion#tag/campaignManagement/operation/getV1Config)
      * 
      */
-    dailyLimit?: number;
+    dailyLimit?: number | undefined;
     /**
      * Переносить неиспользованный остаток лимита на следующий день:
      *   - `true` — да
@@ -44,7 +44,7 @@ export interface V0PutDailyLimitsRequest {
      * Параметр обязателен при `"enabled": true`
      * 
      */
-    carryOverEnabled?: boolean;
+    carryOverEnabled?: boolean | undefined;
 }
 
 /**

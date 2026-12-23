@@ -22,23 +22,23 @@ export interface Response400Retentions {
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * HTTP статус-код
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
 }
 
 /**

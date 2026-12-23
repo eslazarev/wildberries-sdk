@@ -22,19 +22,19 @@ export interface PostV2GetCardsList200ResponseCardsInnerSizesInner {
     /**
      * Числовой ID размера для данного артикула WB
      */
-    chrtID?: number;
+    chrtID?: number | undefined;
     /**
      * Размер товара (А, XXL, 57 и др.)
      */
-    techSize?: string;
+    techSize?: string | undefined;
     /**
      * Российский размер товара
      */
-    wbSize?: string;
+    wbSize?: string | undefined;
     /**
      * Баркод товара
      */
-    skus?: Array<string>;
+    skus?: Array<string> | undefined;
 }
 
 /**

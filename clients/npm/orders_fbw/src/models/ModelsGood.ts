@@ -23,11 +23,11 @@ export interface ModelsGood {
      * Суммарное количество товаров, планируемых для поставки. <br>  **Максимум 999999**
      * 
      */
-    quantity?: number;
+    quantity?: number | undefined;
     /**
      * Баркод из карточки товара
      */
-    barcode?: string;
+    barcode?: string | undefined;
 }
 
 /**

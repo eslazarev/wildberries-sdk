@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,9 +28,9 @@ class ModelsSupplyDetails(BaseModel):
     ModelsSupplyDetails
     """ # noqa: E501
     phone: StrictStr = Field(description="Телефон пользователя, создавшего поставку")
-    status_id: StrictInt = Field(description="ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах ", alias="statusID")
+    status_id: Any = Field(alias="statusID")
     virtual_type_id: Optional[StrictInt] = Field(default=None, description="ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка ", alias="virtualTypeID")
-    box_type_id: StrictInt = Field(description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID")
+    box_type_id: StrictInt = Field(description="ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф ", alias="boxTypeID", json_schema_extra={"examples": [2]})
     create_date: StrictStr = Field(description="Дата и время создания поставки", alias="createDate")
     supply_date: Optional[StrictStr] = Field(default=None, description="Плановая дата отгрузки поставки", alias="supplyDate")
     fact_date: Optional[StrictStr] = Field(default=None, description="Дата фактической отгрузки поставки", alias="factDate")
@@ -45,7 +45,7 @@ class ModelsSupplyDetails(BaseModel):
     paid_acceptance_coefficient: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Коэффициент приёмки", alias="paidAcceptanceCoefficient")
     reject_reason: Optional[StrictStr] = Field(default=None, description="Причина, по которой поставка не может быть принята", alias="rejectReason")
     supplier_assign_name: Optional[StrictStr] = Field(default=None, description="Краткое название продавца", alias="supplierAssignName")
-    storage_coef: Optional[StrictStr] = Field(default=None, description="Коэффициент хранения", alias="storageCoef")
+    storage_coef: Optional[StrictStr] = Field(default=None, description="Коэффициент хранения", alias="storageCoef", json_schema_extra={"examples": ["215"]})
     delivery_coef: Optional[StrictStr] = Field(default=None, description="Коэффициент логистики", alias="deliveryCoef")
     quantity: StrictInt = Field(description="Добавлено в поставку/заказ, шт")
     ready_for_sale_quantity: StrictInt = Field(description="Поступило в продажу, шт", alias="readyForSaleQuantity")
@@ -54,15 +54,8 @@ class ModelsSupplyDetails(BaseModel):
     depersonalized_quantity: Optional[StrictInt] = Field(description="Количество обезличенного товара, шт", alias="depersonalizedQuantity")
     discrepancies: Optional[StrictInt] = Field(default=None, description="Расхождения между заявленным и фактическим количеством товара в поставке. <br> Только при `\"statusID\":5` ")
     is_box_on_pallet: Optional[StrictBool] = Field(default=None, description="Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` ", alias="isBoxOnPallet")
-    corrected_quantity: Optional[StrictInt] = Field(default=None, description="Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается, если есть расхождения, зафиксированные при приёмке поставки ", alias="correctedQuantity")
+    corrected_quantity: Optional[StrictInt] = Field(default=None, description="Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br> Возвращается только для поставок `\"boxTypeID\": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено ", alias="correctedQuantity")
     __properties: ClassVar[List[str]] = ["phone", "statusID", "virtualTypeID", "boxTypeID", "createDate", "supplyDate", "factDate", "updatedDate", "warehouseID", "warehouseName", "actualWarehouseID", "actualWarehouseName", "transitWarehouseID", "transitWarehouseName", "acceptanceCost", "paidAcceptanceCoefficient", "rejectReason", "supplierAssignName", "storageCoef", "deliveryCoef", "quantity", "readyForSaleQuantity", "acceptedQuantity", "unloadingQuantity", "depersonalizedQuantity", "discrepancies", "isBoxOnPallet", "correctedQuantity"]
-
-    @field_validator('status_id')
-    def status_id_validate_enum(cls, value):
-        """Validates the enum"""
-        if value not in set([1, 2, 3, 4, 5, 6]):
-            raise ValueError("must be one of enum values (1, 2, 3, 4, 5, 6)")
-        return value
 
     model_config = ConfigDict(
         validate_by_name=True,

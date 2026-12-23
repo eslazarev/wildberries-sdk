@@ -19,7 +19,7 @@ pub struct ErrorObject {
     /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
     /// ID внутреннего сервиса WB

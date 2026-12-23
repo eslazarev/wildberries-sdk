@@ -87,7 +87,7 @@ export interface OrderNewDBS {
      */
     rid: any | null;
     /**
-     * Дата создания сборочного задания
+     * Дата и время создания
      */
     createdAt: Date;
     /**

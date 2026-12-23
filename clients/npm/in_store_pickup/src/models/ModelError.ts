@@ -28,9 +28,9 @@ export interface ModelError {
      */
     message: string;
     /**
-     * Дополнительные данные, обогащающие ошибку
+     * Дополнительные ошибки
      */
-    data?: object | null;
+    data?: any | null | undefined;
 }
 
 /**

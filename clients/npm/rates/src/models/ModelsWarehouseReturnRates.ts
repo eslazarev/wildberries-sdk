@@ -27,30 +27,30 @@ export interface ModelsWarehouseReturnRates {
      *   - покупатель возвращает товар, но его нельзя вернуть в продажу.
      * 
      */
-    deliveryDumpKgtOfficeBase?: string;
+    deliveryDumpKgtOfficeBase?: string | undefined;
     /**
      * **Стоимость возврата при грузовой доставке, доставка на ПВЗ (доп. литр), ₽**<br>
      * Стоимость за каждый дополнительный литр.
      * 
      */
-    deliveryDumpKgtOfficeLiter?: string;
+    deliveryDumpKgtOfficeLiter?: string | undefined;
     /**
      * **Стоимость возврата при грузовой доставке, обратная логистика невостребованного возврата, ₽**<br>
      * Грузовая доставка невостребованного возврата обратно на склад WB. За единицу товара.
      * 
      */
-    deliveryDumpKgtReturnExpr?: string;
+    deliveryDumpKgtReturnExpr?: string | undefined;
     /**
      * **Стоимость возврата неопознанного складом товара за каждую единицу, доставка на ПВЗ, ₽**<br>
      * Применяется для товаров, которые не смогли принять на складе.
      * 
      */
-    deliveryDumpSrgOfficeExpr?: string;
+    deliveryDumpSrgOfficeExpr?: string | undefined;
     /**
      * **Стоимость возврата неопознанного складом товара за каждую единицу, обратная логистика невостребованного возврата, ₽** <br>Доставка невостребованного возврата обратно на склад WB.
      * 
      */
-    deliveryDumpSrgReturnExpr?: string;
+    deliveryDumpSrgReturnExpr?: string | undefined;
     /**
      * **Стоимость возврата, доставка курьером (базовая цена за 1 л), ₽**
      * 
@@ -61,13 +61,13 @@ export interface ModelsWarehouseReturnRates {
      *   - подключён автовозврат товаров, продаваемых по схеме Маркетплейс
      * 
      */
-    deliveryDumpSupCourierBase?: string;
+    deliveryDumpSupCourierBase?: string | undefined;
     /**
      * **Стоимость возврата, доставка курьером (доп. л), ₽**
      * <br>Стоимость за каждый дополнительный литр.
      * 
      */
-    deliveryDumpSupCourierLiter?: string;
+    deliveryDumpSupCourierLiter?: string | undefined;
     /**
      * **Стоимость возврата, доставка на ПВЗ (базовая цена за 1 л), ₽**
      * 
@@ -78,12 +78,12 @@ export interface ModelsWarehouseReturnRates {
      *   - подключён автовозврат товаров, продаваемых по схеме Маркетплейс
      * 
      */
-    deliveryDumpSupOfficeBase?: string;
+    deliveryDumpSupOfficeBase?: string | undefined;
     /**
      * **Стоимость возврата, доставка на ПВЗ (доп. литр), ₽** <br>Стоимость за каждый дополнительный литр
      * 
      */
-    deliveryDumpSupOfficeLiter?: string;
+    deliveryDumpSupOfficeLiter?: string | undefined;
     /**
      * **Стоимость возврата, обратная логистика невостребованного возврата, за единицу товара, ₽**<br>
      * Доставка невостребованного возврата обратно на склад Wildberries.
@@ -95,11 +95,11 @@ export interface ModelsWarehouseReturnRates {
      *   - подключён автовозврат товаров, продаваемых по схеме Маркетплейс
      * 
      */
-    deliveryDumpSupReturnExpr?: string;
+    deliveryDumpSupReturnExpr?: string | undefined;
     /**
      * Название склада
      */
-    warehouseName?: string;
+    warehouseName?: string | undefined;
 }
 
 /**

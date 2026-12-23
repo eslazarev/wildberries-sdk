@@ -22,23 +22,23 @@ export interface GetV1SellerInfo200Response {
     /**
      * Наименование продавца
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Уникальный ID продавца на Wildberries, [находящийся в публичном поле токена](./api-information#tag/authorization/Kak-ustroen-token)
      */
-    sid?: string;
+    sid?: string | undefined;
     /**
      * ИНН
      */
-    tin?: string;
+    tin?: string | undefined;
     /**
      * Торговое наименование продавца
      */
-    tradeMark?: string;
+    tradeMark?: string | undefined;
     /**
      * Страна регистрации профиля продавца
      */
-    country?: string;
+    country?: string | undefined;
 }
 
 /**

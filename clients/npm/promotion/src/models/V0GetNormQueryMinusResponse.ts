@@ -30,7 +30,7 @@ export interface V0GetNormQueryMinusResponse {
     /**
      * 
      */
-    items?: Array<V0GetNormQueryMinusResponseItem>;
+    items?: Array<V0GetNormQueryMinusResponseItem> | undefined;
 }
 
 /**

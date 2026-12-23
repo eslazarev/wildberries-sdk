@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApiOrdersMetaDetailsResponse {
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
     /// Идентификаторы маркировки сборочных заданий и статусы их валидации

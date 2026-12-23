@@ -30,7 +30,7 @@ export interface GetV1CalendarPromotions200Response {
     /**
      * 
      */
-    data?: GetV1CalendarPromotions200ResponseData;
+    data?: GetV1CalendarPromotions200ResponseData | undefined;
 }
 
 /**

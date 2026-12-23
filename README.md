@@ -135,6 +135,7 @@ SDK поддерживает все опубликованные специфи�
 - `GET /api/content/v2/directory/okpd` — Код ОКПД2 предмета (getV2DirectoryOkpd)
 - `GET /api/content/v2/directory/okpd/all` — Список кодов ОКПД2 (getV2DirectoryOkpdAll)
 - `GET /api/content/v2/directory/tnved/all` — Список кодов ТН ВЭД (getV2DirectoryTnvedAll)
+- `GET /api/content/v3/media/{taskId}/status` — Проверить статус загрузки медиафайлов (getV3MediaTaskIdStatus)
 - `POST /api/discounts-prices/v1/upload/task/b2b/wholesale` — Установить оптовые скидки для B2B-продаж (postV1UploadTaskB2bWholesale)
 - `GET /api/v2/buffer/goods/task` — Детализация необработанной загрузки (getV2BufferGoodsTask)
 - `GET /api/v2/buffer/tasks` — Состояние необработанной загрузки (getV2BufferTasks)

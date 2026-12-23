@@ -23,7 +23,7 @@ export interface ExciseReportRequest {
      * Код стран по стандарту ISO 3166-2. Чтобы получить данные по всем странам, оставьте параметр пустым
      * 
      */
-    countries?: Array<ExciseReportRequestCountriesEnum>;
+    countries?: Array<ExciseReportRequestCountriesEnum> | undefined;
 }
 
 

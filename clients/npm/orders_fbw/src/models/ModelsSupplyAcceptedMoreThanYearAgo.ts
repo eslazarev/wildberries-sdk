@@ -20,15 +20,15 @@ import { mapValues } from '../runtime';
  */
 export interface ModelsSupplyAcceptedMoreThanYearAgo {
     /**
-     * HTTP-статус код
+     * HTTP статус-код
      */
     status: number;
     /**
-     * Краткое описание ошибки
+     * Заголовок ошибки
      */
     title: string;
     /**
-     * Подробное описание ошибки
+     * Детали ошибки
      */
     detail: string;
     /**
@@ -36,7 +36,7 @@ export interface ModelsSupplyAcceptedMoreThanYearAgo {
      */
     requestId: string;
     /**
-     * Сервис, в котором произошла ошибка
+     * ID внутреннего сервиса WB
      */
     origin: string;
 }

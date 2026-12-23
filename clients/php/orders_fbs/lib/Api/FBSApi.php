@@ -1707,7 +1707,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\OrdersFbs\Model\V3ArchiveOrders|\Wildberries\Sdk\OrdersFbs\Model\ArhiveOrderError400|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive403Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
+     * @return \Wildberries\Sdk\OrdersFbs\Model\V3ArchiveOrders|\Wildberries\Sdk\OrdersFbs\Model\ArhiveOrderError400|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive403Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response
      */
     public function getV3FbsOrdersArchive($year, $month, $next, $limit, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3FbsOrdersArchive'][0])
     {
@@ -1734,7 +1734,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\OrdersFbs\Model\V3ArchiveOrders|\Wildberries\Sdk\OrdersFbs\Model\ArhiveOrderError400|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive403Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\OrdersFbs\Model\V3ArchiveOrders|\Wildberries\Sdk\OrdersFbs\Model\ArhiveOrderError400|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices402Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive403Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3FbsOrdersArchiveWithHttpInfo($year, $month, $next, $limit, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3FbsOrdersArchive'][0])
     {
@@ -1779,7 +1779,7 @@ class FBSApi
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $request,
                         $response,
                     );
@@ -1797,7 +1797,7 @@ class FBSApi
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $request,
                         $response,
                     );
@@ -1844,7 +1844,7 @@ class FBSApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1868,7 +1868,7 @@ class FBSApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2198,7 +2198,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\OrdersFbs\Model\SupplyDispatchPointsResponse|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsSuppliesSupplyIdShippingPoints403Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response
+     * @return \Wildberries\Sdk\OrdersFbs\Model\SupplyDispatchPointsResponse|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response
      */
     public function getV3FbsSuppliesSupplyIdShippingPoints($supply_id, $city, $office_type, $shipping_dt = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3FbsSuppliesSupplyIdShippingPoints'][0])
     {
@@ -2225,7 +2225,7 @@ class FBSApi
      *
      * @throws \Wildberries\Sdk\OrdersFbs\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\OrdersFbs\Model\SupplyDispatchPointsResponse|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsSuppliesSupplyIdShippingPoints403Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\OrdersFbs\Model\SupplyDispatchPointsResponse|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\Error|\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV3FbsSuppliesSupplyIdShippingPointsWithHttpInfo($supply_id, $city, $office_type, $shipping_dt = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3FbsSuppliesSupplyIdShippingPoints'][0])
     {
@@ -2270,13 +2270,13 @@ class FBSApi
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsSuppliesSupplyIdShippingPoints403Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $request,
                         $response,
                     );
@@ -2294,7 +2294,7 @@ class FBSApi
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $request,
                         $response,
                     );
@@ -2341,7 +2341,7 @@ class FBSApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2349,7 +2349,7 @@ class FBSApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsSuppliesSupplyIdShippingPoints403Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2373,7 +2373,7 @@ class FBSApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3PassesOffices401Response',
+                        '\Wildberries\Sdk\OrdersFbs\Model\GetV3FbsOrdersArchive401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

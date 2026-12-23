@@ -22,7 +22,7 @@ export interface ResponseItemListAdditionalErrorsOneOf {
     /**
      * 
      */
-    string?: string | null;
+    string?: string | null | undefined;
 }
 
 /**

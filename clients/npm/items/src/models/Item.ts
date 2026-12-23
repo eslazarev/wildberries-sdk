@@ -26,11 +26,11 @@ export interface Item {
     /**
      * Цена. Валюту можно получить с помощью методов [Получить товары с ценами](./item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsFilter) и [Получить товары с ценами по артикулам](./item-management#tag/pricesAndDiscounts/operation/postV2ListGoodsFilter), поле `currencyIsoCode4217`
      */
-    price?: number | null;
+    price?: number | null | undefined;
     /**
      * Скидка, %
      */
-    discount?: number | null;
+    discount?: number | null | undefined;
 }
 
 /**

@@ -30,7 +30,7 @@ export interface PostV3DbsOrdersStickers200Response {
     /**
      * Стикеры
      */
-    stickers?: Array<PostV3DbsOrdersStickers200ResponseStickersInner>;
+    stickers?: Array<PostV3DbsOrdersStickers200ResponseStickersInner> | undefined;
 }
 
 /**

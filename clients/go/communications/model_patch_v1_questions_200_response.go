@@ -20,7 +20,7 @@ var _ MappedNullable = &PatchV1Questions200Response{}
 // PatchV1Questions200Response struct for PatchV1Questions200Response
 type PatchV1Questions200Response struct {
 	Data map[string]interface{} `json:"data,omitempty"`
-	// Есть ли ошибка
+	// Флаг ошибки
 	Error *bool `json:"error,omitempty"`
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`

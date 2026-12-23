@@ -38,7 +38,7 @@ export interface V0GetNormQueryStatsItem {
     /**
      * 
      */
-    stats?: Array<V0GetNormQueryStatsItemStat>;
+    stats?: Array<V0GetNormQueryStatsItemStat> | undefined;
 }
 
 /**

@@ -72,10 +72,10 @@ pub enum DeleteV3SuppliesSupplyIdTrbxError {
 #[serde(untagged)]
 pub enum GetV3FbsOrdersArchiveError {
     Status400(models::ArhiveOrderError400),
-    Status401(models::GetV3PassesOffices401Response),
+    Status401(models::GetV3FbsOrdersArchive401Response),
     Status402(models::GetV3PassesOffices402Response),
     Status403(models::GetV3FbsOrdersArchive403Response),
-    Status429(models::GetV3PassesOffices401Response),
+    Status429(models::GetV3FbsOrdersArchive401Response),
     UnknownValue(serde_json::Value),
 }
 
@@ -84,11 +84,11 @@ pub enum GetV3FbsOrdersArchiveError {
 #[serde(untagged)]
 pub enum GetV3FbsSuppliesSupplyIdShippingPointsError {
     Status400(models::Error),
-    Status401(models::GetV3PassesOffices401Response),
-    Status403(models::GetV3FbsSuppliesSupplyIdShippingPoints403Response),
+    Status401(models::GetV3FbsOrdersArchive401Response),
+    Status403(models::GetV3FbsOrdersArchive401Response),
     Status404(models::Error),
     Status409(models::Error),
-    Status429(models::GetV3PassesOffices401Response),
+    Status429(models::GetV3FbsOrdersArchive401Response),
     UnknownValue(serde_json::Value),
 }
 

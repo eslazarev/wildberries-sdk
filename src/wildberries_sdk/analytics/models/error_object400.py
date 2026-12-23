@@ -27,10 +27,10 @@ class ErrorObject400(BaseModel):
     """
     ErrorObject400
     """ # noqa: E501
-    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Invalid request body"]})
-    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["code=400, message=invalid: positionCluster (field required), limit (field required), offset (field required), internal=invalid: positionCluster (field required), limit (field required), offset (field required"]})
-    request_id: StrictStr = Field(description="Уникальный ID запроса", alias="requestId", json_schema_extra={"examples": ["fb25c9e9-cae8-52db-b68e-736c1466a3f5"]})
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["analytic-open-api"]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
     __properties: ClassVar[List[str]] = ["title", "detail", "requestId", "origin"]
 
     model_config = ConfigDict(

@@ -30,19 +30,19 @@ export interface GetV2DirectoryColors200Response {
     /**
      * 
      */
-    data?: Array<GetV2DirectoryColors200ResponseDataInner>;
+    data?: Array<GetV2DirectoryColors200ResponseDataInner> | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

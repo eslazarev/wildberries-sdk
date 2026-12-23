@@ -22,15 +22,15 @@ export interface PatchV1Claim400Response {
     /**
      * ID ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
-     * Описание ошибки
+     * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
 }
 
 /**

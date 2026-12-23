@@ -13,19 +13,19 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsSupplyAcceptedMoreThanYearAgo {
-    /// HTTP-статус код
+    /// HTTP статус-код
     #[serde(rename = "status")]
     pub status: i32,
-    /// Краткое описание ошибки
+    /// Заголовок ошибки
     #[serde(rename = "title")]
     pub title: String,
-    /// Подробное описание ошибки
+    /// Детали ошибки
     #[serde(rename = "detail")]
     pub detail: String,
     /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
-    /// Сервис, в котором произошла ошибка
+    /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
 }

@@ -30,7 +30,7 @@ export interface GetV2ListGoodsSizeNm200ResponseData {
     /**
      * Размеры товара
      */
-    listGoods?: Array<SizeGood> | null;
+    listGoods?: Array<SizeGood> | null | undefined;
 }
 
 /**

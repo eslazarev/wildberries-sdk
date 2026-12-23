@@ -22,19 +22,19 @@ export interface PostV2GetCardsTrash200ResponseCardsInnerSizesInner {
     /**
      * ID размера
      */
-    chrtID?: number;
+    chrtID?: number | undefined;
     /**
      * Размер товара
      */
-    techSize?: string;
+    techSize?: string | undefined;
     /**
      * Российский размер товара
      */
-    wbSize?: string;
+    wbSize?: string | undefined;
     /**
      * Массив баркодов
      */
-    skus?: Array<string>;
+    skus?: Array<string> | undefined;
 }
 
 /**

@@ -22,31 +22,31 @@ export interface PostV3DbwOrdersClient400Response {
     /**
      * Код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
-     * Дополнительные данные ошибки
+     * Дополнительные ошибки
      */
-    data?: object | null;
+    data?: any | null | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string | null;
+    detail?: string | null | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 /**

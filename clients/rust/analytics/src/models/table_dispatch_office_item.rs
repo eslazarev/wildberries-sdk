@@ -14,22 +14,26 @@ use serde::{Deserialize, Serialize};
 /// TableDispatchOfficeItem : Данные по региону отгрузки
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TableDispatchOfficeItem {
-    /// [Страна отгрузки](/release-notes?id=605) 
+    /// [Регион отгрузки](/release-notes?id=628) 
     #[serde(rename = "regionName")]
     pub region_name: String,
+    /// Страна отгрузки
+    #[serde(rename = "countryName")]
+    pub country_name: String,
     /// Метрики по региону
     #[serde(rename = "metrics")]
     pub metrics: Box<models::TableDispatchOfficeMetrics>,
-    /// [Данные по складам](/release-notes?id=605) 
+    /// [Данные по складам](/release-notes?id=628) 
     #[serde(rename = "offices")]
     pub offices: Vec<models::TableDispatchOfficeItemOfficesInner>,
 }
 
 impl TableDispatchOfficeItem {
     /// Данные по региону отгрузки
-    pub fn new(region_name: String, metrics: models::TableDispatchOfficeMetrics, offices: Vec<models::TableDispatchOfficeItemOfficesInner>) -> TableDispatchOfficeItem {
+    pub fn new(region_name: String, country_name: String, metrics: models::TableDispatchOfficeMetrics, offices: Vec<models::TableDispatchOfficeItemOfficesInner>) -> TableDispatchOfficeItem {
         TableDispatchOfficeItem {
             region_name,
+            country_name,
             metrics: Box::new(metrics),
             offices,
         }

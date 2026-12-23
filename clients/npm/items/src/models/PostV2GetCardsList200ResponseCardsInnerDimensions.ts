@@ -22,19 +22,19 @@ export interface PostV2GetCardsList200ResponseCardsInnerDimensions {
     /**
      * Длина, см
      */
-    length?: number;
+    length?: number | undefined;
     /**
      * Ширина, см
      */
-    width?: number;
+    width?: number | undefined;
     /**
      * Высота, см
      */
-    height?: number;
+    height?: number | undefined;
     /**
      * Вес, кг<br>Количество знаков после запятой <=3
      */
-    weightBrutto?: number;
+    weightBrutto?: number | undefined;
     /**
      * Потенциальная некорректность габаритов товара:
      * 
@@ -43,7 +43,7 @@ export interface PostV2GetCardsList200ResponseCardsInnerDimensions {
      * - `false` — указанные габариты значительно отличаются от средних по категории (предмету). Рекомендуется перепроверить, правильно ли указаны размеры товара в упаковке в `сантиметрах`. Функциональность карточки товара, в том числе начисление логистики и хранения, при этом ограничена не будет. Логистика и хранение продолжают начисляться — по текущим габаритам. Также `"isValid":false` возвращается при отсутствии значений или нулевом значении любой стороны.
      * 
      */
-    isValid?: boolean;
+    isValid?: boolean | undefined;
 }
 
 /**

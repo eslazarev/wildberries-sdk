@@ -22,19 +22,19 @@ export interface Model4XXResponse {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 /**

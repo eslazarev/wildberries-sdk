@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetV1CalendarPromotions400Response {
-    /// Текст ошибки
+    /// Описание ошибки
     #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
     pub error_text: Option<String>,
 }

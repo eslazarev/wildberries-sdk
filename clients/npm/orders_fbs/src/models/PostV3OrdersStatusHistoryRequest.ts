@@ -22,7 +22,7 @@ export interface PostV3OrdersStatusHistoryRequest {
     /**
      * ID сборочных заданий
      */
-    orders?: Array<number>;
+    orders?: Array<number> | undefined;
 }
 
 /**

@@ -26,7 +26,7 @@ export interface OpenapiResultErr {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID запроса
      */

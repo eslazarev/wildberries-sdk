@@ -21,8 +21,8 @@ var _ MappedNullable = &ApiOrdersResponses{}
 
 // ApiOrdersResponses struct for ApiOrdersResponses
 type ApiOrdersResponses struct {
-	// Уникальный ID запроса
-	RequestId interface{} `json:"requestId"`
+	// ID запроса
+	RequestId string `json:"requestId"`
 	Results []ApiOrdersResponse `json:"results"`
 }
 
@@ -32,7 +32,7 @@ type _ApiOrdersResponses ApiOrdersResponses
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiOrdersResponses(requestId interface{}, results []ApiOrdersResponse) *ApiOrdersResponses {
+func NewApiOrdersResponses(requestId string, results []ApiOrdersResponse) *ApiOrdersResponses {
 	this := ApiOrdersResponses{}
 	this.RequestId = requestId
 	this.Results = results
@@ -48,10 +48,9 @@ func NewApiOrdersResponsesWithDefaults() *ApiOrdersResponses {
 }
 
 // GetRequestId returns the RequestId field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *ApiOrdersResponses) GetRequestId() interface{} {
+func (o *ApiOrdersResponses) GetRequestId() string {
 	if o == nil {
-		var ret interface{}
+		var ret string
 		return ret
 	}
 
@@ -60,16 +59,15 @@ func (o *ApiOrdersResponses) GetRequestId() interface{} {
 
 // GetRequestIdOk returns a tuple with the RequestId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ApiOrdersResponses) GetRequestIdOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.RequestId) {
+func (o *ApiOrdersResponses) GetRequestIdOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.RequestId, true
 }
 
 // SetRequestId sets field value
-func (o *ApiOrdersResponses) SetRequestId(v interface{}) {
+func (o *ApiOrdersResponses) SetRequestId(v string) {
 	o.RequestId = v
 }
 
@@ -107,9 +105,7 @@ func (o ApiOrdersResponses) MarshalJSON() ([]byte, error) {
 
 func (o ApiOrdersResponses) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.RequestId != nil {
-		toSerialize["requestId"] = o.RequestId
-	}
+	toSerialize["requestId"] = o.RequestId
 	toSerialize["results"] = o.Results
 	return toSerialize, nil
 }

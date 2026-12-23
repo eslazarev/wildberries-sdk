@@ -21,8 +21,8 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wildberries_sdk.communications.models.get_v1_feedback200_response_data_photo_links_inner import GetV1Feedback200ResponseDataPhotoLinksInner
+from wildberries_sdk.communications.models.get_v1_feedback200_response_data_product_details import GetV1Feedback200ResponseDataProductDetails
 from wildberries_sdk.communications.models.response_feedback_inner_answer import ResponseFeedbackInnerAnswer
-from wildberries_sdk.communications.models.response_feedback_inner_product_details import ResponseFeedbackInnerProductDetails
 from wildberries_sdk.communications.models.response_feedback_inner_video import ResponseFeedbackInnerVideo
 from typing import Optional, Set
 from typing_extensions import Self
@@ -40,7 +40,7 @@ class ResponseFeedbackInner(BaseModel):
     created_date: Optional[datetime] = Field(default=None, description="Дата и время создания отзыва", alias="createdDate")
     answer: Optional[ResponseFeedbackInnerAnswer] = None
     state: Optional[StrictStr] = Field(default=None, description="Статус отзыва:   - `none` - не обработан (новый)   - `wbRu` - обработан ")
-    product_details: Optional[ResponseFeedbackInnerProductDetails] = Field(default=None, alias="productDetails")
+    product_details: Optional[GetV1Feedback200ResponseDataProductDetails] = Field(default=None, alias="productDetails")
     photo_links: Optional[List[GetV1Feedback200ResponseDataPhotoLinksInner]] = Field(default=None, description="Массив структур фотографий", alias="photoLinks")
     video: Optional[ResponseFeedbackInnerVideo] = None
     was_viewed: Optional[StrictBool] = Field(default=None, description="Просмотрен ли отзыв", alias="wasViewed")
@@ -172,7 +172,7 @@ class ResponseFeedbackInner(BaseModel):
             "createdDate": obj.get("createdDate"),
             "answer": ResponseFeedbackInnerAnswer.from_dict(obj["answer"]) if obj.get("answer") is not None else None,
             "state": obj.get("state"),
-            "productDetails": ResponseFeedbackInnerProductDetails.from_dict(obj["productDetails"]) if obj.get("productDetails") is not None else None,
+            "productDetails": GetV1Feedback200ResponseDataProductDetails.from_dict(obj["productDetails"]) if obj.get("productDetails") is not None else None,
             "photoLinks": [GetV1Feedback200ResponseDataPhotoLinksInner.from_dict(_item) for _item in obj["photoLinks"]] if obj.get("photoLinks") is not None else None,
             "video": ResponseFeedbackInnerVideo.from_dict(obj["video"]) if obj.get("video") is not None else None,
             "wasViewed": obj.get("wasViewed"),

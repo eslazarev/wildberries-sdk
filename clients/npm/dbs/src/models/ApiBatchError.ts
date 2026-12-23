@@ -22,19 +22,19 @@ export interface ApiBatchError {
     /**
      * Детали ошибки
      */
-    detail?: object;
+    detail?: object | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 /**

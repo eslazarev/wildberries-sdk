@@ -28,13 +28,13 @@ class SellerNotificationsError(BaseModel):
     """
     SellerNotificationsError
     """ # noqa: E501
-    status: StrictInt = Field(description="HTTP статус-код")
-    title: StrictStr = Field(description="Заголовок ошибки")
-    detail: StrictStr = Field(description="Детали ошибки")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
+    status: StrictInt = Field(description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
     errors: Optional[List[SellerNotificationsErrorErrorsInner]] = Field(default=None, description="Список ошибок")
     code: StrictStr = Field(description="Внутренний код ошибки")
-    request_id: StrictStr = Field(description="ID запроса", alias="requestId")
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     __properties: ClassVar[List[str]] = ["status", "title", "detail", "origin", "errors", "code", "requestId"]
 
     model_config = ConfigDict(

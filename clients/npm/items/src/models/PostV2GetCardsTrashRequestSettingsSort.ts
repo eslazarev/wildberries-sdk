@@ -25,7 +25,7 @@ export interface PostV2GetCardsTrashRequestSettingsSort {
      *   - `true` — по возрастанию
      * 
      */
-    ascending?: boolean;
+    ascending?: boolean | undefined;
 }
 
 /**

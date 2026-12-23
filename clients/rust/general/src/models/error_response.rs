@@ -22,7 +22,7 @@ pub struct ErrorResponse {
     /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
-    /// Название внутреннего сервиса
+    /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
     /// HTTP статус-код

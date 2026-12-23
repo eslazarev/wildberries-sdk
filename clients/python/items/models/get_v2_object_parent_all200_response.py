@@ -29,9 +29,9 @@ class GetV2ObjectParentAll200Response(BaseModel):
     GetV2ObjectParentAll200Response
     """ # noqa: E501
     data: Optional[List[GetV2ObjectParentAll200ResponseDataInner]] = None
-    error: Optional[StrictBool] = Field(default=None, description="Флаг наличия ошибки", json_schema_extra={"examples": [False]})
-    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText", json_schema_extra={"examples": [""]})
-    additional_errors: Optional[StrictStr] = Field(default=None, description="Дополнительные ошибки", alias="additionalErrors", json_schema_extra={"examples": [""]})
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
+    additional_errors: Optional[Any] = Field(default=None, description="Дополнительные ошибки", alias="additionalErrors", json_schema_extra={"examples": ["Additional errors"]})
     __properties: ClassVar[List[str]] = ["data", "error", "errorText", "additionalErrors"]
 
     model_config = ConfigDict(

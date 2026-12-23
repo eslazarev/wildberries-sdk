@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiOrdersMetaDetailsResponse{}
 
 // ApiOrdersMetaDetailsResponse struct for ApiOrdersMetaDetailsResponse
 type ApiOrdersMetaDetailsResponse struct {
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	// Идентификаторы маркировки сборочных заданий и статусы их валидации
 	Orders []ApiOrdersMetaDetailsResponseOrdersInner `json:"orders"`

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GetV1Feedback200ResponseDataProductDetails : Item information
+/// GetV1Feedback200ResponseDataProductDetails : Информация о товаре
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GetV1Feedback200ResponseDataProductDetails {
     /// Артикул WB
@@ -38,7 +38,7 @@ pub struct GetV1Feedback200ResponseDataProductDetails {
 }
 
 impl GetV1Feedback200ResponseDataProductDetails {
-    /// Item information
+    /// Информация о товаре
     pub fn new() -> GetV1Feedback200ResponseDataProductDetails {
         GetV1Feedback200ResponseDataProductDetails {
             nm_id: None,

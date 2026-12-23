@@ -38,17 +38,17 @@ pub struct ItemRatingRequest {
     pub only_shadowed_nms: Option<bool>,
     #[serde(rename = "orderBy")]
     pub order_by: Box<models::OrderByItemRating>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
-    pub limit: Option<u32>,
-    /// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+    pub limit: Option<i32>,
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
-    pub offset: u32,
+    pub offset: i32,
 }
 
 impl ItemRatingRequest {
     /// Параметры запроса
-    pub fn new(current_period: models::PeriodItemRating, order_by: models::OrderByItemRating, offset: u32) -> ItemRatingRequest {
+    pub fn new(current_period: models::PeriodItemRating, order_by: models::OrderByItemRating, offset: i32) -> ItemRatingRequest {
         ItemRatingRequest {
             current_period: Box::new(current_period),
             past_period: None,

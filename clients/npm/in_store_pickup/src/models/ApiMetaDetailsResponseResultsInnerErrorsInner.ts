@@ -28,7 +28,7 @@ import {
  */
 export interface ApiMetaDetailsResponseResultsInnerErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      */
     code: number;
     /**
@@ -41,7 +41,7 @@ export interface ApiMetaDetailsResponseResultsInnerErrorsInner {
     /**
      * Ошибки проверки идентификаторов маркировки
      */
-    metaDetails?: Array<MetaDetailsErrorsInner>;
+    metaDetails?: Array<MetaDetailsErrorsInner> | undefined;
 }
 
 /**

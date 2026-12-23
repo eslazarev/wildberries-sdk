@@ -12,6 +12,7 @@ package items
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the PostV2GetCardsTrash200ResponseCardsInner type satisfies the MappedNullable interface at compile time
@@ -39,8 +40,8 @@ type PostV2GetCardsTrash200ResponseCardsInner struct {
 	Dimensions *PostV2GetCardsList200ResponseCardsInnerDimensions `json:"dimensions,omitempty"`
 	// Характеристики
 	Characteristics []PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner `json:"characteristics,omitempty"`
-	// Date and time the item was listed
-	CreatedAt *string `json:"createdAt,omitempty"`
+	// Дата и время создания
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
 	// Дата и время помещения в корзину
 	TrashedAt *string `json:"trashedAt,omitempty"`
 }
@@ -420,9 +421,9 @@ func (o *PostV2GetCardsTrash200ResponseCardsInner) SetCharacteristics(v []PostV2
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
-func (o *PostV2GetCardsTrash200ResponseCardsInner) GetCreatedAt() string {
+func (o *PostV2GetCardsTrash200ResponseCardsInner) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedAt
@@ -430,7 +431,7 @@ func (o *PostV2GetCardsTrash200ResponseCardsInner) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PostV2GetCardsTrash200ResponseCardsInner) GetCreatedAtOk() (*string, bool) {
+func (o *PostV2GetCardsTrash200ResponseCardsInner) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreatedAt) {
 		return nil, false
 	}
@@ -446,8 +447,8 @@ func (o *PostV2GetCardsTrash200ResponseCardsInner) HasCreatedAt() bool {
 	return false
 }
 
-// SetCreatedAt gets a reference to the given string and assigns it to the CreatedAt field.
-func (o *PostV2GetCardsTrash200ResponseCardsInner) SetCreatedAt(v string) {
+// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
+func (o *PostV2GetCardsTrash200ResponseCardsInner) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 

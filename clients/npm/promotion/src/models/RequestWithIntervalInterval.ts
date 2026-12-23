@@ -22,11 +22,11 @@ export interface RequestWithIntervalInterval {
     /**
      * Начало запрашиваемого периода
      */
-    begin?: Date;
+    begin?: Date | undefined;
     /**
      * Конец запрашиваемого периода
      */
-    end?: Date;
+    end?: Date | undefined;
 }
 
 /**

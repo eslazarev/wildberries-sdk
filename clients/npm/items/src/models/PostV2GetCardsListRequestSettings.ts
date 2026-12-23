@@ -44,15 +44,15 @@ export interface PostV2GetCardsListRequestSettings {
     /**
      * 
      */
-    sort?: PostV2GetCardsListRequestSettingsSort;
+    sort?: PostV2GetCardsListRequestSettingsSort | undefined;
     /**
      * 
      */
-    filter?: PostV2GetCardsListRequestSettingsFilter;
+    filter?: PostV2GetCardsListRequestSettingsFilter | undefined;
     /**
      * 
      */
-    cursor?: PostV2GetCardsListRequestSettingsCursor;
+    cursor?: PostV2GetCardsListRequestSettingsCursor | undefined;
 }
 
 /**

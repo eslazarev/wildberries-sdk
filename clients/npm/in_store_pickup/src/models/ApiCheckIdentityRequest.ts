@@ -22,11 +22,11 @@ export interface ApiCheckIdentityRequest {
     /**
      * Уникальный ID заказа покупателя
      */
-    orderCode?: string;
+    orderCode?: string | undefined;
     /**
      * Код подтверждения
      */
-    passcode?: string;
+    passcode?: string | undefined;
 }
 
 /**

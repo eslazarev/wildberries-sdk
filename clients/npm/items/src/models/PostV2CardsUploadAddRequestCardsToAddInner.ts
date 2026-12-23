@@ -58,7 +58,7 @@ export interface PostV2CardsUploadAddRequestCardsToAddInner {
     /**
      * Бренд
      */
-    brand?: string;
+    brand?: string | undefined;
     /**
      * Артикул продавца
      */
@@ -71,19 +71,19 @@ export interface PostV2CardsUploadAddRequestCardsToAddInner {
      * Чтобы проверить, является ли код маркировки [Честного знака](https://честныйзнак.рф/) обязательным, используйте метод [Список карточек товаров](./item-management#tag/listings/operation/postV2GetCardsList), поле ответа `needKiz`
      * 
      */
-    kizMarked?: boolean;
+    kizMarked?: boolean | undefined;
     /**
      * 
      */
-    wholesale?: PostV2CardsUploadRequestInnerVariantsInnerWholesale;
+    wholesale?: PostV2CardsUploadRequestInnerVariantsInnerWholesale | undefined;
     /**
      * Наименование товара
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Дополнительный GTIN. Укажите этот параметр, если тот же GTIN вы ранее указывали в одной из карточек товара в параметре `skus`. Нельзя указывать один и тот же GTIN в `skus` для разных карточек или размеров товаров. <br><br> Только для продавцов из РФ
      */
-    gtin?: string;
+    gtin?: string | undefined;
     /**
      * Описание товара.<br>
      * Максимальное количество символов зависит от категории товара<br>
@@ -91,28 +91,28 @@ export interface PostV2CardsUploadAddRequestCardsToAddInner {
      * Подробно о **правилах заполнения карточки товара** в [Справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/how-to-create-card) на портале продавцов
      * 
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * 
      */
-    dimensions?: PostV2CardsUploadAddRequestCardsToAddInnerDimensions;
+    dimensions?: PostV2CardsUploadAddRequestCardsToAddInnerDimensions | undefined;
     /**
      * Массив размеров.<br>
      * Если не указать для размерного товара (обувь, одежда и др.), сгенерируется автоматически с `techSize` = "A", `wbSize` = "1" и баркодом
      * 
      */
-    sizes?: Array<PostV2CardsUploadAddRequestCardsToAddInnerSizesInner>;
+    sizes?: Array<PostV2CardsUploadAddRequestCardsToAddInnerSizesInner> | undefined;
     /**
      * Характеристики товара.
      * <br>
      * Можно получить методом [Характеристики предмета](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId)
      * 
      */
-    characteristics?: Array<PostV2CardsUpdateRequestInnerCharacteristicsInner>;
+    characteristics?: Array<PostV2CardsUpdateRequestInnerCharacteristicsInner> | undefined;
     /**
      * 
      */
-    documents?: PostV2CardsUploadAddRequestCardsToAddInnerDocuments;
+    documents?: PostV2CardsUploadAddRequestCardsToAddInnerDocuments | undefined;
 }
 
 /**

@@ -28,7 +28,7 @@ import {
  */
 export interface ModelsListDraftsResponse {
     /**
-     * Общее количество черновиков
+     * Количество элементов в ответе
      */
     total: number;
     /**

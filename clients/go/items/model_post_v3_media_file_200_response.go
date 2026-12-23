@@ -12,6 +12,8 @@ package items
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3MediaFile200Response type satisfies the MappedNullable interface at compile time
@@ -19,21 +21,27 @@ var _ MappedNullable = &PostV3MediaFile200Response{}
 
 // PostV3MediaFile200Response struct for PostV3MediaFile200Response
 type PostV3MediaFile200Response struct {
-	Data map[string]interface{} `json:"data,omitempty"`
+	Data PostV3MediaFile200ResponseData `json:"data"`
 	// Флаг ошибки
-	Error *bool `json:"error,omitempty"`
+	Error bool `json:"error"`
 	// Описание ошибки
-	ErrorText *string `json:"errorText,omitempty"`
+	ErrorText string `json:"errorText"`
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors,omitempty"`
+	AdditionalErrors NullableString `json:"additionalErrors"`
 }
+
+type _PostV3MediaFile200Response PostV3MediaFile200Response
 
 // NewPostV3MediaFile200Response instantiates a new PostV3MediaFile200Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3MediaFile200Response() *PostV3MediaFile200Response {
+func NewPostV3MediaFile200Response(data PostV3MediaFile200ResponseData, error_ bool, errorText string, additionalErrors NullableString) *PostV3MediaFile200Response {
 	this := PostV3MediaFile200Response{}
+	this.Data = data
+	this.Error = error_
+	this.ErrorText = errorText
+	this.AdditionalErrors = additionalErrors
 	return &this
 }
 
@@ -45,133 +53,102 @@ func NewPostV3MediaFile200ResponseWithDefaults() *PostV3MediaFile200Response {
 	return &this
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
-func (o *PostV3MediaFile200Response) GetData() map[string]interface{} {
-	if o == nil || IsNil(o.Data) {
-		var ret map[string]interface{}
+// GetData returns the Data field value
+func (o *PostV3MediaFile200Response) GetData() PostV3MediaFile200ResponseData {
+	if o == nil {
+		var ret PostV3MediaFile200ResponseData
 		return ret
 	}
+
 	return o.Data
 }
 
-// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *PostV3MediaFile200Response) GetDataOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+func (o *PostV3MediaFile200Response) GetDataOk() (*PostV3MediaFile200ResponseData, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
-// HasData returns a boolean if a field has been set.
-func (o *PostV3MediaFile200Response) HasData() bool {
-	if o != nil && !IsNil(o.Data) {
-		return true
-	}
-
-	return false
-}
-
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *PostV3MediaFile200Response) SetData(v map[string]interface{}) {
+// SetData sets field value
+func (o *PostV3MediaFile200Response) SetData(v PostV3MediaFile200ResponseData) {
 	o.Data = v
 }
 
-// GetError returns the Error field value if set, zero value otherwise.
+// GetError returns the Error field value
 func (o *PostV3MediaFile200Response) GetError() bool {
-	if o == nil || IsNil(o.Error) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Error
+
+	return o.Error
 }
 
-// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// GetErrorOk returns a tuple with the Error field value
 // and a boolean to check if the value has been set.
 func (o *PostV3MediaFile200Response) GetErrorOk() (*bool, bool) {
-	if o == nil || IsNil(o.Error) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Error, true
+	return &o.Error, true
 }
 
-// HasError returns a boolean if a field has been set.
-func (o *PostV3MediaFile200Response) HasError() bool {
-	if o != nil && !IsNil(o.Error) {
-		return true
-	}
-
-	return false
-}
-
-// SetError gets a reference to the given bool and assigns it to the Error field.
+// SetError sets field value
 func (o *PostV3MediaFile200Response) SetError(v bool) {
-	o.Error = &v
+	o.Error = v
 }
 
-// GetErrorText returns the ErrorText field value if set, zero value otherwise.
+// GetErrorText returns the ErrorText field value
 func (o *PostV3MediaFile200Response) GetErrorText() string {
-	if o == nil || IsNil(o.ErrorText) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ErrorText
+
+	return o.ErrorText
 }
 
-// GetErrorTextOk returns a tuple with the ErrorText field value if set, nil otherwise
+// GetErrorTextOk returns a tuple with the ErrorText field value
 // and a boolean to check if the value has been set.
 func (o *PostV3MediaFile200Response) GetErrorTextOk() (*string, bool) {
-	if o == nil || IsNil(o.ErrorText) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ErrorText, true
+	return &o.ErrorText, true
 }
 
-// HasErrorText returns a boolean if a field has been set.
-func (o *PostV3MediaFile200Response) HasErrorText() bool {
-	if o != nil && !IsNil(o.ErrorText) {
-		return true
-	}
-
-	return false
-}
-
-// SetErrorText gets a reference to the given string and assigns it to the ErrorText field.
+// SetErrorText sets field value
 func (o *PostV3MediaFile200Response) SetErrorText(v string) {
-	o.ErrorText = &v
+	o.ErrorText = v
 }
 
-// GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PostV3MediaFile200Response) GetAdditionalErrors() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
+// GetAdditionalErrors returns the AdditionalErrors field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *PostV3MediaFile200Response) GetAdditionalErrors() string {
+	if o == nil || o.AdditionalErrors.Get() == nil {
+		var ret string
 		return ret
 	}
-	return o.AdditionalErrors
+
+	return *o.AdditionalErrors.Get()
 }
 
-// GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
+// GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PostV3MediaFile200Response) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+func (o *PostV3MediaFile200Response) GetAdditionalErrorsOk() (*string, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return o.AdditionalErrors.Get(), o.AdditionalErrors.IsSet()
 }
 
-// HasAdditionalErrors returns a boolean if a field has been set.
-func (o *PostV3MediaFile200Response) HasAdditionalErrors() bool {
-	if o != nil && !IsNil(o.AdditionalErrors) {
-		return true
-	}
-
-	return false
-}
-
-// SetAdditionalErrors gets a reference to the given map[string]interface{} and assigns it to the AdditionalErrors field.
-func (o *PostV3MediaFile200Response) SetAdditionalErrors(v map[string]interface{}) {
-	o.AdditionalErrors = v
+// SetAdditionalErrors sets field value
+func (o *PostV3MediaFile200Response) SetAdditionalErrors(v string) {
+	o.AdditionalErrors.Set(&v)
 }
 
 func (o PostV3MediaFile200Response) MarshalJSON() ([]byte, error) {
@@ -184,19 +161,51 @@ func (o PostV3MediaFile200Response) MarshalJSON() ([]byte, error) {
 
 func (o PostV3MediaFile200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Data) {
-		toSerialize["data"] = o.Data
-	}
-	if !IsNil(o.Error) {
-		toSerialize["error"] = o.Error
-	}
-	if !IsNil(o.ErrorText) {
-		toSerialize["errorText"] = o.ErrorText
-	}
-	if o.AdditionalErrors != nil {
-		toSerialize["additionalErrors"] = o.AdditionalErrors
-	}
+	toSerialize["data"] = o.Data
+	toSerialize["error"] = o.Error
+	toSerialize["errorText"] = o.ErrorText
+	toSerialize["additionalErrors"] = o.AdditionalErrors.Get()
 	return toSerialize, nil
+}
+
+func (o *PostV3MediaFile200Response) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"data",
+		"error",
+		"errorText",
+		"additionalErrors",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3MediaFile200Response := _PostV3MediaFile200Response{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3MediaFile200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3MediaFile200Response(varPostV3MediaFile200Response)
+
+	return err
 }
 
 type NullablePostV3MediaFile200Response struct {

@@ -74,34 +74,34 @@ export interface MeasurementPenaltiesDataReportsInner {
     /**
      * Дата штрафа
      */
-    dtBonus?: Date;
+    dtBonus?: Date | undefined;
     /**
      * Статус обмера:
      *   - `false` — отменён
      *   - `true` — подтверждён
      * 
      */
-    isValid?: boolean;
+    isValid?: boolean | undefined;
     /**
      * Дата и время подтверждения или отмены обмера
      */
-    isValidDt?: Date;
+    isValidDt?: Date | undefined;
     /**
      * Сумма сторно
      */
-    reversalAmount?: number;
+    reversalAmount?: number | undefined;
     /**
      * Сумма штрафа
      */
-    penaltyAmount?: number;
+    penaltyAmount?: number | undefined;
     /**
      * Дата и время начала действия коэффициента
      */
-    dateStart?: Date;
+    dateStart?: Date | undefined;
     /**
      * Дата и время окончания действия коэффициента
      */
-    dateEnd?: Date;
+    dateEnd?: Date | undefined;
 }
 
 /**

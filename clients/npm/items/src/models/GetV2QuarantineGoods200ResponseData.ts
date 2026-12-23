@@ -30,7 +30,7 @@ export interface GetV2QuarantineGoods200ResponseData {
     /**
      * Информация о товарах в карантине
      */
-    quarantineGoods?: Array<QuarantineItems>;
+    quarantineGoods?: Array<QuarantineItems> | undefined;
 }
 
 /**

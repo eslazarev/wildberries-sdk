@@ -20,10 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ApiBatchErrorResponse {
     /**
-     * Код ошибки:
-     *   - `404`
-     *   - `409`
-     * 
+     * Внутренний код ошибки
      */
     code: number;
     /**

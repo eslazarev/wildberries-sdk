@@ -36,11 +36,10 @@ export function GetV2ObjectCharcsSubjectId400ResponseFromJSONTyped(json: any, ig
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponseBodyContentError400(json)) {
-        return ResponseBodyContentError400FromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponseBodyContentError400(json)) {
+            return ResponseBodyContentError400FromJSONTyped(json, true);
+        }
     }
     if (typeof json === 'string') {
         return json;
@@ -56,11 +55,10 @@ export function GetV2ObjectCharcsSubjectId400ResponseToJSONTyped(value?: GetV2Ob
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponseBodyContentError400(value)) {
-        return ResponseBodyContentError400ToJSON(value as ResponseBodyContentError400);
+    if (typeof value === 'object') {
+        if (instanceOfResponseBodyContentError400(value)) {
+            return ResponseBodyContentError400ToJSON(value as ResponseBodyContentError400);
+        }
     }
     if (typeof value === 'string') {
         return value;

@@ -1023,7 +1023,7 @@ func (a *DefaultApiService) GetV1SuppliesIdExecute(r ApiGetV1SuppliesIdRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1260,7 +1260,7 @@ func (a *DefaultApiService) GetV1SuppliesIdGoodsExecute(r ApiGetV1SuppliesIdGood
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1444,7 +1444,7 @@ func (a *DefaultApiService) GetV1SuppliesIdPackageExecute(r ApiGetV1SuppliesIdPa
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1499,9 +1499,9 @@ GetV1SuppliesSupplyIdDiscrepanciesQuantity Расхождения в поста�
         <strong>Сервисному</strong> токену
 </div>
 
-Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке.
+Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ).
 <br>
-Для поставок принятых не позднее года назад.
+Для поставок, принятых не позднее года назад.
 <br><br>
 **Типы расхождений:**
 <br><br>
@@ -1820,7 +1820,7 @@ func (a *DefaultApiService) GetV1TransitTariffsExecute(r ApiGetV1TransitTariffsR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1989,7 +1989,7 @@ func (a *DefaultApiService) GetV1WarehousesExecute(r ApiGetV1WarehousesRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2193,7 +2193,7 @@ func (a *DefaultApiService) PostV1AcceptanceOptionsExecute(r ApiPostV1Acceptance
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2801,7 +2801,7 @@ func (a *DefaultApiService) PostV1SuppliesExecute(r ApiPostV1SuppliesRequest) ([
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

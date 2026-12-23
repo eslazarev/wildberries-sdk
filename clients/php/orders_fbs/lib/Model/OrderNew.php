@@ -1099,7 +1099,7 @@ class OrderNew implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param \DateTime $created_at Дата создания сборочного задания (RFC3339)
+     * @param \DateTime $created_at Дата и время создания
      *
      * @return self
      */

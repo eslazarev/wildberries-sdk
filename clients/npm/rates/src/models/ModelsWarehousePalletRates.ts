@@ -22,27 +22,27 @@ export interface ModelsWarehousePalletRates {
     /**
      * Коэффициент доставки, %. На него умножается стоимость доставки. Во всех тарифах этот коэффициент уже учтён
      */
-    palletDeliveryExpr?: string;
+    palletDeliveryExpr?: string | undefined;
     /**
      * Доставка 1 литра, ₽
      */
-    palletDeliveryValueBase?: string;
+    palletDeliveryValueBase?: string | undefined;
     /**
      * Доставка каждого дополнительного литра, ₽
      */
-    palletDeliveryValueLiter?: string;
+    palletDeliveryValueLiter?: string | undefined;
     /**
      * Коэффициент хранения, %. На него умножается стоимость хранения. Во всех тарифах этот коэффициент уже учтён
      */
-    palletStorageExpr?: string;
+    palletStorageExpr?: string | undefined;
     /**
      * Хранение 1 монопаллеты, ₽
      */
-    palletStorageValueExpr?: string;
+    palletStorageValueExpr?: string | undefined;
     /**
      * Название склада
      */
-    warehouseName?: string;
+    warehouseName?: string | undefined;
 }
 
 /**

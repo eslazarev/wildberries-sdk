@@ -249,7 +249,7 @@ export interface SalesReportsDetailedRes {
     /**
      * Виды доставок, штрафов и корректировок ВВ
      */
-    bonusTypeName?: string;
+    bonusTypeName?: string | undefined;
     /**
      * Стикер МП
      */
@@ -277,7 +277,7 @@ export interface SalesReportsDetailedRes {
     /**
      * Организатор перевозки
      */
-    rebillLogisticOrg?: string;
+    rebillLogisticOrg?: string | undefined;
     /**
      * Хранение
      */
@@ -297,7 +297,7 @@ export interface SalesReportsDetailedRes {
     /**
      * Код маркировки [Честного знака](https://честныйзнак.рф)
      */
-    kiz?: string;
+    kiz?: string | undefined;
     /**
      * Признак B2B-продажи
      */
@@ -369,7 +369,7 @@ export interface SalesReportsDetailedRes {
     /**
      * Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
      */
-    agencyVat?: number;
+    agencyVat?: number | undefined;
     /**
      * Оптовая скидка для бизнеса, %
      */

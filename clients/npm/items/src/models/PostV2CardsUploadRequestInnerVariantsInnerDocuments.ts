@@ -31,7 +31,7 @@ export interface PostV2CardsUploadRequestInnerVariantsInnerDocuments {
      * Список разрешительных документов и их данные. Тип документа `type` обязателен для каждого документа
      * 
      */
-    items?: Array<DocumentsRequest>;
+    items?: Array<DocumentsRequest> | undefined;
     /**
      * Подтверждение продавца, что для товара не требуются разрешительные документы:
      *   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения
@@ -40,7 +40,7 @@ export interface PostV2CardsUploadRequestInnerVariantsInnerDocuments {
      * Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку
      * 
      */
-    excludeDocuments?: boolean;
+    excludeDocuments?: boolean | undefined;
 }
 
 /**

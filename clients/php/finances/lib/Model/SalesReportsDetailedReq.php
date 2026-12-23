@@ -331,10 +331,6 @@ class SalesReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonSeria
         if ($this->container['date_to'] === null) {
             $invalidProperties[] = "'date_to' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 100000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 100000.";
-        }
-
         $allowedValues = $this->getPeriodAllowableValues();
         if (!is_null($this->container['period']) && !in_array($this->container['period'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -426,7 +422,7 @@ class SalesReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество строк в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -435,10 +431,6 @@ class SalesReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonSeria
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 100000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling SalesReportsDetailedReq., must be smaller than or equal to 100000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

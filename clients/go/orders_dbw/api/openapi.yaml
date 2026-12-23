@@ -2343,8 +2343,8 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -2386,7 +2386,8 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -2418,10 +2419,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -2437,10 +2435,7 @@ components:
     api.BatchErrorDeliverResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -2463,7 +2458,8 @@ components:
     api.MetaDeleteResponses:
       properties:
         requestId:
-          description: Уникальный ID запроса. Отображается для ответов с ошибками
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -2722,7 +2718,7 @@ components:
       type: object
     api.OrdersMetaDetailsResponse:
       example:
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         orders:
         - orderId: 123456
           isError: false
@@ -2746,8 +2742,8 @@ components:
             decision: sgtinIntroduced
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         orders:
           description: Идентификаторы маркировки сборочных заданий и статусы их валидации
@@ -2761,26 +2757,25 @@ components:
     api.BatchError:
       example:
         detail: detail
-        origin: dbw-public-api
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
-        title: IncorrectRequest
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
           nullable: true
           type: string
-          example: null
         origin:
           description: ID внутреннего сервиса WB
-          example: dbw-public-api
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
-          example: IncorrectRequest
+          example: Forbidden
           type: string
       type: object
     Error:
@@ -2795,11 +2790,13 @@ components:
           nullable: false
           type: string
         message:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/Message"
           nullable: false
           type: string
         data:
-          description: Дополнительные данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/AdditionalErrors"
           nullable: true
           type: object
       type: object
@@ -2854,7 +2851,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         skus:
         - "6665956397512"
         - "6665956397512"
@@ -2935,9 +2932,8 @@ components:
           nullable: false
           type: string
         createdAt:
-          description: Дата создания сборочного задания
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         skus:
@@ -3052,7 +3048,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: 2026-05-28T18:10:43.375306+03:00
         skus:
         - "6665956397512"
         - "6665956397512"
@@ -3111,10 +3107,9 @@ components:
           nullable: false
           type: string
         createdAt:
-          description: Дата создания сборочного задания
-          example: 2022-05-04T07:56:29Z
+          description: Дата и время создания
+          example: 2026-05-28T18:10:43.375306+03:00
           format: date-time
-          nullable: false
           type: string
         skus:
           description: Массив баркодов товара
@@ -3243,6 +3238,18 @@ components:
       required:
       - orders
       type: object
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
     Response4XX:
       properties:
         title:
@@ -3279,6 +3286,22 @@ components:
       - timestamp
       - title
       type: object
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Code:
+      description: Внутренний код ошибки
+      example: 404
+      type: integer
     getV3DbwOrdersNew_200_response:
       example:
         orders:
@@ -3298,7 +3321,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -3328,7 +3351,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -3363,7 +3386,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -3405,7 +3428,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -3432,7 +3455,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: 2026-05-28T18:10:43.375306+03:00
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -3471,9 +3494,9 @@ components:
         message: message
         data: {}
         detail: detail
-        origin: dbw-public-api
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
-        title: IncorrectRequest
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
     postV3DbwOrdersStatus_request:
       properties:
         orders:
@@ -3668,10 +3691,8 @@ components:
     api_MetaDeleteResponses_results_inner_errors_inner:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
+          description: Внутренний код ошибки
+          example: 404
           type: integer
         detail:
           description: |

@@ -54,7 +54,7 @@ export interface WHMDataReportsInner {
     /**
      * Дата и время
      */
-    dt?: Date;
+    dt?: Date | undefined;
 }
 
 /**

@@ -27,7 +27,7 @@ class GetV1CalendarPromotions400Response(BaseModel):
     """
     GetV1CalendarPromotions400Response
     """ # noqa: E501
-    error_text: Optional[StrictStr] = Field(default=None, description="Текст ошибки", alias="errorText", json_schema_extra={"examples": ["Failed to parse data"]})
+    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
     __properties: ClassVar[List[str]] = ["errorText"]
 
     model_config = ConfigDict(

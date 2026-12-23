@@ -28,9 +28,9 @@ import {
  */
 export interface ApiStatusSetResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId: any | null;
+    requestId: string;
     /**
      * 
      */

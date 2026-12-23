@@ -12,6 +12,8 @@ package items
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the MediaErrors type satisfies the MappedNullable interface at compile time
@@ -20,21 +22,27 @@ var _ MappedNullable = &MediaErrors{}
 // MediaErrors struct for MediaErrors
 type MediaErrors struct {
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors,omitempty"`
-	// Данные ошибки
-	Data map[string]interface{} `json:"data,omitempty"`
+	AdditionalErrors interface{} `json:"additionalErrors"`
+	// Данные ответа
+	Data interface{} `json:"data"`
 	// Флаг ошибки
-	Error *bool `json:"error,omitempty"`
+	Error bool `json:"error"`
 	// Описание ошибки
-	ErrorText *string `json:"errorText,omitempty"`
+	ErrorText string `json:"errorText"`
 }
+
+type _MediaErrors MediaErrors
 
 // NewMediaErrors instantiates a new MediaErrors object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMediaErrors() *MediaErrors {
+func NewMediaErrors(additionalErrors interface{}, data interface{}, error_ bool, errorText string) *MediaErrors {
 	this := MediaErrors{}
+	this.AdditionalErrors = additionalErrors
+	this.Data = data
+	this.Error = error_
+	this.ErrorText = errorText
 	return &this
 }
 
@@ -46,134 +54,104 @@ func NewMediaErrorsWithDefaults() *MediaErrors {
 	return &this
 }
 
-// GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MediaErrors) GetAdditionalErrors() map[string]interface{} {
+// GetAdditionalErrors returns the AdditionalErrors field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *MediaErrors) GetAdditionalErrors() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
+
 	return o.AdditionalErrors
 }
 
-// GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
+// GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MediaErrors) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
+func (o *MediaErrors) GetAdditionalErrorsOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return &o.AdditionalErrors, true
 }
 
-// HasAdditionalErrors returns a boolean if a field has been set.
-func (o *MediaErrors) HasAdditionalErrors() bool {
-	if o != nil && !IsNil(o.AdditionalErrors) {
-		return true
-	}
-
-	return false
-}
-
-// SetAdditionalErrors gets a reference to the given map[string]interface{} and assigns it to the AdditionalErrors field.
-func (o *MediaErrors) SetAdditionalErrors(v map[string]interface{}) {
+// SetAdditionalErrors sets field value
+func (o *MediaErrors) SetAdditionalErrors(v interface{}) {
 	o.AdditionalErrors = v
 }
 
-// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MediaErrors) GetData() map[string]interface{} {
+// GetData returns the Data field value
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *MediaErrors) GetData() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
+
 	return o.Data
 }
 
-// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MediaErrors) GetDataOk() (map[string]interface{}, bool) {
+func (o *MediaErrors) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
-// HasData returns a boolean if a field has been set.
-func (o *MediaErrors) HasData() bool {
-	if o != nil && !IsNil(o.Data) {
-		return true
-	}
-
-	return false
-}
-
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *MediaErrors) SetData(v map[string]interface{}) {
+// SetData sets field value
+func (o *MediaErrors) SetData(v interface{}) {
 	o.Data = v
 }
 
-// GetError returns the Error field value if set, zero value otherwise.
+// GetError returns the Error field value
 func (o *MediaErrors) GetError() bool {
-	if o == nil || IsNil(o.Error) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Error
+
+	return o.Error
 }
 
-// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// GetErrorOk returns a tuple with the Error field value
 // and a boolean to check if the value has been set.
 func (o *MediaErrors) GetErrorOk() (*bool, bool) {
-	if o == nil || IsNil(o.Error) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Error, true
+	return &o.Error, true
 }
 
-// HasError returns a boolean if a field has been set.
-func (o *MediaErrors) HasError() bool {
-	if o != nil && !IsNil(o.Error) {
-		return true
-	}
-
-	return false
-}
-
-// SetError gets a reference to the given bool and assigns it to the Error field.
+// SetError sets field value
 func (o *MediaErrors) SetError(v bool) {
-	o.Error = &v
+	o.Error = v
 }
 
-// GetErrorText returns the ErrorText field value if set, zero value otherwise.
+// GetErrorText returns the ErrorText field value
 func (o *MediaErrors) GetErrorText() string {
-	if o == nil || IsNil(o.ErrorText) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ErrorText
+
+	return o.ErrorText
 }
 
-// GetErrorTextOk returns a tuple with the ErrorText field value if set, nil otherwise
+// GetErrorTextOk returns a tuple with the ErrorText field value
 // and a boolean to check if the value has been set.
 func (o *MediaErrors) GetErrorTextOk() (*string, bool) {
-	if o == nil || IsNil(o.ErrorText) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ErrorText, true
+	return &o.ErrorText, true
 }
 
-// HasErrorText returns a boolean if a field has been set.
-func (o *MediaErrors) HasErrorText() bool {
-	if o != nil && !IsNil(o.ErrorText) {
-		return true
-	}
-
-	return false
-}
-
-// SetErrorText gets a reference to the given string and assigns it to the ErrorText field.
+// SetErrorText sets field value
 func (o *MediaErrors) SetErrorText(v string) {
-	o.ErrorText = &v
+	o.ErrorText = v
 }
 
 func (o MediaErrors) MarshalJSON() ([]byte, error) {
@@ -192,13 +170,49 @@ func (o MediaErrors) ToMap() (map[string]interface{}, error) {
 	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
-	if !IsNil(o.Error) {
-		toSerialize["error"] = o.Error
-	}
-	if !IsNil(o.ErrorText) {
-		toSerialize["errorText"] = o.ErrorText
-	}
+	toSerialize["error"] = o.Error
+	toSerialize["errorText"] = o.ErrorText
 	return toSerialize, nil
+}
+
+func (o *MediaErrors) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"additionalErrors",
+		"data",
+		"error",
+		"errorText",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varMediaErrors := _MediaErrors{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varMediaErrors)
+
+	if err != nil {
+		return err
+	}
+
+	*o = MediaErrors(varMediaErrors)
+
+	return err
 }
 
 type NullableMediaErrors struct {

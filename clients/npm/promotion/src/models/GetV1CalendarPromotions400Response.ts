@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface GetV1CalendarPromotions400Response {
     /**
-     * Текст ошибки
+     * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
 }
 
 /**

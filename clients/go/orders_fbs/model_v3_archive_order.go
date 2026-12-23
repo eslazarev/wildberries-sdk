@@ -12,6 +12,7 @@ package orders_fbs
 
 import (
 	"encoding/json"
+	"time"
 	"bytes"
 	"fmt"
 )
@@ -25,8 +26,8 @@ type V3ArchiveOrder struct {
 	CargoType string `json:"cargoType"`
 	// Код цвета для колеруемых товаров
 	ColorCode NullableString `json:"colorCode"`
-	// Дата создания заказа
-	CreatedAt string `json:"createdAt"`
+	// Дата и время создания
+	CreatedAt time.Time `json:"createdAt"`
 	CrossBorder NullableV3ArchiveOrderCrossBorder `json:"crossBorder"`
 	// Тип сборочного задания:   - `local` — внутренняя поставка   - `crossBorder` — трансграничная поставка 
 	CrossBorderType string `json:"crossBorderType"`
@@ -60,7 +61,7 @@ type _V3ArchiveOrder V3ArchiveOrder
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewV3ArchiveOrder(cargoType string, colorCode NullableString, createdAt string, crossBorder NullableV3ArchiveOrderCrossBorder, crossBorderType string, id int32, isZeroOrder bool, metaDetails []MetaDetailsInner, options V3ArchiveOrderOptions, orderUid string, priceInfo V3ArchiveOrderPriceInfo, product V3ArchiveOrderProduct, rid string, scanPrice NullableInt32, status V3ArchiveOrderStatus, stickerId int32, supplyId NullableString, warehouseId int32) *V3ArchiveOrder {
+func NewV3ArchiveOrder(cargoType string, colorCode NullableString, createdAt time.Time, crossBorder NullableV3ArchiveOrderCrossBorder, crossBorderType string, id int32, isZeroOrder bool, metaDetails []MetaDetailsInner, options V3ArchiveOrderOptions, orderUid string, priceInfo V3ArchiveOrderPriceInfo, product V3ArchiveOrderProduct, rid string, scanPrice NullableInt32, status V3ArchiveOrderStatus, stickerId int32, supplyId NullableString, warehouseId int32) *V3ArchiveOrder {
 	this := V3ArchiveOrder{}
 	this.CargoType = cargoType
 	this.ColorCode = colorCode
@@ -142,9 +143,9 @@ func (o *V3ArchiveOrder) SetColorCode(v string) {
 }
 
 // GetCreatedAt returns the CreatedAt field value
-func (o *V3ArchiveOrder) GetCreatedAt() string {
+func (o *V3ArchiveOrder) GetCreatedAt() time.Time {
 	if o == nil {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 
@@ -153,7 +154,7 @@ func (o *V3ArchiveOrder) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value
 // and a boolean to check if the value has been set.
-func (o *V3ArchiveOrder) GetCreatedAtOk() (*string, bool) {
+func (o *V3ArchiveOrder) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -161,7 +162,7 @@ func (o *V3ArchiveOrder) GetCreatedAtOk() (*string, bool) {
 }
 
 // SetCreatedAt sets field value
-func (o *V3ArchiveOrder) SetCreatedAt(v string) {
+func (o *V3ArchiveOrder) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
 }
 

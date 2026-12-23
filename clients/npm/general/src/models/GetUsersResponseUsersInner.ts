@@ -62,21 +62,6 @@ export interface GetUsersResponseUsersInner {
      */
     isOwner: boolean;
     /**
-     * Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     * @deprecated
-     */
-    firstName: string;
-    /**
-     * Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     * @deprecated
-     */
-    secondName: string;
-    /**
-     * Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-     * @deprecated
-     */
-    patronymic: string;
-    /**
      * Может ли пользователь одобрять возвраты товаров
      */
     goodsReturn: boolean;
@@ -115,9 +100,6 @@ export function instanceOfGetUsersResponseUsersInner(value: object): value is Ge
     if (!('phone' in value) || value['phone'] === undefined) return false;
     if (!('email' in value) || value['email'] === undefined) return false;
     if (!('isOwner' in value) || value['isOwner'] === undefined) return false;
-    if (!('firstName' in value) || value['firstName'] === undefined) return false;
-    if (!('secondName' in value) || value['secondName'] === undefined) return false;
-    if (!('patronymic' in value) || value['patronymic'] === undefined) return false;
     if (!('goodsReturn' in value) || value['goodsReturn'] === undefined) return false;
     if (!('isInvitee' in value) || value['isInvitee'] === undefined) return false;
     if (!('inviteeInfo' in value) || value['inviteeInfo'] === undefined) return false;
@@ -141,9 +123,6 @@ export function GetUsersResponseUsersInnerFromJSONTyped(json: any, ignoreDiscrim
         'phone': json['phone'],
         'email': json['email'],
         'isOwner': json['isOwner'],
-        'firstName': json['firstName'],
-        'secondName': json['secondName'],
-        'patronymic': json['patronymic'],
         'goodsReturn': json['goodsReturn'],
         'isInvitee': json['isInvitee'],
         'inviteeInfo': GetUsersResponseUsersInnerInviteeInfoFromJSON(json['inviteeInfo']),
@@ -168,9 +147,6 @@ export function GetUsersResponseUsersInnerToJSONTyped(value?: GetUsersResponseUs
         'phone': value['phone'],
         'email': value['email'],
         'isOwner': value['isOwner'],
-        'firstName': value['firstName'],
-        'secondName': value['secondName'],
-        'patronymic': value['patronymic'],
         'goodsReturn': value['goodsReturn'],
         'isInvitee': value['isInvitee'],
         'inviteeInfo': GetUsersResponseUsersInnerInviteeInfoToJSON(value['inviteeInfo']),

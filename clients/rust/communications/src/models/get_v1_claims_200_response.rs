@@ -16,7 +16,7 @@ pub struct GetV1Claims200Response {
     /// Заявки
     #[serde(rename = "claims", skip_serializing_if = "Option::is_none")]
     pub claims: Option<Vec<models::GetV1Claims200ResponseClaimsInner>>,
-    /// Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+    /// Количество элементов в ответе
     #[serde(rename = "total", skip_serializing_if = "Option::is_none")]
     pub total: Option<i32>,
 }

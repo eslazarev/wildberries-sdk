@@ -38,7 +38,7 @@ export interface ApiOrdersResponse {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiOrdersErrorResponse>;
+    errors?: Array<ApiOrdersErrorResponse> | undefined;
 }
 
 /**

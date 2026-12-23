@@ -16,16 +16,16 @@ pub struct ModelsErrorModel {
     /// HTTP статус-код
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<i32>,
-    /// ID ошибки
+    /// Заголовок ошибки
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// Описание ошибки
+    /// Детали ошибки
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
     /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
-    /// Сервис, вернувший ошибку
+    /// ID внутреннего сервиса WB
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
 }

@@ -84,11 +84,6 @@ import {
     GetV1SupplierOrders402ResponseToJSON,
 } from '../models/GetV1SupplierOrders402Response';
 import {
-    type GetV1SupplierOrders403Response,
-    GetV1SupplierOrders403ResponseFromJSON,
-    GetV1SupplierOrders403ResponseToJSON,
-} from '../models/GetV1SupplierOrders403Response';
-import {
     type GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInner,
     GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerFromJSON,
     GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInnerToJSON,
@@ -175,7 +170,7 @@ export interface GetV1AnalyticsAntifraudDetailsRequest {
     /**
      * Дата, которая входит в отчётный период, `ГГГГ-ММ-ДД`.<br>Чтобы получить данные за всё время с августа 2023,  не указывайте этот параметр
      */
-    date?: string;
+    date?: string | undefined;
 }
 
 export interface GetV1AnalyticsBannedProducsBlockedRequest {
@@ -237,7 +232,7 @@ export interface GetV1AnalyticsBrandShareParentSubjectsRequest {
      *   - `zh` — китайский
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV1AnalyticsGoodsLabelingRequest {
@@ -263,7 +258,7 @@ export interface GetV1DeductionsRequest {
     /**
      * Начало отчётного периода. По умолчанию используются дата и время, когда были впервые получены данные для отчёта
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Сортировка:
      * - `nmId` — по артикулу WB
@@ -271,18 +266,18 @@ export interface GetV1DeductionsRequest {
      * - `bonusSumm` — по сумме удержания
      * 
      */
-    sort?: GetV1DeductionsSortEnum;
+    sort?: GetV1DeductionsSortEnum | undefined;
     /**
      * Порядок выдачи:
      * - `desc` — по убыванию
      * - `asc` — по возрастанию
      * 
      */
-    order?: GetV1DeductionsOrderEnum;
+    order?: GetV1DeductionsOrderEnum | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV1ItemReturnsRequest {
@@ -300,15 +295,15 @@ export interface GetV1ItemReturnsRequest {
      *   - `active` — активный
      * 
      */
-    status?: GetV1ItemReturnsStatusEnum;
+    status?: GetV1ItemReturnsStatusEnum | undefined;
     /**
      * Количество возвратов в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`:
      *   - `ru` — русский
@@ -326,7 +321,7 @@ export interface GetV1ItemReturnsRequest {
      *   - адреса в РФ всегда возвращаются на русском языке
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV1MeasurementPenaltiesRequest {
@@ -341,11 +336,11 @@ export interface GetV1MeasurementPenaltiesRequest {
     /**
      * Начало отчётного периода. По умолчанию используется дата, когда были впервые получены данные для отчёта
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV1PaidStorageRequest {
@@ -404,7 +399,7 @@ export interface GetV1SupplierOrdersRequest {
     /**
      * Чтобы получить заказы с датой и временем обновления информации `lastChangeDate` позднее даты, указанной в `dateFrom`, отправьте запрос без `flag` или с `flag=0`. При этом количество строк в ответе условно ограничено 80000.<br>Чтобы получить заказы с датой заказа `date`, указанной в `dateFrom`, отправьте запрос с `flag=1`, время в `dateFrom` значения не имеет. При этом количество строк в ответе будет равно количеству заказов за дату `dateFrom`
      */
-    flag?: number;
+    flag?: number | undefined;
 }
 
 export interface GetV1SupplierSalesRequest {
@@ -424,7 +419,7 @@ export interface GetV1SupplierSalesRequest {
     /**
      * Чтобы получить продажи с датой и временем обновления информации `lastChangeDate` позднее даты, указанной в `dateFrom`, отправьте запрос без `flag` или с `flag=0`. При этом количество строк в ответе условно ограничено 80000.<br>Чтобы получить продажи с датой заказа `date`, указанной в `dateFrom`, отправьте запрос с `flag=1`, время в `dateFrom` значения не имеет. При этом количество строк в ответе будет равно количеству продаж за дату `dateFrom`
      */
-    flag?: number;
+    flag?: number | undefined;
 }
 
 export interface GetV1WarehouseMeasurementsRequest {
@@ -439,11 +434,11 @@ export interface GetV1WarehouseMeasurementsRequest {
     /**
      * Начало отчётного периода. По умолчанию используется дата, когда были впервые получены данные для отчёта
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface GetV1WarehouseRemainsRequest {
@@ -454,31 +449,31 @@ export interface GetV1WarehouseRemainsRequest {
      *   - `zh` — китайский. Значения `warehouseName` на английском
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
     /**
      * Разбивка по брендам
      */
-    groupByBrand?: boolean;
+    groupByBrand?: boolean | undefined;
     /**
      * Разбивка по предметам
      */
-    groupBySubject?: boolean;
+    groupBySubject?: boolean | undefined;
     /**
      * Разбивка по артикулам продавца
      */
-    groupBySa?: boolean;
+    groupBySa?: boolean | undefined;
     /**
      * Разбивка по артикулам WB. Если `groupByNm=true`, в ответе будет поле `volume`
      */
-    groupByNm?: boolean;
+    groupByNm?: boolean | undefined;
     /**
      * Разбивка по баркодам
      */
-    groupByBarcode?: boolean;
+    groupByBarcode?: boolean | undefined;
     /**
      * Разбивка по размерам
      */
-    groupBySize?: boolean;
+    groupBySize?: boolean | undefined;
     /**
      * Фильтр по фото:
      *   - `-1` — без фото
@@ -486,7 +481,7 @@ export interface GetV1WarehouseRemainsRequest {
      *   - `1` — с фото
      * 
      */
-    filterPics?: number;
+    filterPics?: number | undefined;
     /**
      * Фильтр по объёму:
      *   - `-1` — без габаритов
@@ -494,7 +489,7 @@ export interface GetV1WarehouseRemainsRequest {
      *   - `3` — свыше трёх литров
      * 
      */
-    filterVolume?: number;
+    filterVolume?: number | undefined;
 }
 
 export interface GetV1WarehouseRemainsTasksTaskIdDownloadRequest {

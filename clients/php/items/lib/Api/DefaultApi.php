@@ -152,6 +152,9 @@ class DefaultApi
         'getV3DbwWarehousesWarehouseIdContacts' => [
             'application/json',
         ],
+        'getV3MediaTaskIdStatus' => [
+            'application/json',
+        ],
         'getV3Offices' => [
             'application/json',
         ],
@@ -1455,7 +1458,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Items\Model\BrandsResponse|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     * @return \Wildberries\Sdk\Items\Model\BrandsResponse|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
     public function getV1Brands($subject_id, $next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Brands'][0])
     {
@@ -1480,7 +1483,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Items\Model\BrandsResponse|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Items\Model\BrandsResponse|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\BrandsResponseError|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1BrandsWithHttpInfo($subject_id, $next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Brands'][0])
     {
@@ -1531,7 +1534,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $request,
                         $response,
                     );
@@ -1598,7 +1601,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8642,7 +8645,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Items\Model\GetV2ObjectAll200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     * @return \Wildberries\Sdk\Items\Model\GetV2ObjectAll200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
     public function getV2ObjectAll($locale = null, $name = null, $limit = 30, $offset = 0, $parent_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2ObjectAll'][0])
     {
@@ -8671,7 +8674,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Items\Model\GetV2ObjectAll200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Items\Model\GetV2ObjectAll200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV2ObjectAllWithHttpInfo($locale = null, $name = null, $limit = 30, $offset = 0, $parent_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV2ObjectAll'][0])
     {
@@ -8716,7 +8719,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $request,
                         $response,
                     );
@@ -8769,7 +8772,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -11162,6 +11165,407 @@ class DefaultApi
         return [
             [
                 "url" => "https://marketplace-api.wildberries.ru",
+                "description" => "No description provided",
+            ]
+        ];
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatus
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\Response4XX|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     */
+    public function getV3MediaTaskIdStatus($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        list($response) = $this->getV3MediaTaskIdStatusWithHttpInfo($task_id, $hostIndex, $variables, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusWithHttpInfo
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\Response4XX|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getV3MediaTaskIdStatusWithHttpInfo($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        $request = $this->getV3MediaTaskIdStatusRequest($task_id, $hostIndex, $variables, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Items\Model\Response4XX',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Items\Model\MediaErrors',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Items\Model\Response4XX',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Items\Model\MediaErrors',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusAsync
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV3MediaTaskIdStatusAsync($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        return $this->getV3MediaTaskIdStatusAsyncWithHttpInfo($task_id, $hostIndex, $variables, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getV3MediaTaskIdStatusAsyncWithHttpInfo
+     *
+     * Проверить статус загрузки медиафайлов
+     *
+     * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+     * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getV3MediaTaskIdStatusAsyncWithHttpInfo($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+        $returnType = '\Wildberries\Sdk\Items\Model\GetV3MediaTaskIdStatus200Response';
+        $request = $this->getV3MediaTaskIdStatusRequest($task_id, $hostIndex, $variables, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getV3MediaTaskIdStatus'
+     *
+    * This operation contains host(s) defined in the OpenAPI spec. Use 'hostIndex' to select the host.
+    * if needed, use the 'variables' parameter to pass variables to the host.
+     * URL: https://content-api.wildberries.ru
+     *
+     * @param  string $task_id ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave) (required)
+     * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
+     * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getV3MediaTaskIdStatus'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getV3MediaTaskIdStatusRequest($task_id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV3MediaTaskIdStatus'][0])
+    {
+
+        // verify the required parameter 'task_id' is set
+        if ($task_id === null || (is_array($task_id) && count($task_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $task_id when calling getV3MediaTaskIdStatus'
+            );
+        }
+
+
+        $resourcePath = '/api/content/v3/media/{taskId}/status';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($task_id !== null) {
+            $resourcePath = str_replace(
+                '{taskId}',
+                ObjectSerializer::toPathValue($task_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        # Preserve the original behavior of server indexing.
+        if ($hostIndex === null) {
+            $hostIndex = $this->hostIndex;
+        }
+
+        $hostSettings = $this->getHostSettingsForgetV3MediaTaskIdStatus();
+
+        if ($hostIndex < 0 || $hostIndex >= count($hostSettings)) {
+            throw new \InvalidArgumentException("Invalid index {$hostIndex} when selecting the host. Must be less than ".count($hostSettings));
+        }
+        $operationHost = $this->config->isHostOverridden()
+            ? $this->config->getHost()
+            : Configuration::getHostString($hostSettings, $hostIndex, $variables);
+        $query = ObjectSerializer::buildQuery($queryParams);
+        // support (constant) query string in the path, e.g. "/index.php?action=list"
+        $querySeparator = str_contains($resourcePath, '?') ? '&' : '?';
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? $querySeparator . $query : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Returns an array of host settings for Operation getV3MediaTaskIdStatus
+     *
+     * @return array an array of host settings
+     */
+    protected function getHostSettingsForgetV3MediaTaskIdStatus(): array
+    {
+        return [
+            [
+                "url" => "https://content-api.wildberries.ru",
                 "description" => "No description provided",
             ]
         ];
@@ -16252,7 +16656,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     * @return \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV2CardsUpload($post_v2_cards_upload_request_inner = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUpload'][0])
     {
@@ -16277,7 +16681,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2CardsUploadWithHttpInfo($post_v2_cards_upload_request_inner = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUpload'][0])
     {
@@ -16334,7 +16738,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $request,
                         $response,
                     );
@@ -16409,7 +16813,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -16687,7 +17091,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     * @return \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV2CardsUploadAdd($post_v2_cards_upload_add_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUploadAdd'][0])
     {
@@ -16712,7 +17116,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Items\Model\ResponseItemList|\Wildberries\Sdk\Items\Model\ResponseBodyContentError400|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\PostV2CardsUpdate413Response|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV2CardsUploadAddWithHttpInfo($post_v2_cards_upload_add_request = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV2CardsUploadAdd'][0])
     {
@@ -16769,7 +17173,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $request,
                         $response,
                     );
@@ -16844,7 +17248,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Items\Model\GetV2ObjectAll403Response',
+                        '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -20688,8 +21092,8 @@ class DefaultApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject|null $uploadfile uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.&lt;br&gt;Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -20698,7 +21102,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
-    public function postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         list($response) = $this->postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
         return $response;
@@ -20715,8 +21119,8 @@ class DefaultApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject|null $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.&lt;br&gt;Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -20725,7 +21129,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return array of \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         $request = $this->postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
 
@@ -20880,8 +21284,8 @@ class DefaultApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject|null $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.&lt;br&gt;Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -20889,7 +21293,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postV3MediaFileAsync($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileAsync($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         return $this->postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType)
             ->then(
@@ -20910,8 +21314,8 @@ class DefaultApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject|null $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.&lt;br&gt;Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -20919,7 +21323,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileAsyncWithHttpInfo($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
         $returnType = '\Wildberries\Sdk\Items\Model\PostV3MediaFile200Response';
         $request = $this->postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, $hostIndex, $variables, $contentType);
@@ -20977,8 +21381,8 @@ class DefaultApi
      * URL: https://content-api-sandbox.wildberries.ru
      *
      * @param  string $x_nm_id Артикул WB (required)
-     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. (required)
-     * @param  \SplFileObject|null $uploadfile (optional)
+     * @param  int $x_photo_number Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.&lt;br&gt;Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов (required)
+     * @param  \SplFileObject $uploadfile (required)
      * @param  null|int $hostIndex Host index. Defaults to null. If null, then the library will use $this->hostIndex instead
      * @param  array $variables Associative array of variables to pass to the host. Defaults to empty array.
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['postV3MediaFile'] to see the possible values for this operation
@@ -20986,7 +21390,7 @@ class DefaultApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
+    public function postV3MediaFileRequest($x_nm_id, $x_photo_number, $uploadfile, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaFile'][0])
     {
 
         // verify the required parameter 'x_nm_id' is set
@@ -21003,6 +21407,12 @@ class DefaultApi
             );
         }
 
+        // verify the required parameter 'uploadfile' is set
+        if ($uploadfile === null || (is_array($uploadfile) && count($uploadfile) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $uploadfile when calling postV3MediaFile'
+            );
+        }
 
 
         $resourcePath = '/content/v3/media/file';
@@ -21146,7 +21556,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
+     * @return \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response
      */
     public function postV3MediaSave($post_v3_media_save_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaSave'][0])
     {
@@ -21171,7 +21581,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Items\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Items\Model\PostV3MediaFile200Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response|\Wildberries\Sdk\Items\Model\GetV2Tags402Response|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\MediaErrors|\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV3MediaSaveWithHttpInfo($post_v3_media_save_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV3MediaSave'][0])
     {
@@ -21233,12 +21643,6 @@ class DefaultApi
                         $response,
                     );
                 case 409:
-                    return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Items\Model\MediaErrors',
-                        $request,
-                        $response,
-                    );
-                case 422:
                     return $this->handleResponseWithDataType(
                         '\Wildberries\Sdk\Items\Model\MediaErrors',
                         $request,
@@ -21315,14 +21719,6 @@ class DefaultApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Wildberries\Sdk\Items\Model\MediaErrors',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Wildberries\Sdk\Items\Model\MediaErrors',

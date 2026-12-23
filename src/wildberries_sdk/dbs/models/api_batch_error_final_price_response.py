@@ -27,7 +27,7 @@ class ApiBatchErrorFinalPriceResponse(BaseModel):
     """
     ApiBatchErrorFinalPriceResponse
     """ # noqa: E501
-    code: StrictInt = Field(description="Код ошибки:   - `404` — `NotFound`   - `400` — `StatusMismatch`   - `422` — `PriceNotCalculated` ", json_schema_extra={"examples": [404]})
+    code: StrictInt = Field(description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
     detail: StrictStr = Field(description="- `NotFound` — сборочное задание не найдено (`404`) - `StatusMismatch` — операция невозможна для этого статуса сборочного задания (`400`) - `PriceNotCalculated` — операция невозможна для сборочных заданий, созданных ранее 23.07.2026 (`422`) ", json_schema_extra={"examples": ["NotFound"]})
     __properties: ClassVar[List[str]] = ["code", "detail"]
 

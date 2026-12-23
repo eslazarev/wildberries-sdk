@@ -25,12 +25,16 @@ type InventoryWbResponseItemsInner struct {
 	NmId int64 `json:"nmId"`
 	// ID размера
 	ChrtId int32 `json:"chrtId"`
-	// [ID склада](/release-notes?id=605) 
+	// [ID склада](/release-notes?id=628) 
 	WarehouseId int64 `json:"warehouseId"`
-	// [Название склада](/release-notes?id=605) 
+	// [Название склада](/release-notes?id=628) 
 	WarehouseName string `json:"warehouseName"`
-	// [Страна отгрузки](/release-notes?id=605) 
+	// [Регион отгрузки](/release-notes?id=628) 
 	RegionName string `json:"regionName"`
+	// Страна отгрузки
+	CountryName string `json:"countryName"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+	CargoType string `json:"cargoType"`
 	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity int32 `json:"quantity"`
 	// В пути к покупателю
@@ -45,13 +49,15 @@ type _InventoryWbResponseItemsInner InventoryWbResponseItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInventoryWbResponseItemsInner(nmId int64, chrtId int32, warehouseId int64, warehouseName string, regionName string, quantity int32, inWayToClient int32, inWayFromClient int32) *InventoryWbResponseItemsInner {
+func NewInventoryWbResponseItemsInner(nmId int64, chrtId int32, warehouseId int64, warehouseName string, regionName string, countryName string, cargoType string, quantity int32, inWayToClient int32, inWayFromClient int32) *InventoryWbResponseItemsInner {
 	this := InventoryWbResponseItemsInner{}
 	this.NmId = nmId
 	this.ChrtId = chrtId
 	this.WarehouseId = warehouseId
 	this.WarehouseName = warehouseName
 	this.RegionName = regionName
+	this.CountryName = countryName
+	this.CargoType = cargoType
 	this.Quantity = quantity
 	this.InWayToClient = inWayToClient
 	this.InWayFromClient = inWayFromClient
@@ -186,6 +192,54 @@ func (o *InventoryWbResponseItemsInner) SetRegionName(v string) {
 	o.RegionName = v
 }
 
+// GetCountryName returns the CountryName field value
+func (o *InventoryWbResponseItemsInner) GetCountryName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value
+// and a boolean to check if the value has been set.
+func (o *InventoryWbResponseItemsInner) GetCountryNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CountryName, true
+}
+
+// SetCountryName sets field value
+func (o *InventoryWbResponseItemsInner) SetCountryName(v string) {
+	o.CountryName = v
+}
+
+// GetCargoType returns the CargoType field value
+func (o *InventoryWbResponseItemsInner) GetCargoType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value
+// and a boolean to check if the value has been set.
+func (o *InventoryWbResponseItemsInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CargoType, true
+}
+
+// SetCargoType sets field value
+func (o *InventoryWbResponseItemsInner) SetCargoType(v string) {
+	o.CargoType = v
+}
+
 // GetQuantity returns the Quantity field value
 func (o *InventoryWbResponseItemsInner) GetQuantity() int32 {
 	if o == nil {
@@ -273,6 +327,8 @@ func (o InventoryWbResponseItemsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize["warehouseId"] = o.WarehouseId
 	toSerialize["warehouseName"] = o.WarehouseName
 	toSerialize["regionName"] = o.RegionName
+	toSerialize["countryName"] = o.CountryName
+	toSerialize["cargoType"] = o.CargoType
 	toSerialize["quantity"] = o.Quantity
 	toSerialize["inWayToClient"] = o.InWayToClient
 	toSerialize["inWayFromClient"] = o.InWayFromClient
@@ -289,6 +345,8 @@ func (o *InventoryWbResponseItemsInner) UnmarshalJSON(data []byte) (err error) {
 		"warehouseId",
 		"warehouseName",
 		"regionName",
+		"countryName",
+		"cargoType",
 		"quantity",
 		"inWayToClient",
 		"inWayFromClient",

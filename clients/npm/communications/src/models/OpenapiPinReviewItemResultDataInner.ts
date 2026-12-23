@@ -35,7 +35,7 @@ export interface OpenapiPinReviewItemResultDataInner {
      * ID операции закрепления. Если поле отсутствует — закрепить отзыв не удалось
      * 
      */
-    pinId?: number;
+    pinId?: number | undefined;
     /**
      * Метод закрепления:
      *   - `subscription` — подписка Джем
@@ -57,7 +57,7 @@ export interface OpenapiPinReviewItemResultDataInner {
     /**
      * Детали ошибок
      */
-    errors?: Array<OpenapiResultErr>;
+    errors?: Array<OpenapiResultErr> | undefined;
 }
 
 

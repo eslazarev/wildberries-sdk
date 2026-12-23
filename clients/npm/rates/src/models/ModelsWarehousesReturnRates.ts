@@ -30,19 +30,19 @@ export interface ModelsWarehousesReturnRates {
     /**
      * Валюта тарифов
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * Дата начала следующего тарифа при грузовой доставке
      */
-    dtNextDeliveryDumpKgt?: string;
+    dtNextDeliveryDumpKgt?: string | undefined;
     /**
      * Дата начала следующего тарифа для неопознанных товаров
      */
-    dtNextDeliveryDumpSrg?: string;
+    dtNextDeliveryDumpSrg?: string | undefined;
     /**
      * Дата начала следующего тарифа при обычной доставке
      */
-    dtNextDeliveryDumpSup?: string;
+    dtNextDeliveryDumpSup?: string | undefined;
     /**
      * Тарифы на возврат, сгруппированные по складам:
      *   - стоимость возврата брака и возврата по инициативе продавца при грузовой доставке.
@@ -52,7 +52,7 @@ export interface ModelsWarehousesReturnRates {
      * Можно получить стоимость возврата в пункт выдачи (ПВЗ) и обратной логистики — если продавец не забрал товары из пункта выдачи за 7 дней.
      * 
      */
-    warehouseList?: Array<ModelsWarehouseReturnRates> | null;
+    warehouseList?: Array<ModelsWarehouseReturnRates> | null | undefined;
 }
 
 /**

@@ -30,23 +30,23 @@ export interface EventsResult {
     /**
      * Пагинатор. Значение поля необходимо указать в запросе для получения следующего пакета данных
      */
-    next?: number;
+    next?: number | undefined;
     /**
      * Время новейшего события в ответе
      */
-    newestEventTime?: Date;
+    newestEventTime?: Date | undefined;
     /**
      * Время старейшего события в ответе
      */
-    oldestEventTime?: Date;
+    oldestEventTime?: Date | undefined;
     /**
      * Количество событий
      */
-    totalEvents?: number;
+    totalEvents?: number | undefined;
     /**
      * 
      */
-    events?: Array<Event>;
+    events?: Array<Event> | undefined;
 }
 
 /**

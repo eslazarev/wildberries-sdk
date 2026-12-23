@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PostV3MediaFile200ResponseData } from './PostV3MediaFile200ResponseData';
+import {
+    PostV3MediaFile200ResponseDataFromJSON,
+    PostV3MediaFile200ResponseDataFromJSONTyped,
+    PostV3MediaFile200ResponseDataToJSON,
+    PostV3MediaFile200ResponseDataToJSONTyped,
+} from './PostV3MediaFile200ResponseData';
+
 /**
  * 
  * @export
@@ -22,25 +30,29 @@ export interface PostV3MediaFile200Response {
     /**
      * 
      */
-    data?: object;
+    data: PostV3MediaFile200ResponseData;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error: boolean;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText: string;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: object | null;
+    additionalErrors: string | null;
 }
 
 /**
  * Check if a given object implements the PostV3MediaFile200Response interface.
  */
 export function instanceOfPostV3MediaFile200Response(value: object): value is PostV3MediaFile200Response {
+    if (!('data' in value) || value['data'] === undefined) return false;
+    if (!('error' in value) || value['error'] === undefined) return false;
+    if (!('errorText' in value) || value['errorText'] === undefined) return false;
+    if (!('additionalErrors' in value) || value['additionalErrors'] === undefined) return false;
     return true;
 }
 
@@ -54,10 +66,10 @@ export function PostV3MediaFile200ResponseFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'data': json['data'] == null ? undefined : json['data'],
-        'error': json['error'] == null ? undefined : json['error'],
-        'errorText': json['errorText'] == null ? undefined : json['errorText'],
-        'additionalErrors': json['additionalErrors'] === undefined ? undefined : json['additionalErrors'] === null ? null : json['additionalErrors'],
+        'data': PostV3MediaFile200ResponseDataFromJSON(json['data']),
+        'error': json['error'],
+        'errorText': json['errorText'],
+        'additionalErrors': json['additionalErrors'],
     };
 }
 
@@ -72,7 +84,7 @@ export function PostV3MediaFile200ResponseToJSONTyped(value?: PostV3MediaFile200
 
     return {
         
-        'data': value['data'],
+        'data': PostV3MediaFile200ResponseDataToJSON(value['data']),
         'error': value['error'],
         'errorText': value['errorText'],
         'additionalErrors': value['additionalErrors'],

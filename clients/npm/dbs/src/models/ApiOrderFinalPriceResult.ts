@@ -41,11 +41,11 @@ export interface ApiOrderFinalPriceResult {
     /**
      * 
      */
-    data?: ApiOrderFinalPriceResultData;
+    data?: ApiOrderFinalPriceResultData | undefined;
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiBatchErrorFinalPriceResponse>;
+    errors?: Array<ApiBatchErrorFinalPriceResponse> | undefined;
     /**
      * Есть ли ошибки
      */

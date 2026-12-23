@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,11 +27,11 @@ class GetV1DocumentsList400Response(BaseModel):
     """
     GetV1DocumentsList400Response
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
-    status: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="HTTP статус-код")
-    detail: Optional[StrictStr] = Field(default=None, description="Детализация ошибки")
-    request_id: Optional[StrictStr] = Field(default=None, description="Уникальный ID запроса", alias="requestId")
-    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB")
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
     __properties: ClassVar[List[str]] = ["title", "status", "detail", "requestId", "origin"]
 
     model_config = ConfigDict(

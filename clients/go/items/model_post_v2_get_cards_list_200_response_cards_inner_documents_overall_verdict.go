@@ -12,7 +12,6 @@ package items
 
 import (
 	"encoding/json"
-	"time"
 )
 
 // checks if the PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict type satisfies the MappedNullable interface at compile time
@@ -27,7 +26,7 @@ type PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict struct {
 	// Ошибка при проверке, возвращается для `status: 2`. <br> Указывается только 1 причина. Если карточка не прошла проверку по нескольким причинам, то после исправления первой причины, вернётся следующая.<br> Возможные значения:   - `tnved_missing` — Не указан код ТН ВЭД   - `supplier_inn_missing` — Не указан ИНН   - `supplier_not_registered` — Поставщик не найден в реестре   - `supplier_inactive` — Ошибка в статусе поставщика, проверьте его в реестре   - `product_group_not_registered` — Добавлена неверная товарная группа в системе маркировки   - `kiz_required` — Этот товар нельзя продавать в России без кода маркировки Честного Знака   - `kiz_certificate_missing` — Нет подтверждения, что на товар нанесена необходимая маркировка 
 	Reason NullableString `json:"reason,omitempty"`
 	// Дата и время проверки карточки товара
-	CreatedAt *time.Time `json:"createdAt,omitempty"`
+	CreatedAt interface{} `json:"createdAt,omitempty"`
 }
 
 // NewPostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict instantiates a new PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict object
@@ -153,22 +152,23 @@ func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) UnsetRe
 	o.Reason.Unset()
 }
 
-// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
-func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) GetCreatedAt() time.Time {
-	if o == nil || IsNil(o.CreatedAt) {
-		var ret time.Time
+// GetCreatedAt returns the CreatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) GetCreatedAt() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.CreatedAt
+	return o.CreatedAt
 }
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) GetCreatedAtOk() (*time.Time, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) GetCreatedAtOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.CreatedAt) {
 		return nil, false
 	}
-	return o.CreatedAt, true
+	return &o.CreatedAt, true
 }
 
 // HasCreatedAt returns a boolean if a field has been set.
@@ -180,9 +180,9 @@ func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) HasCrea
 	return false
 }
 
-// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
-func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) SetCreatedAt(v time.Time) {
-	o.CreatedAt = &v
+// SetCreatedAt gets a reference to the given interface{} and assigns it to the CreatedAt field.
+func (o *PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) SetCreatedAt(v interface{}) {
+	o.CreatedAt = v
 }
 
 func (o PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) MarshalJSON() ([]byte, error) {
@@ -204,7 +204,7 @@ func (o PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict) ToMap() 
 	if o.Reason.IsSet() {
 		toSerialize["reason"] = o.Reason.Get()
 	}
-	if !IsNil(o.CreatedAt) {
+	if o.CreatedAt != nil {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
 	return toSerialize, nil

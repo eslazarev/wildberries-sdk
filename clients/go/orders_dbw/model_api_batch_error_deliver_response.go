@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiBatchErrorDeliverResponse{}
 
 // ApiBatchErrorDeliverResponse struct for ApiBatchErrorDeliverResponse
 type ApiBatchErrorDeliverResponse struct {
-	// Код ошибки:   - `404`   - `409` 
+	// Внутренний код ошибки
 	Code int32 `json:"code"`
 	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `MetaValidationFail` — ошибки валидации идентификаторов маркировки 
 	Detail string `json:"detail"`

@@ -68,7 +68,7 @@ class PostV2GetCardsTrash200ResponseCardsInner implements ModelInterface, ArrayA
         'sizes' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsTrash200ResponseCardsInnerSizesInner[]',
         'dimensions' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerDimensions',
         'characteristics' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner[]',
-        'created_at' => 'string',
+        'created_at' => '\DateTime',
         'trashed_at' => 'string'
     ];
 
@@ -91,7 +91,7 @@ class PostV2GetCardsTrash200ResponseCardsInner implements ModelInterface, ArrayA
         'sizes' => null,
         'dimensions' => null,
         'characteristics' => null,
-        'created_at' => null,
+        'created_at' => 'date-time',
         'trashed_at' => null
     ];
 
@@ -680,7 +680,7 @@ class PostV2GetCardsTrash200ResponseCardsInner implements ModelInterface, ArrayA
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCreatedAt()
     {
@@ -690,7 +690,7 @@ class PostV2GetCardsTrash200ResponseCardsInner implements ModelInterface, ArrayA
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Date and time the item was listed
+     * @param \DateTime|null $created_at Дата и время создания
      *
      * @return self
      */

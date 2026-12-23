@@ -22,29 +22,29 @@ export interface Stats2Inner {
     /**
      * Количество просмотров
      */
-    views?: number;
+    views?: number | undefined;
     /**
      * Количество кликов
      */
-    clicks?: number;
+    clicks?: number | undefined;
     /**
      * Сколько раз товар добавили в корзину
      */
-    atbs?: number;
+    atbs?: number | undefined;
     /**
      * Количество заказов
      */
-    orders?: number;
+    orders?: number | undefined;
     /**
      * CR(conversion rate) — отношение количества заказов к общему количеству посещений медиакампании
      * 
      */
-    cr?: number;
+    cr?: number | undefined;
     /**
      * CTR (click-through rate) — показатель кликабельности, отношение числа кликов к количеству показов в рамках медиакампании
      * 
      */
-    ctr?: number;
+    ctr?: number | undefined;
 }
 
 /**

@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import { mapValues } from '../runtime';
 /**
  * Общий результат проверки всей карточки товара. Возвращается, когда проверка завершена. <br>
  * Результаты проверок отдельных документов и общий результат карточки могут различаться. Например, карточка может пройти проверку, если обязательный документ прошёл проверку, а дополнительный документ не прошёл
@@ -26,14 +26,14 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict 
      * - `false` — карточка товара не проверена
      * 
      */
-    isFullyChecked?: boolean;
+    isFullyChecked?: boolean | undefined;
     /**
      * Результат проверки карточки товара:
      *   - `1` — проверка пройдена
      *   - `2` — проверка не пройдена
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Ошибка при проверке, возвращается для `status: 2`. <br>
      * Указывается только 1 причина. Если карточка не прошла проверку по нескольким причинам, то после исправления первой причины, вернётся следующая.<br>
@@ -47,11 +47,11 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict 
      *   - `kiz_certificate_missing` — Нет подтверждения, что на товар нанесена необходимая маркировка
      * 
      */
-    reason?: string | null;
+    reason?: string | null | undefined;
     /**
      * Дата и время проверки карточки товара
      */
-    createdAt?: Date;
+    createdAt?: any | null | undefined;
 }
 
 /**
@@ -74,7 +74,7 @@ export function PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdictFr
         'isFullyChecked': json['isFullyChecked'] == null ? undefined : json['isFullyChecked'],
         'status': json['status'] == null ? undefined : json['status'],
         'reason': json['reason'] === undefined ? undefined : json['reason'] === null ? null : json['reason'],
-        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
+        'createdAt': json['createdAt'] === undefined ? undefined : json['createdAt'] === null ? null : json['createdAt'],
     };
 }
 
@@ -92,7 +92,7 @@ export function PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdictTo
         'isFullyChecked': value['isFullyChecked'],
         'status': value['status'],
         'reason': value['reason'],
-        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
+        'createdAt': value['createdAt'],
     };
 }
 

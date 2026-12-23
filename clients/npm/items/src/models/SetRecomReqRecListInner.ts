@@ -30,7 +30,7 @@ export interface SetRecomReqRecListInner {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Рекомендуемые товары.
      * <br>
@@ -39,7 +39,7 @@ export interface SetRecomReqRecListInner {
      * При отправке пустого массива `[]` все текущие рекомендации для указанного `nmId` будут удалены.
      * 
      */
-    recommendations?: Array<SetRecomReqRecListInnerRecommendationsInner>;
+    recommendations?: Array<SetRecomReqRecListInnerRecommendationsInner> | undefined;
 }
 
 /**

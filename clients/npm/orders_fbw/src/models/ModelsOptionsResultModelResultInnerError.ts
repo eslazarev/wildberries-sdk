@@ -20,11 +20,11 @@ import { mapValues } from '../runtime';
  */
 export interface ModelsOptionsResultModelResultInnerError {
     /**
-     * ID ошибки
+     * Заголовок ошибки
      */
     title: string;
     /**
-     * Описание ошибки
+     * Детали ошибки
      */
     detail: string;
 }

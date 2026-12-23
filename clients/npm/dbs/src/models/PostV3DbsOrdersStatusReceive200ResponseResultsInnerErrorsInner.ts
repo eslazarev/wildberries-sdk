@@ -20,16 +20,16 @@ import { mapValues } from '../runtime';
  */
 export interface PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      */
-    code?: number;
+    code?: number | undefined;
     /**
      * - `NotFound` — сборочное задание не найдено
      * - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
      * - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан
      * 
      */
-    detail?: string;
+    detail?: string | undefined;
 }
 
 /**

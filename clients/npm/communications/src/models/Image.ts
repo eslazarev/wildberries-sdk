@@ -22,15 +22,15 @@ export interface Image {
     /**
      * Дата загрузки изображения
      */
-    date?: string;
+    date?: string | undefined;
     /**
      * ID файла. [Получить файл](./customer-communication#tag/buyersChat/operation/getV1SellerDownloadId)
      */
-    downloadID?: string;
+    downloadID?: string | undefined;
     /**
      * URL для получения изображения
      */
-    url?: string;
+    url?: string | undefined;
 }
 
 /**

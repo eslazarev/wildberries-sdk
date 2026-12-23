@@ -24,13 +24,13 @@ export interface ApiError {
      */
     code: string;
     /**
-     * 
+     * Данные ответа
      */
-    data?: object;
+    data?: any | null | undefined;
     /**
-     * 
+     * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
 }
 
 /**
@@ -52,7 +52,7 @@ export function ApiErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     return {
         
         'code': json['code'],
-        'data': json['data'] == null ? undefined : json['data'],
+        'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
         'message': json['message'] == null ? undefined : json['message'],
     };
 }

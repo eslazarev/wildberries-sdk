@@ -22,15 +22,15 @@ export interface PostV2GetCardsTrashRequestSettingsCursor {
     /**
      * Сколько карточек товаров выдать в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Дата и время помещения в корзину
      */
-    trashedAt?: string | null;
+    trashedAt?: string | null | undefined;
     /**
      * Артикул WB, с которого надо запрашивать следующий список карточек товаров
      */
-    nmID?: number | null;
+    nmID?: number | null | undefined;
 }
 
 /**

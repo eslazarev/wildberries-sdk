@@ -19,7 +19,7 @@ var _ MappedNullable = &FinancialReportsDetailedReportIdReq{}
 
 // FinancialReportsDetailedReportIdReq Параметры запроса
 type FinancialReportsDetailedReportIdReq struct {
-	// Количество строк в ответе
+	// Количество элементов на одной странице (пагинация)
 	Limit *int32 `json:"limit,omitempty"`
 	// ID строки ответа. Необходим для получения отчёта частями.<br>Начинайте загрузку отчёта с `\"rrdid\":0`. В последующих запросах передавайте значение `rrdId` из последней строки предыдущего ответа.<br>Повторяйте запрос, пока не получите ответ `204` 
 	RrdId *int32 `json:"rrdId,omitempty"`

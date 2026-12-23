@@ -22,7 +22,7 @@ export interface ModelsAcceptanceCoefficient {
     /**
      * Дата начала действия коэффициента
      */
-    date?: string;
+    date?: string | undefined;
     /**
      * Коэффициент приёмки:
      *   - `-1` — приёмка недоступна, вне зависимости от значения поля `allowUnload`
@@ -30,15 +30,15 @@ export interface ModelsAcceptanceCoefficient {
      *   - от `1` — множитель стоимости приёмки
      * 
      */
-    coefficient?: number;
+    coefficient?: number | undefined;
     /**
      * ID склада. По нему можно получить [информацию о складе](./orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
      */
-    warehouseID?: number;
+    warehouseID?: number | undefined;
     /**
      * Название склада
      */
-    warehouseName?: string;
+    warehouseName?: string | undefined;
     /**
      * Доступность приёмки для поставок данного типа, смотри значение поля `boxTypeID`:
      * 
@@ -46,7 +46,7 @@ export interface ModelsAcceptanceCoefficient {
      *  - `false` — приёмка не доступна
      * 
      */
-    allowUnload?: boolean;
+    allowUnload?: boolean | undefined;
     /**
      * ID типа поставки:
      *   - `2` — Короба
@@ -55,37 +55,37 @@ export interface ModelsAcceptanceCoefficient {
      * <br>Для типа поставки **QR-поставка с коробами** поле не возвращается
      * 
      */
-    boxTypeID?: number;
+    boxTypeID?: number | undefined;
     /**
      * Коэффициент хранения
      */
-    storageCoef?: string | null;
+    storageCoef?: string | null | undefined;
     /**
      * Коэффициент логистики
      */
-    deliveryCoef?: string | null;
+    deliveryCoef?: string | null | undefined;
     /**
      * Стоимость логистики первого литра
      */
-    deliveryBaseLiter?: string | null;
+    deliveryBaseLiter?: string | null | undefined;
     /**
      * Стоимость логистики каждого следующего литра
      */
-    deliveryAdditionalLiter?: string | null;
+    deliveryAdditionalLiter?: string | null | undefined;
     /**
      * Стоимость хранения:
-     *   - для паллет — стоимость за одну паллету
-     *   - для коробов — стоимость хранения за первый литр
+     *   - **Для паллет** — стоимость за одну паллету
+     *   - **Для коробов** — стоимость хранения за первый литр
      * 
      */
-    storageBaseLiter?: string | null;
+    storageBaseLiter?: string | null | undefined;
     /**
      * Стоимость хранения каждого последующего литра:
      *   - для паллет — всегда будет `null`, т.к. стоимость хранения за единицу паллеты определяется в `StorageBaseLiter`
      *   - для коробов — стоимость хранения за каждый последующий литр
      * 
      */
-    storageAdditionalLiter?: string | null;
+    storageAdditionalLiter?: string | null | undefined;
     /**
      * Тип склада:
      * 
@@ -93,7 +93,7 @@ export interface ModelsAcceptanceCoefficient {
      *  - `false` — обычный
      * 
      */
-    isSortingCenter?: boolean;
+    isSortingCenter?: boolean | undefined;
 }
 
 /**

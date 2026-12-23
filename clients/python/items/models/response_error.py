@@ -27,9 +27,9 @@ class ResponseError(BaseModel):
     """
     ResponseError
     """ # noqa: E501
-    data: Optional[Dict[str, Any]] = Field(default=None, description="Данные ошибки")
-    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
-    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText")
+    data: Optional[Any] = Field(default=None, description="Данные ответа")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
     __properties: ClassVar[List[str]] = ["data", "error", "errorText"]
 
     model_config = ConfigDict(

@@ -60,7 +60,7 @@ class V3ArchiveOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'cargo_type' => 'string',
         'color_code' => 'string',
-        'created_at' => 'string',
+        'created_at' => '\DateTime',
         'cross_border' => '\Wildberries\Sdk\OrdersFbs\Model\V3ArchiveOrderCrossBorder',
         'cross_border_type' => 'string',
         'id' => 'int',
@@ -88,7 +88,7 @@ class V3ArchiveOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'cargo_type' => null,
         'color_code' => null,
-        'created_at' => null,
+        'created_at' => 'date-time',
         'cross_border' => null,
         'cross_border_type' => null,
         'id' => null,
@@ -527,7 +527,7 @@ class V3ArchiveOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets created_at
      *
-     * @return string
+     * @return \DateTime
      */
     public function getCreatedAt()
     {
@@ -537,7 +537,7 @@ class V3ArchiveOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets created_at
      *
-     * @param string $created_at Дата создания заказа
+     * @param \DateTime $created_at Дата и время создания
      *
      * @return self
      */

@@ -26,7 +26,7 @@ export interface TableSearchTextItemAllOfCartToOrder {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
     /**
      * Процент, на который показатель конверсии в заказ выше, чем у карточек других продавцов по поисковому запросу
      */

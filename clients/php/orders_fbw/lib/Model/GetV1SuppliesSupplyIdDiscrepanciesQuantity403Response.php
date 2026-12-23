@@ -372,7 +372,7 @@ class GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response implements ModelInte
     /**
      * Sets title
      *
-     * @param string $title Краткое описание ошибки
+     * @param string $title Заголовок ошибки
      *
      * @return self
      */
@@ -399,7 +399,7 @@ class GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response implements ModelInte
     /**
      * Sets detail
      *
-     * @param string $detail Подробное описание ошибки
+     * @param string $detail Детали ошибки
      *
      * @return self
      */
@@ -480,7 +480,7 @@ class GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response implements ModelInte
     /**
      * Sets origin
      *
-     * @param string $origin Сервис, в котором произошла ошибка
+     * @param string $origin ID внутреннего сервиса WB
      *
      * @return self
      */
@@ -507,7 +507,7 @@ class GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response implements ModelInte
     /**
      * Sets status
      *
-     * @param int $status HTTP-статус код
+     * @param int $status HTTP статус-код
      *
      * @return self
      */

@@ -43,7 +43,7 @@ pub struct ModelsAcceptanceCoefficient {
     /// Стоимость логистики каждого следующего литра
     #[serde(rename = "deliveryAdditionalLiter", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub delivery_additional_liter: Option<Option<String>>,
-    /// Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр 
+    /// Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр 
     #[serde(rename = "storageBaseLiter", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub storage_base_liter: Option<Option<String>>,
     /// Стоимость хранения каждого последующего литра:   - для паллет — всегда будет `null`, т.к. стоимость хранения за единицу паллеты определяется в `StorageBaseLiter`   - для коробов — стоимость хранения за каждый последующий литр 

@@ -21,7 +21,7 @@ var _ MappedNullable = &ModelsListDraftsResponse{}
 
 // ModelsListDraftsResponse struct for ModelsListDraftsResponse
 type ModelsListDraftsResponse struct {
-	// Общее количество черновиков
+	// Количество элементов в ответе
 	Total int32 `json:"total"`
 	// Список черновиков
 	Drafts []ModelsDraftItem `json:"drafts"`

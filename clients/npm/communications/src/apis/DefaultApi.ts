@@ -164,11 +164,6 @@ import {
     PatchV1QuestionsRequestToJSON,
 } from '../models/PatchV1QuestionsRequest';
 import {
-    type PostV1FeedbacksAnswer403Response,
-    PostV1FeedbacksAnswer403ResponseFromJSON,
-    PostV1FeedbacksAnswer403ResponseToJSON,
-} from '../models/PostV1FeedbacksAnswer403Response';
-import {
     type PostV1FeedbacksAnswerRequest,
     PostV1FeedbacksAnswerRequestFromJSON,
     PostV1FeedbacksAnswerRequestToJSON,
@@ -222,19 +217,19 @@ export interface GetV1ClaimsRequest {
     /**
      * ID заявки
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Количество заявок в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * После какого элемента выдавать данные
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
 }
 
 export interface GetV1FeedbackRequest {
@@ -263,19 +258,19 @@ export interface GetV1FeedbacksRequest {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Сортировка отзывов по дате (dateAsc/dateDesc)
      */
-    order?: GetV1FeedbacksOrderEnum;
+    order?: GetV1FeedbacksOrderEnum | undefined;
     /**
      * Дата начала периода в формате Unix timestamp
      */
-    dateFrom?: number;
+    dateFrom?: number | undefined;
     /**
      * Дата конца периода в формате Unix timestamp
      */
-    dateTo?: number;
+    dateTo?: number | undefined;
 }
 
 export interface GetV1FeedbacksArchiveRequest {
@@ -290,11 +285,11 @@ export interface GetV1FeedbacksArchiveRequest {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Сортировка отзывов по дате (dateAsc/dateDesc)
      */
-    order?: GetV1FeedbacksArchiveOrderEnum;
+    order?: GetV1FeedbacksArchiveOrderEnum | undefined;
 }
 
 export interface GetV1FeedbacksCountRequest {
@@ -308,11 +303,11 @@ export interface GetV1FeedbacksCountRequest {
     /**
      * Дата начала периода в формате Unix timestamp
      */
-    dateFrom?: number;
+    dateFrom?: number | undefined;
     /**
      * Дата конца периода в формате Unix timestamp
      */
-    dateTo?: number;
+    dateTo?: number | undefined;
 }
 
 export interface GetV1PinsRequest {
@@ -322,43 +317,43 @@ export interface GetV1PinsRequest {
      *   - `unpinned` — нет
      * 
      */
-    state?: GetV1PinsStateEnum;
+    state?: GetV1PinsStateEnum | undefined;
     /**
      * Место закрепления отзыва:
      *   - `nm` — карточка товара
      *   - `imt` — группа [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
      * 
      */
-    pinOn?: GetV1PinsPinOnEnum;
+    pinOn?: GetV1PinsPinOnEnum | undefined;
     /**
      * ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров.<br>Един для всех артикулов WB группы объединённых карточек.<br>У каждой карточки товара есть `imtId`, даже если она не объединена с другими карточками<br>
      * 
      */
-    imtId?: number;
+    imtId?: number | undefined;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * ID отзыва
      */
-    feedbackId?: number;
+    feedbackId?: number | undefined;
     /**
      * Дата закрепления первого отзыва в списке
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Дата закрепления последнего отзыва в списке
      */
-    dateTo?: Date;
+    dateTo?: Date | undefined;
     /**
      * ID последней операции закрепления (пагинатор)
      */
-    next?: number;
+    next?: number | undefined;
     /**
      * Количество отзывов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
 }
 
 export interface GetV1PinsCountRequest {
@@ -368,35 +363,35 @@ export interface GetV1PinsCountRequest {
      *   - `unpinned` — нет
      * 
      */
-    state?: GetV1PinsCountStateEnum;
+    state?: GetV1PinsCountStateEnum | undefined;
     /**
      * Место закрепления отзыва:
      *   - `nm` — карточка товара
      *   - `imt` — группа [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
      * 
      */
-    pinOn?: GetV1PinsCountPinOnEnum;
+    pinOn?: GetV1PinsCountPinOnEnum | undefined;
     /**
      * ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров.<br>Един для всех артикулов WB группы объединённых карточек.<br>У каждой карточки товара есть `imtId`, даже если она не объединена с другими карточками<br>
      * 
      */
-    imtId?: number;
+    imtId?: number | undefined;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * ID отзыва
      */
-    feedbackId?: number;
+    feedbackId?: number | undefined;
     /**
      * Дата закрепления первого отзыва в списке
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Дата закрепления последнего отзыва в списке
      */
-    dateTo?: Date;
+    dateTo?: Date | undefined;
 }
 
 export interface GetV1QuestionRequest {
@@ -429,37 +424,37 @@ export interface GetV1QuestionsRequest {
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Сортировка вопросов по дате (`dateAsc`/`dateDesc`)
      */
-    order?: string;
+    order?: string | undefined;
     /**
      * Дата начала периода в формате Unix timestamp
      */
-    dateFrom?: number;
+    dateFrom?: number | undefined;
     /**
      * Дата конца периода в формате Unix timestamp
      */
-    dateTo?: number;
+    dateTo?: number | undefined;
 }
 
 export interface GetV1QuestionsCountRequest {
     /**
      * Дата начала периода в формате Unix timestamp
      */
-    dateFrom?: number;
+    dateFrom?: number | undefined;
     /**
      * Дата конца периода в формате Unix timestamp
      */
-    dateTo?: number;
+    dateTo?: number | undefined;
     /**
      * Есть ли ответ на вопрос:
      *   - `true` — да
      *   - `false` — нет
      * 
      */
-    isAnswered?: boolean;
+    isAnswered?: boolean | undefined;
 }
 
 export interface GetV1SellerDownloadIdRequest {
@@ -474,7 +469,7 @@ export interface GetV1SellerEventsRequest {
      * Пагинатор. С какого момента получить следующий пакет данных.<br>Формат Unix timestamp **с миллисекундами**
      * 
      */
-    next?: number;
+    next?: number | undefined;
 }
 
 export interface PatchV1ClaimOperationRequest {
@@ -488,21 +483,21 @@ export interface PatchV1FeedbacksAnswerOperationRequest {
     /**
      * 
      */
-    patchV1FeedbacksAnswerRequest?: PatchV1FeedbacksAnswerRequest;
+    patchV1FeedbacksAnswerRequest?: PatchV1FeedbacksAnswerRequest | undefined;
 }
 
 export interface PatchV1QuestionsOperationRequest {
     /**
      * 
      */
-    patchV1QuestionsRequest?: PatchV1QuestionsRequest;
+    patchV1QuestionsRequest?: PatchV1QuestionsRequest | undefined;
 }
 
 export interface PostV1FeedbacksAnswerOperationRequest {
     /**
      * 
      */
-    postV1FeedbacksAnswerRequest?: PostV1FeedbacksAnswerRequest;
+    postV1FeedbacksAnswerRequest?: PostV1FeedbacksAnswerRequest | undefined;
 }
 
 export interface PostV1FeedbacksOrderReturnOperationRequest {
@@ -527,11 +522,11 @@ export interface PostV1SellerMessageRequest {
     /**
      * Текст сообщения. Максимум 1000 символов.
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * Файлы, формат JPEG, PDF или PNG, максимальный размер — 5 Мб каждый. Максимальный суммарный размер файлов — 30 Мб. 
      */
-    file?: Array<Blob>;
+    file?: Array<Blob> | undefined;
 }
 
 /**

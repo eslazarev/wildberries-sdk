@@ -27,8 +27,8 @@ class PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner(BaseModel):
     """
     PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner
     """ # noqa: E501
-    code: Optional[StrictInt] = Field(default=None, description="Код ошибки", json_schema_extra={"examples": [404]})
-    detail: Optional[StrictStr] = Field(default=None, description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан ", json_schema_extra={"examples": ["NotFound"]})
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
+    detail: Optional[StrictStr] = Field(default=None, description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан ")
     __properties: ClassVar[List[str]] = ["code", "detail"]
 
     model_config = ConfigDict(

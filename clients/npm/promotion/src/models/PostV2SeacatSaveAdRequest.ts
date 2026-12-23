@@ -27,21 +27,21 @@ export interface PostV2SeacatSaveAdRequest {
      * Карточки товаров для кампании. Доступные карточки товаров можно получить с помощью метода [Карточки товаров для кампаний](./promotion#tag/creatingCampaigns/operation/postV2SupplierNms). Максимум 50 товаров (`nm`)
      * 
      */
-    nms?: Array<number>;
+    nms?: Array<number> | undefined;
     /**
      * Тип ставки:
      *   - `manual` — ручная
      *   - `unified` — единая
      * 
      */
-    bidType?: PostV2SeacatSaveAdRequestBidTypeEnum;
+    bidType?: PostV2SeacatSaveAdRequestBidTypeEnum | undefined;
     /**
      * Тип оплаты:
      * - `cpm` — за показы
      * - `cpc` — за клик. При создании с этим типом оплаты в кампании автоматически устанавливается минимальная ставка
      * 
      */
-    paymentType?: PostV2SeacatSaveAdRequestPaymentTypeEnum;
+    paymentType?: PostV2SeacatSaveAdRequestPaymentTypeEnum | undefined;
     /**
      * Места размещения:
      *   - `search` — в поиске
@@ -50,7 +50,7 @@ export interface PostV2SeacatSaveAdRequest {
      * Укажите только для кампании с ручной ставкой
      * 
      */
-    placementTypes?: Array<PostV2SeacatSaveAdRequestPlacementTypesEnum>;
+    placementTypes?: Array<PostV2SeacatSaveAdRequestPlacementTypesEnum> | undefined;
 }
 
 

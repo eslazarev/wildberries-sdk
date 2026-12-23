@@ -41,7 +41,7 @@ export interface V0BidsRecommendationsCpmResponse1 {
     /**
      * 
      */
-    base?: V0BidRecommendationBase;
+    base?: V0BidRecommendationBase | undefined;
     /**
      * Артикул WB
      */

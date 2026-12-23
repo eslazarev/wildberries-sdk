@@ -30,7 +30,7 @@ export interface PatchV1ClaimRequest {
     /**
      * Комментарий.<br>Применимо только при `"action":"rejectcustom"` или `"action":"approvecc1"`. При `"action":"rejectcustom"` параметр обязателен
      */
-    comment?: string;
+    comment?: string | undefined;
 }
 
 /**

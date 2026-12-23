@@ -22,23 +22,23 @@ export interface GetV1SellerDownloadId451Response {
     /**
      * HTTP статус-код
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
 }
 
 /**

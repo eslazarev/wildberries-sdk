@@ -322,7 +322,7 @@ class ApiMetaDetailsResponseResultsInnerErrorsInner implements ModelInterface, A
     /**
      * Sets code
      *
-     * @param int $code Код ошибки
+     * @param int $code Внутренний код ошибки
      *
      * @return self
      */

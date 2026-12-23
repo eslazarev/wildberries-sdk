@@ -30,15 +30,15 @@ export interface Model409SupplyDeliverError {
     /**
      * Код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * 
      */
-    data?: Model409SupplyDeliverErrorData | null;
+    data?: Model409SupplyDeliverErrorData | null | undefined;
 }
 
 /**

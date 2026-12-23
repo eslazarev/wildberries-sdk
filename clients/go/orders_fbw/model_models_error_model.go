@@ -21,13 +21,13 @@ var _ MappedNullable = &ModelsErrorModel{}
 type ModelsErrorModel struct {
 	// HTTP статус-код
 	Status *int32 `json:"status,omitempty"`
-	// ID ошибки
+	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
-	// Описание ошибки
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
 	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
-	// Сервис, вернувший ошибку
+	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
 }
 

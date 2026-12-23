@@ -48,15 +48,15 @@ export interface V0BidRecommendationNormQuery {
     /**
      * 
      */
-    reachMax?: V0BidRecommendationReachMax;
+    reachMax?: V0BidRecommendationReachMax | undefined;
     /**
      * 
      */
-    reachMedium?: V0BidRecommendationReachMedium;
+    reachMedium?: V0BidRecommendationReachMedium | undefined;
     /**
      * 
      */
-    reachMin?: V0BidRecommendationReachMin;
+    reachMin?: V0BidRecommendationReachMin | undefined;
 }
 
 /**

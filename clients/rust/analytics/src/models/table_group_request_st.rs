@@ -37,16 +37,16 @@ pub struct TableGroupRequestSt {
     pub availability_filters: Vec<AvailabilityFilters>,
     #[serde(rename = "orderBy")]
     pub order_by: Box<models::TableOrderBy>,
-    /// Количество групп в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
-    pub limit: Option<u32>,
-    /// После какого элемента выдавать данные
+    pub limit: Option<i32>,
+    /// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
     #[serde(rename = "offset")]
-    pub offset: u32,
+    pub offset: i32,
 }
 
 impl TableGroupRequestSt {
-    pub fn new(current_period: models::PeriodInv, stock_type: models::StockType, skip_deleted_nm: bool, availability_filters: Vec<AvailabilityFilters>, order_by: models::TableOrderBy, offset: u32) -> TableGroupRequestSt {
+    pub fn new(current_period: models::PeriodInv, stock_type: models::StockType, skip_deleted_nm: bool, availability_filters: Vec<AvailabilityFilters>, order_by: models::TableOrderBy, offset: i32) -> TableGroupRequestSt {
         TableGroupRequestSt {
             nm_ids: None,
             subject_ids: None,

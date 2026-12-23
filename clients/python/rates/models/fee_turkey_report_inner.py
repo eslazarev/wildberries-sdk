@@ -31,7 +31,7 @@ class FeeTurkeyReportInner(BaseModel):
     parent_id: Optional[StrictInt] = Field(default=None, description="ID родительской категории", alias="parentID")
     parent_name: Optional[StrictStr] = Field(default=None, description="Название родительской категории", alias="parentName")
     subject_id: Optional[StrictInt] = Field(default=None, description="ID предмета", alias="subjectID")
-    subject_name: Optional[StrictStr] = Field(default=None, description="Название предмета", alias="subjectName")
+    subject_name: Optional[StrictStr] = Field(default=None, description="Название предмета", alias="subjectName", json_schema_extra={"examples": ["Пазлы"]})
     __properties: ClassVar[List[str]] = ["kgvpTurkey", "parentID", "parentName", "subjectID", "subjectName"]
 
     model_config = ConfigDict(

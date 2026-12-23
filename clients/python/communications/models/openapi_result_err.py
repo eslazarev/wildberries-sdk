@@ -27,11 +27,11 @@ class OpenapiResultErr(BaseModel):
     """
     OpenapiResultErr
     """ # noqa: E501
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
-    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["req-12345"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     status: StrictStr = Field(description="Статус", json_schema_extra={"examples": ["feedbackNotFound"]})
-    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["feedbackNotFound"]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["origin", "detail", "requestId", "status", "title"]
 
     @field_validator('status')

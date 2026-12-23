@@ -50,17 +50,16 @@ export function PostV1StatsRequestInnerFromJSONTyped(json: any, ignoreDiscrimina
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfRequestWithCampaignID(json)) {
-        return RequestWithCampaignIDFromJSONTyped(json, true);
-    }
-    if (instanceOfRequestWithDate(json)) {
-        return RequestWithDateFromJSONTyped(json, true);
-    }
-    if (instanceOfRequestWithInterval(json)) {
-        return RequestWithIntervalFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfRequestWithCampaignID(json)) {
+            return RequestWithCampaignIDFromJSONTyped(json, true);
+        }
+        if (instanceOfRequestWithDate(json)) {
+            return RequestWithDateFromJSONTyped(json, true);
+        }
+        if (instanceOfRequestWithInterval(json)) {
+            return RequestWithIntervalFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -73,17 +72,16 @@ export function PostV1StatsRequestInnerToJSONTyped(value?: PostV1StatsRequestInn
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfRequestWithCampaignID(value)) {
-        return RequestWithCampaignIDToJSON(value as RequestWithCampaignID);
-    }
-    if (instanceOfRequestWithDate(value)) {
-        return RequestWithDateToJSON(value as RequestWithDate);
-    }
-    if (instanceOfRequestWithInterval(value)) {
-        return RequestWithIntervalToJSON(value as RequestWithInterval);
+    if (typeof value === 'object') {
+        if (instanceOfRequestWithCampaignID(value)) {
+            return RequestWithCampaignIDToJSON(value as RequestWithCampaignID);
+        }
+        if (instanceOfRequestWithDate(value)) {
+            return RequestWithDateToJSON(value as RequestWithDate);
+        }
+        if (instanceOfRequestWithInterval(value)) {
+            return RequestWithIntervalToJSON(value as RequestWithInterval);
+        }
     }
     return {};
 }

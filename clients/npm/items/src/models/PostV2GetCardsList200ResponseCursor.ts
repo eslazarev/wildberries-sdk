@@ -22,15 +22,15 @@ export interface PostV2GetCardsList200ResponseCursor {
     /**
      * Дата и время, с которых надо запрашивать следующий список карточек товаров
      */
-    updatedAt?: string;
+    updatedAt?: string | undefined;
     /**
      * Артикул WB, с которого надо запрашивать следующий список карточек товаров
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Количество возвращённых карточек товаров
      */
-    total?: number;
+    total?: number | undefined;
 }
 
 /**

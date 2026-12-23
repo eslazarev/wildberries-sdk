@@ -83,7 +83,7 @@ export interface TableItem {
     /**
      * Название товара
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Артикул продавца
      */
@@ -95,11 +95,11 @@ export interface TableItem {
     /**
      * Бренд
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * URL главного фото карточки товара
      */
-    mainPhoto?: string;
+    mainPhoto?: string | undefined;
     /**
      * Находится ли товар в продвижении в Поисковой выдаче
      */

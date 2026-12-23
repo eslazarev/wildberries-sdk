@@ -30,31 +30,31 @@ export interface GetV1WarehouseRemainsTasksTaskIdDownload200ResponseInner {
     /**
      * Бренд
      */
-    brand?: string;
+    brand?: string | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Баркод
      */
-    barcode?: string;
+    barcode?: string | undefined;
     /**
      * Размер
      */
-    techSize?: string;
+    techSize?: string | undefined;
     /**
      * Объём, л
      */
-    volume?: number;
+    volume?: number | undefined;
     /**
      * Остатки на складах и товары в пути. Будут в ответе только при ненулевом `quantity`
      */

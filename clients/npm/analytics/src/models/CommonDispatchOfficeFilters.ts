@@ -37,19 +37,19 @@ export interface CommonDispatchOfficeFilters {
     /**
      * Список артикулов WB для фильтрации
      */
-    nmIDs?: Array<number>;
+    nmIDs?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIDs?: Array<number>;
+    subjectIDs?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIDs?: Array<number>;
+    tagIDs?: Array<number> | undefined;
     /**
      * 
      */

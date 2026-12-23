@@ -22,11 +22,11 @@ export interface GetV1PromotionCount200ResponseAdvertsInnerAdvertListInner {
     /**
      * ID кампании
      */
-    advertId?: number;
+    advertId?: number | undefined;
     /**
      * Дата и время последнего изменения кампании
      */
-    changeTime?: Date;
+    changeTime?: Date | undefined;
 }
 
 /**

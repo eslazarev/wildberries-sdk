@@ -199,7 +199,7 @@ func (a *CAPIService) PostV1AnalyticsExciseReportExecute(r ApiPostV1AnalyticsExc
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1SupplierOrders403Response
+			var v GetV1SupplierOrders401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

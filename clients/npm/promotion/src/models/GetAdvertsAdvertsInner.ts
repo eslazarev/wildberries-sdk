@@ -58,7 +58,7 @@ export interface GetAdvertsAdvertsInner {
     /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * ID кампании
      */

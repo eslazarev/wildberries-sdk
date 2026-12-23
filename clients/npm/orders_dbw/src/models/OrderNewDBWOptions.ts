@@ -25,7 +25,7 @@ export interface OrderNewDBWOptions {
      *   - `true` — B2B-продажа
      * 
      */
-    isB2b?: boolean;
+    isB2b?: boolean | undefined;
 }
 
 /**

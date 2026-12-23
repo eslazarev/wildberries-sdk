@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from wildberries_sdk.analytics.models.table_common_metrics import TableCommonMetrics
 from typing import Optional, Set
@@ -28,11 +28,20 @@ class TableOfficeItem(BaseModel):
     """
     Данные по складу
     """ # noqa: E501
-    region_name: StrictStr = Field(description="[Страна отгрузки](/release-notes?id=605) ", alias="regionName", json_schema_extra={"examples": ["Россия"]})
-    office_id: StrictInt = Field(description="[ID склада](/release-notes?id=605) ", alias="officeID", json_schema_extra={"examples": [-999999]})
-    office_name: StrictStr = Field(description="[Название склада](/release-notes?id=605) ", alias="officeName", json_schema_extra={"examples": ["Склад WB РФ"]})
+    region_name: StrictStr = Field(description="[Регион отгрузки](/release-notes?id=628) ", alias="regionName", json_schema_extra={"examples": ["Центральный"]})
+    country_name: StrictStr = Field(description="Страна отгрузки", alias="countryName", json_schema_extra={"examples": ["Россия"]})
+    office_id: StrictInt = Field(description="[ID склада](/release-notes?id=628) ", alias="officeID", json_schema_extra={"examples": [-1000070]})
+    office_name: StrictStr = Field(description="[Название склада](/release-notes?id=628) ", alias="officeName", json_schema_extra={"examples": ["Склад WB"]})
+    cargo_type: StrictStr = Field(description="Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ ", alias="cargoType")
     metrics: TableCommonMetrics = Field(description="Метрики склада")
-    __properties: ClassVar[List[str]] = ["regionName", "officeID", "officeName", "metrics"]
+    __properties: ClassVar[List[str]] = ["regionName", "countryName", "officeID", "officeName", "cargoType", "metrics"]
+
+    @field_validator('cargo_type')
+    def cargo_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['XLRG', '']):
+            raise ValueError("must be one of enum values ('XLRG', '')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,8 +98,10 @@ class TableOfficeItem(BaseModel):
 
         _obj = cls.model_validate({
             "regionName": obj.get("regionName"),
+            "countryName": obj.get("countryName"),
             "officeID": obj.get("officeID"),
             "officeName": obj.get("officeName"),
+            "cargoType": obj.get("cargoType"),
             "metrics": TableCommonMetrics.from_dict(obj["metrics"]) if obj.get("metrics") is not None else None
         })
         return _obj

@@ -22,15 +22,15 @@ export interface PlanBuilderOptionShort {
     /**
      * ID опции
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Код опции
      */
-    slug?: string;
+    slug?: string | undefined;
     /**
      * Название опции на языке из параметра `locale`
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

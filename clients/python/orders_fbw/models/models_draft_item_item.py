@@ -32,11 +32,11 @@ class ModelsDraftItemItem(BaseModel):
     quantity: StrictInt = Field(description="Количество единиц товара")
     brand_name: StrictStr = Field(description="Бренд", alias="brandName")
     img_src: StrictStr = Field(description="Ссылка на изображение товара", alias="imgSrc")
-    nm_id: StrictInt = Field(description="Артикул WB", alias="nmId")
+    nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [12345678]})
     subject_name: StrictStr = Field(description="Предмет", alias="subjectName")
-    tech_size: StrictStr = Field(description="Размер товара", alias="techSize")
+    tech_size: StrictStr = Field(description="Размер товара", alias="techSize", json_schema_extra={"examples": ["XL"]})
     title: StrictStr = Field(description="Название товара")
-    vendor_code: StrictStr = Field(description="Артикул продавца", alias="vendorCode")
+    vendor_code: StrictStr = Field(description="Артикул продавца", alias="vendorCode", json_schema_extra={"examples": ["АртикулПродавца"]})
     __properties: ClassVar[List[str]] = ["sku", "color", "quantity", "brandName", "imgSrc", "nmId", "subjectName", "techSize", "title", "vendorCode"]
 
     model_config = ConfigDict(

@@ -27,10 +27,10 @@ class Response400GetRecom(BaseModel):
     """
     Response400GetRecom
     """ # noqa: E501
-    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["a03341a9-7b2c-41fd-9902-12a2705f0d24"]})
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["recoms"]})
-    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Bad Request"]})
-    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["Search string length limit exceeded, maximum 72 required"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     __properties: ClassVar[List[str]] = ["requestId", "origin", "title", "detail"]
 
     model_config = ConfigDict(

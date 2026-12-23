@@ -13,24 +13,42 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TableDispatchOfficeItemOfficesInner {
-    /// [ID склада](/release-notes?id=605) 
+    /// [ID склада](/release-notes?id=628) 
     #[serde(rename = "officeID")]
     pub office_id: i64,
-    /// [Название склада](/release-notes?id=605) 
+    /// [Название склада](/release-notes?id=628) 
     #[serde(rename = "officeName")]
     pub office_name: String,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Метрики по складу
     #[serde(rename = "metrics")]
     pub metrics: Box<models::TableDispatchOfficeMetrics>,
 }
 
 impl TableDispatchOfficeItemOfficesInner {
-    pub fn new(office_id: i64, office_name: String, metrics: models::TableDispatchOfficeMetrics) -> TableDispatchOfficeItemOfficesInner {
+    pub fn new(office_id: i64, office_name: String, cargo_type: CargoType, metrics: models::TableDispatchOfficeMetrics) -> TableDispatchOfficeItemOfficesInner {
         TableDispatchOfficeItemOfficesInner {
             office_id,
             office_name,
+            cargo_type,
             metrics: Box::new(metrics),
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }
 

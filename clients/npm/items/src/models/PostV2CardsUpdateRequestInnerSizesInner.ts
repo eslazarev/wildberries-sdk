@@ -25,25 +25,25 @@ export interface PostV2CardsUpdateRequestInnerSizesInner {
      * Для добавляемых размеров не указывается
      * 
      */
-    chrtID?: number;
+    chrtID?: number | undefined;
     /**
      * Размер товара (например, XL, S, 45)
      */
-    techSize?: string;
+    techSize?: string | undefined;
     /**
      * Российский размер товара
      */
-    wbSize?: string;
+    wbSize?: string | undefined;
     /**
      * Цена товара, ₽<br>
      * Указывается при добавлении размера
      * 
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Баркоды
      */
-    skus?: Array<string>;
+    skus?: Array<string> | undefined;
 }
 
 /**

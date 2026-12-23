@@ -22,43 +22,43 @@ export interface FeeReportInner {
     /**
      * Комиссия по модели **Бронирование**, %
      */
-    kgvpBooking?: number;
+    kgvpBooking?: number | undefined;
     /**
      * Комиссия по модели **Маркетплейс** (`FBS`), %
      */
-    kgvpMarketplace?: number;
+    kgvpMarketplace?: number | undefined;
     /**
      * Комиссия по модели **Самовывоз из магазина продавца** (`C&C`), %
      */
-    kgvpPickup?: number;
+    kgvpPickup?: number | undefined;
     /**
      * Комиссия по моделям **Витрина** (`DBS`) и **Деливери WB** (`DBW`), %
      */
-    kgvpSupplier?: number;
+    kgvpSupplier?: number | undefined;
     /**
      * Комиссия по модели **Витрина экспресс** (`EDBS`), %
      */
-    kgvpSupplierExpress?: number;
+    kgvpSupplierExpress?: number | undefined;
     /**
      * Комиссия по модели **Склад WB** (`FBW`), %
      */
-    paidStorageKgvp?: number;
+    paidStorageKgvp?: number | undefined;
     /**
      * ID родительской категории
      */
-    parentID?: number;
+    parentID?: number | undefined;
     /**
      * Название родительской категории
      */
-    parentName?: string;
+    parentName?: string | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
 }
 
 /**

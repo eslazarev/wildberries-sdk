@@ -28,9 +28,9 @@ import {
  */
 export interface ApiMetaSetResponses {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId: any | null;
+    requestId: string;
     /**
      * 
      */

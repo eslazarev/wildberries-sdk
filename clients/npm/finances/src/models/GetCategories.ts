@@ -30,7 +30,7 @@ export interface GetCategories {
     /**
      * 
      */
-    data?: GetCategoriesData;
+    data?: GetCategoriesData | undefined;
 }
 
 /**

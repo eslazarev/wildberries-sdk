@@ -31,7 +31,7 @@ export interface PostV3FbsSettingsAutoreturnsItems200ResponseResultsInner {
      * - `true` — настройки автовозврата товара успешно получены
      * 
      */
-    success?: boolean;
+    success?: boolean | undefined;
     /**
      * ID размера товара в системе WB
      */
@@ -44,16 +44,16 @@ export interface PostV3FbsSettingsAutoreturnsItems200ResponseResultsInner {
      *   - `byCourier` — продавцу курьером. Всегда для товаров тех [предметов](./orders-fbs#tag/autoreturnSettings/operation/getV3FbsSettingsAutoreturnsSubcategoriesRestricted), которые автоматически возвращаются в ПВЗ
      * 
      */
-    type?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerTypeEnum;
+    type?: PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerTypeEnum | undefined;
     /**
      * - `true` — настройки автовозврата товара можно изменить
      * 
      */
-    changeable?: boolean;
+    changeable?: boolean | undefined;
     /**
      * Детали ошибки
      */
-    error?: Array<PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner>;
+    error?: Array<PostV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner> | undefined;
 }
 
 

@@ -58,7 +58,7 @@ export interface ItemSearchTextsRequest {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * Список артикулов WB
      */
@@ -76,11 +76,11 @@ export interface ItemSearchTextsRequest {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
     /**
      * 
      */

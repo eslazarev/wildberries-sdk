@@ -26,7 +26,7 @@ type PostV2Barcodes200Response struct {
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 	// Дополнительные ошибки
-	AdditionalErrors NullableString `json:"additionalErrors,omitempty"`
+	AdditionalErrors interface{} `json:"additionalErrors,omitempty"`
 }
 
 // NewPostV2Barcodes200Response instantiates a new PostV2Barcodes200Response object
@@ -143,45 +143,36 @@ func (o *PostV2Barcodes200Response) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PostV2Barcodes200Response) GetAdditionalErrors() string {
-	if o == nil || IsNil(o.AdditionalErrors.Get()) {
-		var ret string
+func (o *PostV2Barcodes200Response) GetAdditionalErrors() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.AdditionalErrors.Get()
+	return o.AdditionalErrors
 }
 
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PostV2Barcodes200Response) GetAdditionalErrorsOk() (*string, bool) {
-	if o == nil {
+func (o *PostV2Barcodes200Response) GetAdditionalErrorsOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.AdditionalErrors) {
 		return nil, false
 	}
-	return o.AdditionalErrors.Get(), o.AdditionalErrors.IsSet()
+	return &o.AdditionalErrors, true
 }
 
 // HasAdditionalErrors returns a boolean if a field has been set.
 func (o *PostV2Barcodes200Response) HasAdditionalErrors() bool {
-	if o != nil && o.AdditionalErrors.IsSet() {
+	if o != nil && !IsNil(o.AdditionalErrors) {
 		return true
 	}
 
 	return false
 }
 
-// SetAdditionalErrors gets a reference to the given NullableString and assigns it to the AdditionalErrors field.
-func (o *PostV2Barcodes200Response) SetAdditionalErrors(v string) {
-	o.AdditionalErrors.Set(&v)
-}
-// SetAdditionalErrorsNil sets the value for AdditionalErrors to be an explicit nil
-func (o *PostV2Barcodes200Response) SetAdditionalErrorsNil() {
-	o.AdditionalErrors.Set(nil)
-}
-
-// UnsetAdditionalErrors ensures that no value is present for AdditionalErrors, not even an explicit nil
-func (o *PostV2Barcodes200Response) UnsetAdditionalErrors() {
-	o.AdditionalErrors.Unset()
+// SetAdditionalErrors gets a reference to the given interface{} and assigns it to the AdditionalErrors field.
+func (o *PostV2Barcodes200Response) SetAdditionalErrors(v interface{}) {
+	o.AdditionalErrors = v
 }
 
 func (o PostV2Barcodes200Response) MarshalJSON() ([]byte, error) {
@@ -203,8 +194,8 @@ func (o PostV2Barcodes200Response) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ErrorText) {
 		toSerialize["errorText"] = o.ErrorText
 	}
-	if o.AdditionalErrors.IsSet() {
-		toSerialize["additionalErrors"] = o.AdditionalErrors.Get()
+	if o.AdditionalErrors != nil {
+		toSerialize["additionalErrors"] = o.AdditionalErrors
 	}
 	return toSerialize, nil
 }

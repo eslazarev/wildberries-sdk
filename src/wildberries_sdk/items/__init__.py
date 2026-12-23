@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.206"
+__version__ = "0.1.207"
 
 # Define package exports
 __all__ = [
@@ -74,7 +74,6 @@ __all__ = [
     "GetV2ListGoodsSizeNm200ResponseData",
     "GetV2ObjectAll200Response",
     "GetV2ObjectAll200ResponseDataInner",
-    "GetV2ObjectAll403Response",
     "GetV2ObjectCharcsSubjectId200Response",
     "GetV2ObjectCharcsSubjectId200ResponseDataInner",
     "GetV2ObjectCharcsSubjectId400Response",
@@ -88,6 +87,8 @@ __all__ = [
     "GetV2Tags402Response",
     "GetV3DbwWarehousesWarehouseIdContacts200Response",
     "GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner",
+    "GetV3MediaTaskIdStatus200Response",
+    "GetV3MediaTaskIdStatus200ResponseData",
     "GoodBufferHistory",
     "GoodHistory",
     "Item",
@@ -134,6 +135,7 @@ __all__ = [
     "PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner",
     "PostV2GetCardsList200ResponseCardsInnerDimensions",
     "PostV2GetCardsList200ResponseCardsInnerDocuments",
+    "PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner",
     "PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner",
     "PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict",
     "PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict",
@@ -163,6 +165,7 @@ __all__ = [
     "PostV2UploadTaskRequest",
     "PostV2UploadTaskSizeRequest",
     "PostV3MediaFile200Response",
+    "PostV3MediaFile200ResponseData",
     "PostV3MediaSaveRequest",
     "PostV3StocksWarehouseId200Response",
     "PostV3StocksWarehouseId200ResponseStocksInner",
@@ -278,7 +281,6 @@ from wildberries_sdk.items.models.get_v2_list_goods_size_nm200_response import G
 from wildberries_sdk.items.models.get_v2_list_goods_size_nm200_response_data import GetV2ListGoodsSizeNm200ResponseData as GetV2ListGoodsSizeNm200ResponseData
 from wildberries_sdk.items.models.get_v2_object_all200_response import GetV2ObjectAll200Response as GetV2ObjectAll200Response
 from wildberries_sdk.items.models.get_v2_object_all200_response_data_inner import GetV2ObjectAll200ResponseDataInner as GetV2ObjectAll200ResponseDataInner
-from wildberries_sdk.items.models.get_v2_object_all403_response import GetV2ObjectAll403Response as GetV2ObjectAll403Response
 from wildberries_sdk.items.models.get_v2_object_charcs_subject_id200_response import GetV2ObjectCharcsSubjectId200Response as GetV2ObjectCharcsSubjectId200Response
 from wildberries_sdk.items.models.get_v2_object_charcs_subject_id200_response_data_inner import GetV2ObjectCharcsSubjectId200ResponseDataInner as GetV2ObjectCharcsSubjectId200ResponseDataInner
 from wildberries_sdk.items.models.get_v2_object_charcs_subject_id400_response import GetV2ObjectCharcsSubjectId400Response as GetV2ObjectCharcsSubjectId400Response
@@ -292,6 +294,8 @@ from wildberries_sdk.items.models.get_v2_tags200_response_data import GetV2Tags2
 from wildberries_sdk.items.models.get_v2_tags402_response import GetV2Tags402Response as GetV2Tags402Response
 from wildberries_sdk.items.models.get_v3_dbw_warehouses_warehouse_id_contacts200_response import GetV3DbwWarehousesWarehouseIdContacts200Response as GetV3DbwWarehousesWarehouseIdContacts200Response
 from wildberries_sdk.items.models.get_v3_dbw_warehouses_warehouse_id_contacts200_response_contacts_inner import GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner as GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner
+from wildberries_sdk.items.models.get_v3_media_task_id_status200_response import GetV3MediaTaskIdStatus200Response as GetV3MediaTaskIdStatus200Response
+from wildberries_sdk.items.models.get_v3_media_task_id_status200_response_data import GetV3MediaTaskIdStatus200ResponseData as GetV3MediaTaskIdStatus200ResponseData
 from wildberries_sdk.items.models.good_buffer_history import GoodBufferHistory as GoodBufferHistory
 from wildberries_sdk.items.models.good_history import GoodHistory as GoodHistory
 from wildberries_sdk.items.models.item import Item as Item
@@ -338,6 +342,7 @@ from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_characteristics_inner import PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner as PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_dimensions import PostV2GetCardsList200ResponseCardsInnerDimensions as PostV2GetCardsList200ResponseCardsInnerDimensions
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents import PostV2GetCardsList200ResponseCardsInnerDocuments as PostV2GetCardsList200ResponseCardsInnerDocuments
+from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_issues_inner import PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner as PostV2GetCardsList200ResponseCardsInnerDocumentsIssuesInner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_items_inner import PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner as PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInner
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_items_inner_verdict import PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict as PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdict
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_documents_overall_verdict import PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict as PostV2GetCardsList200ResponseCardsInnerDocumentsOverallVerdict
@@ -367,6 +372,7 @@ from wildberries_sdk.items.models.post_v2_upload_task_club_discount_request impo
 from wildberries_sdk.items.models.post_v2_upload_task_request import PostV2UploadTaskRequest as PostV2UploadTaskRequest
 from wildberries_sdk.items.models.post_v2_upload_task_size_request import PostV2UploadTaskSizeRequest as PostV2UploadTaskSizeRequest
 from wildberries_sdk.items.models.post_v3_media_file200_response import PostV3MediaFile200Response as PostV3MediaFile200Response
+from wildberries_sdk.items.models.post_v3_media_file200_response_data import PostV3MediaFile200ResponseData as PostV3MediaFile200ResponseData
 from wildberries_sdk.items.models.post_v3_media_save_request import PostV3MediaSaveRequest as PostV3MediaSaveRequest
 from wildberries_sdk.items.models.post_v3_stocks_warehouse_id200_response import PostV3StocksWarehouseId200Response as PostV3StocksWarehouseId200Response
 from wildberries_sdk.items.models.post_v3_stocks_warehouse_id200_response_stocks_inner import PostV3StocksWarehouseId200ResponseStocksInner as PostV3StocksWarehouseId200ResponseStocksInner

@@ -22,7 +22,7 @@ export interface OrdersRequestAPI {
     /**
      * Список заказов
      */
-    orders?: Array<number>;
+    orders?: Array<number> | undefined;
 }
 
 /**

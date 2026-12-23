@@ -22,14 +22,14 @@ export interface GetV1Claims200ResponseClaimsInner {
     /**
      * ID заявки
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Источник заявки:
      *   * `1` — портал покупателей
      *   * `3` — чат
      * 
      */
-    claimType?: number;
+    claimType?: number | undefined;
     /**
      * Решение по возврату покупателю:
      *   * `0` — на рассмотрении
@@ -37,7 +37,7 @@ export interface GetV1Claims200ResponseClaimsInner {
      *   * `2` — одобрено
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Статус товара:
      *   * `0` — заявка на рассмотрении
@@ -48,43 +48,43 @@ export interface GetV1Claims200ResponseClaimsInner {
      *   * `10` — товар возвращается продавцу
      * 
      */
-    statusEx?: number;
+    statusEx?: number | undefined;
     /**
      * Артикул WB
      */
-    nmId?: number;
+    nmId?: number | undefined;
     /**
      * Комментарий покупателя
      */
-    userComment?: string;
+    userComment?: string | undefined;
     /**
      * Ответ покупателю
      */
-    wbComment?: string | null;
+    wbComment?: string | null | undefined;
     /**
      * Дата и время оформления заявки покупателем. UTC+3
      */
-    dt?: string;
+    dt?: string | undefined;
     /**
      * Название товара
      */
-    imtName?: string | null;
+    imtName?: string | null | undefined;
     /**
      * Дата и время заказа
      */
-    orderDt?: string;
+    orderDt?: string | undefined;
     /**
      * Дата и время рассмотрения заявки. Для нерассмотренной заявки — дата и время оформления. UTC+3
      */
-    dtUpdate?: string;
+    dtUpdate?: string | undefined;
     /**
      * Фотографии из заявки покупателя
      */
-    photos?: Array<string>;
+    photos?: Array<string> | undefined;
     /**
      * Видео из заявки покупателя
      */
-    videoPaths?: Array<string>;
+    videoPaths?: Array<string> | undefined;
     /**
      * Варианты [ответа продавца на заявку](./customer-communication#tag/buyersReturns/operation/patchV1Claim).<br>Отклонённые заявки можно пересмотреть. Если массив пуст, с заявкой работать нельзя.
      *   * `approve1` — одобрить с проверкой брака.<br>Деньги вернутся покупателю после возврата товара. Товар будет проверен на складе. При подтверждении брака/ошибки вложения товар будет отправлен продавцу. Если брак/ошибка вложения не подтвердятся, товар будет возвращён в продажу.<br>Неприменимо при модели <strong>[Самовывоз](./in-store-pickup)</strong>.
@@ -98,27 +98,27 @@ export interface GetV1Claims200ResponseClaimsInner {
      *   * `confirmreturngoodcc1` — подтвердить приёмку товара от покупателя.<br>Применимо только при модели <strong>[Самовывоз](./in-store-pickup)</strong>.
      * 
      */
-    actions?: Array<string>;
+    actions?: Array<string> | undefined;
     /**
      * Фактическая цена с учетом всех скидок. Взимается с покупателя
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Код валюты цены
      */
-    currencyCode?: string;
+    currencyCode?: string | undefined;
     /**
      * Уникальный ID заказа, по товару которого создана заявка
      */
-    srid?: string;
+    srid?: string | undefined;
     /**
      * Результат сверки [IMEI](https://seller.wildberries.ru/instructions/ru/ru/material/items-labeling-in-fbs#imei) для возврата через ПВЗ Wildberries.<br>Значение показывает, совпадает ли IMEI, который был указан продавцом или отсканирован при приёмке на складе Wildberries, с IMEI из заявки покупателя, что позволяет эффективнее [обрабатывать заявки](./customer-communication#tag/buyersReturns/operation/patchV1Claim).<br>Применимо только для товаров **Apple** предмета `Смартфоны` (`"subjectId":515`) с ценой от 40000 рублей, учитывая скидку продавца ([только](./item-management#tag/pricesAndDiscounts/operation/postV2UploadTask) параметры и поля `price` и `discount`)
      */
-    originIdInfo?: string | null;
+    originIdInfo?: string | null | undefined;
     /**
      * Дата и время получения заказа покупателем
      */
-    deliveryDt?: string;
+    deliveryDt?: string | undefined;
 }
 
 /**

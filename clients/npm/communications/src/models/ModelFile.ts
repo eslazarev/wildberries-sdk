@@ -22,27 +22,27 @@ export interface ModelFile {
     /**
      * Тип файла
      */
-    contentType?: string;
+    contentType?: string | undefined;
     /**
      * Дата загрузки файла
      */
-    date?: string;
+    date?: string | undefined;
     /**
      * ID файла. [Получить файл](./customer-communication#tag/buyersChat/operation/getV1SellerDownloadId)
      */
-    downloadID?: string;
+    downloadID?: string | undefined;
     /**
      * Название файла
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * URL для получения файла
      */
-    url?: string;
+    url?: string | undefined;
     /**
      * Размер файла в байтах
      */
-    size?: number;
+    size?: number | undefined;
 }
 
 /**

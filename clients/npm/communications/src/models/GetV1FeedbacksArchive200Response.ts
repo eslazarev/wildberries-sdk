@@ -30,19 +30,19 @@ export interface GetV1FeedbacksArchive200Response {
     /**
      * 
      */
-    data?: GetV1FeedbacksArchive200ResponseData;
+    data?: GetV1FeedbacksArchive200ResponseData | undefined;
     /**
-     * Есть ли ошибка
+     * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: Array<string> | null;
+    additionalErrors?: Array<string> | null | undefined;
 }
 
 /**

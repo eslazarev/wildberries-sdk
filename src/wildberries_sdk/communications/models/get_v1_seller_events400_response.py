@@ -28,10 +28,10 @@ class GetV1SellerEvents400Response(BaseModel):
     GetV1SellerEvents400Response
     """ # noqa: E501
     status: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="HTTP статус-код")
-    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
-    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB")
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
-    request_id: Optional[StrictStr] = Field(default=None, description="Уникальный ID запроса", alias="requestId")
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     error: Optional[StrictStr] = Field(default=None, description="Текст ошибки")
     __properties: ClassVar[List[str]] = ["status", "title", "origin", "detail", "requestId", "error"]
 

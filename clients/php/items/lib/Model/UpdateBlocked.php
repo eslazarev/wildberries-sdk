@@ -342,7 +342,7 @@ class UpdateBlocked implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets message
      *
-     * @param string $message Детали ошибки
+     * @param string $message Описание ошибки
      *
      * @return self
      */

@@ -29,27 +29,27 @@ export interface ApiOrderFinalPriceResultData {
     /**
      * Цена продавца в валюте продажи без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      */
-    originalPrice?: number;
+    originalPrice?: number | undefined;
     /**
      * Цена продавца в валюте страны продавца без учёта скидок, умноженная на 100. Предоставляется в информационных целях
      */
-    convertedOriginalPrice?: number;
+    convertedOriginalPrice?: number | undefined;
     /**
      * Сумма к оплате покупателем в валюте продажи с учетом всех скидок и кэшбека, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
      */
-    originalFinalPrice?: number;
+    originalFinalPrice?: number | undefined;
     /**
      * Сумма к оплате покупателем в валюте страны продавца с учетом всех скидок и кэшбека, умноженная на 100. Предоставляется в информационных целях
      */
-    convertedOriginalFinalPrice?: number;
+    convertedOriginalFinalPrice?: number | undefined;
     /**
      * Код валюты продажи
      */
-    currencyCode?: number;
+    currencyCode?: number | undefined;
     /**
      * Код валюты страны продавца
      */
-    convertedCurrencyCode?: number;
+    convertedCurrencyCode?: number | undefined;
 }
 
 /**

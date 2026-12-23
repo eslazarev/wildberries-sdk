@@ -25,14 +25,14 @@ export interface GetV1NewFeedbacksQuestions200ResponseData {
      *    - `false` — нет
      * 
      */
-    hasNewQuestions?: boolean;
+    hasNewQuestions?: boolean | undefined;
     /**
      * Есть ли непросмотренные отзывы:
      *  - `true` — да
      *  - `false` — нет
      * 
      */
-    hasNewFeedbacks?: boolean;
+    hasNewFeedbacks?: boolean | undefined;
 }
 
 /**

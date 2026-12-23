@@ -64,19 +64,19 @@ export interface PostV2CardsUpdateRequestInner {
      * Чтобы проверить, является ли код маркировки [Честного знака](https://честныйзнак.рф/) обязательным, используйте метод [Список карточек товаров](./item-management#tag/listings/operation/postV2GetCardsList), поле ответа `needKiz`
      * 
      */
-    kizMarked?: boolean;
+    kizMarked?: boolean | undefined;
     /**
      * Бренд
      */
-    brand?: string;
+    brand?: string | undefined;
     /**
      * Наименование товара
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Дополнительный GTIN. Укажите этот параметр, если тот же GTIN вы ранее указывали в одной из карточек товара в параметре `skus`. Нельзя указывать один и тот же GTIN в `skus` для разных карточек или размеров товаров. <br><br> Только для продавцов из РФ
      */
-    gtin?: string;
+    gtin?: string | undefined;
     /**
      * Описание товара.<br>
      * Максимальное количество символов зависит от категории товара<br>
@@ -84,22 +84,22 @@ export interface PostV2CardsUpdateRequestInner {
      * Подробно о **правилах заполнения карточки товара** в [Справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/how-to-create-card) на портале продавцов
      * 
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * 
      */
-    dimensions?: PostV2CardsUpdateRequestInnerDimensions;
+    dimensions?: PostV2CardsUpdateRequestInnerDimensions | undefined;
     /**
      * 
      */
-    documents?: PostV2CardsUpdateRequestInnerDocuments;
+    documents?: PostV2CardsUpdateRequestInnerDocuments | undefined;
     /**
      * Характеристики товара.
      * <br>
      * Можно получить методом [Характеристики предмета](./item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectCharcsSubjectId)
      * 
      */
-    characteristics?: Array<PostV2CardsUpdateRequestInnerCharacteristicsInner>;
+    characteristics?: Array<PostV2CardsUpdateRequestInnerCharacteristicsInner> | undefined;
     /**
      * Массив размеров<br>
      * Для безразмерного товара всё равно нужно передавать данный массив без параметров (wbSize и techSize), но с баркодом

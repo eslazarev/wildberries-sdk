@@ -22,7 +22,7 @@ pub struct GetV1AccountBalance401Response {
     /// Внутренний код ошибки
     #[serde(rename = "code", skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     /// ID внутреннего сервиса WB

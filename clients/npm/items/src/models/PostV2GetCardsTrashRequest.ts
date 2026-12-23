@@ -30,7 +30,7 @@ export interface PostV2GetCardsTrashRequest {
     /**
      * 
      */
-    settings?: PostV2GetCardsTrashRequestSettings;
+    settings?: PostV2GetCardsTrashRequestSettings | undefined;
 }
 
 /**

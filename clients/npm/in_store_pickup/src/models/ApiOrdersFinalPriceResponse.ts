@@ -28,7 +28,7 @@ import {
  */
 export interface ApiOrdersFinalPriceResponse {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

@@ -31,15 +31,6 @@ pub struct GetUsersResponseUsersInner {
     /// Является ли пользователь владельцем профиля продавца
     #[serde(rename = "isOwner")]
     pub is_owner: bool,
-    /// Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-    #[serde(rename = "firstName")]
-    pub first_name: String,
-    /// Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-    #[serde(rename = "secondName")]
-    pub second_name: String,
-    /// Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-    #[serde(rename = "patronymic")]
-    pub patronymic: String,
     /// Может ли пользователь одобрять возвраты товаров
     #[serde(rename = "goodsReturn")]
     pub goods_return: bool,
@@ -54,7 +45,7 @@ pub struct GetUsersResponseUsersInner {
 }
 
 impl GetUsersResponseUsersInner {
-    pub fn new(id: i32, role: Role, position: String, phone: String, email: String, is_owner: bool, first_name: String, second_name: String, patronymic: String, goods_return: bool, is_invitee: bool, invitee_info: Option<models::GetUsersResponseUsersInnerInviteeInfo>, access: Vec<models::AccessInner>) -> GetUsersResponseUsersInner {
+    pub fn new(id: i32, role: Role, position: String, phone: String, email: String, is_owner: bool, goods_return: bool, is_invitee: bool, invitee_info: Option<models::GetUsersResponseUsersInnerInviteeInfo>, access: Vec<models::AccessInner>) -> GetUsersResponseUsersInner {
         GetUsersResponseUsersInner {
             id,
             role,
@@ -62,9 +53,6 @@ impl GetUsersResponseUsersInner {
             phone,
             email,
             is_owner,
-            first_name,
-            second_name,
-            patronymic,
             goods_return,
             is_invitee,
             invitee_info: if let Some(x) = invitee_info {Some(Box::new(x))} else {None},

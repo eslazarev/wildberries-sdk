@@ -13,13 +13,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsDraftCreateResponse {
-    /// ID черновика
+    /// ID черновика поставки
     #[serde(rename = "draftId")]
-    pub draft_id: String,
+    pub draft_id: uuid::Uuid,
 }
 
 impl ModelsDraftCreateResponse {
-    pub fn new(draft_id: String) -> ModelsDraftCreateResponse {
+    pub fn new(draft_id: uuid::Uuid) -> ModelsDraftCreateResponse {
         ModelsDraftCreateResponse {
             draft_id,
         }

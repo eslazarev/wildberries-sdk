@@ -37,11 +37,11 @@ export interface PostV2GetCardsList200Response {
     /**
      * Список карточек товаров
      */
-    cards?: Array<PostV2GetCardsList200ResponseCardsInner>;
+    cards?: Array<PostV2GetCardsList200ResponseCardsInner> | undefined;
     /**
      * 
      */
-    cursor?: PostV2GetCardsList200ResponseCursor;
+    cursor?: PostV2GetCardsList200ResponseCursor | undefined;
 }
 
 /**

@@ -28,7 +28,7 @@ import {
  */
 export interface ApiOrdersMetaDetailsResponse {
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

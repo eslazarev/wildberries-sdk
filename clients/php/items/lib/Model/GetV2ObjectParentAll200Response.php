@@ -60,7 +60,7 @@ class GetV2ObjectParentAll200Response implements ModelInterface, ArrayAccess, \J
         'data' => '\Wildberries\Sdk\Items\Model\GetV2ObjectParentAll200ResponseDataInner[]',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'string'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -350,7 +350,7 @@ class GetV2ObjectParentAll200Response implements ModelInterface, ArrayAccess, \J
     /**
      * Sets error
      *
-     * @param bool|null $error Флаг наличия ошибки
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */
@@ -394,7 +394,7 @@ class GetV2ObjectParentAll200Response implements ModelInterface, ArrayAccess, \J
     /**
      * Gets additional_errors
      *
-     * @return string|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -404,7 +404,7 @@ class GetV2ObjectParentAll200Response implements ModelInterface, ArrayAccess, \J
     /**
      * Sets additional_errors
      *
-     * @param string|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

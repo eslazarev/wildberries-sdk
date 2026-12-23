@@ -51,19 +51,19 @@ export interface GetV1Feedback200ResponseData {
     /**
      * ID отзыва
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Текст отзыва
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Достоинства товара
      */
-    pros?: string;
+    pros?: string | undefined;
     /**
      * Недостатки товара
      */
-    cons?: string;
+    cons?: string | undefined;
     /**
      * Соответствие заявленного размера реальному.
      * <br>Возможные значения:
@@ -73,38 +73,38 @@ export interface GetV1Feedback200ResponseData {
      * - `bigger` - большемерит
      * 
      */
-    matchingSize?: string;
+    matchingSize?: string | undefined;
     /**
      * Оценка товара
      */
-    productValuation?: number;
+    productValuation?: number | undefined;
     /**
      * Дата и время создания отзыва
      */
-    createdDate?: Date;
+    createdDate?: Date | undefined;
     /**
      * 
      */
-    answer?: GetV1Feedback200ResponseDataAnswer | null;
+    answer?: GetV1Feedback200ResponseDataAnswer | null | undefined;
     /**
      * Статус отзыва:
      *   - `none` - не обработан (новый)
      *   - `wbRu` - обработан
      * 
      */
-    state?: string;
+    state?: string | undefined;
     /**
      * 
      */
-    productDetails?: GetV1Feedback200ResponseDataProductDetails;
+    productDetails?: GetV1Feedback200ResponseDataProductDetails | undefined;
     /**
      * Массив структур фотографий
      */
-    photoLinks?: Array<GetV1Feedback200ResponseDataPhotoLinksInner> | null;
+    photoLinks?: Array<GetV1Feedback200ResponseDataPhotoLinksInner> | null | undefined;
     /**
      * Имя автора отзыва
      */
-    userName?: string;
+    userName?: string | undefined;
     /**
      * Статус заказа.
      * <br>Возможные значения:
@@ -114,79 +114,79 @@ export interface GetV1Feedback200ResponseData {
      * - `notSpecified` — статус не присвоен
      * 
      */
-    orderStatus?: string;
+    orderStatus?: string | undefined;
     /**
      * 
      */
-    video?: GetV1Feedback200ResponseDataVideo | null;
+    video?: GetV1Feedback200ResponseDataVideo | null | undefined;
     /**
      * Просмотрен ли отзыв
      */
-    wasViewed?: boolean;
+    wasViewed?: boolean | undefined;
     /**
      * Доступна ли продавцу возможность оставить жалобу на отзыв:
      *   - `true`— да
      *   - `false` — нет
      * 
      */
-    isAbleSupplierFeedbackValuation?: boolean;
+    isAbleSupplierFeedbackValuation?: boolean | undefined;
     /**
      * Ключ причины жалобы на отзыв
      * 
      */
-    supplierFeedbackValuation?: number;
+    supplierFeedbackValuation?: number | undefined;
     /**
      * Доступна ли продавцу возможность сообщить о проблеме с товаром  (`true` - доступна, `false` - не доступна)
      */
-    isAbleSupplierProductValuation?: boolean;
+    isAbleSupplierProductValuation?: boolean | undefined;
     /**
      * Ключ проблемы с товаром
      * 
      */
-    supplierProductValuation?: number;
+    supplierProductValuation?: number | undefined;
     /**
      * Опция возврата товара:
      *   - `true` — доступна
      *   - `false` — недоступна
      * 
      */
-    isAbleReturnProductOrders?: boolean;
+    isAbleReturnProductOrders?: boolean | undefined;
     /**
      * Дата и время, когда на запрос возврата был получен ответ со статус-кодом 200.
      */
-    returnProductOrdersDate?: string | null;
+    returnProductOrdersDate?: string | null | undefined;
     /**
      * Список тегов покупателя
      */
-    bables?: Array<string> | null;
+    bables?: Array<string> | null | undefined;
     /**
      * Штрихкод единицы товара
      */
-    lastOrderShkId?: number;
+    lastOrderShkId?: number | undefined;
     /**
      * Дата покупки
      */
-    lastOrderCreatedAt?: string;
+    lastOrderCreatedAt?: string | undefined;
     /**
      * Цвет товара
      */
-    color?: string;
+    color?: string | undefined;
     /**
      * ID предмета
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * ID начального отзыва (`null`, если этот отзыв начальный)
      */
-    parentFeedbackId?: string | null;
+    parentFeedbackId?: string | null | undefined;
     /**
      * ID дополненного отзыва (`null`, если этот отзыв дополненный)
      */
-    childFeedbackId?: string | null;
+    childFeedbackId?: string | null | undefined;
 }
 
 /**

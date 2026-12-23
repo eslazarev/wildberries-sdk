@@ -22,11 +22,11 @@ export interface GetCategoriesDataCategoriesInner {
     /**
      * ID категории документа из параметра [запроса](./documents-and-accounting#tag/documents/operation/getV1DocumentsList) `category`
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Название категории документа из поля [ответа](./documents-and-accounting#tag/documents/operation/getV1DocumentsList) `category`
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 /**

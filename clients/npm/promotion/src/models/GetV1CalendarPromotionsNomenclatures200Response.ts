@@ -30,7 +30,7 @@ export interface GetV1CalendarPromotionsNomenclatures200Response {
     /**
      * 
      */
-    data?: GetV1CalendarPromotionsNomenclatures200ResponseData;
+    data?: GetV1CalendarPromotionsNomenclatures200ResponseData | undefined;
 }
 
 /**

@@ -23,13 +23,13 @@ type PostV3DbwOrdersClient400Response struct {
 	Code *string `json:"code,omitempty"`
 	// Описание ошибки
 	Message *string `json:"message,omitempty"`
-	// Дополнительные данные ошибки
-	Data map[string]interface{} `json:"data,omitempty"`
+	// Дополнительные ошибки
+	Data interface{} `json:"data,omitempty"`
 	// Детали ошибки
 	Detail NullableString `json:"detail,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
@@ -117,9 +117,9 @@ func (o *PostV3DbwOrdersClient400Response) SetMessage(v string) {
 }
 
 // GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *PostV3DbwOrdersClient400Response) GetData() map[string]interface{} {
+func (o *PostV3DbwOrdersClient400Response) GetData() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -128,11 +128,11 @@ func (o *PostV3DbwOrdersClient400Response) GetData() map[string]interface{} {
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PostV3DbwOrdersClient400Response) GetDataOk() (map[string]interface{}, bool) {
+func (o *PostV3DbwOrdersClient400Response) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -144,8 +144,8 @@ func (o *PostV3DbwOrdersClient400Response) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *PostV3DbwOrdersClient400Response) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *PostV3DbwOrdersClient400Response) SetData(v interface{}) {
 	o.Data = v
 }
 

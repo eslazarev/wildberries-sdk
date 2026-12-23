@@ -62,6 +62,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => 'int',
         'warehouse_name' => 'string',
         'region_name' => 'string',
+        'country_name' => 'string',
+        'cargo_type' => 'string',
         'quantity' => 'int',
         'in_way_to_client' => 'int',
         'in_way_from_client' => 'int'
@@ -80,6 +82,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => 'int64',
         'warehouse_name' => null,
         'region_name' => null,
+        'country_name' => null,
+        'cargo_type' => null,
         'quantity' => 'uint64',
         'in_way_to_client' => 'uint64',
         'in_way_from_client' => 'uint64'
@@ -96,6 +100,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => false,
         'warehouse_name' => false,
         'region_name' => false,
+        'country_name' => false,
+        'cargo_type' => false,
         'quantity' => false,
         'in_way_to_client' => false,
         'in_way_from_client' => false
@@ -192,6 +198,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => 'warehouseId',
         'warehouse_name' => 'warehouseName',
         'region_name' => 'regionName',
+        'country_name' => 'countryName',
+        'cargo_type' => 'cargoType',
         'quantity' => 'quantity',
         'in_way_to_client' => 'inWayToClient',
         'in_way_from_client' => 'inWayFromClient'
@@ -208,6 +216,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => 'setWarehouseId',
         'warehouse_name' => 'setWarehouseName',
         'region_name' => 'setRegionName',
+        'country_name' => 'setCountryName',
+        'cargo_type' => 'setCargoType',
         'quantity' => 'setQuantity',
         'in_way_to_client' => 'setInWayToClient',
         'in_way_from_client' => 'setInWayFromClient'
@@ -224,6 +234,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         'warehouse_id' => 'getWarehouseId',
         'warehouse_name' => 'getWarehouseName',
         'region_name' => 'getRegionName',
+        'country_name' => 'getCountryName',
+        'cargo_type' => 'getCargoType',
         'quantity' => 'getQuantity',
         'in_way_to_client' => 'getInWayToClient',
         'in_way_from_client' => 'getInWayFromClient'
@@ -270,6 +282,21 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         return self::$openAPIModelName;
     }
 
+    public const CARGO_TYPE_XLRG = 'XLRG';
+    public const CARGO_TYPE_EMPTY = '';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCargoTypeAllowableValues()
+    {
+        return [
+            self::CARGO_TYPE_XLRG,
+            self::CARGO_TYPE_EMPTY,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -291,6 +318,8 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('warehouse_id', $data ?? [], null);
         $this->setIfExists('warehouse_name', $data ?? [], null);
         $this->setIfExists('region_name', $data ?? [], null);
+        $this->setIfExists('country_name', $data ?? [], null);
+        $this->setIfExists('cargo_type', $data ?? [], null);
         $this->setIfExists('quantity', $data ?? [], null);
         $this->setIfExists('in_way_to_client', $data ?? [], null);
         $this->setIfExists('in_way_from_client', $data ?? [], null);
@@ -338,6 +367,21 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['region_name'] === null) {
             $invalidProperties[] = "'region_name' can't be null";
         }
+        if ($this->container['country_name'] === null) {
+            $invalidProperties[] = "'country_name' can't be null";
+        }
+        if ($this->container['cargo_type'] === null) {
+            $invalidProperties[] = "'cargo_type' can't be null";
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!is_null($this->container['cargo_type']) && !in_array($this->container['cargo_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'cargo_type', must be one of '%s'",
+                $this->container['cargo_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['quantity'] === null) {
             $invalidProperties[] = "'quantity' can't be null";
         }
@@ -429,7 +473,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets warehouse_id
      *
-     * @param int $warehouse_id [ID склада](/release-notes?id=605)
+     * @param int $warehouse_id [ID склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -456,7 +500,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets warehouse_name
      *
-     * @param string $warehouse_name [Название склада](/release-notes?id=605)
+     * @param string $warehouse_name [Название склада](/release-notes?id=628)
      *
      * @return self
      */
@@ -483,7 +527,7 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets region_name
      *
-     * @param string $region_name [Страна отгрузки](/release-notes?id=605)
+     * @param string $region_name [Регион отгрузки](/release-notes?id=628)
      *
      * @return self
      */
@@ -493,6 +537,70 @@ class InventoryWbResponseItemsInner implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable region_name cannot be null');
         }
         $this->container['region_name'] = $region_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets country_name
+     *
+     * @return string
+     */
+    public function getCountryName()
+    {
+        return $this->container['country_name'];
+    }
+
+    /**
+     * Sets country_name
+     *
+     * @param string $country_name Страна отгрузки
+     *
+     * @return self
+     */
+    public function setCountryName($country_name)
+    {
+        if (is_null($country_name)) {
+            throw new \InvalidArgumentException('non-nullable country_name cannot be null');
+        }
+        $this->container['country_name'] = $country_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets cargo_type
+     *
+     * @return string
+     */
+    public function getCargoType()
+    {
+        return $this->container['cargo_type'];
+    }
+
+    /**
+     * Sets cargo_type
+     *
+     * @param string $cargo_type Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+     *
+     * @return self
+     */
+    public function setCargoType($cargo_type)
+    {
+        if (is_null($cargo_type)) {
+            throw new \InvalidArgumentException('non-nullable cargo_type cannot be null');
+        }
+        $allowedValues = $this->getCargoTypeAllowableValues();
+        if (!in_array($cargo_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'cargo_type', must be one of '%s'",
+                    $cargo_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['cargo_type'] = $cargo_type;
 
         return $this;
     }

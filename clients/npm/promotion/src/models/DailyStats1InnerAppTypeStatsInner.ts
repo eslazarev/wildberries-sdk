@@ -34,11 +34,11 @@ export interface DailyStats1InnerAppTypeStatsInner {
      * - `64` — IOS
      * 
      */
-    appType?: number;
+    appType?: number | undefined;
     /**
      * 
      */
-    stats?: Array<Stats1Inner>;
+    stats?: Array<Stats1Inner> | undefined;
 }
 
 /**

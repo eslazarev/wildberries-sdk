@@ -84,21 +84,21 @@ export interface PatchV3FbsSettingsAutoreturnsOperationRequest {
     /**
      * 
      */
-    patchV3FbsSettingsAutoreturnsRequest?: PatchV3FbsSettingsAutoreturnsRequest;
+    patchV3FbsSettingsAutoreturnsRequest?: PatchV3FbsSettingsAutoreturnsRequest | undefined;
 }
 
 export interface PatchV3FbsSettingsAutoreturnsItemsOperationRequest {
     /**
      * 
      */
-    patchV3FbsSettingsAutoreturnsItemsRequest?: PatchV3FbsSettingsAutoreturnsItemsRequest;
+    patchV3FbsSettingsAutoreturnsItemsRequest?: PatchV3FbsSettingsAutoreturnsItemsRequest | undefined;
 }
 
 export interface PostV3FbsSettingsAutoreturnsItemsOperationRequest {
     /**
      * 
      */
-    postV3FbsSettingsAutoreturnsItemsRequest?: PostV3FbsSettingsAutoreturnsItemsRequest;
+    postV3FbsSettingsAutoreturnsItemsRequest?: PostV3FbsSettingsAutoreturnsItemsRequest | undefined;
 }
 
 /**

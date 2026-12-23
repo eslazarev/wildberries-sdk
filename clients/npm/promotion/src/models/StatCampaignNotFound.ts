@@ -22,11 +22,11 @@ export interface StatCampaignNotFound {
     /**
      * ID кампании
      */
-    advertId?: number;
+    advertId?: number | undefined;
     /**
      * Описание ошибки
      */
-    error?: string;
+    error?: string | undefined;
 }
 
 /**

@@ -345,7 +345,7 @@ class ModelsSupplyAcceptedMoreThanYearAgo implements ModelInterface, ArrayAccess
     /**
      * Sets status
      *
-     * @param int $status HTTP-статус код
+     * @param int $status HTTP статус-код
      *
      * @return self
      */
@@ -372,7 +372,7 @@ class ModelsSupplyAcceptedMoreThanYearAgo implements ModelInterface, ArrayAccess
     /**
      * Sets title
      *
-     * @param string $title Краткое описание ошибки
+     * @param string $title Заголовок ошибки
      *
      * @return self
      */
@@ -399,7 +399,7 @@ class ModelsSupplyAcceptedMoreThanYearAgo implements ModelInterface, ArrayAccess
     /**
      * Sets detail
      *
-     * @param string $detail Подробное описание ошибки
+     * @param string $detail Детали ошибки
      *
      * @return self
      */
@@ -453,7 +453,7 @@ class ModelsSupplyAcceptedMoreThanYearAgo implements ModelInterface, ArrayAccess
     /**
      * Sets origin
      *
-     * @param string $origin Сервис, в котором произошла ошибка
+     * @param string $origin ID внутреннего сервиса WB
      *
      * @return self
      */

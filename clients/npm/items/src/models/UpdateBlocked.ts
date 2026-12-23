@@ -24,7 +24,7 @@ export interface UpdateBlocked {
      */
     code: string;
     /**
-     * Детали ошибки
+     * Описание ошибки
      */
     message: string;
 }

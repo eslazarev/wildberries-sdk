@@ -30,7 +30,7 @@ export interface V0GetNormQueryMinusResponseItem {
     /**
      * Список минус-фраз
      */
-    normQueries?: Array<string>;
+    normQueries?: Array<string> | undefined;
 }
 
 /**

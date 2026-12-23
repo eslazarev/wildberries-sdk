@@ -90,7 +90,7 @@ export interface OpenapiPinnedReviewItemResult {
      *   - `sysAdditionalSlot` — к карточке или к группе [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек прикреплено максимальное количество отзывов
      * 
      */
-    unpinnedCause?: OpenapiPinnedReviewItemResultUnpinnedCauseEnum;
+    unpinnedCause?: OpenapiPinnedReviewItemResultUnpinnedCauseEnum | undefined;
 }
 
 

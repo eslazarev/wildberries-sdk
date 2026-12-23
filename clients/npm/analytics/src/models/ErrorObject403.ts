@@ -28,7 +28,7 @@ export interface ErrorObject403 {
      */
     detail: string;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

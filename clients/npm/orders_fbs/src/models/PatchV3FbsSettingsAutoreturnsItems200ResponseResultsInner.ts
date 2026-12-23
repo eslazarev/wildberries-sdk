@@ -34,12 +34,12 @@ export interface PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInner {
     /**
      * Детали ошибки
      */
-    error?: Array<PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner>;
+    error?: Array<PatchV3FbsSettingsAutoreturnsItems200ResponseResultsInnerErrorInner> | undefined;
     /**
      * - `true` — настройки автовозврата товара обновлены
      * 
      */
-    success?: boolean;
+    success?: boolean | undefined;
 }
 
 /**

@@ -45,7 +45,7 @@ export interface TableSizeResponseSizesInner {
     /**
      * Склады
      */
-    offices?: Array<TableOfficeItem>;
+    offices?: Array<TableOfficeItem> | undefined;
     /**
      * 
      */

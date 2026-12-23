@@ -13,12 +13,13 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct RespondSuccessResponse {
-    #[serde(rename = "data")]
-    pub data: serde_json::Value,
+    /// Данные ответа
+    #[serde(rename = "data", deserialize_with = "Option::deserialize")]
+    pub data: Option<serde_json::Value>,
 }
 
 impl RespondSuccessResponse {
-    pub fn new(data: serde_json::Value) -> RespondSuccessResponse {
+    pub fn new(data: Option<serde_json::Value>) -> RespondSuccessResponse {
         RespondSuccessResponse {
             data,
         }

@@ -23,7 +23,7 @@ export interface V0BidRecommendationBaseBidTop2 {
     /**
      * Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Если `0`, для данного предмета топ-ставка не используется
      */
-    bidKopecks?: number;
+    bidKopecks?: number | undefined;
 }
 
 /**

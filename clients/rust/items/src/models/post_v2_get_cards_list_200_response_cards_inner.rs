@@ -72,10 +72,10 @@ pub struct PostV2GetCardsList200ResponseCardsInner {
     pub tags: Option<Vec<models::PostV2GetCardsList200ResponseCardsInnerTagsInner>>,
     /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
-    /// Дата и время изменения
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    /// Дата и время обновления
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
-    pub updated_at: Option<String>,
+    pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
 }
 
 impl PostV2GetCardsList200ResponseCardsInner {

@@ -20,9 +20,9 @@ import { mapValues } from '../runtime';
  */
 export interface RespondSuccessResponse {
     /**
-     * 
+     * Данные ответа
      */
-    data: object;
+    data: any | null;
 }
 
 /**

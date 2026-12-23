@@ -30,7 +30,7 @@ export interface GetList {
     /**
      * 
      */
-    data?: GetListData;
+    data?: GetListData | undefined;
 }
 
 /**

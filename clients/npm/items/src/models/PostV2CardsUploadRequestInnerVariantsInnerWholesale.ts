@@ -25,11 +25,11 @@ export interface PostV2CardsUploadRequestInnerVariantsInnerWholesale {
      *   - `false` — товар предназначен для продажи B2B и B2C-покупателям
      * 
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
     /**
      * Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
      */
-    quantum?: number;
+    quantum?: number | undefined;
 }
 
 /**

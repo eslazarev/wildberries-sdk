@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { PostV2GetCardsList200ResponseCardsInnerDocuments } from './PostV2GetCardsList200ResponseCardsInnerDocuments';
 import {
     PostV2GetCardsList200ResponseCardsInnerDocumentsFromJSON,
@@ -72,50 +72,50 @@ export interface PostV2GetCardsList200ResponseCardsInner {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * ID для [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров.<br>Един для всех артикулов WB группы объединённых карточек.<br>У каждой карточки товара есть `imtID`, даже если она не объединена с другими карточками<br>
      */
-    imtID?: number;
+    imtID?: number | undefined;
     /**
      * Внутренний технический ID карточки товара
      */
-    nmUUID?: string;
+    nmUUID?: string | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * Бренд
      */
-    brand?: string;
+    brand?: string | undefined;
     /**
      * Наименование товара
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Дополнительный GTIN. Поле вернётся только при заполненном дополнительном GTIN. <br><br> Только для продавцов из РФ
      */
-    gtin?: string;
+    gtin?: string | undefined;
     /**
      * Описание товара
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
      *   - `false` — не требуется
      *   - `true` — требуется
      * 
      */
-    needKiz?: boolean;
+    needKiz?: boolean | undefined;
     /**
      * Есть ли подтверждение от продавца, что обязательный код маркировки [Честного знака](https://честныйзнак.рф/) нанесён на товар:
      *   - `true` — да
@@ -124,47 +124,47 @@ export interface PostV2GetCardsList200ResponseCardsInner {
      * Является ли код маркировки [Честного знака](https://честныйзнак.рф/) обязательным, указано в поле `needKiz`
      * 
      */
-    kizMarked?: boolean;
+    kizMarked?: boolean | undefined;
     /**
      * Массив фото
      */
-    photos?: Array<PostV2GetCardsList200ResponseCardsInnerPhotosInner>;
+    photos?: Array<PostV2GetCardsList200ResponseCardsInnerPhotosInner> | undefined;
     /**
      * URL видео
      */
-    video?: string;
+    video?: string | undefined;
     /**
      * 
      */
-    wholesale?: PostV2GetCardsList200ResponseCardsInnerWholesale;
+    wholesale?: PostV2GetCardsList200ResponseCardsInnerWholesale | undefined;
     /**
      * 
      */
-    dimensions?: PostV2GetCardsList200ResponseCardsInnerDimensions;
+    dimensions?: PostV2GetCardsList200ResponseCardsInnerDimensions | undefined;
     /**
      * 
      */
-    documents?: PostV2GetCardsList200ResponseCardsInnerDocuments;
+    documents?: PostV2GetCardsList200ResponseCardsInnerDocuments | undefined;
     /**
      * Характеристики
      */
-    characteristics?: Array<PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner>;
+    characteristics?: Array<PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner> | undefined;
     /**
      * Размеры товара
      */
-    sizes?: Array<PostV2GetCardsList200ResponseCardsInnerSizesInner>;
+    sizes?: Array<PostV2GetCardsList200ResponseCardsInnerSizesInner> | undefined;
     /**
      * Ярлыки
      */
-    tags?: Array<PostV2GetCardsList200ResponseCardsInnerTagsInner>;
+    tags?: Array<PostV2GetCardsList200ResponseCardsInnerTagsInner> | undefined;
     /**
      * Дата и время создания
      */
-    createdAt?: string;
+    createdAt?: Date | undefined;
     /**
-     * Дата и время изменения
+     * Дата и время обновления
      */
-    updatedAt?: string;
+    updatedAt?: Date | undefined;
 }
 
 /**
@@ -204,8 +204,8 @@ export function PostV2GetCardsList200ResponseCardsInnerFromJSONTyped(json: any, 
         'characteristics': json['characteristics'] == null ? undefined : ((json['characteristics'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerFromJSON)),
         'sizes': json['sizes'] == null ? undefined : ((json['sizes'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerSizesInnerFromJSON)),
         'tags': json['tags'] == null ? undefined : ((json['tags'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerTagsInnerFromJSON)),
-        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
-        'updatedAt': json['updatedAt'] == null ? undefined : json['updatedAt'],
+        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
+        'updatedAt': json['updatedAt'] == null ? undefined : (parseDateTime(json['updatedAt'])),
     };
 }
 
@@ -240,8 +240,8 @@ export function PostV2GetCardsList200ResponseCardsInnerToJSONTyped(value?: PostV
         'characteristics': value['characteristics'] == null ? undefined : ((value['characteristics'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSON)),
         'sizes': value['sizes'] == null ? undefined : ((value['sizes'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerSizesInnerToJSON)),
         'tags': value['tags'] == null ? undefined : ((value['tags'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerTagsInnerToJSON)),
-        'createdAt': value['createdAt'],
-        'updatedAt': value['updatedAt'],
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
+        'updatedAt': value['updatedAt'] == null ? value['updatedAt'] : serializeDateTime(value['updatedAt']),
     };
 }
 

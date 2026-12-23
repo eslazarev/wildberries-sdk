@@ -41,14 +41,14 @@ export interface ModelsOptionsResultModelResultInner {
     /**
      * 
      */
-    error?: ModelsOptionsResultModelResultInnerError;
+    error?: ModelsOptionsResultModelResultInnerError | undefined;
     /**
      * Наличие ошибки:
      *   - `true` — ошибка есть
      *   - Поля нет — ошибка отсутствует
      * 
      */
-    isError?: boolean;
+    isError?: boolean | undefined;
     /**
      * Список складов. При наличии ошибки будет `null`
      */

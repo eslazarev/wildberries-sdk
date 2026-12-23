@@ -19,7 +19,7 @@ pub struct StandardizedBatchError {
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "request_id")]
     pub request_id: String,
     /// HTTP статус-код

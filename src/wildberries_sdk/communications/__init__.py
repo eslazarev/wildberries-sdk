@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.206"
+__version__ = "0.1.207"
 
 # Define package exports
 __all__ = [
@@ -107,7 +107,6 @@ __all__ = [
     "PatchV1QuestionsRequestOneOf",
     "PatchV1QuestionsRequestOneOf1",
     "PatchV1QuestionsRequestOneOf1Answer",
-    "PostV1FeedbacksAnswer403Response",
     "PostV1FeedbacksAnswerRequest",
     "PostV1FeedbacksOrderReturnRequest",
     "PostV1Pins200Response",
@@ -116,7 +115,6 @@ __all__ = [
     "Response4XX",
     "ResponseFeedbackInner",
     "ResponseFeedbackInnerAnswer",
-    "ResponseFeedbackInnerProductDetails",
     "ResponseFeedbackInnerVideo",
     "ResponseFeedbackQuestionErr",
     "Sender",
@@ -217,7 +215,6 @@ from wildberries_sdk.communications.models.patch_v1_questions_request import Pat
 from wildberries_sdk.communications.models.patch_v1_questions_request_one_of import PatchV1QuestionsRequestOneOf as PatchV1QuestionsRequestOneOf
 from wildberries_sdk.communications.models.patch_v1_questions_request_one_of1 import PatchV1QuestionsRequestOneOf1 as PatchV1QuestionsRequestOneOf1
 from wildberries_sdk.communications.models.patch_v1_questions_request_one_of1_answer import PatchV1QuestionsRequestOneOf1Answer as PatchV1QuestionsRequestOneOf1Answer
-from wildberries_sdk.communications.models.post_v1_feedbacks_answer403_response import PostV1FeedbacksAnswer403Response as PostV1FeedbacksAnswer403Response
 from wildberries_sdk.communications.models.post_v1_feedbacks_answer_request import PostV1FeedbacksAnswerRequest as PostV1FeedbacksAnswerRequest
 from wildberries_sdk.communications.models.post_v1_feedbacks_order_return_request import PostV1FeedbacksOrderReturnRequest as PostV1FeedbacksOrderReturnRequest
 from wildberries_sdk.communications.models.post_v1_pins200_response import PostV1Pins200Response as PostV1Pins200Response
@@ -226,7 +223,6 @@ from wildberries_sdk.communications.models.respond_success_response import Respo
 from wildberries_sdk.communications.models.response4_xx import Response4XX as Response4XX
 from wildberries_sdk.communications.models.response_feedback_inner import ResponseFeedbackInner as ResponseFeedbackInner
 from wildberries_sdk.communications.models.response_feedback_inner_answer import ResponseFeedbackInnerAnswer as ResponseFeedbackInnerAnswer
-from wildberries_sdk.communications.models.response_feedback_inner_product_details import ResponseFeedbackInnerProductDetails as ResponseFeedbackInnerProductDetails
 from wildberries_sdk.communications.models.response_feedback_inner_video import ResponseFeedbackInnerVideo as ResponseFeedbackInnerVideo
 from wildberries_sdk.communications.models.response_feedback_question_err import ResponseFeedbackQuestionErr as ResponseFeedbackQuestionErr
 from wildberries_sdk.communications.models.sender import Sender as Sender

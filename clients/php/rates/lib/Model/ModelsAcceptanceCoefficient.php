@@ -684,7 +684,7 @@ class ModelsAcceptanceCoefficient implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets storage_base_liter
      *
-     * @param string|null $storage_base_liter Стоимость хранения:   - для паллет — стоимость за одну паллету   - для коробов — стоимость хранения за первый литр
+     * @param string|null $storage_base_liter Стоимость хранения:   - **Для паллет** — стоимость за одну паллету   - **Для коробов** — стоимость хранения за первый литр
      *
      * @return self
      */

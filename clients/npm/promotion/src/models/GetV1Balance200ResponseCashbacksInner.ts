@@ -22,15 +22,15 @@ export interface GetV1Balance200ResponseCashbacksInner {
     /**
      * Промо-бонусы в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    sum?: number;
+    sum?: number | undefined;
     /**
      * Процент от суммы пополнения бюджета кампании, который можно оплатить промо-бонусами за один раз
      */
-    percent?: number;
+    percent?: number | undefined;
     /**
      * Дата окончания действия промо-бонусов
      */
-    expirationDate?: string;
+    expirationDate?: string | undefined;
 }
 
 /**

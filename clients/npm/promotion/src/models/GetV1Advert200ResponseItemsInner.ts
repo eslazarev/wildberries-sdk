@@ -30,39 +30,39 @@ export interface GetV1Advert200ResponseItemsInner {
     /**
      * ID баннера
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Бренд
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Статус (такой же как у медиакампании)
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Позиция на странице размещения
      */
-    place?: number;
+    place?: number | undefined;
     /**
      * Бюджет
      */
-    budget?: number;
+    budget?: number | undefined;
     /**
      * Дневной лимит (для баннеров по показам)
      */
-    dailyLimit?: number;
+    dailyLimit?: number | undefined;
     /**
      * Название категории размещения
      */
-    categoryName?: string;
+    categoryName?: string | undefined;
     /**
      * Ставка
      */
-    cpm?: number;
+    cpm?: number | undefined;
     /**
      * URL страницы, на которую попадает пользователь при клике по баннеру
      */
-    url?: string;
+    url?: string | undefined;
     /**
      * Тип продвижения:
      * - `1` — баннер
@@ -72,39 +72,39 @@ export interface GetV1Advert200ResponseItemsInner {
      * - `5` — push-уведомления в мобильном приложении
      * 
      */
-    advertType?: number;
+    advertType?: number | undefined;
     /**
      * Дата создания баннера
      */
-    createdAt?: Date;
+    createdAt?: Date | undefined;
     /**
      * Дата и время обновления баннера
      */
-    updatedAt?: Date;
+    updatedAt?: Date | undefined;
     /**
      * Дата начала работы баннера
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Дата завершения работы баннера
      */
-    dateTo?: Date;
+    dateTo?: Date | undefined;
     /**
      * Подборка артикулов WB
      */
-    nms?: Array<number>;
+    nms?: Array<number> | undefined;
     /**
      * Текст под плашкой баннера
      */
-    bottomText1?: string;
+    bottomText1?: string | undefined;
     /**
      * 2-я строка с текстом под плашкой баннера
      */
-    bottomText2?: string;
+    bottomText2?: string | undefined;
     /**
      * Текст push-уведомления или рассылки
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * Дополнительные настройки.
      * 
@@ -119,31 +119,31 @@ export interface GetV1Advert200ResponseItemsInner {
      * - `2` — OK (Одноклассники)
      * 
      */
-    additionalSettings?: number;
+    additionalSettings?: number | undefined;
     /**
      * Кол-во получателей push-уведомлений
      */
-    receiversCount?: number;
+    receiversCount?: number | undefined;
     /**
      * ID родительской категории товара
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Название родительской категории товара
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Название акции
      */
-    actionName?: string;
+    actionName?: string | undefined;
     /**
      * Часы показа
      */
-    showHours?: Array<GetV1Advert200ResponseItemsInnerShowHoursInner>;
+    showHours?: Array<GetV1Advert200ResponseItemsInnerShowHoursInner> | undefined;
     /**
      * Уникальный ID медиакампании для работы с ОРД
      */
-    erid?: string;
+    erid?: string | undefined;
 }
 
 /**

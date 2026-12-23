@@ -14,26 +14,26 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MediaErrors {
     /// Дополнительные ошибки
-    #[serde(rename = "additionalErrors", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub additional_errors: Option<Option<serde_json::Value>>,
-    /// Данные ошибки
-    #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub data: Option<Option<serde_json::Value>>,
+    #[serde(rename = "additionalErrors", deserialize_with = "Option::deserialize")]
+    pub additional_errors: Option<serde_json::Value>,
+    /// Данные ответа
+    #[serde(rename = "data", deserialize_with = "Option::deserialize")]
+    pub data: Option<serde_json::Value>,
     /// Флаг ошибки
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<bool>,
+    #[serde(rename = "error")]
+    pub error: bool,
     /// Описание ошибки
-    #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
-    pub error_text: Option<String>,
+    #[serde(rename = "errorText")]
+    pub error_text: String,
 }
 
 impl MediaErrors {
-    pub fn new() -> MediaErrors {
+    pub fn new(additional_errors: Option<serde_json::Value>, data: Option<serde_json::Value>, error: bool, error_text: String) -> MediaErrors {
         MediaErrors {
-            additional_errors: None,
-            data: None,
-            error: None,
-            error_text: None,
+            additional_errors,
+            data,
+            error,
+            error_text,
         }
     }
 }

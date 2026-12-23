@@ -17,7 +17,7 @@ pub struct GetRecomReq {
     /// Бренды
     #[serde(rename = "brandNames", skip_serializing_if = "Option::is_none")]
     pub brand_names: Option<Vec<String>>,
-    /// Количество товаров в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     /// Курсор. Последний `nmId` в ответе

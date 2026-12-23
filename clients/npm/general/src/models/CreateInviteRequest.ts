@@ -37,7 +37,7 @@ export interface CreateInviteRequest {
     /**
      * Настройки доступа к разделам профиля продавца
      */
-    access?: Array<AccessInner>;
+    access?: Array<AccessInner> | undefined;
     /**
      * 
      */

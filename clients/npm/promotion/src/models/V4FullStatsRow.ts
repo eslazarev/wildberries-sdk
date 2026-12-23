@@ -108,7 +108,7 @@ export interface V4FullStatsRow {
     /**
      * Средняя позиция товара на страницах поисковой выдачи. Возвращается только при комбинации значений `"placement":search` и `"conversionType":"direct"`
      */
-    avgPos?: number;
+    avgPos?: number | undefined;
 }
 
 

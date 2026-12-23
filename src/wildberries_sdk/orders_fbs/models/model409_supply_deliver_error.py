@@ -29,7 +29,7 @@ class Model409SupplyDeliverError(BaseModel):
     Model409SupplyDeliverError
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     data: Optional[Model409SupplyDeliverErrorData] = None
     __properties: ClassVar[List[str]] = ["code", "message", "data"]
 

@@ -30,9 +30,9 @@ export interface ErrorsDraftError {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
     requestId: string;
     /**

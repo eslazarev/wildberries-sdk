@@ -23,19 +23,19 @@ export interface SalesFunnelItemReqParams {
      * Артикулы WB, по которым составить отчёт. Оставьте пустым, чтобы получить отчёт обо всех товарах
      * 
      */
-    nmIDs?: Array<number>;
+    nmIDs?: Array<number> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Начало периода
      */
@@ -47,7 +47,7 @@ export interface SalesFunnelItemReqParams {
     /**
      * Временная зона по формату [IANA](https://nodatime.org/TimeZones)
      */
-    timezone?: string;
+    timezone?: string | undefined;
     /**
      * Как сгруппировать данные (по умолчанию по дням):
      * 
@@ -56,11 +56,11 @@ export interface SalesFunnelItemReqParams {
      *   * `month` — по месяцам
      * 
      */
-    aggregationLevel?: SalesFunnelItemReqParamsAggregationLevelEnum;
+    aggregationLevel?: SalesFunnelItemReqParamsAggregationLevelEnum | undefined;
     /**
      * Скрыть удалённые товары
      */
-    skipDeletedNm?: boolean;
+    skipDeletedNm?: boolean | undefined;
 }
 
 

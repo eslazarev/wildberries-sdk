@@ -24,7 +24,7 @@ pub struct ApiOrder {
     /// ID размера товара в системе WB
     #[serde(rename = "chrtId")]
     pub chrt_id: u64,
-    /// Дата и время создания сборочного задания
+    /// Дата и время создания
     #[serde(rename = "createdAt")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
     /// Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях 

@@ -29,10 +29,11 @@ class TableDispatchOfficeItem(BaseModel):
     """
     Данные по региону отгрузки
     """ # noqa: E501
-    region_name: StrictStr = Field(description="[Страна отгрузки](/release-notes?id=605) ", alias="regionName", json_schema_extra={"examples": ["Россия"]})
+    region_name: StrictStr = Field(description="[Регион отгрузки](/release-notes?id=628) ", alias="regionName", json_schema_extra={"examples": ["Уральский"]})
+    country_name: StrictStr = Field(description="Страна отгрузки", alias="countryName", json_schema_extra={"examples": ["Россия"]})
     metrics: TableDispatchOfficeMetrics = Field(description="Метрики по региону")
-    offices: List[TableDispatchOfficeItemOfficesInner] = Field(description="[Данные по складам](/release-notes?id=605) ")
-    __properties: ClassVar[List[str]] = ["regionName", "metrics", "offices"]
+    offices: List[TableDispatchOfficeItemOfficesInner] = Field(description="[Данные по складам](/release-notes?id=628) ")
+    __properties: ClassVar[List[str]] = ["regionName", "countryName", "metrics", "offices"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,6 +96,7 @@ class TableDispatchOfficeItem(BaseModel):
 
         _obj = cls.model_validate({
             "regionName": obj.get("regionName"),
+            "countryName": obj.get("countryName"),
             "metrics": TableDispatchOfficeMetrics.from_dict(obj["metrics"]) if obj.get("metrics") is not None else None,
             "offices": [TableDispatchOfficeItemOfficesInner.from_dict(_item) for _item in obj["offices"]] if obj.get("offices") is not None else None
         })

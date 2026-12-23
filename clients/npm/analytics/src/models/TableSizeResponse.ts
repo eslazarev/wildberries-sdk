@@ -37,11 +37,11 @@ export interface TableSizeResponse {
     /**
      * Множество данных по складам
      */
-    offices?: Array<TableOfficeItem>;
+    offices?: Array<TableOfficeItem> | undefined;
     /**
      * Множество данных по размерам товара
      */
-    sizes?: Array<TableSizeResponseSizesInner>;
+    sizes?: Array<TableSizeResponseSizesInner> | undefined;
     /**
      * Валюта отчёта
      */

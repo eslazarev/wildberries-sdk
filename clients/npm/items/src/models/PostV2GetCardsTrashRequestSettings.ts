@@ -44,15 +44,15 @@ export interface PostV2GetCardsTrashRequestSettings {
     /**
      * 
      */
-    sort?: PostV2GetCardsTrashRequestSettingsSort | null;
+    sort?: PostV2GetCardsTrashRequestSettingsSort | null | undefined;
     /**
      * 
      */
-    cursor?: PostV2GetCardsTrashRequestSettingsCursor;
+    cursor?: PostV2GetCardsTrashRequestSettingsCursor | undefined;
     /**
      * 
      */
-    filter?: PostV2GetCardsTrashRequestSettingsFilter | null;
+    filter?: PostV2GetCardsTrashRequestSettingsFilter | null | undefined;
 }
 
 /**

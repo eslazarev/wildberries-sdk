@@ -13,18 +13,18 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsDraftItem {
-    /// ID черновика
+    /// ID черновика поставки
     #[serde(rename = "draftId")]
-    pub draft_id: String,
+    pub draft_id: uuid::Uuid,
     /// Телефон пользователя, создавшего черновик
     #[serde(rename = "phone")]
     pub phone: String,
-    /// Дата и время создания черновика
+    /// Дата и время создания
     #[serde(rename = "createdAt")]
-    pub created_at: String,
-    /// Дата и время последнего обновления черновика
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Дата и время обновления
     #[serde(rename = "updatedAt")]
-    pub updated_at: String,
+    pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Количество баркодов
     #[serde(rename = "skuQuantity")]
     pub sku_quantity: i32,
@@ -34,7 +34,7 @@ pub struct ModelsDraftItem {
 }
 
 impl ModelsDraftItem {
-    pub fn new(draft_id: String, phone: String, created_at: String, updated_at: String, sku_quantity: i32, item_quantity: i32) -> ModelsDraftItem {
+    pub fn new(draft_id: uuid::Uuid, phone: String, created_at: chrono::DateTime<chrono::FixedOffset>, updated_at: chrono::DateTime<chrono::FixedOffset>, sku_quantity: i32, item_quantity: i32) -> ModelsDraftItem {
         ModelsDraftItem {
             draft_id,
             phone,

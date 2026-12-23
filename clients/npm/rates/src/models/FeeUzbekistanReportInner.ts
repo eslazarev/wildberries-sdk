@@ -22,31 +22,31 @@ export interface FeeUzbekistanReportInner {
     /**
      * Комиссия по модели **Маркетплейс** (`FBS`), %
      */
-    kgvpMarketplaceUz?: number;
+    kgvpMarketplaceUz?: number | undefined;
     /**
      * Комиссия по модели **Склад WB** (`FBW`), %
      */
-    kgvpPaidStorageUz?: number;
+    kgvpPaidStorageUz?: number | undefined;
     /**
      * Комиссия по модели **Витрина** (`DBS`), %
      */
-    kgvpSupplierUz?: number;
+    kgvpSupplierUz?: number | undefined;
     /**
      * ID родительской категории
      */
-    parentID?: number;
+    parentID?: number | undefined;
     /**
      * Название родительской категории
      */
-    parentName?: string;
+    parentName?: string | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
 }
 
 /**

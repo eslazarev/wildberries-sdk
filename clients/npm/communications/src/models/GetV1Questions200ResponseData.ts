@@ -30,15 +30,15 @@ export interface GetV1Questions200ResponseData {
     /**
      * Количество неотвеченных вопросов
      */
-    countUnanswered?: number;
+    countUnanswered?: number | undefined;
     /**
      * Количество отвеченных вопросов
      */
-    countArchive?: number;
+    countArchive?: number | undefined;
     /**
      * Вопросы
      */
-    questions?: Array<GetV1Questions200ResponseDataQuestionsInner>;
+    questions?: Array<GetV1Questions200ResponseDataQuestionsInner> | undefined;
 }
 
 /**

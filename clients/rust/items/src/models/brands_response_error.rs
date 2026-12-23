@@ -22,7 +22,7 @@ pub struct BrandsResponseError {
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin")]
     pub origin: String,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId")]
     pub request_id: String,
     #[serde(rename = "errors", skip_serializing_if = "Option::is_none")]

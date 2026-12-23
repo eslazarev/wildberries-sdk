@@ -27,7 +27,7 @@ type GetV1SellerEvents400Response struct {
 	Origin *string `json:"origin,omitempty"`
 	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// Текст ошибки
 	Error *string `json:"error,omitempty"`

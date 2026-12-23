@@ -28,20 +28,38 @@ import {
  */
 export interface TableDispatchOfficeItemOfficesInner {
     /**
-     * [ID склада](/release-notes?id=605)
+     * [ID склада](/release-notes?id=628)
      * 
      */
     officeID: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      * 
      */
     officeName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     * 
+     */
+    cargoType: TableDispatchOfficeItemOfficesInnerCargoTypeEnum;
     /**
      * Метрики по складу
      */
     metrics: TableDispatchOfficeMetrics;
 }
+
+
+/**
+ * @export
+ */
+export const TableDispatchOfficeItemOfficesInnerCargoTypeEnum = {
+    Xlrg: 'XLRG',
+    Empty: '',
+} as const;
+export type TableDispatchOfficeItemOfficesInnerCargoTypeEnum = typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum[keyof typeof TableDispatchOfficeItemOfficesInnerCargoTypeEnum];
+
 
 /**
  * Check if a given object implements the TableDispatchOfficeItemOfficesInner interface.
@@ -49,6 +67,7 @@ export interface TableDispatchOfficeItemOfficesInner {
 export function instanceOfTableDispatchOfficeItemOfficesInner(value: object): value is TableDispatchOfficeItemOfficesInner {
     if (!('officeID' in value) || value['officeID'] === undefined) return false;
     if (!('officeName' in value) || value['officeName'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
     if (!('metrics' in value) || value['metrics'] === undefined) return false;
     return true;
 }
@@ -65,6 +84,7 @@ export function TableDispatchOfficeItemOfficesInnerFromJSONTyped(json: any, igno
         
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': TableDispatchOfficeMetricsFromJSON(json['metrics']),
     };
 }
@@ -82,6 +102,7 @@ export function TableDispatchOfficeItemOfficesInnerToJSONTyped(value?: TableDisp
         
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': TableDispatchOfficeMetricsToJSON(value['metrics']),
     };
 }

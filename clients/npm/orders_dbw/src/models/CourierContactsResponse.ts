@@ -34,11 +34,11 @@ export interface CourierContactsResponse {
     /**
      * Дата и время, с которого прибудет курьер
      */
-    pTimeFrom?: Date | null;
+    pTimeFrom?: Date | null | undefined;
     /**
      * Дата и время, до которого прибудет курьер
      */
-    pTimeTo?: Date | null;
+    pTimeTo?: Date | null | undefined;
 }
 
 /**

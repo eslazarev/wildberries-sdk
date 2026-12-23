@@ -77,8 +77,8 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
         'characteristics' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner[]',
         'sizes' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerSizesInner[]',
         'tags' => '\Wildberries\Sdk\Items\Model\PostV2GetCardsList200ResponseCardsInnerTagsInner[]',
-        'created_at' => 'string',
-        'updated_at' => 'string'
+        'created_at' => '\DateTime',
+        'updated_at' => '\DateTime'
     ];
 
     /**
@@ -109,8 +109,8 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
         'characteristics' => null,
         'sizes' => null,
         'tags' => null,
-        'created_at' => null,
-        'updated_at' => null
+        'created_at' => 'date-time',
+        'updated_at' => 'date-time'
     ];
 
     /**
@@ -979,7 +979,7 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
     /**
      * Gets created_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getCreatedAt()
     {
@@ -989,7 +989,7 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
     /**
      * Sets created_at
      *
-     * @param string|null $created_at Дата и время создания
+     * @param \DateTime|null $created_at Дата и время создания
      *
      * @return self
      */
@@ -1006,7 +1006,7 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
     /**
      * Gets updated_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
     public function getUpdatedAt()
     {
@@ -1016,7 +1016,7 @@ class PostV2GetCardsList200ResponseCardsInner implements ModelInterface, ArrayAc
     /**
      * Sets updated_at
      *
-     * @param string|null $updated_at Дата и время изменения
+     * @param \DateTime|null $updated_at Дата и время обновления
      *
      * @return self
      */

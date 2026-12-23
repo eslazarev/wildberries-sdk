@@ -30,11 +30,11 @@ export interface V3TransferOrderToAssembly {
     /**
      * 
      */
-    error?: V3TransferOrderToAssemblyError;
+    error?: V3TransferOrderToAssemblyError | undefined;
     /**
      * Успешна ли обработка запроса. Может быть только `true`
      */
-    success?: boolean;
+    success?: boolean | undefined;
     /**
      * Новый ID стикера
      */

@@ -27,7 +27,7 @@ type ResponsePublicViewerPublicErrorsTableListV2 struct {
 	// Описание ошибки
 	ErrorText string `json:"errorText"`
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors"`
+	AdditionalErrors interface{} `json:"additionalErrors"`
 }
 
 type _ResponsePublicViewerPublicErrorsTableListV2 ResponsePublicViewerPublicErrorsTableListV2
@@ -36,7 +36,7 @@ type _ResponsePublicViewerPublicErrorsTableListV2 ResponsePublicViewerPublicErro
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResponsePublicViewerPublicErrorsTableListV2(data ModelsErrorTableListPublicRespV2, error_ bool, errorText string, additionalErrors map[string]interface{}) *ResponsePublicViewerPublicErrorsTableListV2 {
+func NewResponsePublicViewerPublicErrorsTableListV2(data ModelsErrorTableListPublicRespV2, error_ bool, errorText string, additionalErrors interface{}) *ResponsePublicViewerPublicErrorsTableListV2 {
 	this := ResponsePublicViewerPublicErrorsTableListV2{}
 	this.Data = data
 	this.Error = error_
@@ -126,10 +126,10 @@ func (o *ResponsePublicViewerPublicErrorsTableListV2) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value
-// If the value is explicit nil, the zero value for map[string]interface{} will be returned
-func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() map[string]interface{} {
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 
@@ -139,15 +139,15 @@ func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() map[
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
+func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrorsOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return &o.AdditionalErrors, true
 }
 
 // SetAdditionalErrors sets field value
-func (o *ResponsePublicViewerPublicErrorsTableListV2) SetAdditionalErrors(v map[string]interface{}) {
+func (o *ResponsePublicViewerPublicErrorsTableListV2) SetAdditionalErrors(v interface{}) {
 	o.AdditionalErrors = v
 }
 

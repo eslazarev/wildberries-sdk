@@ -73,7 +73,7 @@ pub enum GetV1SuppliesIdError {
     Status400(models::ModelsErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(models::ModelsErrorModel),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -86,7 +86,7 @@ pub enum GetV1SuppliesIdGoodsError {
     Status400(models::ModelsErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -98,7 +98,7 @@ pub enum GetV1SuppliesIdPackageError {
     Status400(models::ModelsErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -121,7 +121,7 @@ pub enum GetV1SuppliesSupplyIdDiscrepanciesQuantityError {
 pub enum GetV1TransitTariffsError {
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -132,7 +132,7 @@ pub enum GetV1TransitTariffsError {
 pub enum GetV1WarehousesError {
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -145,7 +145,7 @@ pub enum PostV1AcceptanceOptionsError {
     Status400(models::ModelsErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status404(),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
@@ -182,7 +182,7 @@ pub enum PostV1SuppliesError {
     Status400(models::ModelsErrorModel),
     Status401(models::PostV1AcceptanceOptions401Response),
     Status402(models::PostV1AcceptanceOptions402Response),
-    Status403(models::PostV1AcceptanceOptions403Response),
+    Status403(models::PostV1AcceptanceOptions401Response),
     Status429(models::PostV1AcceptanceOptions401Response),
     UnknownValue(serde_json::Value),
 }
@@ -525,7 +525,7 @@ pub async fn get_v1_supplies_id_package(configuration: &configuration::Configura
     }
 }
 
-///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
 pub async fn get_v1_supplies_supply_id_discrepancies_quantity(configuration: &configuration::Configuration, supply_id: &str) -> Result<Vec<models::ModelsItemDiscrepancyResponse>, Error<GetV1SuppliesSupplyIdDiscrepanciesQuantityError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_supply_id = supply_id;

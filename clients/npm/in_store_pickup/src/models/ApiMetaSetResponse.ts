@@ -38,7 +38,7 @@ export interface ApiMetaSetResponse {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiMetaErrorResponse>;
+    errors?: Array<ApiMetaErrorResponse> | undefined;
 }
 
 /**

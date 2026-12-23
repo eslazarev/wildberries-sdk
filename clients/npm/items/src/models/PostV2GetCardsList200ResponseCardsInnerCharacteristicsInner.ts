@@ -22,15 +22,15 @@ export interface PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner {
     /**
      * ID характеристики
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Название характеристики
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Значение характеристики. Тип значения зависит от типа характеристики
      */
-    value?: any | null;
+    value?: any | null | undefined;
 }
 
 /**

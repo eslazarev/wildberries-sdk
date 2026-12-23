@@ -22,7 +22,7 @@ export interface MediaStatsBaseRequest {
     /**
      * ID кампаний
      */
-    campaignIds?: Array<number>;
+    campaignIds?: Array<number> | undefined;
     /**
      * Дата начала периода, включительно. <br>
      * В запросах с пагинацией указывайте то же значение, которое передано в первом запросе

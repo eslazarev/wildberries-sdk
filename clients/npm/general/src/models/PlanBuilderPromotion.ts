@@ -22,11 +22,11 @@ export interface PlanBuilderPromotion {
     /**
      * Стоимость подключения опции по акции, % от оборота
      */
-    commissionRate?: number;
+    commissionRate?: number | undefined;
     /**
      * Дата окончания действия цены по акции
      */
-    expiresAt?: Date;
+    expiresAt?: Date | undefined;
 }
 
 /**

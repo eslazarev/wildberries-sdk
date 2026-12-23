@@ -46,11 +46,11 @@ export interface ItemHistoryRequest {
     /**
      * Скрыть удалённые товары
      */
-    skipDeletedNm?: boolean;
+    skipDeletedNm?: boolean | undefined;
     /**
      * 
      */
-    aggregationLevel?: Level;
+    aggregationLevel?: Level | undefined;
 }
 
 

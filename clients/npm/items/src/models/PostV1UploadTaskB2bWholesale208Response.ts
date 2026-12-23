@@ -28,7 +28,7 @@ export interface PostV1UploadTaskB2bWholesale208Response {
      */
     title: string;
     /**
-     * Детали ответа
+     * Детали ошибки
      */
     detail: string;
     /**

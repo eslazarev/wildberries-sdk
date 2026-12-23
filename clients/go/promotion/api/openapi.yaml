@@ -240,7 +240,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -405,7 +405,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -543,7 +543,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -671,7 +671,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -776,7 +776,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -883,7 +883,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "404":
           description: Не найдено
@@ -991,7 +991,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1089,7 +1089,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1188,7 +1188,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -1301,7 +1301,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -1409,7 +1409,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -1519,7 +1519,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -1642,7 +1642,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1766,7 +1766,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1871,7 +1871,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1975,7 +1975,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2090,7 +2090,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2223,7 +2223,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2356,7 +2356,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2479,7 +2479,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -2601,7 +2601,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3687,7 +3687,8 @@ paths:
   /adv/v1/count:
     get:
       description: |
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br>
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -3745,7 +3746,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3776,6 +3777,7 @@ paths:
     get:
       description: |
         Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
+        Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -3921,7 +3923,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -3951,7 +3953,8 @@ paths:
   /adv/v1/advert:
     get:
       description: |
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+        Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br>
+        Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -4028,7 +4031,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4500,7 +4503,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4531,6 +4534,7 @@ paths:
     post:
       deprecated: true
       description: |
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br>
         Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
         <div class="description_limit">
@@ -4624,7 +4628,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4778,7 +4782,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4894,7 +4898,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -4996,7 +5000,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_400_response"
+                $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -5039,7 +5043,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
@@ -5051,7 +5055,7 @@ paths:
                   value:
                     errorText: Unprocessable entity
               schema:
-                $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_422_response"
+                $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
           description: Ошибка обработки параметров запроса
         "429":
           content:
@@ -5113,7 +5117,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_400_response"
+                $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -5156,13 +5160,13 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "422":
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/postV1CalendarPromotionsUpload_422_response"
+                $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
           description: Ошибка обработки параметров запроса
         "429":
           content:
@@ -5285,7 +5289,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -5434,7 +5438,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -5765,7 +5769,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1PromotionCount_403_response"
+                $ref: "#/components/schemas/getV1PromotionCount_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -6135,10 +6139,11 @@ paths:
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
         \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
         \ токену <strong>с секретом</strong>\n</div>\n\nМетод формирует статистику\
-        \ кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\n<div class=\"\
-        description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
-        >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
-        ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
+        \ кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044)\
+        \ сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\n<div class=\"description_limit\"\
+        >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
+        имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
+        \ | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
         \ 10 запросов |\n</div>\n"
       operationId: postV1MediaCampaignsStats
       parameters:
@@ -6248,6 +6253,8 @@ paths:
                   $ref: "#/components/examples/SupplierAccess"
                 Response403TokenCategory:
                   $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
               schema:
                 $ref: "#/components/schemas/postV1MediaCampaignsStats_403_response"
           description: Доступ запрещён
@@ -6299,10 +6306,11 @@ paths:
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
         \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
         \ токену <strong>с секретом</strong>\n</div>\n\nМетод формирует статистику\
-        \ по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\
-        \n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
-        >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
-        ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
+        \ по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044)\
+        \ сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\n<div class=\"description_limit\"\
+        >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
+        имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
+        \ | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
         \ 10 запросов |\n</div>\n"
       operationId: postV1MediaGroupsStats
       parameters:
@@ -6398,6 +6406,8 @@ paths:
                   $ref: "#/components/examples/SupplierAccess"
                 Response403TokenCategory:
                   $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
               schema:
                 $ref: "#/components/schemas/postV1MediaCampaignsStats_403_response"
           description: Доступ запрещён
@@ -6449,10 +6459,11 @@ paths:
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
         \  <strong>Сервисному</strong> токену, \n        <strong>Базовому</strong>\
         \ токену <strong>с секретом</strong>\n</div>\n\nМетод формирует статистику\
-        \ по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\
-        \n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
-        >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
-        ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
+        \ по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044)\
+        \ сервиса [WB Медиа](https://cmp.wildberries.ru/media).\n\n<div class=\"description_limit\"\
+        >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
+        имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
+        \ | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 10 запросов | 6 сек |\
         \ 10 запросов |\n</div>\n"
       operationId: postV1MediaCreativesStats
       parameters:
@@ -6549,6 +6560,8 @@ paths:
                   $ref: "#/components/examples/SupplierAccess"
                 Response403TokenCategory:
                   $ref: "#/components/examples/Response403TokenCategory"
+                Response403TokenType:
+                  $ref: "#/components/examples/Response403TokenType"
               schema:
                 $ref: "#/components/schemas/postV1MediaCampaignsStats_403_response"
           description: Доступ запрещён
@@ -7505,7 +7518,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getV1PromotionCount_403_response"
+            $ref: "#/components/schemas/getV1PromotionCount_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -7531,13 +7544,13 @@ components:
               value:
                 errorText: Unprocessable entity
           schema:
-            $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_422_response"
+            $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
       description: Ошибка обработки параметров запроса
     ErrorWrongParameters:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_400_response"
+            $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
       description: Неправильный запрос
     ResponsePromoItemsLists:
       content:
@@ -7555,7 +7568,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/postV1CalendarPromotionsUpload_422_response"
+            $ref: "#/components/schemas/getV1CalendarPromotions_400_response"
       description: Ошибка обработки параметров запроса
     PromosGetByIDSuccessResponse:
       content:
@@ -8682,6 +8695,17 @@ components:
       required:
       - advertIds
       type: object
+    PlacementType:
+      description: |
+        Места размещения:
+          - `search` — поиск
+          - `recommendation` — рекомендации
+          - `combined` — поиск и рекомендации
+      enum:
+      - combined
+      - search
+      - recommendation
+      type: string
     V1SetNormQueryBidsRequestItem:
       example:
         advertId: 0
@@ -9530,17 +9554,6 @@ components:
         error:
           type: string
       type: object
-    PlacementType:
-      description: |
-        Места размещения:
-          - `search` — поиск
-          - `recommendation` — рекомендации
-          - `combined` — поиск и рекомендации
-      enum:
-      - combined
-      - search
-      - recommendation
-      type: string
     V0GetNormQueryStatsRequest:
       example:
         from: 2025-10-07
@@ -10082,31 +10095,31 @@ components:
       type: object
     StandardizedBatchError:
       example:
-        detail: some nms are not belong to advert
-        origin: camp-api-public-cache
-        request_id: 123e4567-e89b-12d3-a456-426614174000
-        status: 400
-        title: Invalid Params
+        detail: scope is not allowed for this resource
+        origin: ag-marketplace
+        request_id: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        status: 403
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
-          example: some nms are not belong to advert
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          example: ag-marketplace
           type: string
         request_id:
-          description: Уникальный ID запроса
-          example: 123e4567-e89b-12d3-a456-426614174000
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
           description: HTTP статус-код
-          example: 400
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
-          example: Invalid Params
+          example: Forbidden
           type: string
       required:
       - detail
@@ -10395,30 +10408,31 @@ components:
       type: object
     response400:
       example:
-        detail: detail
-        origin: camp-api-public-cache
-        request_id: 6023d2950af564838f9b44a279d2140c
-        status: 400
-        title: invalid payload
+        detail: scope is not allowed for this resource
+        origin: ag-marketplace
+        request_id: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        status: 403
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          example: ag-marketplace
           type: string
         request_id:
-          description: Уникальный ID запроса
-          example: 6023d2950af564838f9b44a279d2140c
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
           description: HTTP статус-код
-          example: 400
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
-          example: invalid payload
+          example: Forbidden
           type: string
       required:
       - detail
@@ -10991,15 +11005,15 @@ components:
       description: Ошибка
       example:
         errors:
-        - detail: detail
+        - detail: scope is not allowed for this resource
           field: field
-        - detail: detail
+        - detail: scope is not allowed for this resource
           field: field
-        detail: detail
-        origin: origin
-        request_id: request_id
-        status: 1
-        title: title
+        detail: scope is not allowed for this resource
+        origin: ag-marketplace
+        request_id: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        status: 403
+        title: Forbidden
         type: type
       properties:
         errors:
@@ -11008,18 +11022,23 @@ components:
           type: array
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         request_id:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         type:
           description: Тип ошибки
@@ -11035,18 +11054,23 @@ components:
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         errors:
           items:
@@ -11227,6 +11251,26 @@ components:
       - drr
       - orders
       type: object
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
     Response4XX:
       properties:
         title:
@@ -11263,6 +11307,14 @@ components:
       - timestamp
       - title
       type: object
+    ErrorText:
+      description: Описание ошибки
+      example: Error text
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
     getV1PromotionCount_200_response_adverts_inner_advert_list_inner:
       example:
         advertId: 5
@@ -11337,34 +11389,6 @@ components:
           type: integer
       type: object
     getV1PromotionCount_401_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: Уникальный ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
-      type: object
-    getV1PromotionCount_403_response:
       properties:
         title:
           description: Заголовок ошибки
@@ -12531,11 +12555,11 @@ components:
       type: object
     getV1CalendarPromotions_400_response:
       example:
-        errorText: Failed to parse data
+        errorText: Error text
       properties:
         errorText:
-          description: Текст ошибки
-          example: Failed to parse data
+          description: Описание ошибки
+          example: Error text
           type: string
       type: object
     getV1CalendarPromotions_402_response:
@@ -12875,23 +12899,6 @@ components:
         data:
           $ref: "#/components/schemas/getV1CalendarPromotionsNomenclatures_200_response_data"
       type: object
-    getV1CalendarPromotionsNomenclatures_400_response:
-      example:
-        errorText: Invalid query params
-      properties:
-        errorText:
-          description: Текст ошибки
-          example: Invalid query params
-          type: string
-      type: object
-    getV1CalendarPromotionsNomenclatures_422_response:
-      example:
-        errorText: errorText
-      properties:
-        errorText:
-          description: Текст ошибки
-          type: string
-      type: object
     postV1CalendarPromotionsUpload_request_data:
       description: Данные запроса
       properties:
@@ -12949,15 +12956,6 @@ components:
       properties:
         data:
           $ref: "#/components/schemas/postV1CalendarPromotionsUpload_200_response_data"
-      type: object
-    postV1CalendarPromotionsUpload_422_response:
-      example:
-        errorText: Unprocessable entity
-      properties:
-        errorText:
-          description: Текст ошибки
-          example: Unprocessable entity
-          type: string
       type: object
     postV1MediaCampaignsStats_200_response_data_inner:
       example:
@@ -13866,11 +13864,12 @@ components:
       type: object
     FullStatsError_errors_inner:
       example:
-        detail: detail
+        detail: scope is not allowed for this resource
         field: field
       properties:
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         field:
           description: Параметр с ошибкой
@@ -13882,7 +13881,8 @@ components:
           description: "Параметр, где произошла ошибка"
           type: string
         message:
-          description: Текст ошибки
+          description: Описание ошибки
+          example: Error description
           type: string
         value:
           description: "Значение параметра, где произошла ошибка"

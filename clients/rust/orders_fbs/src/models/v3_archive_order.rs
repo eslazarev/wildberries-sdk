@@ -20,9 +20,9 @@ pub struct V3ArchiveOrder {
     /// Код цвета для колеруемых товаров
     #[serde(rename = "colorCode", deserialize_with = "Option::deserialize")]
     pub color_code: Option<String>,
-    /// Дата создания заказа
+    /// Дата и время создания
     #[serde(rename = "createdAt")]
-    pub created_at: String,
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "crossBorder", deserialize_with = "Option::deserialize")]
     pub cross_border: Option<Box<models::V3ArchiveOrderCrossBorder>>,
     /// Тип сборочного задания:   - `local` — внутренняя поставка   - `crossBorder` — трансграничная поставка 
@@ -67,7 +67,7 @@ pub struct V3ArchiveOrder {
 
 impl V3ArchiveOrder {
     /// Архивное сборочное задание
-    pub fn new(cargo_type: String, color_code: Option<String>, created_at: String, cross_border: Option<models::V3ArchiveOrderCrossBorder>, cross_border_type: String, id: i32, is_zero_order: bool, meta_details: Vec<models::MetaDetailsInner>, options: models::V3ArchiveOrderOptions, order_uid: String, price_info: models::V3ArchiveOrderPriceInfo, product: models::V3ArchiveOrderProduct, rid: String, scan_price: Option<i32>, status: models::V3ArchiveOrderStatus, sticker_id: i32, supply_id: Option<String>, warehouse_id: i32) -> V3ArchiveOrder {
+    pub fn new(cargo_type: String, color_code: Option<String>, created_at: chrono::DateTime<chrono::FixedOffset>, cross_border: Option<models::V3ArchiveOrderCrossBorder>, cross_border_type: String, id: i32, is_zero_order: bool, meta_details: Vec<models::MetaDetailsInner>, options: models::V3ArchiveOrderOptions, order_uid: String, price_info: models::V3ArchiveOrderPriceInfo, product: models::V3ArchiveOrderProduct, rid: String, scan_price: Option<i32>, status: models::V3ArchiveOrderStatus, sticker_id: i32, supply_id: Option<String>, warehouse_id: i32) -> V3ArchiveOrder {
         V3ArchiveOrder {
             cargo_type,
             color_code,

@@ -30,23 +30,23 @@ export interface GetV2News200ResponseDataInner {
     /**
      * Текст новости
      */
-    content?: string;
+    content?: string | undefined;
     /**
      * Дата и время публикации новости
      */
-    date?: Date;
+    date?: Date | undefined;
     /**
      * Заголовок новости
      */
-    header?: string;
+    header?: string | undefined;
     /**
      * ID новости
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Теги новости
      */
-    types?: Array<GetV2News200ResponseDataInnerTypesInner>;
+    types?: Array<GetV2News200ResponseDataInnerTypesInner> | undefined;
 }
 
 /**

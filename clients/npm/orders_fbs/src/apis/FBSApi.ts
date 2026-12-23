@@ -39,15 +39,15 @@ import {
     GetSuppliesWaybillStatusResponseToJSON,
 } from '../models/GetSuppliesWaybillStatusResponse';
 import {
+    type GetV3FbsOrdersArchive401Response,
+    GetV3FbsOrdersArchive401ResponseFromJSON,
+    GetV3FbsOrdersArchive401ResponseToJSON,
+} from '../models/GetV3FbsOrdersArchive401Response';
+import {
     type GetV3FbsOrdersArchive403Response,
     GetV3FbsOrdersArchive403ResponseFromJSON,
     GetV3FbsOrdersArchive403ResponseToJSON,
 } from '../models/GetV3FbsOrdersArchive403Response';
-import {
-    type GetV3FbsSuppliesSupplyIdShippingPoints403Response,
-    GetV3FbsSuppliesSupplyIdShippingPoints403ResponseFromJSON,
-    GetV3FbsSuppliesSupplyIdShippingPoints403ResponseToJSON,
-} from '../models/GetV3FbsSuppliesSupplyIdShippingPoints403Response';
 import {
     type GetV3Orders200Response,
     GetV3Orders200ResponseFromJSON,
@@ -332,7 +332,7 @@ export interface DeleteV3SuppliesSupplyIdTrbxOperationRequest {
     /**
      * 
      */
-    deleteV3SuppliesSupplyIdTrbxRequest?: DeleteV3SuppliesSupplyIdTrbxRequest;
+    deleteV3SuppliesSupplyIdTrbxRequest?: DeleteV3SuppliesSupplyIdTrbxRequest | undefined;
 }
 
 export interface GetV3FbsOrdersArchiveRequest {
@@ -379,7 +379,7 @@ export interface GetV3FbsSuppliesSupplyIdShippingPointsRequest {
      * Если значение передано, в ответе возвращаются только пункты отгрузки, в которые можно отгрузить поставку в указанную дату
      * 
      */
-    shippingDt?: string;
+    shippingDt?: string | undefined;
 }
 
 export interface GetV3OrdersRequest {
@@ -395,11 +395,11 @@ export interface GetV3OrdersRequest {
      * Дата начала периода в формате Unix timestamp. По умолчанию — дата за 30 дней до запроса. Часовой пояс — UTC
      * 
      */
-    dateFrom?: number;
+    dateFrom?: number | undefined;
     /**
      * Дата конца периода в формате Unix timestamp. Часовой пояс — UTC
      */
-    dateTo?: number;
+    dateTo?: number | undefined;
 }
 
 export interface GetV3SuppliesRequest {
@@ -520,14 +520,14 @@ export interface PostV3OrdersStatusOperationRequest {
     /**
      * 
      */
-    postV3OrdersStatusRequest?: PostV3OrdersStatusRequest;
+    postV3OrdersStatusRequest?: PostV3OrdersStatusRequest | undefined;
 }
 
 export interface PostV3OrdersStatusHistoryOperationRequest {
     /**
      * 
      */
-    postV3OrdersStatusHistoryRequest?: PostV3OrdersStatusHistoryRequest;
+    postV3OrdersStatusHistoryRequest?: PostV3OrdersStatusHistoryRequest | undefined;
 }
 
 export interface PostV3OrdersStickersOperationRequest {
@@ -546,7 +546,7 @@ export interface PostV3OrdersStickersOperationRequest {
     /**
      * 
      */
-    postV3OrdersStickersRequest?: PostV3OrdersStickersRequest;
+    postV3OrdersStickersRequest?: PostV3OrdersStickersRequest | undefined;
 }
 
 export interface PostV3OrdersStickersCrossBorderOperationRequest {
@@ -578,7 +578,7 @@ export interface PostV3SuppliesSupplyIdTrbxOperationRequest {
     /**
      * 
      */
-    postV3SuppliesSupplyIdTrbxRequest?: PostV3SuppliesSupplyIdTrbxRequest;
+    postV3SuppliesSupplyIdTrbxRequest?: PostV3SuppliesSupplyIdTrbxRequest | undefined;
 }
 
 export interface PostV3SuppliesSupplyIdTrbxStickersOperationRequest {
@@ -593,7 +593,7 @@ export interface PostV3SuppliesSupplyIdTrbxStickersOperationRequest {
     /**
      * 
      */
-    postV3SuppliesSupplyIdTrbxStickersRequest?: PostV3SuppliesSupplyIdTrbxStickersRequest;
+    postV3SuppliesSupplyIdTrbxStickersRequest?: PostV3SuppliesSupplyIdTrbxStickersRequest | undefined;
 }
 
 export interface PutV3OrdersOrderIdMetaCustomsDeclarationOperationRequest {

@@ -30,7 +30,7 @@ export interface OpenapiPinReviewItemResult {
     /**
      * 
      */
-    data?: Array<OpenapiPinReviewItemResultDataInner>;
+    data?: Array<OpenapiPinReviewItemResultDataInner> | undefined;
 }
 
 /**

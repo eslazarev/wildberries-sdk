@@ -30,7 +30,7 @@ export interface PostV2GetCardsListRequest {
     /**
      * 
      */
-    settings?: PostV2GetCardsListRequestSettings;
+    settings?: PostV2GetCardsListRequestSettings | undefined;
 }
 
 /**

@@ -37,11 +37,11 @@ export interface RequestPublicViewerPublicErrorsTableListV2 {
     /**
      * 
      */
-    cursor?: SwaggerPublicErrorsCursorInput;
+    cursor?: SwaggerPublicErrorsCursorInput | undefined;
     /**
      * 
      */
-    order?: SwaggerPublicErrorsOrderV2;
+    order?: SwaggerPublicErrorsOrderV2 | undefined;
 }
 
 /**

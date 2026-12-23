@@ -28,33 +28,57 @@ import {
  */
 export interface TableOfficeItem {
     /**
-     * [Страна отгрузки](/release-notes?id=605)
+     * [Регион отгрузки](/release-notes?id=628)
      * 
      */
     regionName: string;
     /**
-     * [ID склада](/release-notes?id=605)
+     * Страна отгрузки
+     */
+    countryName: string;
+    /**
+     * [ID склада](/release-notes?id=628)
      * 
      */
     officeID: number;
     /**
-     * [Название склада](/release-notes?id=605)
+     * [Название склада](/release-notes?id=628)
      * 
      */
     officeName: string;
+    /**
+     * Тип товара:
+     *   - `XLRG` — сверхгабаритный товар (СГТ)
+     *   - `""` — другие товары, кроме СГТ
+     * 
+     */
+    cargoType: TableOfficeItemCargoTypeEnum;
     /**
      * Метрики склада
      */
     metrics: TableCommonMetrics;
 }
 
+
+/**
+ * @export
+ */
+export const TableOfficeItemCargoTypeEnum = {
+    Xlrg: 'XLRG',
+    Empty: '',
+} as const;
+export type TableOfficeItemCargoTypeEnum = typeof TableOfficeItemCargoTypeEnum[keyof typeof TableOfficeItemCargoTypeEnum];
+
+
 /**
  * Check if a given object implements the TableOfficeItem interface.
  */
 export function instanceOfTableOfficeItem(value: object): value is TableOfficeItem {
     if (!('regionName' in value) || value['regionName'] === undefined) return false;
+    if (!('countryName' in value) || value['countryName'] === undefined) return false;
     if (!('officeID' in value) || value['officeID'] === undefined) return false;
     if (!('officeName' in value) || value['officeName'] === undefined) return false;
+    if (!('cargoType' in value) || value['cargoType'] === undefined) return false;
     if (!('metrics' in value) || value['metrics'] === undefined) return false;
     return true;
 }
@@ -70,8 +94,10 @@ export function TableOfficeItemFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'regionName': json['regionName'],
+        'countryName': json['countryName'],
         'officeID': json['officeID'],
         'officeName': json['officeName'],
+        'cargoType': json['cargoType'],
         'metrics': TableCommonMetricsFromJSON(json['metrics']),
     };
 }
@@ -88,8 +114,10 @@ export function TableOfficeItemToJSONTyped(value?: TableOfficeItem | null, ignor
     return {
         
         'regionName': value['regionName'],
+        'countryName': value['countryName'],
         'officeID': value['officeID'],
         'officeName': value['officeName'],
+        'cargoType': value['cargoType'],
         'metrics': TableCommonMetricsToJSON(value['metrics']),
     };
 }

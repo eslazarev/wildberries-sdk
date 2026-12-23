@@ -19,7 +19,7 @@ pub struct Error {
     /// Описание ошибки
     #[serde(rename = "message")]
     pub message: String,
-    /// Дополнительные данные, обогащающие ошибку
+    /// Дополнительные ошибки
     #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub data: Option<Option<serde_json::Value>>,
 }

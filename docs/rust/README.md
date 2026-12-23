@@ -104,6 +104,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `items::default_api::get_v2_quarantine_goods` — `GET /api/v2/quarantine/goods` — Метод возвращает информацию о товарах в карантине.
 - `items::default_api::get_v2_tags` — `GET /content/v2/tags` — Метод возвращает список и характеристики всех ярлыков продавца для группировки и фильтрации товаров.
 - `items::default_api::get_v3_dbw_warehouses_warehouse_id_contacts` — `GET /api/v3/dbw/warehouses/{warehouseId}/contacts` — Метод возвращает список контактов, привязанных к [складу продавца](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/getV3Warehouses).
+- `items::default_api::get_v3_media_task_id_status` — `GET /api/content/v3/media/{taskId}/status` — Метод возвращает статус загрузки медиафайлов.
 - `items::default_api::get_v3_offices` — `GET /api/v3/offices` — Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или…
 - `items::default_api::get_v3_warehouses` — `GET /api/v3/warehouses` — Метод возвращает список всех складов продавца.
 - `items::default_api::patch_v2_tag_id` — `PATCH /content/v2/tag/{id}` — Метод заменяет данные ярлыка: имя и цвет.
@@ -252,7 +253,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `orders_fbw::default_api::get_v1_supplies_id` — `GET /api/v1/supplies/{ID}` — Метод возвращает детали поставки по ID.
 - `orders_fbw::default_api::get_v1_supplies_id_goods` — `GET /api/v1/supplies/{ID}/goods` — Метод возвращает информацию о товарах в поставке.
 - `orders_fbw::default_api::get_v1_supplies_id_package` — `GET /api/v1/supplies/{ID}/package` — Метод возвращает информацию об упаковке поставки.
-- `orders_fbw::default_api::get_v1_supplies_supply_id_discrepancies_quantity` — `GET /api/supplies/v1/discrepancies/{supplyId}` — Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке.
+- `orders_fbw::default_api::get_v1_supplies_supply_id_discrepancies_quantity` — `GET /api/supplies/v1/discrepancies/{supplyId}` — Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ).
 - `orders_fbw::default_api::get_v1_transit_tariffs` — `GET /api/v1/transit-tariffs` — Метод [временно отключён](/release-notes?id=570)
 - `orders_fbw::default_api::get_v1_warehouses` — `GET /api/v1/warehouses` — Метод [временно отключён](/release-notes?id=570)
 - `orders_fbw::default_api::post_v1_acceptance_options` — `POST /api/v1/acceptance/options` — Метод [временно отключён](/release-notes?id=570)
@@ -270,7 +271,7 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `promotion::default_api::get_v0_positions` — `GET /api/advert/v0/positions` — Метод возвращает медианные позиции карточек товаров в поисковой выдаче и распределение показов по фиксированным диапазонам позиций.
 - `promotion::default_api::get_v0_start` — `GET /adv/v0/start` — Метод запускает [кампании](https://dev.wildberries.ru/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусах `4` — готово к запуску — или `11` — пауза.
 - `promotion::default_api::get_v0_stop` — `GET /adv/v0/stop` — Метод завершает [кампании](https://dev.wildberries.ru/openapi/promotion#tag/campaigns/operation/getV3Adverts) в статусах: - `9` — активна - `11` — пауза
-- `promotion::default_api::get_v1_advert` — `GET /adv/v1/advert` — Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list).
+- `promotion::default_api::get_v1_advert` — `GET /adv/v1/advert` — Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list).
 - `promotion::default_api::get_v1_adverts` — `GET /adv/v1/adverts` — Метод возвращает список всех [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
 - `promotion::default_api::get_v1_balance` — `GET /adv/v1/balance` — Метод возвращает информацию о: - счёте кабинета Продвижения WB.
 - `promotion::default_api::get_v1_calendar_promotions` — `GET /api/v1/calendar/promotions` — Метод возвращает список [акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails) в WB с датами и временем проведения.
@@ -298,9 +299,9 @@ wildberries_sdk_general = { path = "clients/rust/general" }
 - `promotion::default_api::post_v1_bids_min` — `POST /api/advert/v1/bids/min` — Метод возвращает минимальные ставки для карточек товаров в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) — по типу оплаты и местам…
 - `promotion::default_api::post_v1_budget_deposit` — `POST /adv/v1/budget/deposit` — Метод пополняет [бюджет](https://dev.wildberries.ru/openapi/promotion#tag/finances/operation/postV2Budget) кампании.
 - `promotion::default_api::post_v1_calendar_promotions_upload` — `POST /api/v1/calendar/promotions/upload` — Метод создаёт задание на загрузку товара в [акцию](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar/operation/getV1CalendarPromotionsDetails).
-- `promotion::default_api::post_v1_media_campaigns_stats` — `POST /advert/v1/media/campaigns/stats` — Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
-- `promotion::default_api::post_v1_media_creatives_stats` — `POST /advert/v1/media/creatives/stats` — Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
-- `promotion::default_api::post_v1_media_groups_stats` — `POST /advert/v1/media/groups/stats` — Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+- `promotion::default_api::post_v1_media_campaigns_stats` — `POST /advert/v1/media/campaigns/stats` — Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+- `promotion::default_api::post_v1_media_creatives_stats` — `POST /advert/v1/media/creatives/stats` — Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+- `promotion::default_api::post_v1_media_groups_stats` — `POST /advert/v1/media/groups/stats` — Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 - `promotion::default_api::post_v1_normquery_bids` — `POST /api/advert/v1/normquery/bids` — Метод устанавливает ставки на поисковые кластеры в валюте [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
 - `promotion::default_api::post_v1_normquery_stats` — `POST /adv/v1/normquery/stats` — Метод формирует статистику по поисковым кластерам за указанный период с детализацией по дням.
 - `promotion::default_api::post_v1_stats` — `POST /adv/v1/stats`

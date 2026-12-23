@@ -350,7 +350,7 @@ class GetV1QuestionsCount200Response implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */

@@ -19,9 +19,9 @@ var _ MappedNullable = &ApiB2bClientInfoResponseErrorsInner{}
 
 // ApiB2bClientInfoResponseErrorsInner struct for ApiB2bClientInfoResponseErrorsInner
 type ApiB2bClientInfoResponseErrorsInner struct {
-	// Код ошибки
+	// Внутренний код ошибки
 	Code *int32 `json:"code,omitempty"`
-	// Описание ошибки
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
 }
 

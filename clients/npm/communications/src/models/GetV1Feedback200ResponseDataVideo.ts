@@ -22,15 +22,15 @@ export interface GetV1Feedback200ResponseDataVideo {
     /**
      * Ссылка на обложку видео
      */
-    previewImage?: string;
+    previewImage?: string | undefined;
     /**
      * Ссылка на файл плейлиста видео (доступно по протоколу hls)
      */
-    link?: string;
+    link?: string | undefined;
     /**
      * Общая продолжительность видео
      */
-    durationSec?: number;
+    durationSec?: number | undefined;
 }
 
 /**

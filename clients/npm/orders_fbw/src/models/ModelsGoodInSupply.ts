@@ -32,9 +32,9 @@ export interface ModelsGoodInSupply {
      */
     nmID: number;
     /**
-     * Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
-     *   - `false` — не нужен
-     *   - `true` — нужен
+     * Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
+     *   - `false` — не требуется
+     *   - `true` — требуется
      * 
      */
     needKiz: boolean;
@@ -44,7 +44,7 @@ export interface ModelsGoodInSupply {
      * Если `"needKiz":true`, а `"tnved":null`, нужно заполнить характеристику товара **ТН ВЭД** в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate)
      * 
      */
-    tnved?: string | null;
+    tnved?: string | null | undefined;
     /**
      * Размер товара, указанный продавцом
      */
@@ -52,11 +52,11 @@ export interface ModelsGoodInSupply {
     /**
      * Цвет товара
      */
-    color?: string | null;
+    color?: string | null | undefined;
     /**
      * Указано в упаковке, шт
      */
-    supplierBoxAmount?: number | null;
+    supplierBoxAmount?: number | null | undefined;
     /**
      * Указано в поставке/заказе, шт
      */
@@ -78,7 +78,7 @@ export interface ModelsGoodInSupply {
      * Возвращается, если по товару есть расхождения, зафиксированные при приёмке
      * 
      */
-    correctedQuantity?: number;
+    correctedQuantity?: number | undefined;
 }
 
 /**

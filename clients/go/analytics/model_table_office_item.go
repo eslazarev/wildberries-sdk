@@ -21,12 +21,16 @@ var _ MappedNullable = &TableOfficeItem{}
 
 // TableOfficeItem Данные по складу
 type TableOfficeItem struct {
-	// [Страна отгрузки](/release-notes?id=605) 
+	// [Регион отгрузки](/release-notes?id=628) 
 	RegionName string `json:"regionName"`
-	// [ID склада](/release-notes?id=605) 
+	// Страна отгрузки
+	CountryName string `json:"countryName"`
+	// [ID склада](/release-notes?id=628) 
 	OfficeID int64 `json:"officeID"`
-	// [Название склада](/release-notes?id=605) 
+	// [Название склада](/release-notes?id=628) 
 	OfficeName string `json:"officeName"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+	CargoType string `json:"cargoType"`
 	// Метрики склада
 	Metrics TableCommonMetrics `json:"metrics"`
 }
@@ -37,11 +41,13 @@ type _TableOfficeItem TableOfficeItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTableOfficeItem(regionName string, officeID int64, officeName string, metrics TableCommonMetrics) *TableOfficeItem {
+func NewTableOfficeItem(regionName string, countryName string, officeID int64, officeName string, cargoType string, metrics TableCommonMetrics) *TableOfficeItem {
 	this := TableOfficeItem{}
 	this.RegionName = regionName
+	this.CountryName = countryName
 	this.OfficeID = officeID
 	this.OfficeName = officeName
+	this.CargoType = cargoType
 	this.Metrics = metrics
 	return &this
 }
@@ -76,6 +82,30 @@ func (o *TableOfficeItem) GetRegionNameOk() (*string, bool) {
 // SetRegionName sets field value
 func (o *TableOfficeItem) SetRegionName(v string) {
 	o.RegionName = v
+}
+
+// GetCountryName returns the CountryName field value
+func (o *TableOfficeItem) GetCountryName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value
+// and a boolean to check if the value has been set.
+func (o *TableOfficeItem) GetCountryNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CountryName, true
+}
+
+// SetCountryName sets field value
+func (o *TableOfficeItem) SetCountryName(v string) {
+	o.CountryName = v
 }
 
 // GetOfficeID returns the OfficeID field value
@@ -126,6 +156,30 @@ func (o *TableOfficeItem) SetOfficeName(v string) {
 	o.OfficeName = v
 }
 
+// GetCargoType returns the CargoType field value
+func (o *TableOfficeItem) GetCargoType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value
+// and a boolean to check if the value has been set.
+func (o *TableOfficeItem) GetCargoTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CargoType, true
+}
+
+// SetCargoType sets field value
+func (o *TableOfficeItem) SetCargoType(v string) {
+	o.CargoType = v
+}
+
 // GetMetrics returns the Metrics field value
 func (o *TableOfficeItem) GetMetrics() TableCommonMetrics {
 	if o == nil {
@@ -161,8 +215,10 @@ func (o TableOfficeItem) MarshalJSON() ([]byte, error) {
 func (o TableOfficeItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["regionName"] = o.RegionName
+	toSerialize["countryName"] = o.CountryName
 	toSerialize["officeID"] = o.OfficeID
 	toSerialize["officeName"] = o.OfficeName
+	toSerialize["cargoType"] = o.CargoType
 	toSerialize["metrics"] = o.Metrics
 	return toSerialize, nil
 }
@@ -173,8 +229,10 @@ func (o *TableOfficeItem) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"regionName",
+		"countryName",
 		"officeID",
 		"officeName",
+		"cargoType",
 		"metrics",
 	}
 

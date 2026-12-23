@@ -2761,7 +2761,7 @@ components:
   schemas:
     api.OrdersFinalPriceResponse:
       example:
-        requestId: requestId
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         results:
         - orderId: 0
           data:
@@ -2793,7 +2793,8 @@ components:
           isError: true
       properties:
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -2867,11 +2868,13 @@ components:
           nullable: false
           type: string
         message:
-          description: Описание ошибки
+          allOf:
+          - $ref: "#/components/schemas/Message"
           nullable: false
           type: string
         data:
-          description: Дополнительные данные ошибки
+          allOf:
+          - $ref: "#/components/schemas/Data"
           nullable: true
           type: object
       type: object
@@ -2930,7 +2933,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         deliveryType: dbs
         skus:
         - "6665956397512"
@@ -3013,9 +3016,8 @@ components:
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
-          description: Дата создания сборочного задания
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         deliveryType:
@@ -3172,7 +3174,7 @@ components:
         article: one-ring-7548
         colorCode: RAL 3017
         rid: f884001e44e511edb8780242ac120002
-        createdAt: 2022-05-04T07:56:29Z
+        createdAt: createdAt
         skus:
         - "6665956397512"
         - "6665956397512"
@@ -3241,9 +3243,8 @@ components:
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
-          description: Дата создания сборочного задания
-          example: 2022-05-04T07:56:29Z
-          format: date-time
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           nullable: false
           type: string
         skus:
@@ -3715,8 +3716,8 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -3767,8 +3768,8 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -3799,7 +3800,7 @@ components:
       type: object
     api.OrdersMetaDetailsResponse:
       example:
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
         orders:
         - orderId: 123456
           isError: false
@@ -3823,8 +3824,8 @@ components:
             decision: sgtinIntroduced
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         orders:
           description: Идентификаторы маркировки сборочных заданий и статусы их валидации
@@ -3907,25 +3908,24 @@ components:
     api.BatchError:
       example:
         detail: {}
-        origin: dbs-public-api
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
-        title: IncorrectRequest
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
       properties:
         detail:
           description: Детали ошибки
-          example: {}
           type: object
         origin:
           description: ID внутреннего сервиса WB
-          example: dbs-public-api
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
-          example: IncorrectRequest
+          example: Forbidden
           type: string
       type: object
     api.BatchErrorFinalPriceResponse:
@@ -3934,11 +3934,7 @@ components:
         detail: NotFound
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404` — `NotFound`
-              - `400` — `StatusMismatch`
-              - `422` — `PriceNotCalculated`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -3955,10 +3951,7 @@ components:
     api.BatchErrorDeliverResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -3978,11 +3971,7 @@ components:
     api.BatchErrorResponse:
       properties:
         code:
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-              - `400`
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -4001,25 +3990,25 @@ components:
     api.Error:
       example:
         detail: {}
-        origin: dbs-public-api
-        requestId: f1787bd2d1fdс35d6f537316514у4a05
-        title: FailedToUpdateMeta
+        origin: ag-marketplace
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        title: Forbidden
       properties:
         detail:
-          description: Детали ошибки
-          example: {}
+          allOf:
+          - $ref: "#/components/schemas/Detail"
           type: object
         origin:
           description: ID внутреннего сервиса WB
-          example: dbs-public-api
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
-          example: FailedToUpdateMeta
+          example: Forbidden
           type: string
       type: object
     api.B2bClientInfoResponses:
@@ -4039,7 +4028,8 @@ components:
             kpp: ""
       properties:
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -4087,6 +4077,17 @@ components:
       - kpp
       - orgName
       type: object
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    Message:
+      description: Описание ошибки
+      example: Error description
+      type: string
+    Data:
+      description: Данные ответа
     Response4XX:
       properties:
         title:
@@ -4123,6 +4124,26 @@ components:
       - timestamp
       - title
       type: object
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Code:
+      description: Внутренний код ошибки
+      example: 404
+      type: integer
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
     getV3DbsOrdersNew_200_response:
       example:
         orders:
@@ -4142,7 +4163,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           deliveryType: dbs
           skus:
           - "6665956397512"
@@ -4176,7 +4197,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           deliveryType: dbs
           skus:
           - "6665956397512"
@@ -4215,7 +4236,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -4258,7 +4279,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -4290,7 +4311,7 @@ components:
           article: one-ring-7548
           colorCode: RAL 3017
           rid: f884001e44e511edb8780242ac120002
-          createdAt: 2022-05-04T07:56:29Z
+          createdAt: createdAt
           skus:
           - "6665956397512"
           - "6665956397512"
@@ -4405,7 +4426,7 @@ components:
     postV3DbsOrdersStatusReceive_200_response_results_inner_errors_inner:
       properties:
         code:
-          description: Код ошибки
+          description: Внутренний код ошибки
           example: 404
           type: integer
         detail:
@@ -4413,7 +4434,6 @@ components:
             - `NotFound` — сборочное задание не найдено
             - `StatusMismatch` — операция невозможна для этого статуса сборочного задания
             - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан
-          example: NotFound
           type: string
       type: object
     postV3DbsOrdersStatusReceive_200_response_results_inner:
@@ -4448,8 +4468,8 @@ components:
           isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         results:
           items:
@@ -4880,10 +4900,12 @@ components:
     api_B2bClientInfoResponse_errors_inner:
       properties:
         code:
-          description: Код ошибки
+          description: Внутренний код ошибки
+          example: 404
           type: integer
         detail:
-          description: Описание ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       type: object
   securitySchemes:

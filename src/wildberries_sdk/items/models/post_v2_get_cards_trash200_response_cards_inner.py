@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_characteristics_inner import PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner
@@ -43,7 +44,7 @@ class PostV2GetCardsTrash200ResponseCardsInner(BaseModel):
     sizes: Optional[List[PostV2GetCardsTrash200ResponseCardsInnerSizesInner]] = Field(default=None, description="Массив размеров")
     dimensions: Optional[PostV2GetCardsList200ResponseCardsInnerDimensions] = None
     characteristics: Optional[List[PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner]] = Field(default=None, description="Характеристики")
-    created_at: Optional[StrictStr] = Field(default=None, description="Date and time the item was listed", alias="createdAt")
+    created_at: Optional[datetime] = Field(default=None, description="Дата и время создания", alias="createdAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
     trashed_at: Optional[StrictStr] = Field(default=None, description="Дата и время помещения в корзину", alias="trashedAt")
     __properties: ClassVar[List[str]] = ["nmID", "vendorCode", "kizMarked", "subjectID", "subjectName", "photos", "video", "wholesale", "sizes", "dimensions", "characteristics", "createdAt", "trashedAt"]
 

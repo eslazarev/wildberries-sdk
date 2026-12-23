@@ -137,7 +137,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -197,6 +197,13 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetReportDetailByPeriodNBAndNNB decode error
+                detail: "GetReportDetailByPeriodNBAndNNB decode error: Key: 'FinancialDetailedByPeriodRequestV4.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+                origin: open-api-finreports
               schema:
                 $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
@@ -301,6 +308,13 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetReportDetailByPeriodNBAndNNB decode error
+                detail: "GetReportDetailByPeriodNBAndNNB decode error: Key: 'FinancialDetailedByPeriodRequestV4.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+                origin: open-api-finreports
               schema:
                 $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
@@ -344,8 +358,15 @@ paths:
         "404":
           content:
             application/problem+json:
+              example:
+                status: 404
+                title: GetDetailsByReportID error
+                detail: "GetDetailsByReportID error: generate meta key: get report\
+                  \ data: report id not found"
+                requestId: 4565feab-860b-493c-ad8d-6eda4d1902db
+                origin: open-api-finreports
               schema:
-                $ref: "#/components/schemas/postV1SalesReportsDetailedReportId_404_response"
+                $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Не найдено
         "429":
           content:
@@ -421,6 +442,13 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetReportDetailByPeriodNBAndNNB decode error
+                detail: "GetReportDetailByPeriodNBAndNNB decode error: Key: 'FinancialDetailedByPeriodRequestV4.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+                origin: open-api-finreports
               schema:
                 $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
@@ -465,7 +493,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -524,8 +552,15 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetAcquiringGeneralReport decode error
+                detail: "GetAcquiringGeneralReport decode error: Key: 'AcquiringGeneralReportRequestV2.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+                origin: open-api-finreports
               schema:
-                $ref: "#/components/schemas/postV1AcquiringList_400_response"
+                $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -625,8 +660,15 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetAcquiringGeneralReport decode error
+                detail: "GetAcquiringGeneralReport decode error: Key: 'AcquiringGeneralReportRequestV2.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+                origin: open-api-finreports
               schema:
-                $ref: "#/components/schemas/postV1AcquiringList_400_response"
+                $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -668,8 +710,15 @@ paths:
         "404":
           content:
             application/problem+json:
+              example:
+                status: 404
+                title: GetAcquiringReportByReportID usecase error
+                detail: "GetAcquiringReportByReportID usecase error: generate meta\
+                  \ key: get report data: report id not found"
+                requestId: b8c4a3db-2860-4df6-99dc-10602ddbc003
+                origin: open-api-finreports
               schema:
-                $ref: "#/components/schemas/postV1AcquiringDetailedReportId_404_response"
+                $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Не найдено
         "429":
           content:
@@ -732,8 +781,15 @@ paths:
         "400":
           content:
             application/problem+json:
+              example:
+                status: 400
+                title: GetAcquiringGeneralReport decode error
+                detail: "GetAcquiringGeneralReport decode error: Key: 'AcquiringGeneralReportRequestV2.DateTo'\
+                  \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+                requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+                origin: open-api-finreports
               schema:
-                $ref: "#/components/schemas/postV1AcquiringList_400_response"
+                $ref: "#/components/schemas/postV1SalesReportsList_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -881,7 +937,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1107,7 +1163,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1187,7 +1243,7 @@ paths:
                 requestId: 7c500a19-f531-4639-b0a4-53d6d296c349
                 origin: docs-public-api
               schema:
-                $ref: "#/components/schemas/getV1DocumentsList_400_response"
+                $ref: "#/components/schemas/getV1DocumentsDownload_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -1230,7 +1286,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1314,7 +1370,7 @@ paths:
                     requestId: 0cf25b67-865e-4126-b971-1ff2e17fe84a
                     origin: docs-public-api
               schema:
-                $ref: "#/components/schemas/getV1DocumentsList_400_response"
+                $ref: "#/components/schemas/getV1DocumentsDownload_400_response"
           description: Неправильный запрос
         "401":
           content:
@@ -1357,7 +1413,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/getV1AccountBalance_403_response"
+                $ref: "#/components/schemas/getV1AccountBalance_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1480,7 +1536,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/getV1AccountBalance_403_response"
+            $ref: "#/components/schemas/getV1AccountBalance_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -1500,26 +1556,54 @@ components:
     response400SalesReports:
       content:
         application/problem+json:
+          example:
+            status: 400
+            title: GetReportDetailByPeriodNBAndNNB decode error
+            detail: "GetReportDetailByPeriodNBAndNNB decode error: Key: 'FinancialDetailedByPeriodRequestV4.DateTo'\
+              \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+            requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+            origin: open-api-finreports
           schema:
             $ref: "#/components/schemas/postV1SalesReportsList_400_response"
       description: Неправильный запрос
     response400AcquiringReports:
       content:
         application/problem+json:
+          example:
+            status: 400
+            title: GetAcquiringGeneralReport decode error
+            detail: "GetAcquiringGeneralReport decode error: Key: 'AcquiringGeneralReportRequestV2.DateTo'\
+              \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+            requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+            origin: open-api-finreports
           schema:
-            $ref: "#/components/schemas/postV1AcquiringList_400_response"
+            $ref: "#/components/schemas/postV1SalesReportsList_400_response"
       description: Неправильный запрос
     response404SalesReports:
       content:
         application/problem+json:
+          example:
+            status: 404
+            title: GetDetailsByReportID error
+            detail: "GetDetailsByReportID error: generate meta key: get report data:\
+              \ report id not found"
+            requestId: 4565feab-860b-493c-ad8d-6eda4d1902db
+            origin: open-api-finreports
           schema:
-            $ref: "#/components/schemas/postV1SalesReportsDetailedReportId_404_response"
+            $ref: "#/components/schemas/postV1SalesReportsList_400_response"
       description: Не найдено
     response404AcquiringReports:
       content:
         application/problem+json:
+          example:
+            status: 404
+            title: GetAcquiringReportByReportID usecase error
+            detail: "GetAcquiringReportByReportID usecase error: generate meta key:\
+              \ get report data: report id not found"
+            requestId: b8c4a3db-2860-4df6-99dc-10602ddbc003
+            origin: open-api-finreports
           schema:
-            $ref: "#/components/schemas/postV1AcquiringDetailedReportId_404_response"
+            $ref: "#/components/schemas/postV1SalesReportsList_400_response"
       description: Не найдено
     Responses400List:
       content:
@@ -1554,7 +1638,7 @@ components:
             requestId: 7c500a19-f531-4639-b0a4-53d6d296c349
             origin: docs-public-api
           schema:
-            $ref: "#/components/schemas/getV1DocumentsList_400_response"
+            $ref: "#/components/schemas/getV1DocumentsDownload_400_response"
       description: Неправильный запрос
     Responses400DownloadAll:
       content:
@@ -1578,7 +1662,7 @@ components:
                 requestId: 0cf25b67-865e-4126-b971-1ff2e17fe84a
                 origin: docs-public-api
           schema:
-            $ref: "#/components/schemas/getV1DocumentsList_400_response"
+            $ref: "#/components/schemas/getV1DocumentsDownload_400_response"
       description: Неправильный запрос
   schemas:
     requestDownload:
@@ -1647,8 +1731,8 @@ components:
       example:
         dateFrom: 2026-03-17
         dateTo: 2026-03-20
-        limit: 211
-        offset: 345
+        limit: ""
+        offset: ""
         period: daily
       properties:
         dateFrom:
@@ -1670,17 +1754,14 @@ components:
           example: 2026-03-20
           type: string
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 1000
-          description: Количество отчётов в ответе
-          example: 211
           maximum: 1000
-          type: integer
         offset:
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           default: 0
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 345
-          type: integer
         period:
           default: weekly
           description: |
@@ -1841,7 +1922,7 @@ components:
     FinancialReportsDetailedReportIdReq:
       description: Параметры запроса
       example:
-        limit: 21100
+        limit: ""
         rrdId: 0
         fields:
         - rrdId
@@ -1852,11 +1933,10 @@ components:
         - srid
       properties:
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
           maximum: 100000
-          type: integer
         rrdId:
           default: 0
           description: |
@@ -1881,7 +1961,7 @@ components:
       example:
         dateFrom: 2026-03-17
         dateTo: 2026-03-20
-        limit: 21100
+        limit: ""
         rrdId: 0
         period: daily
         fields:
@@ -1911,11 +1991,10 @@ components:
           example: 2026-03-20
           type: string
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
           maximum: 100000
-          type: integer
         rrdId:
           default: 0
           description: |
@@ -2555,8 +2634,8 @@ components:
       example:
         dateFrom: 2026-03-17
         dateTo: 2026-03-20
-        limit: 211
-        offset: 345
+        limit: ""
+        offset: ""
       properties:
         dateFrom:
           description: |
@@ -2577,17 +2656,14 @@ components:
           example: 2026-03-20
           type: string
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 1000
-          description: Количество отчётов в ответе
-          example: 211
           maximum: 1000
-          type: integer
         offset:
+          allOf:
+          - $ref: "#/components/schemas/Offset"
           default: 0
-          description: "Сколько элементов пропустить. Например, для значения `10`\
-            \ ответ начнётся с 11 элемента"
-          example: 345
-          type: integer
       required:
       - dateFrom
       - dateTo
@@ -2655,7 +2731,7 @@ components:
       example:
         dateFrom: 2026-03-17
         dateTo: 2026-03-20
-        limit: 21100
+        limit: ""
         rrdId: 0
         fields:
         - rrdId
@@ -2684,11 +2760,10 @@ components:
           example: 2026-03-20
           type: string
         limit:
+          allOf:
+          - $ref: "#/components/schemas/Limit"
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
           maximum: 100000
-          type: integer
         rrdId:
           default: 0
           description: |
@@ -2821,6 +2896,35 @@ components:
       - taxRegistrationReasonCode
       - tin
       type: object
+    Limit:
+      description: Количество элементов на одной странице (пагинация)
+      example: 1000
+      type: integer
+    Offset:
+      description: "Сколько элементов пропустить. Например, для значения `10` отве\
+        т начнется с 11 элемента"
+      example: 10
+      type: integer
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
     Response4XX:
       properties:
         title:
@@ -2888,7 +2992,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -2914,146 +3018,27 @@ components:
             алога решений для бизнеса](/business-solutions)"
           type: string
       type: object
-    getV1AccountBalance_403_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
-      type: object
     postV1SalesReportsList_400_response:
       properties:
         status:
           description: HTTP статус-код
-          example: 400
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
-          example: GetReportDetailByPeriodNBAndNNB decode error
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
-          example: "GetReportDetailByPeriodNBAndNNB decode error: Key: 'FinancialDetailedByPeriodRequestV4.DateTo'\
-            \ Error:Field validation for 'DateTo' failed on the 'required' tag"
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
-          example: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
-          example: open-api-finreports
-          type: string
-      required:
-      - detail
-      - origin
-      - requestId
-      - status
-      - title
-      type: object
-    postV1SalesReportsDetailedReportId_404_response:
-      properties:
-        status:
-          description: HTTP статус-код
-          example: 404
-          type: integer
-        title:
-          description: Заголовок ошибки
-          example: GetDetailsByReportID error
-          type: string
-        detail:
-          description: Детали ошибки
-          example: "GetDetailsByReportID error: generate meta key: get report data:\
-            \ report id not found"
-          type: string
-        requestId:
-          description: ID запроса
-          example: 4565feab-860b-493c-ad8d-6eda4d1902db
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          example: open-api-finreports
-          type: string
-      required:
-      - detail
-      - origin
-      - requestId
-      - status
-      - title
-      type: object
-    postV1AcquiringList_400_response:
-      properties:
-        status:
-          description: HTTP статус-код
-          example: 400
-          type: integer
-        title:
-          description: Заголовок ошибки
-          example: GetAcquiringGeneralReport decode error
-          type: string
-        detail:
-          description: Детали ошибки
-          example: "GetAcquiringGeneralReport decode error: Key: 'AcquiringGeneralReportRequestV2.DateTo'\
-            \ Error:Field validation for 'DateTo' failed on the 'required' tag"
-          type: string
-        requestId:
-          description: ID запроса
-          example: 4950c661-9056-4baa-a0ed-c7e498c4a557
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          example: open-api-finreports
-          type: string
-      required:
-      - detail
-      - origin
-      - requestId
-      - status
-      - title
-      type: object
-    postV1AcquiringDetailedReportId_404_response:
-      properties:
-        status:
-          description: HTTP статус-код
-          example: 404
-          type: integer
-        title:
-          description: Заголовок ошибки
-          example: GetAcquiringReportByReportID usecase error
-          type: string
-        detail:
-          description: Детали ошибки
-          example: "GetAcquiringReportByReportID usecase error: generate meta key:\
-            \ get report data: report id not found"
-          type: string
-        requestId:
-          description: ID запроса
-          example: b8c4a3db-2860-4df6-99dc-10602ddbc003
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          example: open-api-finreports
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -3064,26 +3049,59 @@ components:
       type: object
     getV1DocumentsList_400_response:
       example:
-        title: title
-        status: 0.8008281904610115
-        detail: detail
-        requestId: requestId
-        origin: origin
+        title: Forbidden
+        status: 403
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         title:
           description: Заголовок ошибки
+          example: Forbidden
+          type: string
+        status:
+          description: HTTP статус-код
+          example: 403
+          type: integer
+        detail:
+          description: Детали ошибки
+          example: scope is not allowed for this resource
+          type: string
+        requestId:
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+          type: string
+        origin:
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
+          type: string
+      type: object
+    getV1DocumentsDownload_400_response:
+      example:
+        title: Forbidden
+        status: 0.8008281904610115
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
+      properties:
+        title:
+          description: Заголовок ошибки
+          example: Forbidden
           type: string
         status:
           description: HTTP статус-код
           type: number
         detail:
-          description: Детализация ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       type: object
     requestDownload_params_inner:

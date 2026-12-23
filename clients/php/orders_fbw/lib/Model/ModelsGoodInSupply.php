@@ -494,7 +494,7 @@ class ModelsGoodInSupply implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets need_kiz
      *
-     * @param bool $need_kiz Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен
+     * @param bool $need_kiz Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не требуется   - `true` — требуется
      *
      * @return self
      */

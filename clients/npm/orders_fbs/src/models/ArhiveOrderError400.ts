@@ -30,7 +30,7 @@ export interface ArhiveOrderError400 {
     /**
      * Код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Детали ошибки
      */
@@ -38,19 +38,19 @@ export interface ArhiveOrderError400 {
     /**
      * Информация об ошибке
      */
-    errors?: Array<ArhiveOrderError400ErrorsInner>;
+    errors?: Array<ArhiveOrderError400ErrorsInner> | undefined;
     /**
      * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
     /**
-     * Уникальный ID запроса
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
-     * HTTP статус-код ответа
+     * HTTP статус-код
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Заголовок ошибки
      */

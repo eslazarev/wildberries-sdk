@@ -30,7 +30,7 @@ export interface RequestDownload {
     /**
      * 
      */
-    params?: Array<RequestDownloadParamsInner>;
+    params?: Array<RequestDownloadParamsInner> | undefined;
 }
 
 /**

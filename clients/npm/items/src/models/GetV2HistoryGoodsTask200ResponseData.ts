@@ -30,11 +30,11 @@ export interface GetV2HistoryGoodsTask200ResponseData {
     /**
      * ID загрузки
      */
-    uploadID?: number | null;
+    uploadID?: number | null | undefined;
     /**
      * Информация о товарах в загрузке
      */
-    historyGoods?: Array<GoodHistory> | null;
+    historyGoods?: Array<GoodHistory> | null | undefined;
 }
 
 /**

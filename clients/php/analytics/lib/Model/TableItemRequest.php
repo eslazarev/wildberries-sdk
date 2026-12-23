@@ -88,8 +88,8 @@ class TableItemRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'skip_deleted_nm' => null,
         'order_by' => null,
         'availability_filters' => null,
-        'limit' => 'uint32',
-        'offset' => 'uint32'
+        'limit' => null,
+        'offset' => null
     ];
 
     /**
@@ -383,10 +383,6 @@ class TableItemRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['availability_filters'] === null) {
             $invalidProperties[] = "'availability_filters' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 1000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 1000.";
-        }
-
         if ($this->container['offset'] === null) {
             $invalidProperties[] = "'offset' can't be null";
         }
@@ -670,7 +666,7 @@ class TableItemRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество товаров в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -679,10 +675,6 @@ class TableItemRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 1000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling TableItemRequest., must be smaller than or equal to 1000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;
@@ -701,7 +693,7 @@ class TableItemRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets offset
      *
-     * @param int $offset После какого элемента выдавать данные
+     * @param int $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */

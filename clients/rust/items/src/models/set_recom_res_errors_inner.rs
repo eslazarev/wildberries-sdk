@@ -20,7 +20,7 @@ pub struct SetRecomResErrorsInner {
     /// Значение параметра `recomNm`
     #[serde(rename = "recomNm")]
     pub recom_nm: String,
-    /// Сообщение об ошибке
+    /// Описание ошибки
     #[serde(rename = "message")]
     pub message: String,
 }

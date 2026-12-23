@@ -28,12 +28,12 @@ class PostV3DbwOrdersClient400Response(BaseModel):
     PostV3DbwOrdersClient400Response
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
-    data: Optional[Dict[str, Any]] = Field(default=None, description="Дополнительные данные ошибки")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
+    data: Optional[Any] = Field(default=None, description="Дополнительные ошибки", json_schema_extra={"examples": ["Additional errors"]})
     detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
-    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["dbw-public-api"]})
-    request_id: Optional[StrictStr] = Field(default=None, description="Уникальный ID запроса", alias="requestId", json_schema_extra={"examples": ["f1787bd2d1fdс35d6f537316514у4a05"]})
-    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки", json_schema_extra={"examples": ["IncorrectRequest"]})
+    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["code", "message", "data", "detail", "origin", "requestId", "title"]
 
     model_config = ConfigDict(

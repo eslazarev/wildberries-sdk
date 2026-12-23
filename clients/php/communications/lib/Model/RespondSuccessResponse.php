@@ -57,7 +57,7 @@ class RespondSuccessResponse implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $openAPITypes = [
-        'data' => 'object'
+        'data' => 'mixed'
     ];
 
     /**
@@ -77,7 +77,7 @@ class RespondSuccessResponse implements ModelInterface, ArrayAccess, \JsonSerial
      * @var boolean[]
      */
     protected static array $openAPINullables = [
-        'data' => false
+        'data' => true
     ];
 
     /**
@@ -274,8 +274,8 @@ class RespondSuccessResponse implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
-        if ($this->container['data'] === null) {
-            $invalidProperties[] = "'data' can't be null";
+        if ($this->container['data'] === null && !$this->isNullableSetToNull('data')) {
+            $invalidProperties[] = "'data' is required";
         }
         return $invalidProperties;
     }
@@ -295,7 +295,7 @@ class RespondSuccessResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets data
      *
-     * @return object
+     * @return mixed|null
      */
     public function getData()
     {
@@ -305,14 +305,21 @@ class RespondSuccessResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets data
      *
-     * @param object $data data
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */
     public function setData($data)
     {
         if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['data'] = $data;
 

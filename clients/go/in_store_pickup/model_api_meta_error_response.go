@@ -21,9 +21,9 @@ var _ MappedNullable = &ApiMetaErrorResponse{}
 
 // ApiMetaErrorResponse struct for ApiMetaErrorResponse
 type ApiMetaErrorResponse struct {
-	// Код ошибки
+	// Внутренний код ошибки
 	Code int32 `json:"code"`
-	// - `NotFound` — сборочное задание не найдено - `IncorrectRequestBody` — неправильный запрос - `IncorrectRequest` — передан некорректный параметр 
+	// Детали ошибки
 	Detail string `json:"detail"`
 }
 

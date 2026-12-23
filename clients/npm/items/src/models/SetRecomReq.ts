@@ -37,7 +37,7 @@ export interface SetRecomReq {
      *   - `true` — заменить существующие рекомендации новыми
      * 
      */
-    replace?: boolean;
+    replace?: boolean | undefined;
 }
 
 /**

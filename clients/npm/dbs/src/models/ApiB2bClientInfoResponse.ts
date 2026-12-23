@@ -37,11 +37,11 @@ export interface ApiB2bClientInfoResponse {
     /**
      * 
      */
-    data?: ApiB2bClientInfo;
+    data?: ApiB2bClientInfo | undefined;
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiB2bClientInfoResponseErrorsInner>;
+    errors?: Array<ApiB2bClientInfoResponseErrorsInner> | undefined;
     /**
      * Есть ли ошибки
      */

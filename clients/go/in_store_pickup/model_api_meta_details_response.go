@@ -21,8 +21,8 @@ var _ MappedNullable = &ApiMetaDetailsResponse{}
 
 // ApiMetaDetailsResponse struct for ApiMetaDetailsResponse
 type ApiMetaDetailsResponse struct {
-	// Уникальный ID запроса
-	RequestId interface{} `json:"requestId"`
+	// ID запроса
+	RequestId string `json:"requestId"`
 	Results []ApiMetaDetailsResponseResultsInner `json:"results"`
 }
 
@@ -32,7 +32,7 @@ type _ApiMetaDetailsResponse ApiMetaDetailsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewApiMetaDetailsResponse(requestId interface{}, results []ApiMetaDetailsResponseResultsInner) *ApiMetaDetailsResponse {
+func NewApiMetaDetailsResponse(requestId string, results []ApiMetaDetailsResponseResultsInner) *ApiMetaDetailsResponse {
 	this := ApiMetaDetailsResponse{}
 	this.RequestId = requestId
 	this.Results = results
@@ -48,10 +48,9 @@ func NewApiMetaDetailsResponseWithDefaults() *ApiMetaDetailsResponse {
 }
 
 // GetRequestId returns the RequestId field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *ApiMetaDetailsResponse) GetRequestId() interface{} {
+func (o *ApiMetaDetailsResponse) GetRequestId() string {
 	if o == nil {
-		var ret interface{}
+		var ret string
 		return ret
 	}
 
@@ -60,16 +59,15 @@ func (o *ApiMetaDetailsResponse) GetRequestId() interface{} {
 
 // GetRequestIdOk returns a tuple with the RequestId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ApiMetaDetailsResponse) GetRequestIdOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.RequestId) {
+func (o *ApiMetaDetailsResponse) GetRequestIdOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.RequestId, true
 }
 
 // SetRequestId sets field value
-func (o *ApiMetaDetailsResponse) SetRequestId(v interface{}) {
+func (o *ApiMetaDetailsResponse) SetRequestId(v string) {
 	o.RequestId = v
 }
 
@@ -107,9 +105,7 @@ func (o ApiMetaDetailsResponse) MarshalJSON() ([]byte, error) {
 
 func (o ApiMetaDetailsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.RequestId != nil {
-		toSerialize["requestId"] = o.RequestId
-	}
+	toSerialize["requestId"] = o.RequestId
 	toSerialize["results"] = o.Results
 	return toSerialize, nil
 }

@@ -22,7 +22,7 @@ export interface PostV1MediaGroupsStatsRequest {
     /**
      * ID кампаний
      */
-    campaignIds?: Array<number>;
+    campaignIds?: Array<number> | undefined;
     /**
      * Дата начала периода, включительно. <br>
      * В запросах с пагинацией указывайте то же значение, которое передано в первом запросе
@@ -38,7 +38,7 @@ export interface PostV1MediaGroupsStatsRequest {
     /**
      * ID групп объявлений
      */
-    groupIds?: Array<number>;
+    groupIds?: Array<number> | undefined;
 }
 
 /**

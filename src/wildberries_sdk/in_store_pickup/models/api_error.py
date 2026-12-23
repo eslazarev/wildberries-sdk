@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,8 @@ class ApiError(BaseModel):
     ApiError
     """ # noqa: E501
     code: StrictStr
-    data: Optional[Dict[str, Any]] = None
-    message: Optional[StrictStr] = None
+    data: Optional[Any] = Field(default=None, description="Данные ответа")
+    message: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Error description"]})
     __properties: ClassVar[List[str]] = ["code", "data", "message"]
 
     model_config = ConfigDict(
@@ -71,6 +71,11 @@ class ApiError(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if data (nullable) is None
+        # and model_fields_set contains the field
+        if self.data is None and "data" in self.model_fields_set:
+            _dict['data'] = None
+
         return _dict
 
     @classmethod

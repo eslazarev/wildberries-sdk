@@ -350,7 +350,7 @@ class GetV1Feedbacks200Response implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets error
      *
-     * @param bool|null $error Есть ли ошибка
+     * @param bool|null $error Флаг ошибки
      *
      * @return self
      */

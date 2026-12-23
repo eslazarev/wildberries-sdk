@@ -28,7 +28,7 @@ class ApiBatchErrorDeliverResponse(BaseModel):
     """
     ApiBatchErrorDeliverResponse
     """ # noqa: E501
-    code: StrictInt = Field(description="Код ошибки:   - `404`   - `409` ", json_schema_extra={"examples": [404]})
+    code: StrictInt = Field(description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
     detail: StrictStr = Field(description="- `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `MetaValidationFail` — ошибки валидации идентификаторов маркировки ", json_schema_extra={"examples": ["NotFound"]})
     meta_details: Optional[List[ApiBatchErrorDeliverResponseMetaDetailsInner]] = Field(default=None, description="Детали ошибки валидации идентификаторов маркировки", alias="metaDetails")
     __properties: ClassVar[List[str]] = ["code", "detail", "metaDetails"]

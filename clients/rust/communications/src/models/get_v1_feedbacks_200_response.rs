@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct GetV1Feedbacks200Response {
     #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
     pub data: Option<Box<models::GetV1Feedbacks200ResponseData>>,
-    /// Есть ли ошибка
+    /// Флаг ошибки
     #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
     pub error: Option<bool>,
     /// Описание ошибки

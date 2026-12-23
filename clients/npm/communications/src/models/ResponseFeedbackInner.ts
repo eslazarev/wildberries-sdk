@@ -27,6 +27,13 @@ import {
     ResponseFeedbackInnerAnswerToJSON,
     ResponseFeedbackInnerAnswerToJSONTyped,
 } from './ResponseFeedbackInnerAnswer';
+import type { GetV1Feedback200ResponseDataProductDetails } from './GetV1Feedback200ResponseDataProductDetails';
+import {
+    GetV1Feedback200ResponseDataProductDetailsFromJSON,
+    GetV1Feedback200ResponseDataProductDetailsFromJSONTyped,
+    GetV1Feedback200ResponseDataProductDetailsToJSON,
+    GetV1Feedback200ResponseDataProductDetailsToJSONTyped,
+} from './GetV1Feedback200ResponseDataProductDetails';
 import type { ResponseFeedbackInnerVideo } from './ResponseFeedbackInnerVideo';
 import {
     ResponseFeedbackInnerVideoFromJSON,
@@ -34,13 +41,6 @@ import {
     ResponseFeedbackInnerVideoToJSON,
     ResponseFeedbackInnerVideoToJSONTyped,
 } from './ResponseFeedbackInnerVideo';
-import type { ResponseFeedbackInnerProductDetails } from './ResponseFeedbackInnerProductDetails';
-import {
-    ResponseFeedbackInnerProductDetailsFromJSON,
-    ResponseFeedbackInnerProductDetailsFromJSONTyped,
-    ResponseFeedbackInnerProductDetailsToJSON,
-    ResponseFeedbackInnerProductDetailsToJSONTyped,
-} from './ResponseFeedbackInnerProductDetails';
 
 /**
  * 
@@ -51,58 +51,58 @@ export interface ResponseFeedbackInner {
     /**
      * ID отзыва
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Текст отзыва
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Достоинства товара
      */
-    pros?: string;
+    pros?: string | undefined;
     /**
      * Недостатки товара
      */
-    cons?: string;
+    cons?: string | undefined;
     /**
      * Оценка товара
      */
-    productValuation?: number;
+    productValuation?: number | undefined;
     /**
      * Дата и время создания отзыва
      */
-    createdDate?: Date;
+    createdDate?: Date | undefined;
     /**
      * 
      */
-    answer?: ResponseFeedbackInnerAnswer | null;
+    answer?: ResponseFeedbackInnerAnswer | null | undefined;
     /**
      * Статус отзыва:
      *   - `none` - не обработан (новый)
      *   - `wbRu` - обработан
      * 
      */
-    state?: string;
+    state?: string | undefined;
     /**
      * 
      */
-    productDetails?: ResponseFeedbackInnerProductDetails;
+    productDetails?: GetV1Feedback200ResponseDataProductDetails | undefined;
     /**
      * Массив структур фотографий
      */
-    photoLinks?: Array<GetV1Feedback200ResponseDataPhotoLinksInner> | null;
+    photoLinks?: Array<GetV1Feedback200ResponseDataPhotoLinksInner> | null | undefined;
     /**
      * 
      */
-    video?: ResponseFeedbackInnerVideo | null;
+    video?: ResponseFeedbackInnerVideo | null | undefined;
     /**
      * Просмотрен ли отзыв
      */
-    wasViewed?: boolean;
+    wasViewed?: boolean | undefined;
     /**
      * Имя автора отзыва
      */
-    userName?: string;
+    userName?: string | undefined;
     /**
      * Статус заказа.
      * <br>Возможные значения:
@@ -112,7 +112,7 @@ export interface ResponseFeedbackInner {
      * - `notSpecified` — статус не присвоен
      * 
      */
-    orderStatus?: string;
+    orderStatus?: string | undefined;
     /**
      * Соответствие заявленного размера реальному.
      * <br>Возможные значения:
@@ -122,71 +122,71 @@ export interface ResponseFeedbackInner {
      * - `bigger` — большемерит
      * 
      */
-    matchingSize?: string;
+    matchingSize?: string | undefined;
     /**
      * Доступна ли продавцу возможность оставить жалобу на отзыв (`true` — доступна, `false` — не доступна)
      */
-    isAbleSupplierFeedbackValuation?: boolean;
+    isAbleSupplierFeedbackValuation?: boolean | undefined;
     /**
      * Ключ причины жалобы на отзыв
      * 
      */
-    supplierFeedbackValuation?: number;
+    supplierFeedbackValuation?: number | undefined;
     /**
      * Доступна ли продавцу возможность сообщить о проблеме с товаром:
      *   - `true` — да
      *   - `false` — нет
      * 
      */
-    isAbleSupplierProductValuation?: boolean;
+    isAbleSupplierProductValuation?: boolean | undefined;
     /**
      * Ключ проблемы с товаром
      * 
      */
-    supplierProductValuation?: number;
+    supplierProductValuation?: number | undefined;
     /**
      * Опция возврата товара:
      *  - `true` — доступна
      *  - `false` — недоступна
      * 
      */
-    isAbleReturnProductOrders?: boolean;
+    isAbleReturnProductOrders?: boolean | undefined;
     /**
      * Дата и время, когда на запрос возврата был получен ответ со статус-кодом 200.
      */
-    returnProductOrdersDate?: string | null;
+    returnProductOrdersDate?: string | null | undefined;
     /**
      * Список тегов покупателя
      */
-    bables?: Array<string> | null;
+    bables?: Array<string> | null | undefined;
     /**
      * Штрихкод единицы товара
      */
-    lastOrderShkId?: number;
+    lastOrderShkId?: number | undefined;
     /**
      * Дата покупки
      */
-    lastOrderCreatedAt?: string;
+    lastOrderCreatedAt?: string | undefined;
     /**
      * Цвет товара
      */
-    color?: string;
+    color?: string | undefined;
     /**
      * ID предмета
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * ID начального отзыва (`null`, если этот отзыв начальный)
      */
-    parentFeedbackId?: string | null;
+    parentFeedbackId?: string | null | undefined;
     /**
      * ID дополненного отзыва (`null`, если этот отзыв дополненный)
      */
-    childFeedbackId?: string | null;
+    childFeedbackId?: string | null | undefined;
 }
 
 /**
@@ -214,7 +214,7 @@ export function ResponseFeedbackInnerFromJSONTyped(json: any, ignoreDiscriminato
         'createdDate': json['createdDate'] == null ? undefined : (parseDateTime(json['createdDate'])),
         'answer': json['answer'] === undefined ? undefined : json['answer'] === null ? null : ResponseFeedbackInnerAnswerFromJSON(json['answer']),
         'state': json['state'] == null ? undefined : json['state'],
-        'productDetails': json['productDetails'] == null ? undefined : ResponseFeedbackInnerProductDetailsFromJSON(json['productDetails']),
+        'productDetails': json['productDetails'] == null ? undefined : GetV1Feedback200ResponseDataProductDetailsFromJSON(json['productDetails']),
         'photoLinks': json['photoLinks'] === undefined ? undefined : json['photoLinks'] === null ? null : ((json['photoLinks'] as Array<any>).map(GetV1Feedback200ResponseDataPhotoLinksInnerFromJSON)),
         'video': json['video'] === undefined ? undefined : json['video'] === null ? null : ResponseFeedbackInnerVideoFromJSON(json['video']),
         'wasViewed': json['wasViewed'] == null ? undefined : json['wasViewed'],
@@ -257,7 +257,7 @@ export function ResponseFeedbackInnerToJSONTyped(value?: ResponseFeedbackInner |
         'createdDate': value['createdDate'] == null ? value['createdDate'] : serializeDateTime(value['createdDate']),
         'answer': ResponseFeedbackInnerAnswerToJSON(value['answer']),
         'state': value['state'],
-        'productDetails': ResponseFeedbackInnerProductDetailsToJSON(value['productDetails']),
+        'productDetails': GetV1Feedback200ResponseDataProductDetailsToJSON(value['productDetails']),
         'photoLinks': value['photoLinks'] == null ? undefined : ((value['photoLinks'] as Array<any>).map(GetV1Feedback200ResponseDataPhotoLinksInnerToJSON)),
         'video': ResponseFeedbackInnerVideoToJSON(value['video']),
         'wasViewed': value['wasViewed'],

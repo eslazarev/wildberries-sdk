@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { PostV2GetCardsTrash200ResponseCardsInnerSizesInner } from './PostV2GetCardsTrash200ResponseCardsInnerSizesInner';
 import {
     PostV2GetCardsTrash200ResponseCardsInnerSizesInnerFromJSON,
@@ -58,11 +58,11 @@ export interface PostV2GetCardsTrash200ResponseCardsInner {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * Подтверждение, что на товар нанесён обязательный код маркировки [Честного знака](https://честныйзнак.рф/):
      *   - `true` — продавец подтверждает, что на товар нанесён обязательный код маркировки.
@@ -71,47 +71,47 @@ export interface PostV2GetCardsTrash200ResponseCardsInner {
      * Чтобы проверить, является ли код маркировки [Честного знака](https://честныйзнак.рф/) обязательным, используйте метод [Список карточек товаров](./item-management#tag/listings/operation/postV2GetCardsList), поле ответа `needKiz`
      * 
      */
-    kizMarked?: boolean;
+    kizMarked?: boolean | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Массив фото
      */
-    photos?: Array<PostV2GetCardsList200ResponseCardsInnerPhotosInner>;
+    photos?: Array<PostV2GetCardsList200ResponseCardsInnerPhotosInner> | undefined;
     /**
      * URL видео
      */
-    video?: string;
+    video?: string | undefined;
     /**
      * 
      */
-    wholesale?: PostV2GetCardsList200ResponseCardsInnerWholesale;
+    wholesale?: PostV2GetCardsList200ResponseCardsInnerWholesale | undefined;
     /**
      * Массив размеров
      */
-    sizes?: Array<PostV2GetCardsTrash200ResponseCardsInnerSizesInner>;
+    sizes?: Array<PostV2GetCardsTrash200ResponseCardsInnerSizesInner> | undefined;
     /**
      * 
      */
-    dimensions?: PostV2GetCardsList200ResponseCardsInnerDimensions;
+    dimensions?: PostV2GetCardsList200ResponseCardsInnerDimensions | undefined;
     /**
      * Характеристики
      */
-    characteristics?: Array<PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner> | null;
+    characteristics?: Array<PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner> | null | undefined;
     /**
-     * Date and time the item was listed
+     * Дата и время создания
      */
-    createdAt?: string;
+    createdAt?: Date | undefined;
     /**
      * Дата и время помещения в корзину
      */
-    trashedAt?: string;
+    trashedAt?: string | undefined;
 }
 
 /**
@@ -142,7 +142,7 @@ export function PostV2GetCardsTrash200ResponseCardsInnerFromJSONTyped(json: any,
         'sizes': json['sizes'] == null ? undefined : ((json['sizes'] as Array<any>).map(PostV2GetCardsTrash200ResponseCardsInnerSizesInnerFromJSON)),
         'dimensions': json['dimensions'] == null ? undefined : PostV2GetCardsList200ResponseCardsInnerDimensionsFromJSON(json['dimensions']),
         'characteristics': json['characteristics'] === undefined ? undefined : json['characteristics'] === null ? null : ((json['characteristics'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerFromJSON)),
-        'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
+        'createdAt': json['createdAt'] == null ? undefined : (parseDateTime(json['createdAt'])),
         'trashedAt': json['trashedAt'] == null ? undefined : json['trashedAt'],
     };
 }
@@ -169,7 +169,7 @@ export function PostV2GetCardsTrash200ResponseCardsInnerToJSONTyped(value?: Post
         'sizes': value['sizes'] == null ? undefined : ((value['sizes'] as Array<any>).map(PostV2GetCardsTrash200ResponseCardsInnerSizesInnerToJSON)),
         'dimensions': PostV2GetCardsList200ResponseCardsInnerDimensionsToJSON(value['dimensions']),
         'characteristics': value['characteristics'] == null ? undefined : ((value['characteristics'] as Array<any>).map(PostV2GetCardsList200ResponseCardsInnerCharacteristicsInnerToJSON)),
-        'createdAt': value['createdAt'],
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
         'trashedAt': value['trashedAt'],
     };
 }

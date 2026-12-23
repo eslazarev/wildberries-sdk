@@ -22,15 +22,15 @@ export interface V3APIError {
     /**
      * Код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
-     * Дополнительные данные ошибки
+     * Данные ответа
      */
-    data?: object;
+    data?: any | null | undefined;
 }
 
 /**
@@ -52,7 +52,7 @@ export function V3APIErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'code': json['code'] == null ? undefined : json['code'],
         'message': json['message'] == null ? undefined : json['message'],
-        'data': json['data'] == null ? undefined : json['data'],
+        'data': json['data'] === undefined ? undefined : json['data'] === null ? null : json['data'],
     };
 }
 

@@ -22,11 +22,11 @@ export interface ApiOrdersMetaDetailsResponseOrdersInnerErrorsInner {
     /**
      * Код ошибки
      */
-    code?: number;
+    code?: number | undefined;
     /**
      * Дополнительная информация об ошибке
      */
-    detail?: string;
+    detail?: string | undefined;
 }
 
 /**

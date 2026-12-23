@@ -45,7 +45,7 @@ export interface FullStatsItem {
     /**
      * Статистика по бустеру
      */
-    boosterStats?: Array<BoosterStatsV3Inner>;
+    boosterStats?: Array<BoosterStatsV3Inner> | undefined;
     /**
      * Количество отмен
      */

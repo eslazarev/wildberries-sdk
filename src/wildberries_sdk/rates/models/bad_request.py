@@ -27,10 +27,10 @@ class BadRequest(BaseModel):
     """
     BadRequest
     """ # noqa: E501
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
-    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB")
-    request_id: Optional[StrictStr] = Field(default=None, description="Уникальный ID запроса", alias="requestId")
-    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки")
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    title: Optional[StrictStr] = Field(default=None, description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["detail", "origin", "requestId", "title"]
 
     model_config = ConfigDict(

@@ -26,19 +26,19 @@ export interface PostV2CardsUploadRequestInnerVariantsInnerDimensions {
     /**
      * Длина, см
      */
-    length?: number;
+    length?: number | undefined;
     /**
      * Ширина, см
      */
-    width?: number;
+    width?: number | undefined;
     /**
      * Высота, см
      */
-    height?: number;
+    height?: number | undefined;
     /**
      * Вес, кг<br>Количество знаков после запятой <=3
      */
-    weightBrutto?: number;
+    weightBrutto?: number | undefined;
 }
 
 /**

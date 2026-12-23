@@ -425,7 +425,7 @@ class PostV2CardsUpdate413Response implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

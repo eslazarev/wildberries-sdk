@@ -309,7 +309,7 @@ class PostV3DbsOrdersStatusReceive200ResponseResultsInnerErrorsInner implements 
     /**
      * Sets code
      *
-     * @param int|null $code Код ошибки
+     * @param int|null $code Внутренний код ошибки
      *
      * @return self
      */

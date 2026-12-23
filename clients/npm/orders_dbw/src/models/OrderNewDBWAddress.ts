@@ -22,15 +22,15 @@ export interface OrderNewDBWAddress {
     /**
      * Адрес доставки
      */
-    fullAddress?: string;
+    fullAddress?: string | undefined;
     /**
      * Долгота
      */
-    longitude?: number;
+    longitude?: number | undefined;
     /**
      * Широта
      */
-    latitude?: number;
+    latitude?: number | undefined;
 }
 
 /**

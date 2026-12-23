@@ -111,6 +111,7 @@ main().catch(console.error);
 - `items.DefaultApi.getV2QuarantineGoods` — Получить товары в карантине
 - `items.DefaultApi.getV2Tags` — Список ярлыков
 - `items.DefaultApi.getV3DbwWarehousesWarehouseIdContacts` — Список контактов
+- `items.DefaultApi.getV3MediaTaskIdStatus` — Проверить статус загрузки медиафайлов
 - `items.DefaultApi.getV3Offices` — Получить список складов WB
 - `items.DefaultApi.getV3Warehouses` — Получить список складов продавца
 - `items.DefaultApi.patchV2TagId` — Изменение ярлыка

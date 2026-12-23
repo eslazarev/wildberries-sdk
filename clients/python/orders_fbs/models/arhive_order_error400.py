@@ -29,12 +29,12 @@ class ArhiveOrderError400(BaseModel):
     ArhiveOrderError400
     """ # noqa: E501
     code: Optional[StrictStr] = Field(default=None, description="Код ошибки")
-    detail: StrictStr = Field(description="Детали ошибки")
+    detail: StrictStr = Field(description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     errors: Optional[List[ArhiveOrderError400ErrorsInner]] = Field(default=None, description="Информация об ошибке")
-    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB")
-    request_id: Optional[StrictStr] = Field(default=None, description="Уникальный ID запроса", alias="requestId")
-    status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код ответа")
-    title: StrictStr = Field(description="Заголовок ошибки")
+    origin: Optional[StrictStr] = Field(default=None, description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    status: Optional[StrictInt] = Field(default=None, description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
     __properties: ClassVar[List[str]] = ["code", "detail", "errors", "origin", "requestId", "status", "title"]
 
     model_config = ConfigDict(

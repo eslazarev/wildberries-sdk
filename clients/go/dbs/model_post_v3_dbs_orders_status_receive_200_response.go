@@ -21,7 +21,7 @@ var _ MappedNullable = &PostV3DbsOrdersStatusReceive200Response{}
 
 // PostV3DbsOrdersStatusReceive200Response struct for PostV3DbsOrdersStatusReceive200Response
 type PostV3DbsOrdersStatusReceive200Response struct {
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Results []PostV3DbsOrdersStatusReceive200ResponseResultsInner `json:"results"`
 }

@@ -25,7 +25,7 @@ type Response403Retentions struct {
 	Status *int32 `json:"status,omitempty"`
 	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`

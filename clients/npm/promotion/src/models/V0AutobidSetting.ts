@@ -45,7 +45,7 @@ export interface V0AutobidSetting {
     /**
      * 
      */
-    positionRange?: V0AutobidPositionRangeResponse;
+    positionRange?: V0AutobidPositionRangeResponse | undefined;
     /**
      * Максимальная ставка за клик в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */

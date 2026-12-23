@@ -22,15 +22,15 @@ export interface ModelError {
     /**
      * Код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Описание ошибки
      */
-    message?: string;
+    message?: string | undefined;
     /**
-     * Дополнительные данные ошибки
+     * Данные ответа
      */
-    data?: object | null;
+    data?: any | null | undefined;
 }
 
 /**

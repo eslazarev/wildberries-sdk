@@ -30,11 +30,11 @@ export interface ModelsWarehousesResultItems {
     /**
      * Адрес склада
      */
-    address?: string;
+    address?: string | undefined;
     /**
      * Режим работы склада
      */
-    workTime?: string;
+    workTime?: string | undefined;
     /**
      * Доступен ли в качестве склада назначения:
      * - `true` — да

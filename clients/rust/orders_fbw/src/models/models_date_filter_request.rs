@@ -15,10 +15,10 @@ use serde::{Deserialize, Serialize};
 pub struct ModelsDateFilterRequest {
     /// Дата начала периода
     #[serde(rename = "from", skip_serializing_if = "Option::is_none")]
-    pub from: Option<String>,
+    pub from: Option<chrono::NaiveDate>,
     /// Дата окончания периода
     #[serde(rename = "till", skip_serializing_if = "Option::is_none")]
-    pub till: Option<String>,
+    pub till: Option<chrono::NaiveDate>,
     /// Тип дат:   - `factDate` — дата фактической отгрузки поставки   - `createDate` — дата создания поставки   - `supplyDate` — плановая дата отгрузки поставки   - `updatedDate` — дата изменения поставки 
     #[serde(rename = "type")]
     pub r#type: Type,

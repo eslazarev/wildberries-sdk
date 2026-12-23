@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiOrdersFinalPriceResponse{}
 
 // ApiOrdersFinalPriceResponse struct for ApiOrdersFinalPriceResponse
 type ApiOrdersFinalPriceResponse struct {
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Results []ApiOrderFinalPriceResult `json:"results"`
 }

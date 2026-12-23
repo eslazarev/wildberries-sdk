@@ -22,7 +22,7 @@ export interface ApiOrderGroupsRequest {
     /**
      * Список значений `groupId`. Можно получить из [новых](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) и [завершенных](./dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrders) сборочных заданий
      */
-    groups?: Array<string>;
+    groups?: Array<string> | undefined;
 }
 
 /**

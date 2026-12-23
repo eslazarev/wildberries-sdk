@@ -43,13 +43,13 @@ export interface OrderNew {
      * Поле отображается для сборочных заданий со сверхгабаритными товарами `СГТ`, `cargoType: 2`
      * 
      */
-    ddate?: string;
+    ddate?: string | undefined;
     /**
      * Дата, когда [нужно отгрузить](https://seller.wildberries.ru/instructions/ru/ru/material/packing-and-delivery-of-oversized-items-in-fbs) сверхгабаритный товар (СГТ) на склад. Часовой пояс — UTC+3.<br>
      * Поле отображается для сборочных заданий со сверхгабаритными товарами `СГТ`, `cargoType: 2`
      * 
      */
-    sellerDate?: string | null;
+    sellerDate?: string | null | undefined;
     /**
      * Цена продавца в валюте продажи с учётом скидки продавца, без учёта скидки WB Клуба, умноженная на 100. Предоставляется в информационных целях
      * 
@@ -108,7 +108,7 @@ export interface OrderNew {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания (RFC3339)
+     * Дата и время создания
      */
     createdAt: Date;
     /**
@@ -144,7 +144,7 @@ export interface OrderNew {
      * Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
      * 
      */
-    userId?: number | null;
+    userId?: number | null | undefined;
     /**
      * Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
      * 

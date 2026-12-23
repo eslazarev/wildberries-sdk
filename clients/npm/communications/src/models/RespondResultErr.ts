@@ -22,7 +22,7 @@ export interface RespondResultErr {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */

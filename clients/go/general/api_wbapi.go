@@ -152,7 +152,7 @@ func (a *WBAPIAPIService) GetPingExecute(r ApiGetPingRequest) (*GetPing200Respon
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetPing403Response
+			var v GetPing401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

@@ -380,7 +380,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPing200Response",
             '401': "GetPing401Response",
-            '403': "GetPing403Response",
+            '403': "GetPing401Response",
             '429': "GetPing401Response",
         }
         response_data = self.api_client.call_api(
@@ -446,7 +446,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPing200Response",
             '401': "GetPing401Response",
-            '403': "GetPing403Response",
+            '403': "GetPing401Response",
             '429': "GetPing401Response",
         }
         response_data = self.api_client.call_api(
@@ -512,7 +512,7 @@ class DefaultApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "GetPing200Response",
             '401': "GetPing401Response",
-            '403': "GetPing403Response",
+            '403': "GetPing401Response",
             '429': "GetPing401Response",
         }
         response_data = self.api_client.call_api(

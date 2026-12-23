@@ -165,7 +165,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "404":
           description: Не найдено
@@ -261,7 +261,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "404":
           description: Не найдено
@@ -360,7 +360,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -533,7 +533,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -659,7 +659,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "404":
           content:
@@ -820,7 +820,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -937,7 +937,7 @@ paths:
                     origin: ag-marketplace
                     timestamp: 2026-09-03T13:55:15Z
               schema:
-                $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+                $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
           description: Доступ запрещён
         "429":
           content:
@@ -1689,19 +1689,21 @@ paths:
         >доступен</a> по\n        <strong>Персональному</strong> токену, \n      \
         \  <strong>Сервисному</strong> токену\n</div>\n\nМетод возвращает информац\
         ию о выявленных расхождениях между заявленным и фактическим количеством то\
-        вара в поставке.\n<br>\nДля поставок принятых не позднее года назад.\n<br><br>\n\
-        **Типы расхождений:**\n<br><br>\nРасхождение в большую сторону:<br><br>\n\
-        1. Избыток товара с заявленным баркодом:\n  - `\"discrepancyType\": \"surplus\"\
-        `\n  - `\"discrepancyLabel\": \"surplus\"`\n2. Избыток товара с несоответс\
-        твующим заявленному баркодом:\n  - `\"discrepancyType\": \"surplus\"`\n  -\
-        \ `\"discrepancyLabel\": \"re-sorting\"`\n\nРасхождение в меньшую сторону\
-        :<br><br>\n1. Не хватает товара:\n  - `\"discrepancyType\": \"shortage\"`\n\
-        \  - `\"discrepancyLabel\": \"shortage\"`\n2. Некоторые баркоды не соответ\
-        ствуют заявленным:\n  - `\"discrepancyType\": \"shortage\"`\n  - `\"discrepancyLabel\"\
-        : \"re-sorting\"`\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\"\
-        >Лимит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интерв\
-        ал | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 1 запрос | 1 мин | 1\
-        \ запрос |\n</div>\n"
+        вара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрск\
+        ие фулфилмент-центры (ПФЦ).\n<br>\nДля поставок, принятых не позднее года\
+        \ назад.\n<br><br>\n**Типы расхождений:**\n<br><br>\nРасхождение в большую\
+        \ сторону:<br><br>\n1. Избыток товара с заявленным баркодом:\n  - `\"discrepancyType\"\
+        : \"surplus\"`\n  - `\"discrepancyLabel\": \"surplus\"`\n2. Избыток товара\
+        \ с несоответствующим заявленному баркодом:\n  - `\"discrepancyType\": \"\
+        surplus\"`\n  - `\"discrepancyLabel\": \"re-sorting\"`\n\nРасхождение в ме\
+        ньшую сторону:<br><br>\n1. Не хватает товара:\n  - `\"discrepancyType\": \"\
+        shortage\"`\n  - `\"discrepancyLabel\": \"shortage\"`\n2. Некоторые баркод\
+        ы не соответствуют заявленным:\n  - `\"discrepancyType\": \"shortage\"`\n\
+        \  - `\"discrepancyLabel\": \"re-sorting\"`\n\n<div class=\"description_limit\"\
+        >\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Л\
+        имит запросов</a> на один профиль продавца:\n\n| Период | Лимит | Интервал\
+        \ | Всплеск |\n| --- | --- | --- | --- |\n| 1 мин | 1 запрос | 1 мин | 1 з\
+        апрос |\n</div>\n"
       operationId: getV1SuppliesSupplyIdDiscrepanciesQuantity
       parameters:
       - description: ID поставки
@@ -2124,7 +2126,7 @@ components:
                 origin: ag-marketplace
                 timestamp: 2026-09-03T13:55:15Z
           schema:
-            $ref: "#/components/schemas/postV1AcceptanceOptions_403_response"
+            $ref: "#/components/schemas/postV1AcceptanceOptions_401_response"
       description: Доступ запрещён
     "429":
       content:
@@ -2325,26 +2327,31 @@ components:
       type: object
     errors.DraftError:
       example:
-        status: 5
-        title: title
-        detail: detail
-        requestId: requestId
-        origin: origin
+        status: 403
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       required:
       - origin
@@ -2413,11 +2420,11 @@ components:
       properties:
         detail:
           description: Детали ошибки
-          example: Создайте карточку товара с этим баркодом
+          example: scope is not allowed for this resource
           type: string
         title:
           description: Заголовок ошибки
-          example: Invalid sku
+          example: Forbidden
           type: string
       required:
       - detail
@@ -2428,8 +2435,9 @@ components:
         draftId: cd20d135-f13f-47a0-903c-3bd268b92047
       properties:
         draftId:
-          description: ID черновика
+          description: ID черновика поставки
           example: cd20d135-f13f-47a0-903c-3bd268b92047
+          format: uuid
           type: string
       required:
       - draftId
@@ -2452,11 +2460,11 @@ components:
         quantity: 1
         brandName: brandName
         imgSrc: imgSrc
-        nmId: 5
+        nmId: 12345678
         subjectName: subjectName
-        techSize: techSize
+        techSize: XL
         title: title
-        vendorCode: vendorCode
+        vendorCode: АртикулПродавца
       properties:
         sku:
           description: Баркод
@@ -2475,18 +2483,21 @@ components:
           type: string
         nmId:
           description: Артикул WB
+          example: 12345678
           type: integer
         subjectName:
           description: Предмет
           type: string
         techSize:
           description: Размер товара
+          example: XL
           type: string
         title:
           description: Название товара
           type: string
         vendorCode:
           description: Артикул продавца
+          example: АртикулПродавца
           type: string
       required:
       - brandName
@@ -2502,27 +2513,29 @@ components:
       type: object
     models.DraftItem:
       example:
-        draftId: draftId
+        draftId: cd20d135-f13f-47a0-903c-3bd268b92047
         phone: phone
-        createdAt: createdAt
-        updatedAt: updatedAt
-        skuQuantity: 6
-        itemQuantity: 1
+        createdAt: ""
+        updatedAt: ""
+        skuQuantity: 0
+        itemQuantity: 6
       properties:
         draftId:
-          description: ID черновика
+          description: ID черновика поставки
+          example: cd20d135-f13f-47a0-903c-3bd268b92047
+          format: uuid
           type: string
         phone:
           description: "Телефон пользователя, создавшего черновик"
           type: string
         createdAt:
-          description: Дата и время создания черновика
+          allOf:
+          - $ref: "#/components/schemas/CreatedAt"
           format: ISO 8601
-          type: string
         updatedAt:
-          description: Дата и время последнего обновления черновика
+          allOf:
+          - $ref: "#/components/schemas/UpdatedAt"
           format: ISO 8601
-          type: string
         skuQuantity:
           description: Количество баркодов
           type: integer
@@ -2547,21 +2560,21 @@ components:
           quantity: 1
           brandName: brandName
           imgSrc: imgSrc
-          nmId: 5
+          nmId: 12345678
           subjectName: subjectName
-          techSize: techSize
+          techSize: XL
           title: title
-          vendorCode: vendorCode
+          vendorCode: АртикулПродавца
         - sku: sku
           color: color
           quantity: 1
           brandName: brandName
           imgSrc: imgSrc
-          nmId: 5
+          nmId: 12345678
           subjectName: subjectName
-          techSize: techSize
+          techSize: XL
           title: title
-          vendorCode: vendorCode
+          vendorCode: АртикулПродавца
       properties:
         skuQuantity:
           description: Количество баркодов
@@ -2581,23 +2594,24 @@ components:
       type: object
     models.ListDraftsResponse:
       example:
-        total: 0
+        total: 1
         drafts:
-        - draftId: draftId
+        - draftId: cd20d135-f13f-47a0-903c-3bd268b92047
           phone: phone
-          createdAt: createdAt
-          updatedAt: updatedAt
-          skuQuantity: 6
-          itemQuantity: 1
-        - draftId: draftId
+          createdAt: ""
+          updatedAt: ""
+          skuQuantity: 0
+          itemQuantity: 6
+        - draftId: cd20d135-f13f-47a0-903c-3bd268b92047
           phone: phone
-          createdAt: createdAt
-          updatedAt: updatedAt
-          skuQuantity: 6
-          itemQuantity: 1
+          createdAt: ""
+          updatedAt: ""
+          skuQuantity: 0
+          itemQuantity: 6
       properties:
         total:
-          description: Общее количество черновиков
+          description: Количество элементов в ответе
+          example: 1
           type: integer
         drafts:
           description: Список черновиков
@@ -2766,15 +2780,18 @@ components:
           type: string
         vendorCode:
           description: Артикул продавца
+          example: АртикулПродавца
           type: string
         nmID:
           description: Артикул WB
+          example: 12345678
           type: integer
         needKiz:
           description: |
-            Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:
-              - `false` — не нужен
-              - `true` — нужен
+            Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
+              - `false` — не требуется
+              - `true` — требуется
+          example: false
           type: boolean
         tnved:
           description: |
@@ -2828,13 +2845,13 @@ components:
     models.DateFilterRequest:
       properties:
         from:
-          description: Дата начала периода
+          allOf:
+          - $ref: "#/components/schemas/DateFrom"
           format: ISO 8601
-          type: string
         till:
-          description: Дата окончания периода
+          allOf:
+          - $ref: "#/components/schemas/DateTo"
           format: ISO 8601
-          type: string
         type:
           description: |
             Тип дат:
@@ -2885,22 +2902,16 @@ components:
           description: "Телефон пользователя, создавшего поставку"
           type: string
         statusID:
-          description: |
-            ID статуса поставки:
-              - `1` — Не запланировано
-              - `2` — Запланировано
-              - `3` — Отгрузка разрешена
-              - `4` — Идёт приёмка
-              - `5` — Принято
-              - `6` — Отгружено на воротах
-          enum:
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-          type: integer
+          allOf:
+          - $ref: "#/components/schemas/StatusId"
+          - enum:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            type: number
         virtualTypeID:
           description: |
             ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
@@ -2917,6 +2928,7 @@ components:
               - `1` и `2` — Короба
               - `5` — Монопаллеты
               - `6` — Суперсейф
+          example: 2
           type: integer
         createDate:
           description: Дата и время создания поставки
@@ -2971,6 +2983,7 @@ components:
           type: string
         storageCoef:
           description: Коэффициент хранения
+          example: "215"
           nullable: true
           type: string
         deliveryCoef:
@@ -3013,7 +3026,8 @@ components:
         correctedQuantity:
           description: |
             Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br>
-            Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+            Возвращается только для поставок `"boxTypeID": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки.
+            Если расхождения обнаружатся после приёмки поставки, значение будет изменено
           type: integer
       required:
       - acceptedQuantity
@@ -3056,8 +3070,8 @@ components:
         supplyDate: supplyDate
         factDate: factDate
         updatedDate: updatedDate
-        statusID: 1
-        boxTypeID: ""
+        statusID: ""
+        boxTypeID: 2
         isBoxOnPallet: true
       properties:
         phone:
@@ -3088,22 +3102,16 @@ components:
           nullable: true
           type: string
         statusID:
-          description: |
-            ID статуса поставки:
-              - `1` — Не запланировано
-              - `2` — Запланировано
-              - `3` — Отгрузка разрешена
-              - `4` — Идёт приёмка
-              - `5` — Принято
-              - `6` — Отгружено на воротах
-          enum:
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-          type: integer
+          allOf:
+          - $ref: "#/components/schemas/StatusId"
+          - enum:
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            type: number
         boxTypeID:
           description: |
             ID типа поставки:
@@ -3111,6 +3119,8 @@ components:
               - `1` и `2` — Короба
               - `5` — Монопаллеты
               - `6` — Суперсейф
+          example: 2
+          type: integer
         isBoxOnPallet:
           description: |
             Тип поставки — **Поштучная палета**:
@@ -3178,26 +3188,31 @@ components:
       type: object
     models.ErrorModel:
       example:
-        status: 6
-        title: title
-        detail: detail
-        requestId: requestId
-        origin: origin
+        status: 403
+        title: Forbidden
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
-          description: ID ошибки
+          description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
-          description: Описание ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
-          description: "Сервис, вернувший ошибку"
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       type: object
     models.OptionsResultModel:
@@ -3205,8 +3220,8 @@ components:
         result:
         - barcode: barcode
           error:
-            title: title
-            detail: detail
+            title: Forbidden
+            detail: scope is not allowed for this resource
           isError: true
           warehouses:
           - warehouseID: 0
@@ -3221,8 +3236,8 @@ components:
             isBoxOnPallet: true
         - barcode: barcode
           error:
-            title: title
-            detail: detail
+            title: Forbidden
+            detail: scope is not allowed for this resource
           isError: true
           warehouses:
           - warehouseID: 0
@@ -3235,14 +3250,15 @@ components:
             canMonopallet: true
             canSupersafe: true
             isBoxOnPallet: true
-        requestId: requestId
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
       properties:
         result:
           items:
             $ref: "#/components/schemas/models_OptionsResultModel_result_inner"
           type: array
         requestId:
-          description: ID запроса при наличии ошибок
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
       required:
       - result
@@ -3250,19 +3266,24 @@ components:
     models.SupplyAcceptedMoreThanYearAgo:
       properties:
         status:
-          description: HTTP-статус код
+          description: HTTP статус-код
+          example: 403
           type: integer
         title:
-          description: Краткое описание ошибки
+          description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
-          description: Подробное описание ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
-          description: "Сервис, в котором произошла ошибка"
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       required:
       - detail
@@ -3271,6 +3292,95 @@ components:
       - status
       - title
       type: object
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    DateFrom:
+      description: Дата начала периода
+      example: 2024-10-01
+      format: date
+      type: string
+    DateTo:
+      description: Дата окончания периода
+      example: 2024-10-31
+      format: date
+      type: string
+    StatusId:
+      description: |
+        Статус поставки:
+          - `1` — Не запланировано
+          - `2` — Запланировано
+          - `3` — Отгрузка разрешена
+          - `4` — Идёт приёмка
+          - `5` — Принято
+          - `6` — Отгружено на воротах
+      example: 5
+      type: integer
+    BoxTypeId:
+      description: |
+        ID типа поставки:
+          - `0` — Без коробов (виртуальная поставка)
+          - `1` и `2` — Короба
+          - `5` — Монопаллеты
+          - `6` — Суперсейф
+      example: 2
+      type: integer
+    StorageCoef:
+      description: Коэффициент хранения
+      example: "215"
+      nullable: true
+      type: string
+    VendorCode:
+      description: Артикул продавца
+      example: АртикулПродавца
+      type: string
+    NmId:
+      description: Артикул WB
+      example: 12345678
+      type: integer
+    NeedKiz:
+      description: |
+        Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:
+          - `false` — не требуется
+          - `true` — требуется
+      example: false
+      type: boolean
+    Total:
+      description: Количество элементов в ответе
+      example: 1
+      type: integer
+    DraftId:
+      description: ID черновика поставки
+      example: cd20d135-f13f-47a0-903c-3bd268b92047
+      format: uuid
+      type: string
+    CreatedAt:
+      description: Дата и время создания
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
+    UpdatedAt:
+      description: Дата и время обновления
+      example: 2026-05-28T18:10:43.375306+03:00
+      format: date-time
+      type: string
     Response4XX:
       properties:
         title:
@@ -3307,45 +3417,11 @@ components:
       - timestamp
       - title
       type: object
+    TechSize:
+      description: Размер товара
+      example: XL
+      type: string
     postV1AcceptanceOptions_401_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: Детали ошибки
-          type: string
-        code:
-          description: Внутренний код ошибки
-          type: string
-        requestId:
-          description: Уникальный ID запроса
-          type: string
-        origin:
-          description: ID внутреннего сервиса WB
-          type: string
-        status:
-          description: HTTP статус-код
-          type: number
-        statusText:
-          description: Расшифровка HTTP статус-кода
-          type: string
-        timestamp:
-          description: Дата и время запроса
-          format: date-time
-          type: string
-      type: object
-    postV1AcceptanceOptions_402_response:
-      properties:
-        title:
-          description: Заголовок ошибки
-          type: string
-        detail:
-          description: "Детали ошибки. Ошибка возвращается только сервисам из [Кат\
-            алога решений для бизнеса](/business-solutions)"
-          type: string
-      type: object
-    postV1AcceptanceOptions_403_response:
       properties:
         title:
           description: Заголовок ошибки
@@ -3373,6 +3449,16 @@ components:
           format: date-time
           type: string
       type: object
+    postV1AcceptanceOptions_402_response:
+      properties:
+        title:
+          description: Заголовок ошибки
+          type: string
+        detail:
+          description: "Детали ошибки. Ошибка возвращается только сервисам из [Кат\
+            алога решений для бизнеса](/business-solutions)"
+          type: string
+      type: object
     getV1SuppliesSupplyIdDiscrepanciesQuantity_403_response:
       anyOf:
       - $ref: "#/components/schemas/Response4XX"
@@ -3380,14 +3466,16 @@ components:
     models_OptionsResultModel_result_inner_error:
       description: Данные ошибки. При наличии
       example:
-        title: title
-        detail: detail
+        title: Forbidden
+        detail: scope is not allowed for this resource
       properties:
         title:
-          description: ID ошибки
+          description: Заголовок ошибки
+          example: Forbidden
           type: string
         detail:
-          description: Описание ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
       required:
       - detail
@@ -3439,8 +3527,8 @@ components:
       example:
         barcode: barcode
         error:
-          title: title
-          detail: detail
+          title: Forbidden
+          detail: scope is not allowed for this resource
         isError: true
         warehouses:
         - warehouseID: 0

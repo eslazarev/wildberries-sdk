@@ -61,7 +61,7 @@ export interface ApiNewOrder {
      */
     rid: string;
     /**
-     * Дата и время создания сборочного задания
+     * Дата и время создания
      */
     createdAt: Date;
     /**
@@ -164,7 +164,7 @@ export interface ApiNewOrder {
      *   - `true` — да, услуга шиномонтажа требуется
      * 
      */
-    tireService?: boolean;
+    tireService?: boolean | undefined;
     /**
      * 
      */

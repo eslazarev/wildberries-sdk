@@ -25,7 +25,7 @@ export interface GetAdvertsAdvertsInnerRestrictions {
      *   - `false` — нет
      * 
      */
-    canChangeNms?: boolean;
+    canChangeNms?: boolean | undefined;
 }
 
 /**

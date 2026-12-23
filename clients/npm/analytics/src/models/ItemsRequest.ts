@@ -48,40 +48,40 @@ export interface ItemsRequest {
     /**
      * 
      */
-    pastPeriod?: ItemsRequestPastPeriod;
+    pastPeriod?: ItemsRequestPastPeriod | undefined;
     /**
      * Артикулы WB, по которым нужно составить отчёт. Оставьте пустым, чтобы получить отчёт обо всех товарах
      * 
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Скрыть удалённые товары
      */
-    skipDeletedNm?: boolean;
+    skipDeletedNm?: boolean | undefined;
     /**
      * 
      */
-    orderBy?: OrderBy;
+    orderBy?: OrderBy | undefined;
     /**
-     * Количество карточек товара в ответе
+     * Количество элементов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
-     * Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 /**

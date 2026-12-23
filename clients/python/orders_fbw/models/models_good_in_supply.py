@@ -28,9 +28,9 @@ class ModelsGoodInSupply(BaseModel):
     ModelsGoodInSupply
     """ # noqa: E501
     barcode: StrictStr = Field(description="Баркод товара")
-    vendor_code: StrictStr = Field(description="Артикул продавца", alias="vendorCode")
-    nm_id: StrictInt = Field(description="Артикул WB", alias="nmID")
-    need_kiz: StrictBool = Field(description="Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен ", alias="needKiz")
+    vendor_code: StrictStr = Field(description="Артикул продавца", alias="vendorCode", json_schema_extra={"examples": ["АртикулПродавца"]})
+    nm_id: StrictInt = Field(description="Артикул WB", alias="nmID", json_schema_extra={"examples": [12345678]})
+    need_kiz: StrictBool = Field(description="Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не требуется   - `true` — требуется ", alias="needKiz", json_schema_extra={"examples": [False]})
     tnved: Optional[StrictStr] = Field(default=None, description="Код ТНВЭД. <br> Если `\"needKiz\":true`, а `\"tnved\":null`, нужно заполнить характеристику товара **ТН ВЭД** в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate) ")
     tech_size: StrictStr = Field(description="Размер товара, указанный продавцом", alias="techSize")
     color: Optional[StrictStr] = Field(default=None, description="Цвет товара")

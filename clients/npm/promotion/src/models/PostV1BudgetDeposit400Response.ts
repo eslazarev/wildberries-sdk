@@ -22,7 +22,7 @@ export interface PostV1BudgetDeposit400Response {
     /**
      * 
      */
-    error?: string;
+    error?: string | undefined;
 }
 
 /**

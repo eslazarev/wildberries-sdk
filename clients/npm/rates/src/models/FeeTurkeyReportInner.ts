@@ -22,23 +22,23 @@ export interface FeeTurkeyReportInner {
     /**
      * Комиссия для продавцов из Турции, %
      */
-    kgvpTurkey?: number;
+    kgvpTurkey?: number | undefined;
     /**
      * ID родительской категории
      */
-    parentID?: number;
+    parentID?: number | undefined;
     /**
      * Название родительской категории
      */
-    parentName?: string;
+    parentName?: string | undefined;
     /**
      * ID предмета
      */
-    subjectID?: number;
+    subjectID?: number | undefined;
     /**
      * Название предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
 }
 
 /**

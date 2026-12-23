@@ -432,7 +432,7 @@ class GetV3ClickCollectOrdersNew401Response implements ModelInterface, ArrayAcce
     /**
      * Sets request_id
      *
-     * @param string|null $request_id Уникальный ID запроса
+     * @param string|null $request_id ID запроса
      *
      * @return self
      */

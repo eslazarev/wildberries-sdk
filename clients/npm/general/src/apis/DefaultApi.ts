@@ -93,25 +93,25 @@ export interface GetV1TariffConstructorOptionsRequest {
      *   - `en` — английский
      * 
      */
-    locale?: GetV1TariffConstructorOptionsLocaleEnum;
+    locale?: GetV1TariffConstructorOptionsLocaleEnum | undefined;
 }
 
 export interface GetV1UsersRequest {
     /**
      * Количество активных или приглашённых пользователей в ответе
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента
      * 
      */
-    offset?: number;
+    offset?: number | undefined;
     /**
      * - `true` — список приглашённых пользователей, которые ещё не активировали доступ
      * - `false` или не указан — список активных пользователей профиля продавца
      * 
      */
-    isInviteOnly?: boolean;
+    isInviteOnly?: boolean | undefined;
 }
 
 export interface PostV1InviteRequest {

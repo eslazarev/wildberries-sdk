@@ -24,16 +24,9 @@ export interface ModelsSupplyDetails {
      */
     phone: string;
     /**
-     * ID статуса поставки:
-     *   - `1` — Не запланировано
-     *   - `2` — Запланировано
-     *   - `3` — Отгрузка разрешена
-     *   - `4` — Идёт приёмка
-     *   - `5` — Принято
-     *   - `6` — Отгружено на воротах
      * 
      */
-    statusID: ModelsSupplyDetailsStatusIDEnum;
+    statusID: number;
     /**
      * ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`.
      *   - `0` — Перенос остатков
@@ -43,7 +36,7 @@ export interface ModelsSupplyDetails {
      *   - `6` — Скан-приёмка
      * 
      */
-    virtualTypeID?: number;
+    virtualTypeID?: number | undefined;
     /**
      * ID типа поставки:
      *   - `0` — Без коробов (виртуальная поставка)
@@ -60,15 +53,15 @@ export interface ModelsSupplyDetails {
     /**
      * Плановая дата отгрузки поставки
      */
-    supplyDate?: string | null;
+    supplyDate?: string | null | undefined;
     /**
      * Дата фактической отгрузки поставки
      */
-    factDate?: string | null;
+    factDate?: string | null | undefined;
     /**
      * Дата изменения поставки
      */
-    updatedDate?: string | null;
+    updatedDate?: string | null | undefined;
     /**
      * ID склада, на который планируется поставка
      */
@@ -80,7 +73,7 @@ export interface ModelsSupplyDetails {
     /**
      * ID склада, на который поставка была привезена
      */
-    actualWarehouseID?: number | null;
+    actualWarehouseID?: number | null | undefined;
     /**
      * Название склада, на который поставка привезена
      */
@@ -88,7 +81,7 @@ export interface ModelsSupplyDetails {
     /**
      * ID транзитного склада
      */
-    transitWarehouseID?: number | null;
+    transitWarehouseID?: number | null | undefined;
     /**
      * Название транзитного склада
      */
@@ -96,27 +89,27 @@ export interface ModelsSupplyDetails {
     /**
      * Предварительная стоимость приёмки, ₽
      */
-    acceptanceCost?: number | null;
+    acceptanceCost?: number | null | undefined;
     /**
      * Коэффициент приёмки
      */
-    paidAcceptanceCoefficient?: number | null;
+    paidAcceptanceCoefficient?: number | null | undefined;
     /**
      * Причина, по которой поставка не может быть принята
      */
-    rejectReason?: string | null;
+    rejectReason?: string | null | undefined;
     /**
      * Краткое название продавца
      */
-    supplierAssignName?: string | null;
+    supplierAssignName?: string | null | undefined;
     /**
      * Коэффициент хранения
      */
-    storageCoef?: string | null;
+    storageCoef?: string | null | undefined;
     /**
      * Коэффициент логистики
      */
-    deliveryCoef?: string | null;
+    deliveryCoef?: string | null | undefined;
     /**
      * Добавлено в поставку/заказ, шт
      */
@@ -143,7 +136,7 @@ export interface ModelsSupplyDetails {
      * Только при `"statusID":5`
      * 
      */
-    discrepancies?: number;
+    discrepancies?: number | undefined;
     /**
      * Тип поставки — **Поштучная палета**:
      *   - `true` — да
@@ -152,29 +145,15 @@ export interface ModelsSupplyDetails {
      *   Поле возвращается только при `"boxTypeID": 2`
      * 
      */
-    isBoxOnPallet?: boolean;
+    isBoxOnPallet?: boolean | undefined;
     /**
      * Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`.<br>
-     * Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+     * Возвращается только для поставок `"boxTypeID": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки.
+     * Если расхождения обнаружатся после приёмки поставки, значение будет изменено
      * 
      */
-    correctedQuantity?: number;
+    correctedQuantity?: number | undefined;
 }
-
-
-/**
- * @export
- */
-export const ModelsSupplyDetailsStatusIDEnum = {
-    NUMBER_1: 1,
-    NUMBER_2: 2,
-    NUMBER_3: 3,
-    NUMBER_4: 4,
-    NUMBER_5: 5,
-    NUMBER_6: 6,
-} as const;
-export type ModelsSupplyDetailsStatusIDEnum = typeof ModelsSupplyDetailsStatusIDEnum[keyof typeof ModelsSupplyDetailsStatusIDEnum];
-
 
 /**
  * Check if a given object implements the ModelsSupplyDetails interface.

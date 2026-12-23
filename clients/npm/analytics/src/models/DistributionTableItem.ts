@@ -76,7 +76,7 @@ export interface DistributionTableItem {
     /**
      * Название товара
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Артикул продавца
      */
@@ -92,15 +92,15 @@ export interface DistributionTableItem {
     /**
      * Бренд
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * Название ярлыка
      */
-    tagName?: string;
+    tagName?: string | undefined;
     /**
      * ID ярлыка
      */
-    tagId?: number;
+    tagId?: number | undefined;
     /**
      * Отзыв закреплён
      */

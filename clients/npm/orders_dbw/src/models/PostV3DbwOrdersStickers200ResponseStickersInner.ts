@@ -22,23 +22,23 @@ export interface PostV3DbwOrdersStickers200ResponseStickersInner {
     /**
      * ID сборочного задания
      */
-    orderId?: number;
+    orderId?: number | undefined;
     /**
      * Первая часть ID стикера для печати подписи
      */
-    partA?: string;
+    partA?: string | undefined;
     /**
      * Вторая часть ID стикера для печати подписи
      */
-    partB?: string;
+    partB?: string | undefined;
     /**
      * Закодированное значение стикера
      */
-    barcode?: string;
+    barcode?: string | undefined;
     /**
      * Полное представление стикера в заданном формате (кодировка base64)
      */
-    file?: string;
+    file?: string | undefined;
 }
 
 /**

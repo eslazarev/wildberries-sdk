@@ -24,14 +24,14 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdi
      * - `false` — документ не проверен
      * 
      */
-    verified?: boolean;
+    verified?: boolean | undefined;
     /**
      * Результат проверки документа:
      *   - `1` — проверка пройдена
      *   - `2` — проверка не пройдена
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Ошибка при проверке, возвращается для `status: 2`. <br>
      * Возможные значения:
@@ -46,15 +46,15 @@ export interface PostV2GetCardsList200ResponseCardsInnerDocumentsItemsInnerVerdi
      *   - `document_dates_mismatch` — Неверная дата регистрации или окончания действия документа
      * 
      */
-    reason?: string | null;
+    reason?: string | null | undefined;
     /**
      * Дополнительная информация
      */
-    additionalData?: object | null;
+    additionalData?: object | null | undefined;
     /**
      * Дата проверки документа
      */
-    createdAt?: Date;
+    createdAt?: Date | undefined;
 }
 
 /**

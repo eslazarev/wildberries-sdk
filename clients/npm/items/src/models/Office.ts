@@ -22,38 +22,38 @@ export interface Office {
     /**
      * Федеральный округ склада WB. Если `null`, склад находится за пределами РФ или федеральный округ не указан
      */
-    federalDistrict?: string | null;
+    federalDistrict?: string | null | undefined;
     /**
      * Адрес
      */
-    address?: string;
+    address?: string | undefined;
     /**
      * Название
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Город
      */
-    city?: string;
+    city?: string | undefined;
     /**
      * ID
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Долгота
      */
-    longitude?: number;
+    longitude?: number | undefined;
     /**
      * Широта
      */
-    latitude?: number;
+    latitude?: number | undefined;
     /**
      * Тип товара, который принимает склад:
      *   - `1` — малогабаритный товар (МГТ)
      *   - `3` — крупногабаритный товар (КГТ+)
      * 
      */
-    cargoType?: OfficeCargoTypeEnum;
+    cargoType?: OfficeCargoTypeEnum | undefined;
     /**
      * Тип доставки, который принимает склад:
      *   - `1` — доставка на склад WB (FBS)
@@ -63,11 +63,11 @@ export interface Office {
      *   - `6` — экспресс-доставка силами продавца (ЕDBS)
      * 
      */
-    deliveryType?: OfficeDeliveryTypeEnum;
+    deliveryType?: OfficeDeliveryTypeEnum | undefined;
     /**
      * Признак того, что склад уже выбран продавцом
      */
-    selected?: boolean;
+    selected?: boolean | undefined;
 }
 
 

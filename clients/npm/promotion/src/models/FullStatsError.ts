@@ -30,11 +30,11 @@ export interface FullStatsError {
     /**
      * 
      */
-    errors?: Array<FullStatsErrorErrorsInner>;
+    errors?: Array<FullStatsErrorErrorsInner> | undefined;
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID внутреннего сервиса WB
      */
@@ -54,7 +54,7 @@ export interface FullStatsError {
     /**
      * Тип ошибки
      */
-    type?: string;
+    type?: string | undefined;
 }
 
 /**

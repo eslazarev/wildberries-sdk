@@ -30,7 +30,7 @@ export interface Response4XX {
     /**
      * Внутренний код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * ID запроса
      */

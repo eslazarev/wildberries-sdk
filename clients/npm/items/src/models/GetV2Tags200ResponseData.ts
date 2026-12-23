@@ -22,15 +22,15 @@ export interface GetV2Tags200ResponseData {
     /**
      * Числовой ID ярлыка
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Цвет ярлыка
      */
-    color?: string;
+    color?: string | undefined;
     /**
      * Имя ярлыка
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**

@@ -30,7 +30,7 @@ export interface GetV3DbwOrdersNew200Response {
     /**
      * Список новых сборочных заданий
      */
-    orders?: Array<OrderNewDBW>;
+    orders?: Array<OrderNewDBW> | undefined;
 }
 
 /**

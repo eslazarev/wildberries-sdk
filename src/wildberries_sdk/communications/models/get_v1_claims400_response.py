@@ -28,8 +28,8 @@ class GetV1Claims400Response(BaseModel):
     GetV1Claims400Response
     """ # noqa: E501
     title: Optional[StrictStr] = Field(default=None, description="ID ошибки", json_schema_extra={"examples": ["Invalid query params"]})
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки", json_schema_extra={"examples": ["Failed to deserialize query string: missing field `is_archive`"]})
-    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["e0aedc10-9789-49c1-9a83-d8422b4703dc"]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: Optional[StrictStr] = Field(default=None, description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
     __properties: ClassVar[List[str]] = ["title", "detail", "requestId"]
 
     model_config = ConfigDict(

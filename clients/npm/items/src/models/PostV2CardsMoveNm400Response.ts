@@ -43,14 +43,13 @@ export function PostV2CardsMoveNm400ResponseFromJSONTyped(json: any, ignoreDiscr
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponseIncorrectDate(json)) {
-        return ResponseIncorrectDateFromJSONTyped(json, true);
-    }
-    if (instanceOfResponseItemList(json)) {
-        return ResponseItemListFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponseIncorrectDate(json)) {
+            return ResponseIncorrectDateFromJSONTyped(json, true);
+        }
+        if (instanceOfResponseItemList(json)) {
+            return ResponseItemListFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function PostV2CardsMoveNm400ResponseToJSONTyped(value?: PostV2CardsMoveN
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponseIncorrectDate(value)) {
-        return ResponseIncorrectDateToJSON(value as ResponseIncorrectDate);
-    }
-    if (instanceOfResponseItemList(value)) {
-        return ResponseItemListToJSON(value as ResponseItemList);
+    if (typeof value === 'object') {
+        if (instanceOfResponseIncorrectDate(value)) {
+            return ResponseIncorrectDateToJSON(value as ResponseIncorrectDate);
+        }
+        if (instanceOfResponseItemList(value)) {
+            return ResponseItemListToJSON(value as ResponseItemList);
+        }
     }
     return {};
 }

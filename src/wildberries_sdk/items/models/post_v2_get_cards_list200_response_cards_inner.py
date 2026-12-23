@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from wildberries_sdk.items.models.post_v2_get_cards_list200_response_cards_inner_characteristics_inner import PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner
@@ -54,8 +55,8 @@ class PostV2GetCardsList200ResponseCardsInner(BaseModel):
     characteristics: Optional[List[PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner]] = Field(default=None, description="Характеристики")
     sizes: Optional[List[PostV2GetCardsList200ResponseCardsInnerSizesInner]] = Field(default=None, description="Размеры товара")
     tags: Optional[List[PostV2GetCardsList200ResponseCardsInnerTagsInner]] = Field(default=None, description="Ярлыки")
-    created_at: Optional[StrictStr] = Field(default=None, description="Дата и время создания", alias="createdAt")
-    updated_at: Optional[StrictStr] = Field(default=None, description="Дата и время изменения", alias="updatedAt")
+    created_at: Optional[datetime] = Field(default=None, description="Дата и время создания", alias="createdAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
+    updated_at: Optional[datetime] = Field(default=None, description="Дата и время обновления", alias="updatedAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
     __properties: ClassVar[List[str]] = ["nmID", "imtID", "nmUUID", "subjectID", "subjectName", "vendorCode", "brand", "title", "gtin", "description", "needKiz", "kizMarked", "photos", "video", "wholesale", "dimensions", "documents", "characteristics", "sizes", "tags", "createdAt", "updatedAt"]
 
     model_config = ConfigDict(

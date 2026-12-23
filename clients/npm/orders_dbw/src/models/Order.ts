@@ -74,7 +74,7 @@ export interface Order {
      */
     rid: string;
     /**
-     * Дата создания сборочного задания
+     * Дата и время создания
      */
     createdAt: Date;
     /**

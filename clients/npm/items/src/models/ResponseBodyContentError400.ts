@@ -20,21 +20,21 @@ import { mapValues } from '../runtime';
  */
 export interface ResponseBodyContentError400 {
     /**
-     * Данные ошибки
+     * Данные ответа
      */
-    data?: object | null;
+    data?: any | null | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: object | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

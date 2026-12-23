@@ -343,7 +343,7 @@ class PatchV1Claim400Response implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */

@@ -22,19 +22,19 @@ export interface GetV2DirectorySeasons200Response {
     /**
      * Массив значений для хар-ки Сезон
      */
-    data?: Array<string>;
+    data?: Array<string> | undefined;
     /**
      * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

@@ -38,7 +38,7 @@ export interface SellerNotificationsResponse {
     /**
      * 
      */
-    linkData?: SellerNotificationsResponseLinkData;
+    linkData?: SellerNotificationsResponseLinkData | undefined;
     /**
      * Текст уведомления
      */

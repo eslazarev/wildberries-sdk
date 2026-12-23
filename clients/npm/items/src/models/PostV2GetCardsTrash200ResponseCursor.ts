@@ -22,15 +22,15 @@ export interface PostV2GetCardsTrash200ResponseCursor {
     /**
      * Дата и время, с которых надо запрашивать следующий список карточек товаров
      */
-    trashedAt?: string;
+    trashedAt?: string | undefined;
     /**
      * Артикул WB, с которого надо запрашивать следующий список карточек товаров
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Количество возвращённых карточек товаров
      */
-    total?: number;
+    total?: number | undefined;
 }
 
 /**

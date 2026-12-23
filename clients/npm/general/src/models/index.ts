@@ -7,7 +7,6 @@ export * from './CreateInviteResponse';
 export * from './ErrorResponse';
 export * from './GetPing200Response';
 export * from './GetPing401Response';
-export * from './GetPing403Response';
 export * from './GetUsersResponse';
 export * from './GetUsersResponseUsersInner';
 export * from './GetUsersResponseUsersInnerInviteeInfo';

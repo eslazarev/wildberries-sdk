@@ -30,19 +30,19 @@ export interface GetV2ObjectCharcsSubjectId200Response {
     /**
      * Данные
      */
-    data?: Array<GetV2ObjectCharcsSubjectId200ResponseDataInner>;
+    data?: Array<GetV2ObjectCharcsSubjectId200ResponseDataInner> | undefined;
     /**
-     * Флаг наличия ошибки
+     * Флаг ошибки
      */
-    error?: boolean;
+    error?: boolean | undefined;
     /**
      * Описание ошибки
      */
-    errorText?: string;
+    errorText?: string | undefined;
     /**
      * Дополнительные ошибки
      */
-    additionalErrors?: string | null;
+    additionalErrors?: any | null | undefined;
 }
 
 /**

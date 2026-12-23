@@ -15,11 +15,11 @@ use serde::{Deserialize, Serialize};
 pub struct ApiError {
     /// Детали ошибки
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
-    pub detail: Option<serde_json::Value>,
+    pub detail: Option<String>,
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     /// Заголовок ошибки

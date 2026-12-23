@@ -35,27 +35,27 @@ import {
  */
 export interface GetV1SuppliesSupplyIdDiscrepanciesQuantity403Response {
     /**
-     * Краткое описание ошибки
+     * Заголовок ошибки
      */
     title: string;
     /**
-     * Подробное описание ошибки
+     * Детали ошибки
      */
     detail: string;
     /**
      * Внутренний код ошибки
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * ID запроса
      */
     requestId: string;
     /**
-     * Сервис, в котором произошла ошибка
+     * ID внутреннего сервиса WB
      */
     origin: string;
     /**
-     * HTTP-статус код
+     * HTTP статус-код
      */
     status: number;
     /**

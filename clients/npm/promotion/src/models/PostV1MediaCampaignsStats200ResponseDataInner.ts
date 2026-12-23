@@ -71,7 +71,7 @@ export interface PostV1MediaCampaignsStats200ResponseDataInner {
      * Возвращается для кампаний с оплатой CPM
      * 
      */
-    cpm?: string;
+    cpm?: string | undefined;
     /**
      * Тип оплаты:
      *   - `cpm` — за показы
@@ -98,7 +98,7 @@ export interface PostV1MediaCampaignsStats200ResponseDataInner {
     /**
      * 
      */
-    video?: VideoStats;
+    video?: VideoStats | undefined;
 }
 
 /**

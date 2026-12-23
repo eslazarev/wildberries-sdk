@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
+import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import type { V3ArchiveOrderCrossBorder } from './V3ArchiveOrderCrossBorder';
 import {
     V3ArchiveOrderCrossBorderFromJSON,
@@ -75,9 +75,9 @@ export interface V3ArchiveOrder {
      */
     colorCode: string | null;
     /**
-     * Дата создания заказа
+     * Дата и время создания
      */
-    createdAt: string;
+    createdAt: Date;
     /**
      * 
      */
@@ -194,7 +194,7 @@ export function V3ArchiveOrderFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'cargoType': json['cargoType'],
         'colorCode': json['colorCode'],
-        'createdAt': json['createdAt'],
+        'createdAt': (json['createdAt'] == null ? json['createdAt'] : parseDateTime(json['createdAt'])),
         'crossBorder': V3ArchiveOrderCrossBorderFromJSON(json['crossBorder']),
         'crossBorderType': json['crossBorderType'],
         'id': json['id'],
@@ -226,7 +226,7 @@ export function V3ArchiveOrderToJSONTyped(value?: V3ArchiveOrder | null, ignoreD
         
         'cargoType': value['cargoType'],
         'colorCode': value['colorCode'],
-        'createdAt': value['createdAt'],
+        'createdAt': value['createdAt'] == null ? value['createdAt'] : serializeDateTime(value['createdAt']),
         'crossBorder': V3ArchiveOrderCrossBorderToJSON(value['crossBorder']),
         'crossBorderType': value['crossBorderType'],
         'id': value['id'],

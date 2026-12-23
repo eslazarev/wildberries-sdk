@@ -22,48 +22,48 @@ export interface GoodHistory {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * ID размера. В методах Контента это поле `chrtID`
      */
-    sizeID?: number | null;
+    sizeID?: number | null | undefined;
     /**
      * Размер
      */
-    techSizeName?: string;
+    techSizeName?: string | undefined;
     /**
      * Цена
      */
-    price?: number | null;
+    price?: number | null | undefined;
     /**
      * Валюта, по стандарту ISO 4217
      */
-    currencyIsoCode4217?: string;
+    currencyIsoCode4217?: string | undefined;
     /**
      * Скидка, %
      */
-    discount?: number;
+    discount?: number | undefined;
     /**
      * Скидка WB Клуба, %
      */
-    clubDiscount?: number | null;
+    clubDiscount?: number | null | undefined;
     /**
      * Статус товара:
      *   * `2` — товар без ошибок, цена и/или скидка обновилась
      *   * `3` — есть ошибки, данные не обновились
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Описание ошибки. Например:
      *   - `New price is several times lower than the current price. Item has been moved to Price Quarantine` — ошибка возникает, если новая цена со скидкой меньше [порогового значения](https://seller.wildberries.ru/instructions/ru/ru/material/price-quarantine#2ef3641a-5165-41db-9ac7-e4374c9fc3f1). Вы можете изменить цену или скидку с помощью API либо вывести товар из карантина в [личном кабинете](https://seller.wildberries.ru/discount-and-prices/quarantine).
      * 
      */
-    errorText?: string | null;
+    errorText?: string | null | undefined;
 }
 
 /**

@@ -216,7 +216,7 @@ export interface PostV3DbsOrdersFinalPriceRequest {
     /**
      * 
      */
-    ordersRequestAPI?: OrdersRequestAPI;
+    ordersRequestAPI?: OrdersRequestAPI | undefined;
 }
 
 export interface PostV3DbsOrdersMetaCustomsDeclarationOperationRequest {
@@ -300,14 +300,14 @@ export interface PostV3DbsOrdersStatusReceiveRequest {
     /**
      * 
      */
-    apiOrdersCodeRequest?: ApiOrdersCodeRequest;
+    apiOrdersCodeRequest?: ApiOrdersCodeRequest | undefined;
 }
 
 export interface PostV3DbsOrdersStatusRejectRequest {
     /**
      * 
      */
-    apiOrdersCodeRequest?: ApiOrdersCodeRequest;
+    apiOrdersCodeRequest?: ApiOrdersCodeRequest | undefined;
 }
 
 export interface PostV3DbsOrdersStickersOperationRequest {
@@ -326,7 +326,7 @@ export interface PostV3DbsOrdersStickersOperationRequest {
     /**
      * 
      */
-    postV3DbsOrdersStickersRequest?: PostV3DbsOrdersStickersRequest;
+    postV3DbsOrdersStickersRequest?: PostV3DbsOrdersStickersRequest | undefined;
 }
 
 /**

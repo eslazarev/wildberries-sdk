@@ -22,26 +22,26 @@ export interface GetV1CalendarPromotions200ResponseDataPromotionsInner {
     /**
      * ID акции
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * Название акции
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Начало акции
      */
-    startDateTime?: Date;
+    startDateTime?: Date | undefined;
     /**
      * Конец акции
      */
-    endDateTime?: Date;
+    endDateTime?: Date | undefined;
     /**
      * Тип акции:
      *   - `regular` — акция
      *   - `auto` — автоакция
      * 
      */
-    type?: GetV1CalendarPromotions200ResponseDataPromotionsInnerTypeEnum;
+    type?: GetV1CalendarPromotions200ResponseDataPromotionsInnerTypeEnum | undefined;
 }
 
 

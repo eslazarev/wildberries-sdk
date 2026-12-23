@@ -22,7 +22,7 @@ export interface GetV1Feedback200ResponseDataAnswer {
     /**
      * Текст ответа
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Статус:
      *   - `none` — новый
@@ -31,14 +31,14 @@ export interface GetV1Feedback200ResponseDataAnswer {
      *   - `rejected` — ответ отклонён
      * 
      */
-    state?: string;
+    state?: string | undefined;
     /**
      * Можно ли отредактировать ответ:
      *   - `false` — нет
      *   - `true` — да
      * 
      */
-    editable?: boolean;
+    editable?: boolean | undefined;
 }
 
 /**

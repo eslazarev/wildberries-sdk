@@ -22,7 +22,7 @@ export interface V2GetConfigResponse {
     /**
      * Максимальная ставка для кампаний CPC в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    cpcMaxBid?: number;
+    cpcMaxBid?: number | undefined;
     /**
      * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для кампаний CPC
      */
@@ -30,7 +30,7 @@ export interface V2GetConfigResponse {
     /**
      * Максимальная ставка для кампаний CPM в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    cpmMaxBid?: number;
+    cpmMaxBid?: number | undefined;
     /**
      * Шаг ставки в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances) для CPM-кампаний
      */

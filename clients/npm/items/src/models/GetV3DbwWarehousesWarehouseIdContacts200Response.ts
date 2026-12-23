@@ -30,7 +30,7 @@ export interface GetV3DbwWarehousesWarehouseIdContacts200Response {
     /**
      * 
      */
-    contacts?: Array<GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner>;
+    contacts?: Array<GetV3DbwWarehousesWarehouseIdContacts200ResponseContactsInner> | undefined;
 }
 
 /**

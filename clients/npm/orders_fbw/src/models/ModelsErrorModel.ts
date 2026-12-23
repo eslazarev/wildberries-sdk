@@ -22,23 +22,23 @@ export interface ModelsErrorModel {
     /**
      * HTTP статус-код
      */
-    status?: number;
+    status?: number | undefined;
     /**
-     * ID ошибки
+     * Заголовок ошибки
      */
-    title?: string;
+    title?: string | undefined;
     /**
-     * Описание ошибки
+     * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
     /**
-     * Сервис, вернувший ошибку
+     * ID внутреннего сервиса WB
      */
-    origin?: string;
+    origin?: string | undefined;
 }
 
 /**

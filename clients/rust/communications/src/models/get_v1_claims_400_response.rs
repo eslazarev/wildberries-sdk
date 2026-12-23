@@ -16,7 +16,7 @@ pub struct GetV1Claims400Response {
     /// ID ошибки
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// Описание ошибки
+    /// Детали ошибки
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
     /// ID запроса

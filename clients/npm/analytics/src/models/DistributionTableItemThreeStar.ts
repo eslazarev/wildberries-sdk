@@ -26,7 +26,7 @@ export interface DistributionTableItemThreeStar {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
 }
 
 /**

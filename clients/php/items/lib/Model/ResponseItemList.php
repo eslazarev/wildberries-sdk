@@ -57,7 +57,7 @@ class ResponseItemList implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $openAPITypes = [
-        'data' => 'object',
+        'data' => 'mixed',
         'error' => 'bool',
         'error_text' => 'string',
         'additional_errors' => '\Wildberries\Sdk\Items\Model\ResponseItemListAdditionalErrors'
@@ -313,7 +313,7 @@ class ResponseItemList implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -323,7 +323,7 @@ class ResponseItemList implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param object|null $data Данные ответа
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */

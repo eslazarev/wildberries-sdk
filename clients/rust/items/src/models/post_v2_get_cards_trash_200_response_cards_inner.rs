@@ -44,9 +44,9 @@ pub struct PostV2GetCardsTrash200ResponseCardsInner {
     /// Характеристики
     #[serde(rename = "characteristics", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub characteristics: Option<Option<Vec<models::PostV2GetCardsList200ResponseCardsInnerCharacteristicsInner>>>,
-    /// Date and time the item was listed
+    /// Дата и время создания
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
-    pub created_at: Option<String>,
+    pub created_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     /// Дата и время помещения в корзину
     #[serde(rename = "trashedAt", skip_serializing_if = "Option::is_none")]
     pub trashed_at: Option<String>,

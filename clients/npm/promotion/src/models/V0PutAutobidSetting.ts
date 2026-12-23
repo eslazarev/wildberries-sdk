@@ -41,7 +41,7 @@ export interface V0PutAutobidSetting {
     /**
      * 
      */
-    positionRange?: V0AutobidPositionRangeRequest;
+    positionRange?: V0AutobidPositionRangeRequest | undefined;
     /**
      * Максимальная ставка за клик в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      * 
@@ -56,7 +56,7 @@ export interface V0PutAutobidSetting {
      * Чтобы получить минимально допустимое значение ставки, используйте метод получения [минимальных ставок для карточек товаров](./docs/openapi/promotion#tag/creatingCampaigns/operation/postV1BidsMin). В запросе укажите `"type":"search"`
      * 
      */
-    maxBid?: number;
+    maxBid?: number | undefined;
 }
 
 /**

@@ -376,7 +376,7 @@ class StocksWarehouseErrorInner implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets message
      *
-     * @param string $message Детали ошибки
+     * @param string $message Описание ошибки
      *
      * @return self
      */

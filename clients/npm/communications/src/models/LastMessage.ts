@@ -22,11 +22,11 @@ export interface LastMessage {
     /**
      * Текст сообщения
      */
-    text?: string;
+    text?: string | undefined;
     /**
      * Время сообщения
      */
-    addTimestamp?: number;
+    addTimestamp?: number | undefined;
 }
 
 /**

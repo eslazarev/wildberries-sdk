@@ -41,23 +41,23 @@ export interface GroupedHistoryRequest {
     /**
      * Список брендов для фильтрации
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
      * Список ID предметов для фильтрации
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
     /**
      * Список ID ярлыков для фильтрации
      */
-    tagIds?: Array<number>;
+    tagIds?: Array<number> | undefined;
     /**
      * Скрыть удалённые товары
      */
-    skipDeletedNm?: boolean;
+    skipDeletedNm?: boolean | undefined;
     /**
      * 
      */
-    aggregationLevel?: Level;
+    aggregationLevel?: Level | undefined;
 }
 
 

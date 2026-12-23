@@ -37,22 +37,22 @@ export interface GetV1Advert200Response {
     /**
      * ID медиакампании
      */
-    advertId?: number;
+    advertId?: number | undefined;
     /**
      * Название медиакампании
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Название бренда
      */
-    brand?: string;
+    brand?: string | undefined;
     /**
      * Тип медиакампании:
      * - `1` — размещение по дням
      * - `2` — размещение по просмотрам
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Статус медиакампании:
      *   - `1` — черновик
@@ -68,22 +68,22 @@ export interface GetV1Advert200Response {
      *   - `11` — пауза
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Время создания медиакампании
      */
-    createTime?: Date;
+    createTime?: Date | undefined;
     /**
      * 
      */
-    extended?: GetV1Advert200ResponseExtended;
+    extended?: GetV1Advert200ResponseExtended | undefined;
     /**
      * Информация о баннере.
      * <br>
      * Наличие в ответе тех или иных полей зависит от конфигурации медиакампании.
      * 
      */
-    items?: Array<GetV1Advert200ResponseItemsInner>;
+    items?: Array<GetV1Advert200ResponseItemsInner> | undefined;
 }
 
 /**

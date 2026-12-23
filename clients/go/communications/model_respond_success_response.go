@@ -21,7 +21,8 @@ var _ MappedNullable = &RespondSuccessResponse{}
 
 // RespondSuccessResponse struct for RespondSuccessResponse
 type RespondSuccessResponse struct {
-	Data map[string]interface{} `json:"data"`
+	// Данные ответа
+	Data interface{} `json:"data"`
 }
 
 type _RespondSuccessResponse RespondSuccessResponse
@@ -30,7 +31,7 @@ type _RespondSuccessResponse RespondSuccessResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRespondSuccessResponse(data map[string]interface{}) *RespondSuccessResponse {
+func NewRespondSuccessResponse(data interface{}) *RespondSuccessResponse {
 	this := RespondSuccessResponse{}
 	this.Data = data
 	return &this
@@ -45,9 +46,10 @@ func NewRespondSuccessResponseWithDefaults() *RespondSuccessResponse {
 }
 
 // GetData returns the Data field value
-func (o *RespondSuccessResponse) GetData() map[string]interface{} {
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *RespondSuccessResponse) GetData() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 
@@ -56,15 +58,16 @@ func (o *RespondSuccessResponse) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *RespondSuccessResponse) GetDataOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RespondSuccessResponse) GetDataOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Data) {
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // SetData sets field value
-func (o *RespondSuccessResponse) SetData(v map[string]interface{}) {
+func (o *RespondSuccessResponse) SetData(v interface{}) {
 	o.Data = v
 }
 
@@ -78,7 +81,9 @@ func (o RespondSuccessResponse) MarshalJSON() ([]byte, error) {
 
 func (o RespondSuccessResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["data"] = o.Data
+	if o.Data != nil {
+		toSerialize["data"] = o.Data
+	}
 	return toSerialize, nil
 }
 

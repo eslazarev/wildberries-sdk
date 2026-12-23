@@ -30,7 +30,7 @@ export interface ApiStatusSetResponse {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiBatchErrorResponse>;
+    errors?: Array<ApiBatchErrorResponse> | undefined;
     /**
      * Есть ли ошибки
      */

@@ -20,7 +20,6 @@ from wildberries_sdk.general.models.create_invite_response import CreateInviteRe
 from wildberries_sdk.general.models.error_response import ErrorResponse
 from wildberries_sdk.general.models.get_ping200_response import GetPing200Response
 from wildberries_sdk.general.models.get_ping401_response import GetPing401Response
-from wildberries_sdk.general.models.get_ping403_response import GetPing403Response
 from wildberries_sdk.general.models.get_users_response import GetUsersResponse
 from wildberries_sdk.general.models.get_users_response_users_inner import GetUsersResponseUsersInner
 from wildberries_sdk.general.models.get_users_response_users_inner_invitee_info import GetUsersResponseUsersInnerInviteeInfo

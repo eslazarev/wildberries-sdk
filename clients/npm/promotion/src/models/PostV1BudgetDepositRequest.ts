@@ -22,7 +22,7 @@ export interface PostV1BudgetDepositRequest {
     /**
      * Общая сумма пополнения бюджета в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    sum?: number;
+    sum?: number | undefined;
     /**
      * Сумма пополнения бюджета промо-бонусами.
      * <br>
@@ -38,14 +38,14 @@ export interface PostV1BudgetDepositRequest {
      *   - `1` — баланс
      * 
      */
-    cashbackSum?: number;
+    cashbackSum?: number | undefined;
     /**
      * Процент от суммы пополнения, который можно пополнить промо-бонусами. Нужно указать значение поля percent из ответа метода получения [баланса](./promotion#tag/finances/operation/getV1Balance)
      * <br>
      * Если вы указали `cashback_sum`, параметр `cashback_percent` становится обязательным
      * 
      */
-    cashbackPercent?: number;
+    cashbackPercent?: number | undefined;
     /**
      * Тип источника пополнения:
      * - `0` — Счёт
@@ -53,11 +53,11 @@ export interface PostV1BudgetDepositRequest {
      * - `3` — Бонусы
      * 
      */
-    type?: number;
+    type?: number | undefined;
     /**
      * Флаг возврата ответа (`true` — в ответе вернется обновлённый размер бюджета кампании, `false` или не указать параметр вообще — не вернётся.)
      */
-    _return?: boolean;
+    _return?: boolean | undefined;
 }
 
 /**

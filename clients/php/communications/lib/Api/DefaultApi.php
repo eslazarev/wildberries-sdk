@@ -213,7 +213,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\DeleteV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\DeleteV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function deleteV1Pins($request_body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['deleteV1Pins'][0])
     {
@@ -237,7 +237,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\DeleteV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\DeleteV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteV1PinsWithHttpInfo($request_body, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['deleteV1Pins'][0])
     {
@@ -294,7 +294,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -363,7 +363,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -638,7 +638,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\GetV1Claims200Response|\Wildberries\Sdk\Communications\Model\GetV1Claims400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\GetV1Claims200Response|\Wildberries\Sdk\Communications\Model\GetV1Claims400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Claims($is_archive, $id = null, $limit = 50, $offset = 0, $nm_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Claims'][0])
     {
@@ -666,7 +666,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Claims200Response|\Wildberries\Sdk\Communications\Model\GetV1Claims400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Claims200Response|\Wildberries\Sdk\Communications\Model\GetV1Claims400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1ClaimsWithHttpInfo($is_archive, $id = null, $limit = 50, $offset = 0, $nm_id = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Claims'][0])
     {
@@ -723,7 +723,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -792,7 +792,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1120,7 +1120,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\GetV1Feedback200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\GetV1Feedback200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Feedback($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Feedback'][0])
     {
@@ -1145,7 +1145,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Feedback200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Feedback200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1FeedbackWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Feedback'][0])
     {
@@ -1196,7 +1196,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -1263,7 +1263,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3804,7 +3804,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\GetV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\GetV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1Pins($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, $next = null, $limit = 500, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Pins'][0])
     {
@@ -3836,7 +3836,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\GetV1Pins200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsWithHttpInfo($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, $next = null, $limit = 500, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1Pins'][0])
     {
@@ -3893,7 +3893,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -3962,7 +3962,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4335,7 +4335,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\GetV1PinsCount200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\GetV1PinsCount200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1PinsCount($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsCount'][0])
     {
@@ -4365,7 +4365,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\GetV1PinsCount200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\GetV1PinsCount200Response|\Wildberries\Sdk\Communications\Model\RespondResultErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsCountWithHttpInfo($state = null, $pin_on = null, $imt_id = null, $nm_id = null, $feedback_id = null, $date_from = null, $date_to = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsCount'][0])
     {
@@ -4422,7 +4422,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -4491,7 +4491,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4828,7 +4828,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\GetV1PinsLimits200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\GetV1PinsLimits200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1PinsLimits(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsLimits'][0])
     {
@@ -4851,7 +4851,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\GetV1PinsLimits200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\GetV1PinsLimits200Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1PinsLimitsWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1PinsLimits'][0])
     {
@@ -4902,7 +4902,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -4963,7 +4963,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7000,7 +7000,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\ChatsResponse|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\ChatsResponse|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1SellerChats(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerChats'][0])
     {
@@ -7023,7 +7023,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\ChatsResponse|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\ChatsResponse|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerChatsWithHttpInfo(?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerChats'][0])
     {
@@ -7074,7 +7074,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -7135,7 +7135,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7382,7 +7382,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId202Response|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId451Response
+     * @return \SplFileObject|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId202Response|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId451Response
      */
     public function getV1SellerDownloadId($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerDownloadId'][0])
     {
@@ -7406,7 +7406,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId202Response|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId451Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId202Response|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1SellerDownloadId451Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerDownloadIdWithHttpInfo($id, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerDownloadId'][0])
     {
@@ -7469,7 +7469,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -7552,7 +7552,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7825,7 +7825,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\EventsResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\EventsResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function getV1SellerEvents($next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerEvents'][0])
     {
@@ -7849,7 +7849,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\EventsResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\EventsResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function getV1SellerEventsWithHttpInfo($next = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['getV1SellerEvents'][0])
     {
@@ -7906,7 +7906,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -7975,7 +7975,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8318,7 +8318,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -8650,7 +8650,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9440,7 +9440,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -9697,7 +9697,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\PatchV1Questions200Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\PatchV1Questions200Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function postV1FeedbacksOrderReturn($post_v1_feedbacks_order_return_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1FeedbacksOrderReturn'][0])
     {
@@ -9722,7 +9722,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\PatchV1Questions200Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\PatchV1Questions200Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\ResponseFeedbackQuestionErr|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1FeedbacksOrderReturnWithHttpInfo($post_v1_feedbacks_order_return_request, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1FeedbacksOrderReturn'][0])
     {
@@ -9779,7 +9779,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -9854,7 +9854,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -10560,7 +10560,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Wildberries\Sdk\Communications\Model\MessageResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
+     * @return \Wildberries\Sdk\Communications\Model\MessageResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response
      */
     public function postV1SellerMessage($reply_sign, $message = null, $file = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1SellerMessage'][0])
     {
@@ -10586,7 +10586,7 @@ class DefaultApi
      *
      * @throws \Wildberries\Sdk\Communications\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Wildberries\Sdk\Communications\Model\MessageResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Wildberries\Sdk\Communications\Model\MessageResponse|\Wildberries\Sdk\Communications\Model\GetV1SellerEvents400Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions402Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response|\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function postV1SellerMessageWithHttpInfo($reply_sign, $message = null, $file = null, ?int $hostIndex = null, array $variables = [], string $contentType = self::contentTypes['postV1SellerMessage'][0])
     {
@@ -10643,7 +10643,7 @@ class DefaultApi
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $request,
                         $response,
                     );
@@ -10712,7 +10712,7 @@ class DefaultApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Wildberries\Sdk\Communications\Model\PostV1FeedbacksAnswer403Response',
+                        '\Wildberries\Sdk\Communications\Model\GetV1NewFeedbacksQuestions401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -124,6 +124,7 @@ print(feedbacks)
 - `items.DefaultApi.get_v2_quarantine_goods` — `GET /api/v2/quarantine/goods` — Получить товары в карантине
 - `items.DefaultApi.get_v2_tags` — `GET /content/v2/tags` — Список ярлыков
 - `items.DefaultApi.get_v3_dbw_warehouses_warehouse_id_contacts` — `GET /api/v3/dbw/warehouses/{warehouseId}/contacts` — Список контактов
+- `items.DefaultApi.get_v3_media_task_id_status` — `GET /api/content/v3/media/{taskId}/status` — Проверить статус загрузки медиафайлов
 - `items.DefaultApi.get_v3_offices` — `GET /api/v3/offices` — Получить список складов WB
 - `items.DefaultApi.get_v3_warehouses` — `GET /api/v3/warehouses` — Получить список складов продавца
 - `items.DefaultApi.patch_v2_tag_id` — `PATCH /content/v2/tag/{id}` — Изменение ярлыка

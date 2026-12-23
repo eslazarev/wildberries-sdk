@@ -30,7 +30,7 @@ export interface RatesBoxResponse {
     /**
      * 
      */
-    response?: ModelsRatesBoxResponse;
+    response?: ModelsRatesBoxResponse | undefined;
 }
 
 /**

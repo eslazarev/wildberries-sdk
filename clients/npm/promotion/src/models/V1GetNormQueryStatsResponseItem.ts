@@ -38,7 +38,7 @@ export interface V1GetNormQueryStatsResponseItem {
     /**
      * Статистика с детализацией по дням
      */
-    dailyStats?: Array<V1GetNormQueryStatsResponseItemDailyStat>;
+    dailyStats?: Array<V1GetNormQueryStatsResponseItemDailyStat> | undefined;
 }
 
 /**

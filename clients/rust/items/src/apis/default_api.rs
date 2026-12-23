@@ -61,7 +61,7 @@ pub enum DeleteV3WarehousesWarehouseIdError {
 pub enum GetV1BrandsError {
     Status400(models::BrandsResponseError),
     Status401(models::GetV2ObjectParentAll401Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status404(models::BrandsResponseError),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -249,7 +249,7 @@ pub enum GetV2ListGoodsSizeNmError {
 #[serde(untagged)]
 pub enum GetV2ObjectAllError {
     Status401(models::GetV2ObjectParentAll401Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
 }
@@ -308,6 +308,17 @@ pub enum GetV3DbwWarehousesWarehouseIdContactsError {
     Status401(models::GetV2ObjectParentAll401Response),
     Status402(models::GetV2Tags402Response),
     Status403(models::Error),
+    Status429(models::GetV2ObjectParentAll401Response),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`get_v3_media_task_id_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetV3MediaTaskIdStatusError {
+    Status401(models::GetV2ObjectParentAll401Response),
+    Status403(models::Response4Xx),
+    Status404(models::MediaErrors),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
 }
@@ -461,7 +472,7 @@ pub enum PostV2CardsUploadError {
     Status400(models::ResponseBodyContentError400),
     Status401(models::GetV2ObjectParentAll401Response),
     Status402(models::GetV2Tags402Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status413(models::PostV2CardsUpdate413Response),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -474,7 +485,7 @@ pub enum PostV2CardsUploadAddError {
     Status400(models::ResponseBodyContentError400),
     Status401(models::GetV2ObjectParentAll401Response),
     Status402(models::GetV2Tags402Response),
-    Status403(models::GetV2ObjectAll403Response),
+    Status403(models::GetV2ObjectParentAll401Response),
     Status413(models::PostV2CardsUpdate413Response),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
@@ -603,7 +614,6 @@ pub enum PostV3MediaSaveError {
     Status402(models::GetV2Tags402Response),
     Status403(models::MediaErrors),
     Status409(models::MediaErrors),
-    Status422(models::MediaErrors),
     Status429(models::GetV2ObjectParentAll401Response),
     UnknownValue(serde_json::Value),
 }
@@ -1938,6 +1948,51 @@ pub async fn get_v3_dbw_warehouses_warehouse_id_contacts(configuration: &configu
     }
 }
 
+///  <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену,          <strong>Базовому</strong> токену <strong>с секретом</strong> </div>  Метод возвращает статус загрузки медиафайлов. <br><br> Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `\"status\":\"success\"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше. <br><br> Статус может быть только `success`.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 200 запросов | 300 мс | 5 запросов | </div> 
+pub async fn get_v3_media_task_id_status(configuration: &configuration::Configuration, task_id: &str) -> Result<models::GetV3MediaTaskIdStatus200Response, Error<GetV3MediaTaskIdStatusError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_task_id = task_id;
+
+    let uri_str = format!("{}/api/content/v3/media/{taskId}/status", configuration.base_path, taskId=crate::apis::urlencode(p_path_task_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref apikey) = configuration.api_key {
+        let key = apikey.key.clone();
+        let value = match apikey.prefix {
+            Some(ref prefix) => format!("{} {}", prefix, key),
+            None => key,
+        };
+        req_builder = req_builder.header("Authorization", value);
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::GetV3MediaTaskIdStatus200Response`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::GetV3MediaTaskIdStatus200Response`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<GetV3MediaTaskIdStatusError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
 /// Метод возвращает список складов WB для привязки к складу продавца при его [создании](/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>складов продавца</strong>:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 300 запросов | 200 мс | 20 запросов |  Один запрос с кодами ответов <code>4XX</code> учитывается как 10 запросов.  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Маркетплейса</strong>.  </div> 
 pub async fn get_v3_offices(configuration: &configuration::Configuration, ) -> Result<Vec<models::Office>, Error<GetV3OfficesError>> {
 
@@ -2957,8 +3012,8 @@ pub async fn post_v2_upload_task_size(configuration: &configuration::Configurati
     }
 }
 
-/// Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
-pub async fn post_v3_media_file(configuration: &configuration::Configuration, x_nm_id: &str, x_photo_number: i32, uploadfile: Option<std::path::PathBuf>) -> Result<models::PostV3MediaFile200Response, Error<PostV3MediaFileError>> {
+/// Метод загружает и добавляет один медиафайл к карточке товара.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+pub async fn post_v3_media_file(configuration: &configuration::Configuration, x_nm_id: &str, x_photo_number: i32, uploadfile: std::path::PathBuf) -> Result<models::PostV3MediaFile200Response, Error<PostV3MediaFileError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_header_x_nm_id = x_nm_id;
     let p_header_x_photo_number = x_photo_number;
@@ -2981,13 +3036,11 @@ pub async fn post_v3_media_file(configuration: &configuration::Configuration, x_
         req_builder = req_builder.header("Authorization", value);
     };
     let mut multipart_form = reqwest::multipart::Form::new();
-    if let Some(ref param_value) = p_form_uploadfile {
-                let file = TokioFile::open(param_value).await?;
-                let stream = FramedRead::new(file, BytesCodec::new());
-                let file_name = param_value.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                let file_part = reqwest::multipart::Part::stream(reqwest::Body::wrap_stream(stream)).file_name(file_name);
-                multipart_form = multipart_form.part("uploadfile", file_part);
-    }
+    let file = TokioFile::open(&p_form_uploadfile).await?;
+    let stream = FramedRead::new(file, BytesCodec::new());
+    let file_name = p_form_uploadfile.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+    let file_part = reqwest::multipart::Part::stream(reqwest::Body::wrap_stream(stream)).file_name(file_name);
+    multipart_form = multipart_form.part("uploadfile", file_part);
     req_builder = req_builder.multipart(multipart_form);
 
     let req = req_builder.build()?;
@@ -3015,7 +3068,7 @@ pub async fn post_v3_media_file(configuration: &configuration::Configuration, x_
     }
 }
 
-/// Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700×900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для всех методов <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
+/// Метод загружает набор медиафайлов в карточку товара через указание ссылок в запросе.  <div class=\"description_important\">   Новые медиафайлы полностью заменяют старые. Чтобы добавить новые медиафайлы, укажите в запросе ссылки одновременно на новые и старые медиафайлы. </div>  Требования к ссылкам:   * для доступа к файлу по ссылке не нужна авторизация   * ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной. <br>   Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, **Google Drive**, который формирует ссылки только на предпросмотр файла либо на служебные страницы.  Требования к изображениям:   * максимум изображений для одной карточки товара — 30   * минимальное разрешение — 700x900 px   * максимальный размер — 32 Мб   * минимальное качество — 65%   * форматы — JPG, PNG, BMP, GIF (статичные), WebP  Требования к видео:   * максимум одно видео для одной карточки товара   * максимальный размер — 50 Мб   * форматы — MOV, MP4  Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца для обоих методов загрузки <strong>Медиафайлов</strong>:   | Тип | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | --- | | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Сервисный | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый с секретом | 1 мин | 100 запросов | 600 мс | 5 запросов | | Базовый | 1 ч | 2 запроса | 30 мин | 1 запрос |  <hr>  В <a href='/sandbox'>песочнице</a> — максимум 1 запрос в секунду суммарно для всех методов <strong>Контента</strong>.  </div> 
 pub async fn post_v3_media_save(configuration: &configuration::Configuration, post_v3_media_save_request: models::PostV3MediaSaveRequest) -> Result<models::PostV3MediaFile200Response, Error<PostV3MediaSaveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_post_v3_media_save_request = post_v3_media_save_request;

@@ -14,18 +14,18 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostV3MediaSaveRequest {
     /// Артикул WB
-    #[serde(rename = "nmId", skip_serializing_if = "Option::is_none")]
-    pub nm_id: Option<i32>,
-    /// Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<Vec<String>>,
+    #[serde(rename = "nmId")]
+    pub nm_id: i32,
+    /// Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива 
+    #[serde(rename = "data")]
+    pub data: Vec<String>,
 }
 
 impl PostV3MediaSaveRequest {
-    pub fn new() -> PostV3MediaSaveRequest {
+    pub fn new(nm_id: i32, data: Vec<String>) -> PostV3MediaSaveRequest {
         PostV3MediaSaveRequest {
-            nm_id: None,
-            data: None,
+            nm_id,
+            data,
         }
     }
 }

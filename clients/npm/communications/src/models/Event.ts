@@ -59,11 +59,11 @@ export interface Event {
      * - `true` — чат новый
      * 
      */
-    isNewChat?: boolean;
+    isNewChat?: boolean | undefined;
     /**
      * 
      */
-    message?: EventMessage;
+    message?: EventMessage | undefined;
     /**
      * Источник отправки сообщения:
      * - `seller-portal` — портал продавцов
@@ -74,28 +74,28 @@ export interface Event {
      * - `android` — операционная система **Android** от **Google**
      * 
      */
-    source?: string;
+    source?: string | undefined;
     /**
      * Время появления события на сервере. Формат Unix timestamp
      */
-    addTimestamp?: number;
+    addTimestamp?: number | undefined;
     /**
      * Время появления события на сервере в UTC
      */
-    addTime?: string;
+    addTime?: string | undefined;
     /**
      * Подпись чата. Доступна только при `"isNewChat": true`. Требуется при [отправке сообщения](./customer-communication#tag/buyersChat/operation/postV1SellerMessage)
      * 
      */
-    replySign?: string;
+    replySign?: string | undefined;
     /**
      * 
      */
-    sender?: Sender;
+    sender?: Sender | undefined;
     /**
      * Имя покупателя
      */
-    clientName?: string;
+    clientName?: string | undefined;
 }
 
 

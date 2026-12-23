@@ -30,11 +30,11 @@ export interface EventMessage {
     /**
      * 
      */
-    attachments?: EventAttachments;
+    attachments?: EventAttachments | undefined;
     /**
      * Текст сообщения
      */
-    text?: string;
+    text?: string | undefined;
 }
 
 /**

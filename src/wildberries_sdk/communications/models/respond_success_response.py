@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,7 +27,7 @@ class RespondSuccessResponse(BaseModel):
     """
     RespondSuccessResponse
     """ # noqa: E501
-    data: Dict[str, Any]
+    data: Optional[Any] = Field(description="Данные ответа")
     __properties: ClassVar[List[str]] = ["data"]
 
     model_config = ConfigDict(
@@ -69,6 +69,11 @@ class RespondSuccessResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if data (nullable) is None
+        # and model_fields_set contains the field
+        if self.data is None and "data" in self.model_fields_set:
+            _dict['data'] = None
+
         return _dict
 
     @classmethod

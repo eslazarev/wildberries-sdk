@@ -22,22 +22,22 @@ export interface PostV2CardsUploadRequestInnerVariantsInnerSizesInner {
     /**
      * Размер товара (например, XL, 45)
      */
-    techSize?: string;
+    techSize?: string | undefined;
     /**
      * Российский размер товара
      */
-    wbSize?: string;
+    wbSize?: string | undefined;
     /**
      * Цена товара
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Массив баркодов для размера. <br>
      * Если не указать, сгенерируется автоматически. <br>
      * Позволяет связать несколько баркодов с одним размером, например, для разных партий товара
      * 
      */
-    skus?: Array<string>;
+    skus?: Array<string> | undefined;
 }
 
 /**

@@ -43,14 +43,13 @@ export function GetV1SupplierOrders400ResponseFromJSONTyped(json: any, ignoreDis
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfResponseErrorStatistics(json)) {
-        return ResponseErrorStatisticsFromJSONTyped(json, true);
-    }
-    if (instanceOfResponseErrorStatistics2(json)) {
-        return ResponseErrorStatistics2FromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfResponseErrorStatistics(json)) {
+            return ResponseErrorStatisticsFromJSONTyped(json, true);
+        }
+        if (instanceOfResponseErrorStatistics2(json)) {
+            return ResponseErrorStatistics2FromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function GetV1SupplierOrders400ResponseToJSONTyped(value?: GetV1SupplierO
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfResponseErrorStatistics(value)) {
-        return ResponseErrorStatisticsToJSON(value as ResponseErrorStatistics);
-    }
-    if (instanceOfResponseErrorStatistics2(value)) {
-        return ResponseErrorStatistics2ToJSON(value as ResponseErrorStatistics2);
+    if (typeof value === 'object') {
+        if (instanceOfResponseErrorStatistics(value)) {
+            return ResponseErrorStatisticsToJSON(value as ResponseErrorStatistics);
+        }
+        if (instanceOfResponseErrorStatistics2(value)) {
+            return ResponseErrorStatistics2ToJSON(value as ResponseErrorStatistics2);
+        }
     }
     return {};
 }

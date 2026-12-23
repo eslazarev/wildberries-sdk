@@ -22,11 +22,11 @@ export interface ResponseWithReturn {
     /**
      * Размер обновлённого бюджета
      */
-    total?: number;
+    total?: number | undefined;
     /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    currency?: string;
+    currency?: string | undefined;
 }
 
 /**

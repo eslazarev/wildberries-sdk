@@ -25,10 +25,10 @@ pub struct ArhiveOrderError400 {
     /// ID внутреннего сервиса WB
     #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
-    /// HTTP статус-код ответа
+    /// HTTP статус-код
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<i32>,
     /// Заголовок ошибки

@@ -30,7 +30,7 @@ export interface Model409SupplyDeliverErrorData {
     /**
      * Сборочные задания, идентификаторы маркировки которых не прошли или ещё не завершили проверку
      */
-    orders?: Array<Model409SupplyDeliverErrorDataOrdersInner>;
+    orders?: Array<Model409SupplyDeliverErrorDataOrdersInner> | undefined;
 }
 
 /**

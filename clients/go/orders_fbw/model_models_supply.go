@@ -35,10 +35,9 @@ type ModelsSupply struct {
 	FactDate NullableString `json:"factDate,omitempty"`
 	// Дата изменения поставки
 	UpdatedDate NullableString `json:"updatedDate,omitempty"`
-	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
 	StatusID int32 `json:"statusID"`
 	// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-	BoxTypeID interface{} `json:"boxTypeID"`
+	BoxTypeID int32 `json:"boxTypeID"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
 	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
 }
@@ -49,7 +48,7 @@ type _ModelsSupply ModelsSupply
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModelsSupply(phone string, preorderID int32, statusID int32, boxTypeID interface{}) *ModelsSupply {
+func NewModelsSupply(phone string, preorderID int32, statusID int32, boxTypeID int32) *ModelsSupply {
 	this := ModelsSupply{}
 	this.Phone = phone
 	this.PreorderID = preorderID
@@ -339,10 +338,9 @@ func (o *ModelsSupply) SetStatusID(v int32) {
 }
 
 // GetBoxTypeID returns the BoxTypeID field value
-// If the value is explicit nil, the zero value for interface{} will be returned
-func (o *ModelsSupply) GetBoxTypeID() interface{} {
+func (o *ModelsSupply) GetBoxTypeID() int32 {
 	if o == nil {
-		var ret interface{}
+		var ret int32
 		return ret
 	}
 
@@ -351,16 +349,15 @@ func (o *ModelsSupply) GetBoxTypeID() interface{} {
 
 // GetBoxTypeIDOk returns a tuple with the BoxTypeID field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ModelsSupply) GetBoxTypeIDOk() (*interface{}, bool) {
-	if o == nil || IsNil(o.BoxTypeID) {
+func (o *ModelsSupply) GetBoxTypeIDOk() (*int32, bool) {
+	if o == nil {
 		return nil, false
 	}
 	return &o.BoxTypeID, true
 }
 
 // SetBoxTypeID sets field value
-func (o *ModelsSupply) SetBoxTypeID(v interface{}) {
+func (o *ModelsSupply) SetBoxTypeID(v int32) {
 	o.BoxTypeID = v
 }
 
@@ -424,9 +421,7 @@ func (o ModelsSupply) ToMap() (map[string]interface{}, error) {
 		toSerialize["updatedDate"] = o.UpdatedDate.Get()
 	}
 	toSerialize["statusID"] = o.StatusID
-	if o.BoxTypeID != nil {
-		toSerialize["boxTypeID"] = o.BoxTypeID
-	}
+	toSerialize["boxTypeID"] = o.BoxTypeID
 	if !IsNil(o.IsBoxOnPallet) {
 		toSerialize["isBoxOnPallet"] = o.IsBoxOnPallet
 	}

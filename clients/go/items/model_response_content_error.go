@@ -19,14 +19,14 @@ var _ MappedNullable = &ResponseContentError{}
 
 // ResponseContentError struct for ResponseContentError
 type ResponseContentError struct {
-	// Данные ошибки
-	Data map[string]interface{} `json:"data,omitempty"`
+	// Данные ответа
+	Data interface{} `json:"data,omitempty"`
 	// Флаг ошибки
 	Error *bool `json:"error,omitempty"`
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 	// Дополнительные ошибки
-	AdditionalErrors NullableString `json:"additionalErrors,omitempty"`
+	AdditionalErrors interface{} `json:"additionalErrors,omitempty"`
 }
 
 // NewResponseContentError instantiates a new ResponseContentError object
@@ -47,9 +47,9 @@ func NewResponseContentErrorWithDefaults() *ResponseContentError {
 }
 
 // GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ResponseContentError) GetData() map[string]interface{} {
+func (o *ResponseContentError) GetData() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -58,11 +58,11 @@ func (o *ResponseContentError) GetData() map[string]interface{} {
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ResponseContentError) GetDataOk() (map[string]interface{}, bool) {
+func (o *ResponseContentError) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -74,8 +74,8 @@ func (o *ResponseContentError) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *ResponseContentError) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *ResponseContentError) SetData(v interface{}) {
 	o.Data = v
 }
 
@@ -144,45 +144,36 @@ func (o *ResponseContentError) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ResponseContentError) GetAdditionalErrors() string {
-	if o == nil || IsNil(o.AdditionalErrors.Get()) {
-		var ret string
+func (o *ResponseContentError) GetAdditionalErrors() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.AdditionalErrors.Get()
+	return o.AdditionalErrors
 }
 
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ResponseContentError) GetAdditionalErrorsOk() (*string, bool) {
-	if o == nil {
+func (o *ResponseContentError) GetAdditionalErrorsOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.AdditionalErrors) {
 		return nil, false
 	}
-	return o.AdditionalErrors.Get(), o.AdditionalErrors.IsSet()
+	return &o.AdditionalErrors, true
 }
 
 // HasAdditionalErrors returns a boolean if a field has been set.
 func (o *ResponseContentError) HasAdditionalErrors() bool {
-	if o != nil && o.AdditionalErrors.IsSet() {
+	if o != nil && !IsNil(o.AdditionalErrors) {
 		return true
 	}
 
 	return false
 }
 
-// SetAdditionalErrors gets a reference to the given NullableString and assigns it to the AdditionalErrors field.
-func (o *ResponseContentError) SetAdditionalErrors(v string) {
-	o.AdditionalErrors.Set(&v)
-}
-// SetAdditionalErrorsNil sets the value for AdditionalErrors to be an explicit nil
-func (o *ResponseContentError) SetAdditionalErrorsNil() {
-	o.AdditionalErrors.Set(nil)
-}
-
-// UnsetAdditionalErrors ensures that no value is present for AdditionalErrors, not even an explicit nil
-func (o *ResponseContentError) UnsetAdditionalErrors() {
-	o.AdditionalErrors.Unset()
+// SetAdditionalErrors gets a reference to the given interface{} and assigns it to the AdditionalErrors field.
+func (o *ResponseContentError) SetAdditionalErrors(v interface{}) {
+	o.AdditionalErrors = v
 }
 
 func (o ResponseContentError) MarshalJSON() ([]byte, error) {
@@ -204,8 +195,8 @@ func (o ResponseContentError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ErrorText) {
 		toSerialize["errorText"] = o.ErrorText
 	}
-	if o.AdditionalErrors.IsSet() {
-		toSerialize["additionalErrors"] = o.AdditionalErrors.Get()
+	if o.AdditionalErrors != nil {
+		toSerialize["additionalErrors"] = o.AdditionalErrors
 	}
 	return toSerialize, nil
 }

@@ -29,8 +29,8 @@ class GetV1Feedback200Response(BaseModel):
     GetV1Feedback200Response
     """ # noqa: E501
     data: Optional[GetV1Feedback200ResponseData] = None
-    error: Optional[StrictBool] = Field(default=None, description="Есть ли ошибка")
-    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText")
+    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText", json_schema_extra={"examples": ["Error text"]})
     additional_errors: Optional[List[StrictStr]] = Field(default=None, description="Дополнительные ошибки", alias="additionalErrors")
     __properties: ClassVar[List[str]] = ["data", "error", "errorText", "additionalErrors"]
 

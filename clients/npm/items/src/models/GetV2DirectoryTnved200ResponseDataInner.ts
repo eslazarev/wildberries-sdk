@@ -22,13 +22,13 @@ export interface GetV2DirectoryTnved200ResponseDataInner {
     /**
      * Код ТН ВЭД
      */
-    tnved?: string;
+    tnved?: string | undefined;
     /**
      * - `true` — код маркировки [Честного знака](https://честныйзнак.рф/) требуется
      * - `false` — код маркировки [Честного знака](https://честныйзнак.рф/) не требуется
      * 
      */
-    isKiz?: boolean;
+    isKiz?: boolean | undefined;
 }
 
 /**

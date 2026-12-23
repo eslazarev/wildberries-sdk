@@ -68,7 +68,7 @@ class ModelsDraftCreateResponse implements ModelInterface, ArrayAccess, \JsonSer
      * @psalm-var array<string, string|null>
      */
     protected static $openAPIFormats = [
-        'draft_id' => null
+        'draft_id' => 'uuid'
     ];
 
     /**
@@ -305,7 +305,7 @@ class ModelsDraftCreateResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets draft_id
      *
-     * @param string $draft_id ID черновика
+     * @param string $draft_id ID черновика поставки
      *
      * @return self
      */

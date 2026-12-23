@@ -30,7 +30,7 @@ export interface PostV3StocksWarehouseId200Response {
     /**
      * 
      */
-    stocks?: Array<PostV3StocksWarehouseId200ResponseStocksInner>;
+    stocks?: Array<PostV3StocksWarehouseId200ResponseStocksInner> | undefined;
 }
 
 /**

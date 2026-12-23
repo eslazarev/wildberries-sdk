@@ -12,6 +12,8 @@ package items
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the PostV3MediaSaveRequest type satisfies the MappedNullable interface at compile time
@@ -20,17 +22,21 @@ var _ MappedNullable = &PostV3MediaSaveRequest{}
 // PostV3MediaSaveRequest struct for PostV3MediaSaveRequest
 type PostV3MediaSaveRequest struct {
 	// Артикул WB
-	NmId *int32 `json:"nmId,omitempty"`
-	// Ссылки на изображения в том порядке, в котором они будут в карточке товара, и на видео, на любой позиции массива
-	Data []string `json:"data,omitempty"`
+	NmId int32 `json:"nmId"`
+	// Список ссылок:   - на изображения — в том порядке, в котором они будут в карточке товара   - на видео — на любой позиции массива 
+	Data []string `json:"data"`
 }
+
+type _PostV3MediaSaveRequest PostV3MediaSaveRequest
 
 // NewPostV3MediaSaveRequest instantiates a new PostV3MediaSaveRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3MediaSaveRequest() *PostV3MediaSaveRequest {
+func NewPostV3MediaSaveRequest(nmId int32, data []string) *PostV3MediaSaveRequest {
 	this := PostV3MediaSaveRequest{}
+	this.NmId = nmId
+	this.Data = data
 	return &this
 }
 
@@ -42,66 +48,50 @@ func NewPostV3MediaSaveRequestWithDefaults() *PostV3MediaSaveRequest {
 	return &this
 }
 
-// GetNmId returns the NmId field value if set, zero value otherwise.
+// GetNmId returns the NmId field value
 func (o *PostV3MediaSaveRequest) GetNmId() int32 {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.NmId
+
+	return o.NmId
 }
 
-// GetNmIdOk returns a tuple with the NmId field value if set, nil otherwise
+// GetNmIdOk returns a tuple with the NmId field value
 // and a boolean to check if the value has been set.
 func (o *PostV3MediaSaveRequest) GetNmIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.NmId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.NmId, true
+	return &o.NmId, true
 }
 
-// HasNmId returns a boolean if a field has been set.
-func (o *PostV3MediaSaveRequest) HasNmId() bool {
-	if o != nil && !IsNil(o.NmId) {
-		return true
-	}
-
-	return false
-}
-
-// SetNmId gets a reference to the given int32 and assigns it to the NmId field.
+// SetNmId sets field value
 func (o *PostV3MediaSaveRequest) SetNmId(v int32) {
-	o.NmId = &v
+	o.NmId = v
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
+// GetData returns the Data field value
 func (o *PostV3MediaSaveRequest) GetData() []string {
-	if o == nil || IsNil(o.Data) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Data
 }
 
-// GetDataOk returns a tuple with the Data field value if set, nil otherwise
+// GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
 func (o *PostV3MediaSaveRequest) GetDataOk() ([]string, bool) {
-	if o == nil || IsNil(o.Data) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Data, true
 }
 
-// HasData returns a boolean if a field has been set.
-func (o *PostV3MediaSaveRequest) HasData() bool {
-	if o != nil && !IsNil(o.Data) {
-		return true
-	}
-
-	return false
-}
-
-// SetData gets a reference to the given []string and assigns it to the Data field.
+// SetData sets field value
 func (o *PostV3MediaSaveRequest) SetData(v []string) {
 	o.Data = v
 }
@@ -116,13 +106,47 @@ func (o PostV3MediaSaveRequest) MarshalJSON() ([]byte, error) {
 
 func (o PostV3MediaSaveRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.NmId) {
-		toSerialize["nmId"] = o.NmId
-	}
-	if !IsNil(o.Data) {
-		toSerialize["data"] = o.Data
-	}
+	toSerialize["nmId"] = o.NmId
+	toSerialize["data"] = o.Data
 	return toSerialize, nil
+}
+
+func (o *PostV3MediaSaveRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"nmId",
+		"data",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varPostV3MediaSaveRequest := _PostV3MediaSaveRequest{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3MediaSaveRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PostV3MediaSaveRequest(varPostV3MediaSaveRequest)
+
+	return err
 }
 
 type NullablePostV3MediaSaveRequest struct {

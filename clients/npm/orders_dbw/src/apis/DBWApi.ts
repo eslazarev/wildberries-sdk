@@ -224,7 +224,7 @@ export interface PostV3DbwOrdersStatusOperationRequest {
     /**
      * 
      */
-    postV3DbwOrdersStatusRequest?: PostV3DbwOrdersStatusRequest;
+    postV3DbwOrdersStatusRequest?: PostV3DbwOrdersStatusRequest | undefined;
 }
 
 export interface PostV3DbwOrdersStatusCancelRequest {
@@ -264,7 +264,7 @@ export interface PostV3DbwOrdersStickersOperationRequest {
     /**
      * 
      */
-    postV3DbwOrdersStickersRequest?: PostV3DbwOrdersStickersRequest;
+    postV3DbwOrdersStickersRequest?: PostV3DbwOrdersStickersRequest | undefined;
 }
 
 export interface PutV3DbwOrdersOrderIdMetaGtinOperationRequest {

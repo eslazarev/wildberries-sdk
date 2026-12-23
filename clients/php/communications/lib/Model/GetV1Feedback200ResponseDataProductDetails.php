@@ -35,7 +35,7 @@ use \Wildberries\Sdk\Communications\ObjectSerializer;
  * GetV1Feedback200ResponseDataProductDetails Class Doc Comment
  *
  * @category Class
- * @description Item information
+ * @description Информация о товаре
  * @package  Wildberries\Sdk\Communications
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

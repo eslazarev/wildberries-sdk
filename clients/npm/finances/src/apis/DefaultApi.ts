@@ -74,30 +74,15 @@ import {
     GetV1AccountBalance402ResponseToJSON,
 } from '../models/GetV1AccountBalance402Response';
 import {
-    type GetV1AccountBalance403Response,
-    GetV1AccountBalance403ResponseFromJSON,
-    GetV1AccountBalance403ResponseToJSON,
-} from '../models/GetV1AccountBalance403Response';
+    type GetV1DocumentsDownload400Response,
+    GetV1DocumentsDownload400ResponseFromJSON,
+    GetV1DocumentsDownload400ResponseToJSON,
+} from '../models/GetV1DocumentsDownload400Response';
 import {
     type GetV1DocumentsList400Response,
     GetV1DocumentsList400ResponseFromJSON,
     GetV1DocumentsList400ResponseToJSON,
 } from '../models/GetV1DocumentsList400Response';
-import {
-    type PostV1AcquiringDetailedReportId404Response,
-    PostV1AcquiringDetailedReportId404ResponseFromJSON,
-    PostV1AcquiringDetailedReportId404ResponseToJSON,
-} from '../models/PostV1AcquiringDetailedReportId404Response';
-import {
-    type PostV1AcquiringList400Response,
-    PostV1AcquiringList400ResponseFromJSON,
-    PostV1AcquiringList400ResponseToJSON,
-} from '../models/PostV1AcquiringList400Response';
-import {
-    type PostV1SalesReportsDetailedReportId404Response,
-    PostV1SalesReportsDetailedReportId404ResponseFromJSON,
-    PostV1SalesReportsDetailedReportId404ResponseToJSON,
-} from '../models/PostV1SalesReportsDetailedReportId404Response';
 import {
     type PostV1SalesReportsList400Response,
     PostV1SalesReportsList400ResponseFromJSON,
@@ -142,7 +127,7 @@ export interface GetV1DocumentsCategoriesRequest {
      *   - `zh` — китайский
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
 }
 
 export interface GetV1DocumentsDownloadRequest {
@@ -164,15 +149,15 @@ export interface GetV1DocumentsListRequest {
      *   - `zh` — китайский
      * 
      */
-    locale?: string;
+    locale?: string | undefined;
     /**
      * Начало периода. Только вместе с `endTime`
      */
-    beginTime?: Date;
+    beginTime?: Date | undefined;
     /**
      * Конец периода. Только вместе с `beginTime`
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Сортировка:
      *   - `date` — по дате создания документа
@@ -181,7 +166,7 @@ export interface GetV1DocumentsListRequest {
      * Только вместе с `order`
      * 
      */
-    sort?: GetV1DocumentsListSortEnum;
+    sort?: GetV1DocumentsListSortEnum | undefined;
     /**
      * Сортировка:
      *   - `desc` — по убыванию
@@ -190,23 +175,23 @@ export interface GetV1DocumentsListRequest {
      * Только вместе с `sort`
      * 
      */
-    order?: GetV1DocumentsListOrderEnum;
+    order?: GetV1DocumentsListOrderEnum | undefined;
     /**
      * ID [категории документов](./documents-and-accounting#tag/documents/operation/getV1DocumentsCategories) из поля `name`
      */
-    category?: string;
+    category?: string | undefined;
     /**
      * Уникальный ID документа
      */
-    serviceName?: string;
+    serviceName?: string | undefined;
     /**
      * Максимальное количество строк ответа
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * После какой строки выдавать данные
      */
-    offset?: number;
+    offset?: number | undefined;
 }
 
 export interface PostV1AcquiringDetailedRequest {
@@ -238,7 +223,7 @@ export interface PostV1DocumentsDownloadAllRequest {
     /**
      * 
      */
-    requestDownload?: RequestDownload;
+    requestDownload?: RequestDownload | undefined;
 }
 
 export interface PostV1SalesReportsDetailedRequest {

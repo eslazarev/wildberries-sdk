@@ -57,10 +57,10 @@ class GetV2ObjectCharcsSubjectId400Response implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $openAPITypes = [
-        'data' => 'object',
+        'data' => 'mixed',
         'error' => 'bool',
         'error_text' => 'string',
-        'additional_errors' => 'object'
+        'additional_errors' => 'mixed'
     ];
 
     /**
@@ -313,7 +313,7 @@ class GetV2ObjectCharcsSubjectId400Response implements ModelInterface, ArrayAcce
     /**
      * Gets data
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -323,7 +323,7 @@ class GetV2ObjectCharcsSubjectId400Response implements ModelInterface, ArrayAcce
     /**
      * Sets data
      *
-     * @param object|null $data Данные ошибки
+     * @param mixed|null $data Данные ответа
      *
      * @return self
      */
@@ -401,7 +401,7 @@ class GetV2ObjectCharcsSubjectId400Response implements ModelInterface, ArrayAcce
     /**
      * Gets additional_errors
      *
-     * @return object|null
+     * @return mixed|null
      */
     public function getAdditionalErrors()
     {
@@ -411,7 +411,7 @@ class GetV2ObjectCharcsSubjectId400Response implements ModelInterface, ArrayAcce
     /**
      * Sets additional_errors
      *
-     * @param object|null $additional_errors Дополнительные ошибки
+     * @param mixed|null $additional_errors Дополнительные ошибки
      *
      * @return self
      */

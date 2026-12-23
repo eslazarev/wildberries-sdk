@@ -37,11 +37,11 @@ export interface PostV2GetCardsTrash200Response {
     /**
      * Массив карточек товаров
      */
-    cards?: Array<PostV2GetCardsTrash200ResponseCardsInner>;
+    cards?: Array<PostV2GetCardsTrash200ResponseCardsInner> | undefined;
     /**
      * 
      */
-    cursor?: PostV2GetCardsTrash200ResponseCursor;
+    cursor?: PostV2GetCardsTrash200ResponseCursor | undefined;
 }
 
 /**

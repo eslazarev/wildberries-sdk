@@ -30,7 +30,7 @@ export interface PostV1CalendarPromotionsUploadRequest {
     /**
      * 
      */
-    data?: PostV1CalendarPromotionsUploadRequestData;
+    data?: PostV1CalendarPromotionsUploadRequestData | undefined;
 }
 
 /**

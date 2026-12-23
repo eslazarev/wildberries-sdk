@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.206"
+__version__ = "0.1.207"
 
 # Define package exports
 __all__ = [
@@ -72,7 +72,6 @@ __all__ = [
     "ModelsWarehousesResultItems",
     "PostV1AcceptanceOptions401Response",
     "PostV1AcceptanceOptions402Response",
-    "PostV1AcceptanceOptions403Response",
     "Response4XX",
 ]
 
@@ -135,6 +134,5 @@ from wildberries_sdk.orders_fbw.models.models_volume_tariff import ModelsVolumeT
 from wildberries_sdk.orders_fbw.models.models_warehouses_result_items import ModelsWarehousesResultItems as ModelsWarehousesResultItems
 from wildberries_sdk.orders_fbw.models.post_v1_acceptance_options401_response import PostV1AcceptanceOptions401Response as PostV1AcceptanceOptions401Response
 from wildberries_sdk.orders_fbw.models.post_v1_acceptance_options402_response import PostV1AcceptanceOptions402Response as PostV1AcceptanceOptions402Response
-from wildberries_sdk.orders_fbw.models.post_v1_acceptance_options403_response import PostV1AcceptanceOptions403Response as PostV1AcceptanceOptions403Response
 from wildberries_sdk.orders_fbw.models.response4_xx import Response4XX as Response4XX
 

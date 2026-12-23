@@ -51,23 +51,23 @@ export interface TableDetailsRequest {
     /**
      * 
      */
-    pastPeriod?: PastPeriod;
+    pastPeriod?: PastPeriod | undefined;
     /**
      * ID предмета
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
     /**
      * Название товара
      */
-    brandName?: string;
+    brandName?: string | undefined;
     /**
      * ID ярлыка
      */
-    tagId?: number;
+    tagId?: number | undefined;
     /**
      * Список артикулов WB
      */
-    nmIds?: Array<number>;
+    nmIds?: Array<number> | undefined;
     /**
      * 
      */
@@ -84,17 +84,17 @@ export interface TableDetailsRequest {
     /**
      * Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
      */
-    includeSubstitutedSKUs?: boolean;
+    includeSubstitutedSKUs?: boolean | undefined;
     /**
      * Показать данные по поисковым запросам без учёта подменного артикула
      */
-    includeSearchTexts?: boolean;
+    includeSearchTexts?: boolean | undefined;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      */
     limit: number;
     /**
-     * После какого элемента выдавать данные
+     * Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      */
     offset: number;
 }

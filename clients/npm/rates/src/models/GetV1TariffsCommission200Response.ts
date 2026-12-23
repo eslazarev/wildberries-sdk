@@ -64,23 +64,22 @@ export function GetV1TariffsCommission200ResponseFromJSONTyped(json: any, ignore
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfFee(json)) {
-        return FeeFromJSONTyped(json, true);
-    }
-    if (instanceOfFeeChina(json)) {
-        return FeeChinaFromJSONTyped(json, true);
-    }
-    if (instanceOfFeeTurkey(json)) {
-        return FeeTurkeyFromJSONTyped(json, true);
-    }
-    if (instanceOfFeeUAE(json)) {
-        return FeeUAEFromJSONTyped(json, true);
-    }
-    if (instanceOfFeeUzbekistan(json)) {
-        return FeeUzbekistanFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfFee(json)) {
+            return FeeFromJSONTyped(json, true);
+        }
+        if (instanceOfFeeChina(json)) {
+            return FeeChinaFromJSONTyped(json, true);
+        }
+        if (instanceOfFeeTurkey(json)) {
+            return FeeTurkeyFromJSONTyped(json, true);
+        }
+        if (instanceOfFeeUAE(json)) {
+            return FeeUAEFromJSONTyped(json, true);
+        }
+        if (instanceOfFeeUzbekistan(json)) {
+            return FeeUzbekistanFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -93,23 +92,22 @@ export function GetV1TariffsCommission200ResponseToJSONTyped(value?: GetV1Tariff
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfFee(value)) {
-        return FeeToJSON(value as Fee);
-    }
-    if (instanceOfFeeChina(value)) {
-        return FeeChinaToJSON(value as FeeChina);
-    }
-    if (instanceOfFeeTurkey(value)) {
-        return FeeTurkeyToJSON(value as FeeTurkey);
-    }
-    if (instanceOfFeeUAE(value)) {
-        return FeeUAEToJSON(value as FeeUAE);
-    }
-    if (instanceOfFeeUzbekistan(value)) {
-        return FeeUzbekistanToJSON(value as FeeUzbekistan);
+    if (typeof value === 'object') {
+        if (instanceOfFee(value)) {
+            return FeeToJSON(value as Fee);
+        }
+        if (instanceOfFeeChina(value)) {
+            return FeeChinaToJSON(value as FeeChina);
+        }
+        if (instanceOfFeeTurkey(value)) {
+            return FeeTurkeyToJSON(value as FeeTurkey);
+        }
+        if (instanceOfFeeUAE(value)) {
+            return FeeUAEToJSON(value as FeeUAE);
+        }
+        if (instanceOfFeeUzbekistan(value)) {
+            return FeeUzbekistanToJSON(value as FeeUzbekistan);
+        }
     }
     return {};
 }

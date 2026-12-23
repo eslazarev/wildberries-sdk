@@ -20,13 +20,13 @@ import { mapValues } from '../runtime';
  */
 export interface ApiB2bClientInfoResponseErrorsInner {
     /**
-     * Код ошибки
+     * Внутренний код ошибки
      */
-    code?: number;
+    code?: number | undefined;
     /**
-     * Описание ошибки
+     * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
 }
 
 /**

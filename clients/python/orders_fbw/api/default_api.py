@@ -1326,7 +1326,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': "ModelsErrorModel",
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -1403,7 +1403,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': "ModelsErrorModel",
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -1480,7 +1480,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': "ModelsErrorModel",
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -1634,7 +1634,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1718,7 +1718,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1802,7 +1802,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -1954,7 +1954,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2026,7 +2026,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2098,7 +2098,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2195,7 +2195,7 @@ class DefaultApi:
     ) -> List[ModelsItemDiscrepancyResponse]:
         """Расхождения в поставке
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
 
         :param supply_id: ID поставки (required)
         :type supply_id: int
@@ -2267,7 +2267,7 @@ class DefaultApi:
     ) -> ApiResponse[List[ModelsItemDiscrepancyResponse]]:
         """Расхождения в поставке
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
 
         :param supply_id: ID поставки (required)
         :type supply_id: int
@@ -2339,7 +2339,7 @@ class DefaultApi:
     ) -> RESTResponseType:
         """Расхождения в поставке
 
-         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке. <br> Для поставок принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
+         <div class=\"description_token\">     Метод <a href=\"/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API\">доступен</a> по         <strong>Персональному</strong> токену,          <strong>Сервисному</strong> токену </div>  Метод возвращает информацию о выявленных расхождениях между заявленным и фактическим количеством товара в поставке, кроме поставок на пункты выдачи заказов (ПВЗ) и партнёрские фулфилмент-центры (ПФЦ). <br> Для поставок, принятых не позднее года назад. <br><br> **Типы расхождений:** <br><br> Расхождение в большую сторону:<br><br> 1. Избыток товара с заявленным баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"surplus\"` 2. Избыток товара с несоответствующим заявленному баркодом:   - `\"discrepancyType\": \"surplus\"`   - `\"discrepancyLabel\": \"re-sorting\"`  Расхождение в меньшую сторону:<br><br> 1. Не хватает товара:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"shortage\"` 2. Некоторые баркоды не соответствуют заявленным:   - `\"discrepancyType\": \"shortage\"`   - `\"discrepancyLabel\": \"re-sorting\"`  <div class=\"description_limit\"> <a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:  | Период | Лимит | Интервал | Всплеск | | --- | --- | --- | --- | | 1 мин | 1 запрос | 1 мин | 1 запрос | </div> 
 
         :param supply_id: ID поставки (required)
         :type supply_id: int
@@ -2509,7 +2509,7 @@ class DefaultApi:
             '200': "List[ModelsTransitTariff]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2576,7 +2576,7 @@ class DefaultApi:
             '200': "List[ModelsTransitTariff]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2643,7 +2643,7 @@ class DefaultApi:
             '200': "List[ModelsTransitTariff]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -2771,7 +2771,7 @@ class DefaultApi:
             '200': "List[ModelsWarehousesResultItems]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -2839,7 +2839,7 @@ class DefaultApi:
             '200': "List[ModelsWarehousesResultItems]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -2907,7 +2907,7 @@ class DefaultApi:
             '200': "List[ModelsWarehousesResultItems]",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -3045,7 +3045,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -3122,7 +3122,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -3199,7 +3199,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '404': None,
             '429': "PostV1AcceptanceOptions401Response",
         }
@@ -3936,7 +3936,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -4016,7 +4016,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(
@@ -4096,7 +4096,7 @@ class DefaultApi:
             '400': "ModelsErrorModel",
             '401': "PostV1AcceptanceOptions401Response",
             '402': "PostV1AcceptanceOptions402Response",
-            '403': "PostV1AcceptanceOptions403Response",
+            '403': "PostV1AcceptanceOptions401Response",
             '429': "PostV1AcceptanceOptions401Response",
         }
         response_data = self.api_client.call_api(

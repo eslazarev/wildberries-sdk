@@ -30,7 +30,7 @@ export interface ReturnRatesResponse {
     /**
      * 
      */
-    response?: ModelsReturnRatesResponse;
+    response?: ModelsReturnRatesResponse | undefined;
 }
 
 /**

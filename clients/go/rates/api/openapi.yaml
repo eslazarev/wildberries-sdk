@@ -1163,26 +1163,30 @@ components:
       type: object
     models.ErrorModel:
       example:
-        status: 5
+        status: 403
         title: title
-        detail: detail
-        requestId: requestId
-        origin: origin
+        detail: scope is not allowed for this resource
+        requestId: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+        origin: ag-marketplace
       properties:
         status:
           description: HTTP статус-код
+          example: 403
           type: integer
         title:
           description: ID ошибки
           type: string
         detail:
-          description: Описание ошибки
+          description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         requestId:
           description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         origin:
-          description: "Сервис, вернувший ошибку"
+          description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
       type: object
     models.AcceptanceCoefficient:
@@ -1193,11 +1197,11 @@ components:
         warehouseName: warehouseName
         allowUnload: true
         boxTypeID: 1
-        storageCoef: storageCoef
+        storageCoef: "215"
         deliveryCoef: deliveryCoef
-        deliveryBaseLiter: deliveryBaseLiter
+        deliveryBaseLiter: "12.5"
         deliveryAdditionalLiter: deliveryAdditionalLiter
-        storageBaseLiter: storageBaseLiter
+        storageBaseLiter: "0.35"
         storageAdditionalLiter: storageAdditionalLiter
         isSortingCenter: true
       properties:
@@ -1234,6 +1238,7 @@ components:
           type: integer
         storageCoef:
           description: Коэффициент хранения
+          example: "215"
           nullable: true
           type: string
         deliveryCoef:
@@ -1242,6 +1247,7 @@ components:
           type: string
         deliveryBaseLiter:
           description: Стоимость логистики первого литра
+          example: "12.5"
           nullable: true
           type: string
         deliveryAdditionalLiter:
@@ -1251,8 +1257,9 @@ components:
         storageBaseLiter:
           description: |
             Стоимость хранения:
-              - для паллет — стоимость за одну паллету
-              - для коробов — стоимость хранения за первый литр
+              - **Для паллет** — стоимость за одну паллету
+              - **Для коробов** — стоимость хранения за первый литр
+          example: "0.35"
           nullable: true
           type: string
         storageAdditionalLiter:
@@ -1376,7 +1383,7 @@ components:
           parentID: 7
           parentName: parentName
           subjectID: 9
-          subjectName: subjectName
+          subjectName: Пазлы
         - kgvpBooking: 0.8008281904610115
           kgvpMarketplace: 6.027456183070403
           kgvpPickup: 1.4658129805029452
@@ -1386,7 +1393,7 @@ components:
           parentID: 7
           parentName: parentName
           subjectID: 9
-          subjectName: subjectName
+          subjectName: Пазлы
       properties:
         report:
           description: Список комиссий
@@ -1430,17 +1437,63 @@ components:
       properties:
         detail:
           description: Детали ошибки
+          example: scope is not allowed for this resource
           type: string
         origin:
           description: ID внутреннего сервиса WB
+          example: ag-marketplace
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
+          example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
           type: string
         title:
           description: Заголовок ошибки
+          example: Forbidden
           type: string
       type: object
+    SubjectName:
+      description: Название предмета
+      example: Пазлы
+      type: string
+    Detail:
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+      type: string
+    Origin:
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+      type: string
+    RequestId:
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+      type: string
+    Title:
+      description: Заголовок ошибки
+      example: Forbidden
+      type: string
+    StorageCoef:
+      description: Коэффициент хранения
+      example: "215"
+      nullable: true
+      type: string
+    DeliveryBaseLiter:
+      description: Стоимость логистики первого литра
+      example: "12.5"
+      nullable: true
+      type: string
+    StorageBaseLiter:
+      description: |
+        Стоимость хранения:
+          - **Для паллет** — стоимость за одну паллету
+          - **Для коробов** — стоимость хранения за первый литр
+      example: "0.35"
+      nullable: true
+      type: string
+    Status:
+      description: HTTP статус-код
+      example: 403
+      type: integer
     getV1TariffsCommission_200_response:
       oneOf:
       - $ref: "#/components/schemas/Fee"
@@ -1460,7 +1513,7 @@ components:
           description: Внутренний код ошибки
           type: string
         requestId:
-          description: Уникальный ID запроса
+          description: ID запроса
           type: string
         origin:
           description: ID внутреннего сервиса WB
@@ -1497,7 +1550,7 @@ components:
         parentID: 7
         parentName: parentName
         subjectID: 9
-        subjectName: subjectName
+        subjectName: Пазлы
       properties:
         kgvpBooking:
           description: "Комиссия по модели **Бронирование**, %"
@@ -1530,6 +1583,7 @@ components:
           type: integer
         subjectName:
           description: Название предмета
+          example: Пазлы
           type: string
       type: object
     FeeChina_report_inner:
@@ -1548,6 +1602,7 @@ components:
           type: integer
         subjectName:
           description: Название предмета
+          example: Пазлы
           type: string
       type: object
     FeeTurkey_report_inner:
@@ -1566,6 +1621,7 @@ components:
           type: integer
         subjectName:
           description: Название предмета
+          example: Пазлы
           type: string
       type: object
     FeeUzbekistan_report_inner:
@@ -1590,6 +1646,7 @@ components:
           type: integer
         subjectName:
           description: Название предмета
+          example: Пазлы
           type: string
       type: object
     FeeUAE_report_inner:
@@ -1608,6 +1665,7 @@ components:
           type: integer
         subjectName:
           description: Название предмета
+          example: Пазлы
           type: string
       type: object
   securitySchemes:

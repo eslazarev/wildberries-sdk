@@ -38,7 +38,7 @@ export interface InventoryMetricsReportReq {
     /**
      * Название отчёта. Если не указано, сформируется автоматически
      */
-    userReportName?: string;
+    userReportName?: string | undefined;
     /**
      * Параметры отчёта
      */

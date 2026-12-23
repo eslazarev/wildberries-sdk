@@ -21,7 +21,7 @@ var _ MappedNullable = &GetV1Claims200Response{}
 type GetV1Claims200Response struct {
 	// Заявки
 	Claims []GetV1Claims200ResponseClaimsInner `json:"claims,omitempty"`
-	// Количество заявок, соответствующих параметрам запроса. Без учёта `limit` и `offset`
+	// Количество элементов в ответе
 	Total *int32 `json:"total,omitempty"`
 }
 

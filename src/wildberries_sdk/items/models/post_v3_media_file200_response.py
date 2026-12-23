@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from wildberries_sdk.items.models.post_v3_media_file200_response_data import PostV3MediaFile200ResponseData
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,10 +28,10 @@ class PostV3MediaFile200Response(BaseModel):
     """
     PostV3MediaFile200Response
     """ # noqa: E501
-    data: Optional[Dict[str, Any]] = None
-    error: Optional[StrictBool] = Field(default=None, description="Флаг ошибки")
-    error_text: Optional[StrictStr] = Field(default=None, description="Описание ошибки", alias="errorText")
-    additional_errors: Optional[Dict[str, Any]] = Field(default=None, description="Дополнительные ошибки", alias="additionalErrors")
+    data: PostV3MediaFile200ResponseData
+    error: StrictBool = Field(description="Флаг ошибки", json_schema_extra={"examples": [False]})
+    error_text: StrictStr = Field(description="Описание ошибки", alias="errorText", json_schema_extra={"examples": [""]})
+    additional_errors: Optional[StrictStr] = Field(description="Дополнительные ошибки", alias="additionalErrors")
     __properties: ClassVar[List[str]] = ["data", "error", "errorText", "additionalErrors"]
 
     model_config = ConfigDict(
@@ -72,6 +73,9 @@ class PostV3MediaFile200Response(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of data
+        if self.data:
+            _dict['data'] = self.data.to_dict()
         # set to None if additional_errors (nullable) is None
         # and model_fields_set contains the field
         if self.additional_errors is None and "additional_errors" in self.model_fields_set:
@@ -89,7 +93,7 @@ class PostV3MediaFile200Response(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "data": obj.get("data"),
+            "data": PostV3MediaFile200ResponseData.from_dict(obj["data"]) if obj.get("data") is not None else None,
             "error": obj.get("error"),
             "errorText": obj.get("errorText"),
             "additionalErrors": obj.get("additionalErrors")

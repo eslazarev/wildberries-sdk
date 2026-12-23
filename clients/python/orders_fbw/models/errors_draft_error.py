@@ -27,11 +27,11 @@ class ErrorsDraftError(BaseModel):
     """
     ErrorsDraftError
     """ # noqa: E501
-    status: StrictInt = Field(description="HTTP статус-код")
-    title: StrictStr = Field(description="Заголовок ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки")
-    request_id: StrictStr = Field(description="Уникальный ID запроса", alias="requestId")
-    origin: StrictStr = Field(description="ID внутреннего сервиса WB")
+    status: StrictInt = Field(description="HTTP статус-код", json_schema_extra={"examples": [403]})
+    title: StrictStr = Field(description="Заголовок ошибки", json_schema_extra={"examples": ["Forbidden"]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
+    request_id: StrictStr = Field(description="ID запроса", alias="requestId", json_schema_extra={"examples": ["2dbf6fc9-bad8-4ef9-a058-c938a8553ba5"]})
+    origin: StrictStr = Field(description="ID внутреннего сервиса WB", json_schema_extra={"examples": ["ag-marketplace"]})
     __properties: ClassVar[List[str]] = ["status", "title", "detail", "requestId", "origin"]
 
     model_config = ConfigDict(

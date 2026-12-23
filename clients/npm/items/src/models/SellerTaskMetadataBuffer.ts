@@ -22,28 +22,28 @@ export interface SellerTaskMetadataBuffer {
     /**
      * ID загрузки
      */
-    uploadID?: number;
+    uploadID?: number | undefined;
     /**
      * Статус загрузки: `1` — в обработке
      * 
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * Дата и время, когда загрузка создана
      */
-    uploadDate?: Date;
+    uploadDate?: Date | undefined;
     /**
      * Дата и время, когда загрузка отправляется в обработку
      */
-    activationDate?: Date;
+    activationDate?: Date | undefined;
     /**
      * Всего товаров
      */
-    overAllGoodsNumber?: number;
+    overAllGoodsNumber?: number | undefined;
     /**
      * Товаров без ошибок (0, потому что загрузка в обработке)
      */
-    successGoodsNumber?: number;
+    successGoodsNumber?: number | undefined;
 }
 
 /**

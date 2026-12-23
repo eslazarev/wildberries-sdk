@@ -41,7 +41,7 @@ export interface StatInterval {
     /**
      * Блок статистики
      */
-    stats?: Array<StatsBlok1>;
+    stats?: Array<StatsBlok1> | undefined;
 }
 
 /**

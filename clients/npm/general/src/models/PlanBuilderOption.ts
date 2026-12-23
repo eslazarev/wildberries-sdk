@@ -30,15 +30,15 @@ export interface PlanBuilderOption {
     /**
      * ID опции
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Код опции
      */
-    slug?: string;
+    slug?: string | undefined;
     /**
      * Название опции на языке из параметра `locale`
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Статус опции:
      *   - `active` — активна
@@ -46,27 +46,27 @@ export interface PlanBuilderOption {
      *   - `pendingDeactivation` — отключена, перестанет работать с 00:00 следующего дня
      * 
      */
-    status?: PlanBuilderOptionStatusEnum;
+    status?: PlanBuilderOptionStatusEnum | undefined;
     /**
      * Дата активации опции
      */
-    activatedAt?: Date;
+    activatedAt?: Date | undefined;
     /**
      * Дата окончания минимального срока действия опции. До этого дня опцию нельзя отключить
      */
-    expiresAt?: Date;
+    expiresAt?: Date | undefined;
     /**
      * Стоимость подключения опции, % от оборота. Возвращается, если в ответе нет объекта `promotion`
      */
-    commissionRate?: number;
+    commissionRate?: number | undefined;
     /**
      * Минимальный срок действия опции в днях
      */
-    periodDuration?: number;
+    periodDuration?: number | undefined;
     /**
      * Акция, по которой подключена опция. Не возвращается, если опция подключена без акции или срок действия акции истёк
      */
-    promotion?: PlanBuilderPromotion;
+    promotion?: PlanBuilderPromotion | undefined;
 }
 
 

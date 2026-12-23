@@ -30,19 +30,19 @@ export interface ModelsWarehousesBoxRates {
     /**
      * Валюта тарифов
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * Дата начала следующего тарифа
      */
-    dtNextBox?: string;
+    dtNextBox?: string | undefined;
     /**
      * Дата окончания последнего установленного тарифа
      */
-    dtTillMax?: string;
+    dtTillMax?: string | undefined;
     /**
      * Тарифы для коробов, сгруппированные по складам
      */
-    warehouseList?: Array<ModelsWarehouseBoxRates> | null;
+    warehouseList?: Array<ModelsWarehouseBoxRates> | null | undefined;
 }
 
 /**

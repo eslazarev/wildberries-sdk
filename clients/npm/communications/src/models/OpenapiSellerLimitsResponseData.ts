@@ -30,11 +30,11 @@ export interface OpenapiSellerLimitsResponseData {
     /**
      * Лимиты по подписке
      */
-    subscription?: OpenapiSellerLimit | null;
+    subscription?: OpenapiSellerLimit | null | undefined;
     /**
      * Лимиты по тарифной опции
      */
-    tariff?: OpenapiSellerLimit | null;
+    tariff?: OpenapiSellerLimit | null | undefined;
 }
 
 /**

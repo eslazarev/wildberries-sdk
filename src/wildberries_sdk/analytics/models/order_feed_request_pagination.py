@@ -20,7 +20,6 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +29,8 @@ class OrderFeedRequestPagination(BaseModel):
     Пагинация
     """ # noqa: E501
     snapshot_time: Optional[datetime] = Field(default=None, description="Метка снимка данных, в рамках которого выполняется пагинация.<br>Данные отчёта обновляются асинхронно. Чтобы не пропускать и не дублировать заказы, запросы одной выборки должны быть с одним и тем же `snapshotTime`.<br>В первом запросе выборки (`\"offset\":0`) параметр не указывается, в каждом последующем запросе (`offset`>`0`) указывайте значение поля `snapshotTime` из ответа на <strong>первый</strong> запрос.<br>При изменении значений периода и фильтров начинайте выборку заново с `\"offset\":0` и без `snapshotTime`", alias="snapshotTime", json_schema_extra={"examples": ["2026-07-28T15:04:05Z"]})
-    offset: Optional[StrictInt] = Field(default=0, description="Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента", json_schema_extra={"examples": [211]})
-    limit: Optional[Annotated[int, Field(le=10000, strict=True)]] = Field(default=50, description="Количество заказов в ответе", json_schema_extra={"examples": [4030]})
+    offset: Optional[StrictInt] = Field(default=None, description="Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента", json_schema_extra={"examples": [10]})
+    limit: Optional[StrictInt] = Field(default=None, description="Количество элементов на одной странице (пагинация)", json_schema_extra={"examples": [1000]})
     __properties: ClassVar[List[str]] = ["snapshotTime", "offset", "limit"]
 
     model_config = ConfigDict(
@@ -86,8 +85,8 @@ class OrderFeedRequestPagination(BaseModel):
 
         _obj = cls.model_validate({
             "snapshotTime": obj.get("snapshotTime"),
-            "offset": obj.get("offset") if obj.get("offset") is not None else 0,
-            "limit": obj.get("limit") if obj.get("limit") is not None else 50
+            "offset": obj.get("offset"),
+            "limit": obj.get("limit")
         })
         return _obj
 

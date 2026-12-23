@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.1.206"
+__version__ = "0.1.207"
 
 # Define package exports
 __all__ = [
@@ -44,11 +44,11 @@ __all__ = [
     "Error",
     "GetSuppliesWaybillStatusRequest",
     "GetSuppliesWaybillStatusResponse",
+    "GetV3FbsOrdersArchive401Response",
     "GetV3FbsOrdersArchive403Response",
     "GetV3FbsSettingsAutoreturns200Response",
     "GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response",
     "GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseDataInner",
-    "GetV3FbsSuppliesSupplyIdShippingPoints403Response",
     "GetV3Orders200Response",
     "GetV3OrdersNew200Response",
     "GetV3PassesOffices401Response",
@@ -177,11 +177,11 @@ from wildberries_sdk.orders_fbs.models.delete_v3_supplies_supply_id_trbx_request
 from wildberries_sdk.orders_fbs.models.error import Error as Error
 from wildberries_sdk.orders_fbs.models.get_supplies_waybill_status_request import GetSuppliesWaybillStatusRequest as GetSuppliesWaybillStatusRequest
 from wildberries_sdk.orders_fbs.models.get_supplies_waybill_status_response import GetSuppliesWaybillStatusResponse as GetSuppliesWaybillStatusResponse
+from wildberries_sdk.orders_fbs.models.get_v3_fbs_orders_archive401_response import GetV3FbsOrdersArchive401Response as GetV3FbsOrdersArchive401Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_orders_archive403_response import GetV3FbsOrdersArchive403Response as GetV3FbsOrdersArchive403Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_settings_autoreturns200_response import GetV3FbsSettingsAutoreturns200Response as GetV3FbsSettingsAutoreturns200Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_settings_autoreturns_subcategories_restricted200_response import GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response as GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200Response
 from wildberries_sdk.orders_fbs.models.get_v3_fbs_settings_autoreturns_subcategories_restricted200_response_data_inner import GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseDataInner as GetV3FbsSettingsAutoreturnsSubcategoriesRestricted200ResponseDataInner
-from wildberries_sdk.orders_fbs.models.get_v3_fbs_supplies_supply_id_shipping_points403_response import GetV3FbsSuppliesSupplyIdShippingPoints403Response as GetV3FbsSuppliesSupplyIdShippingPoints403Response
 from wildberries_sdk.orders_fbs.models.get_v3_orders200_response import GetV3Orders200Response as GetV3Orders200Response
 from wildberries_sdk.orders_fbs.models.get_v3_orders_new200_response import GetV3OrdersNew200Response as GetV3OrdersNew200Response
 from wildberries_sdk.orders_fbs.models.get_v3_passes_offices401_response import GetV3PassesOffices401Response as GetV3PassesOffices401Response

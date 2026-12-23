@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// FinancialReportsDetailedReportIdReq : Параметры запроса
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FinancialReportsDetailedReportIdReq {
-    /// Количество строк в ответе
+    /// Количество элементов на одной странице (пагинация)
     #[serde(rename = "limit", skip_serializing_if = "Option::is_none")]
     pub limit: Option<i32>,
     /// ID строки ответа. Необходим для получения отчёта частями.<br>Начинайте загрузку отчёта с `\"rrdid\":0`. В последующих запросах передавайте значение `rrdId` из последней строки предыдущего ответа.<br>Повторяйте запрос, пока не получите ответ `204` 

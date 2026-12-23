@@ -21,7 +21,7 @@ use super::{Error, configuration, ContentType};
 pub enum GetV1AccountBalanceError {
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -32,7 +32,7 @@ pub enum GetV1AccountBalanceError {
 pub enum GetV1DocumentsCategoriesError {
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -41,10 +41,10 @@ pub enum GetV1DocumentsCategoriesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetV1DocumentsDownloadError {
-    Status400(models::GetV1DocumentsList400Response),
+    Status400(models::GetV1DocumentsDownload400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -56,7 +56,7 @@ pub enum GetV1DocumentsListError {
     Status400(models::GetV1DocumentsList400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -65,7 +65,7 @@ pub enum GetV1DocumentsListError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1AcquiringDetailedError {
-    Status400(models::PostV1AcquiringList400Response),
+    Status400(models::PostV1SalesReportsList400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
     Status403(models::Response4Xx),
@@ -77,11 +77,11 @@ pub enum PostV1AcquiringDetailedError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1AcquiringDetailedReportIdError {
-    Status400(models::PostV1AcquiringList400Response),
+    Status400(models::PostV1SalesReportsList400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
     Status403(models::Response4Xx),
-    Status404(models::PostV1AcquiringDetailedReportId404Response),
+    Status404(models::PostV1SalesReportsList400Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -90,7 +90,7 @@ pub enum PostV1AcquiringDetailedReportIdError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1AcquiringListError {
-    Status400(models::PostV1AcquiringList400Response),
+    Status400(models::PostV1SalesReportsList400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status403(models::Response4Xx),
     Status429(models::GetV1AccountBalance401Response),
@@ -101,10 +101,10 @@ pub enum PostV1AcquiringListError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PostV1DocumentsDownloadAllError {
-    Status400(models::GetV1DocumentsList400Response),
+    Status400(models::GetV1DocumentsDownload400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -116,7 +116,7 @@ pub enum PostV1SalesReportsDetailedError {
     Status400(models::PostV1SalesReportsList400Response),
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
-    Status403(models::GetV1AccountBalance403Response),
+    Status403(models::GetV1AccountBalance401Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }
@@ -129,7 +129,7 @@ pub enum PostV1SalesReportsDetailedReportIdError {
     Status401(models::GetV1AccountBalance401Response),
     Status402(models::GetV1AccountBalance402Response),
     Status403(models::Response4Xx),
-    Status404(models::PostV1SalesReportsDetailedReportId404Response),
+    Status404(models::PostV1SalesReportsList400Response),
     Status429(models::GetV1AccountBalance401Response),
     UnknownValue(serde_json::Value),
 }

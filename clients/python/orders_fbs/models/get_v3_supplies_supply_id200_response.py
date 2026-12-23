@@ -32,7 +32,7 @@ class GetV3SuppliesSupplyId200Response(BaseModel):
     is_b2b: Optional[StrictBool] = Field(description="Признак B2B-продажи:   - `true` — B2B-продажа   - `false` — не B2B-продажа   - `null` — признак отсутствует, сборочные задания не добавлены к поставке ", alias="isB2b")
     is_pickup_point_shipment_allowed: StrictBool = Field(description="Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да ", alias="isPickupPointShipmentAllowed", json_schema_extra={"examples": [True]})
     done: StrictBool = Field(description="Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта ")
-    created_at: datetime = Field(description="Дата создания поставки (RFC3339)", alias="createdAt", json_schema_extra={"examples": ["2022-05-04T07:56:29Z"]})
+    created_at: datetime = Field(description="Дата и время создания", alias="createdAt", json_schema_extra={"examples": ["2026-05-28T18:10:43.375306+03:00"]})
     closed_at: Optional[datetime] = Field(description="Дата закрытия поставки (RFC3339)", alias="closedAt", json_schema_extra={"examples": ["2022-05-04T07:56:29Z"]})
     scan_dt: Optional[datetime] = Field(description="Дата сканирования поставки (RFC3339).<br>Если `\"scanDt\":null`, поставка не сканировалась", alias="scanDt", json_schema_extra={"examples": ["2022-05-04T07:56:29Z"]})
     name: StrictStr = Field(description="Наименование поставки", json_schema_extra={"examples": ["Тестовая поставка"]})

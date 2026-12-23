@@ -37,9 +37,9 @@ type TableGroupRequest struct {
 	IncludeSubstitutedSKUs *bool `json:"includeSubstitutedSKUs,omitempty"`
 	// Показать данные по поисковым запросам без учёта подменного артикула
 	IncludeSearchTexts *bool `json:"includeSearchTexts,omitempty"`
-	// Количество групп товаров в ответе
+	// Количество элементов на одной странице (пагинация)
 	Limit int32 `json:"limit"`
-	// После какого элемента выдавать данные
+	// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
 	Offset int32 `json:"offset"`
 }
 

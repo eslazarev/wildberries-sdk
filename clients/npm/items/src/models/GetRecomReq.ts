@@ -22,26 +22,26 @@ export interface GetRecomReq {
     /**
      * Бренды
      */
-    brandNames?: Array<string>;
+    brandNames?: Array<string> | undefined;
     /**
-     * Количество товаров в ответе
+     * Количество элементов на одной странице (пагинация)
      */
-    limit?: number;
+    limit?: number | undefined;
     /**
      * Курсор. Последний `nmId` в ответе
      */
-    next?: number;
+    next?: number | undefined;
     /**
      * Поиск:
      *   - по артикулу WB `nmId` — полное совпадение
      *   - по артикулу продавца `vendorCode` — частичное совпадение
      * 
      */
-    search?: string;
+    search?: string | undefined;
     /**
      * ID предметов
      */
-    subjectIds?: Array<number>;
+    subjectIds?: Array<number> | undefined;
 }
 
 /**

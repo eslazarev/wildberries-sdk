@@ -30,7 +30,7 @@ export interface GetListData {
     /**
      * Категории документов
      */
-    documents?: Array<GetListDataDocumentsInner>;
+    documents?: Array<GetListDataDocumentsInner> | undefined;
 }
 
 /**

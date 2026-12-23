@@ -22,7 +22,7 @@ export interface ResponseAdvError1 {
     /**
      * 
      */
-    error?: string;
+    error?: string | undefined;
 }
 
 /**

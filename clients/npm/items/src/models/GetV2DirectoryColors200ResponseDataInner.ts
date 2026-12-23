@@ -22,11 +22,11 @@ export interface GetV2DirectoryColors200ResponseDataInner {
     /**
      * Наименование цвета
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Наименование родительского цвета
      */
-    parentName?: string;
+    parentName?: string | undefined;
 }
 
 /**

@@ -25,7 +25,7 @@ type PostV1UploadTaskB2bWholesale208Response struct {
 	Status int32 `json:"status"`
 	// Заголовок ответа
 	Title string `json:"title"`
-	// Детали ответа
+	// Детали ошибки
 	Detail string `json:"detail"`
 	// ID запроса
 	RequestId string `json:"requestId"`

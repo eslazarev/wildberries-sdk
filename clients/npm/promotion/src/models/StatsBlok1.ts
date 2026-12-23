@@ -30,92 +30,92 @@ export interface StatsBlok1 {
     /**
      * ID баннера
      */
-    itemId?: number;
+    itemId?: number | undefined;
     /**
      * Бренд
      */
-    itemName?: string;
+    itemName?: string | undefined;
     /**
      * Название категории
      */
-    categoryName?: string;
+    categoryName?: string | undefined;
     /**
      * Тип медиакампании:
      *   - `1` — размещение по дням
      *   - `2` — размещение по просмотрам
      * 
      */
-    advertType?: number;
+    advertType?: number | undefined;
     /**
      * Место на странице
      */
-    place?: number;
+    place?: number | undefined;
     /**
      * Количество просмотров
      */
-    views?: number;
+    views?: number | undefined;
     /**
      * Количество кликов
      */
-    clicks?: number;
+    clicks?: number | undefined;
     /**
      * CR(conversion rate) — это отношение количества заказов к общему количеству посещений медиакампании
      * 
      */
-    cr?: number;
+    cr?: number | undefined;
     /**
      * CTR (click-through rate) — показатель кликабельности, отношение числа кликов к количеству показов в рамках медиакампании
      * 
      */
-    ctr?: number;
+    ctr?: number | undefined;
     /**
      * Время начала размещения
      */
-    dateFrom?: Date;
+    dateFrom?: Date | undefined;
     /**
      * Время завершения размещения
      */
-    dateTo?: Date;
+    dateTo?: Date | undefined;
     /**
      * Родительская категория предмета
      */
-    subjectName?: string;
+    subjectName?: string | undefined;
     /**
      * Сколько раз товар добавили в корзину
      */
-    atbs?: number;
+    atbs?: number | undefined;
     /**
      * Количество заказов
      */
-    orders?: number;
+    orders?: number | undefined;
     /**
      * Стоимость размещения
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * (cost per click) — цена клика по продвигаемому товару
      */
-    cpc?: number;
+    cpc?: number | undefined;
     /**
      * Статус медиакампании
      */
-    status?: number;
+    status?: number | undefined;
     /**
      * 
      */
-    dailyStats?: Array<DailyStats1Inner>;
+    dailyStats?: Array<DailyStats1Inner> | undefined;
     /**
      * Стоимость размещения баннера
      */
-    expenses?: number;
+    expenses?: number | undefined;
     /**
      * Отношение количества добавлений в корзину к количеству кликов
      */
-    cr1?: number;
+    cr1?: number | undefined;
     /**
      * Отношение количества заказов к количеству добавлений в корзину
      */
-    cr2?: number;
+    cr2?: number | undefined;
 }
 
 /**

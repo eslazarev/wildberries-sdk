@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResponseBodyContentError403 {
-    /// Данные ошибки
+    /// Данные ответа
     #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub data: Option<Option<serde_json::Value>>,
     /// Флаг ошибки
@@ -24,7 +24,7 @@ pub struct ResponseBodyContentError403 {
     pub error_text: Option<String>,
     /// Дополнительные ошибки
     #[serde(rename = "additionalErrors", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub additional_errors: Option<Option<String>>,
+    pub additional_errors: Option<Option<serde_json::Value>>,
 }
 
 impl ResponseBodyContentError403 {

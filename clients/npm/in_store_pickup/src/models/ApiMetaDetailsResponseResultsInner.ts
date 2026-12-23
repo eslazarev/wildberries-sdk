@@ -38,7 +38,7 @@ export interface ApiMetaDetailsResponseResultsInner {
     /**
      * Детали ошибки
      */
-    errors?: Array<ApiMetaDetailsResponseResultsInnerErrorsInner>;
+    errors?: Array<ApiMetaDetailsResponseResultsInnerErrorsInner> | undefined;
 }
 
 /**

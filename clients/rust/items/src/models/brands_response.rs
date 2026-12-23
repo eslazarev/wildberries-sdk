@@ -18,7 +18,7 @@ pub struct BrandsResponse {
     /// Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные
     #[serde(rename = "next", skip_serializing_if = "Option::is_none")]
     pub next: Option<i32>,
-    /// Общее количество брендов предмета
+    /// Количество элементов в ответе
     #[serde(rename = "total")]
     pub total: i32,
 }

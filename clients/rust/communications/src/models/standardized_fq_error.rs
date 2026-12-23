@@ -16,7 +16,7 @@ pub struct StandardizedFqError {
     /// Заголовок ошибки
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     /// ID внутреннего сервиса WB

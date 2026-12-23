@@ -32,9 +32,9 @@ export interface ModelsOptionsResultModel {
      */
     result: Array<ModelsOptionsResultModelResultInner>;
     /**
-     * ID запроса при наличии ошибок
+     * ID запроса
      */
-    requestId?: string;
+    requestId?: string | undefined;
 }
 
 /**

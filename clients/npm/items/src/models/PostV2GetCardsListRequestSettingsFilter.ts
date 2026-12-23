@@ -27,15 +27,15 @@ export interface PostV2GetCardsListRequestSettingsFilter {
      *   * `2` — только карточки без фото
      * 
      */
-    withPhoto?: PostV2GetCardsListRequestSettingsFilterWithPhotoEnum;
+    withPhoto?: PostV2GetCardsListRequestSettingsFilterWithPhotoEnum | undefined;
     /**
      * Поиск по артикулу продавца, артикулу WB, баркоду
      */
-    textSearch?: string;
+    textSearch?: string | undefined;
     /**
      * Поиск по ID ярлыков
      */
-    tagIDs?: Array<number>;
+    tagIDs?: Array<number> | undefined;
     /**
      * Фильтр по категории:
      *   - `true` — только разрешённые
@@ -44,19 +44,19 @@ export interface PostV2GetCardsListRequestSettingsFilter {
      *   Не используется в песочнице
      * 
      */
-    allowedCategoriesOnly?: boolean;
+    allowedCategoriesOnly?: boolean | undefined;
     /**
      * Поиск по ID предметов
      */
-    objectIDs?: Array<number>;
+    objectIDs?: Array<number> | undefined;
     /**
      * Поиск по брендам
      */
-    brands?: Array<string>;
+    brands?: Array<string> | undefined;
     /**
      * Поиск по [ID для объединённых карточек товаров](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov)
      */
-    imtID?: number;
+    imtID?: number | undefined;
 }
 
 

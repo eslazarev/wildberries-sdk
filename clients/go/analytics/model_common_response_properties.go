@@ -20,7 +20,7 @@ var _ MappedNullable = &CommonResponseProperties{}
 // CommonResponseProperties struct for CommonResponseProperties
 type CommonResponseProperties struct {
 	// Данные ответа
-	Data map[string]interface{} `json:"data,omitempty"`
+	Data interface{} `json:"data,omitempty"`
 }
 
 // NewCommonResponseProperties instantiates a new CommonResponseProperties object
@@ -40,10 +40,10 @@ func NewCommonResponsePropertiesWithDefaults() *CommonResponseProperties {
 	return &this
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
-func (o *CommonResponseProperties) GetData() map[string]interface{} {
-	if o == nil || IsNil(o.Data) {
-		var ret map[string]interface{}
+// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommonResponseProperties) GetData() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -51,11 +51,12 @@ func (o *CommonResponseProperties) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CommonResponseProperties) GetDataOk() (map[string]interface{}, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommonResponseProperties) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -67,8 +68,8 @@ func (o *CommonResponseProperties) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *CommonResponseProperties) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *CommonResponseProperties) SetData(v interface{}) {
 	o.Data = v
 }
 
@@ -82,7 +83,7 @@ func (o CommonResponseProperties) MarshalJSON() ([]byte, error) {
 
 func (o CommonResponseProperties) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Data) {
+	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
 	return toSerialize, nil

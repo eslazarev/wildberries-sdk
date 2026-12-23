@@ -26,7 +26,7 @@ export interface ApiBatchErrorDeliverResponseMetaDetailsInner {
     /**
      * Значение идентификатора маркировки
      */
-    value?: string | null;
+    value?: string | null | undefined;
     /**
      * Статус проверки:
      * - `sgtin`

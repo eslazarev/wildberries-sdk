@@ -23,11 +23,11 @@ export interface V0BidRecommendationReachMax {
     /**
      * Рекомендуемая ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      */
-    bidKopecks?: number;
+    bidKopecks?: number | undefined;
     /**
      * Минимальная ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).
      */
-    bidKopecksMin?: number;
+    bidKopecksMin?: number | undefined;
 }
 
 /**

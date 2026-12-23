@@ -32,7 +32,7 @@ export interface ErrorResponse {
      */
     requestId: string;
     /**
-     * Название внутреннего сервиса
+     * ID внутреннего сервиса WB
      */
     origin: string;
     /**

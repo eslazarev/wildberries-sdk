@@ -31,11 +31,11 @@ export interface PostV2CardsUploadAddRequest {
      * `imtID` отдельной карточки товара или группы [объединённых](/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров, к которой присоединяются создаваемые карточки
      * 
      */
-    imtID?: number;
+    imtID?: number | undefined;
     /**
      * Добавляемые карточки товаров
      */
-    cardsToAdd?: Array<PostV2CardsUploadAddRequestCardsToAddInner>;
+    cardsToAdd?: Array<PostV2CardsUploadAddRequestCardsToAddInner> | undefined;
 }
 
 /**

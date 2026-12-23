@@ -22,7 +22,7 @@ export interface StoreContactRequestBodyContactsInner {
     /**
      * Комментарий
      */
-    comment?: string;
+    comment?: string | undefined;
     /**
      * Номер телефона.<br>Поддерживаются коды стран:
      *   - `+7` — Россия, Казахстан
@@ -31,7 +31,7 @@ export interface StoreContactRequestBodyContactsInner {
      *   - `+996` — Кыргызстан
      * 
      */
-    phone?: string;
+    phone?: string | undefined;
 }
 
 /**

@@ -22,15 +22,15 @@ export interface PostV2SupplierNms200ResponseInner {
     /**
      * Название товара
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Артикул WB
      */
-    nm?: number;
+    nm?: number | undefined;
     /**
      * ID предмета
      */
-    subjectId?: number;
+    subjectId?: number | undefined;
 }
 
 /**

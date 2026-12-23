@@ -22,25 +22,25 @@ export interface GetUsersResponseUsersInnerInviteeInfo {
     /**
      * Номер телефона приглашённого пользователя
      */
-    phoneNumber?: string;
+    phoneNumber?: string | undefined;
     /**
      * Должность приглашённого пользователя
      */
-    position?: string;
+    position?: string | undefined;
     /**
      * ID приглашения
      */
-    inviteUuid?: string;
+    inviteUuid?: string | undefined;
     /**
      * Дата и время окончания срока действия приглашения
      */
-    expiredAt?: Date;
+    expiredAt?: Date | undefined;
     /**
      * - `true` — приглашение активно
      * - `false` — приглашение неактивно
      * 
      */
-    isActive?: boolean;
+    isActive?: boolean | undefined;
 }
 
 /**

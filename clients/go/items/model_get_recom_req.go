@@ -21,7 +21,7 @@ var _ MappedNullable = &GetRecomReq{}
 type GetRecomReq struct {
 	// Бренды
 	BrandNames []string `json:"brandNames,omitempty"`
-	// Количество товаров в ответе
+	// Количество элементов на одной странице (пагинация)
 	Limit *int32 `json:"limit,omitempty"`
 	// Курсор. Последний `nmId` в ответе
 	Next *int32 `json:"next,omitempty"`

@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiB2bClientInfoResponses{}
 
 // ApiB2bClientInfoResponses struct for ApiB2bClientInfoResponses
 type ApiB2bClientInfoResponses struct {
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Results []ApiB2bClientInfoResponse `json:"results"`
 }

@@ -22,50 +22,50 @@ export interface SizeGood {
     /**
      * Артикул WB
      */
-    nmID?: number;
+    nmID?: number | undefined;
     /**
      * ID размера. Можно получить с помощью метода [Получение списка товаров по артикулам](./item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsFilter), поле `sizeID`. В методах Контента это поле `chrtID`
      */
-    sizeID?: number;
+    sizeID?: number | undefined;
     /**
      * Артикул продавца
      */
-    vendorCode?: string;
+    vendorCode?: string | undefined;
     /**
      * Цена
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Валюта, по стандарту ISO 4217
      */
-    currencyIsoCode4217?: string;
+    currencyIsoCode4217?: string | undefined;
     /**
      * Цена со скидкой
      */
-    discountedPrice?: number;
+    discountedPrice?: number | undefined;
     /**
      * Цена со скидкой, включая скидку WB Клуба
      */
-    clubDiscountedPrice?: number;
+    clubDiscountedPrice?: number | undefined;
     /**
      * Скидка, %
      */
-    discount?: number;
+    discount?: number | undefined;
     /**
      * Скидка WB Клуба, %
      */
-    clubDiscount?: number;
+    clubDiscount?: number | undefined;
     /**
      * Размер товара
      */
-    techSizeName?: string;
+    techSizeName?: string | undefined;
     /**
      * Можно ли устанавливать цены отдельно для разных размеров (зависит от категории товара):
      *   - `true` — можно
      *   - `false` — нельзя
      * 
      */
-    editableSizePrice?: boolean;
+    editableSizePrice?: boolean | undefined;
 }
 
 /**

@@ -43,14 +43,13 @@ export function PostV2CardsMoveNmRequestFromJSONTyped(json: any, ignoreDiscrimin
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    if (instanceOfRequestMoveNmsImtConn(json)) {
-        return RequestMoveNmsImtConnFromJSONTyped(json, true);
-    }
-    if (instanceOfRequestMoveNmsImtDisconn(json)) {
-        return RequestMoveNmsImtDisconnFromJSONTyped(json, true);
+    if (typeof json === 'object') {
+        if (instanceOfRequestMoveNmsImtConn(json)) {
+            return RequestMoveNmsImtConnFromJSONTyped(json, true);
+        }
+        if (instanceOfRequestMoveNmsImtDisconn(json)) {
+            return RequestMoveNmsImtDisconnFromJSONTyped(json, true);
+        }
     }
     return {} as any;
 }
@@ -63,14 +62,13 @@ export function PostV2CardsMoveNmRequestToJSONTyped(value?: PostV2CardsMoveNmReq
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    if (instanceOfRequestMoveNmsImtConn(value)) {
-        return RequestMoveNmsImtConnToJSON(value as RequestMoveNmsImtConn);
-    }
-    if (instanceOfRequestMoveNmsImtDisconn(value)) {
-        return RequestMoveNmsImtDisconnToJSON(value as RequestMoveNmsImtDisconn);
+    if (typeof value === 'object') {
+        if (instanceOfRequestMoveNmsImtConn(value)) {
+            return RequestMoveNmsImtConnToJSON(value as RequestMoveNmsImtConn);
+        }
+        if (instanceOfRequestMoveNmsImtDisconn(value)) {
+            return RequestMoveNmsImtDisconnToJSON(value as RequestMoveNmsImtDisconn);
+        }
     }
     return {};
 }

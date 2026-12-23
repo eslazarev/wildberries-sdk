@@ -309,10 +309,6 @@ class AcquiringReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonS
         if ($this->container['date_to'] === null) {
             $invalidProperties[] = "'date_to' can't be null";
         }
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 100000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 100000.";
-        }
-
         return $invalidProperties;
     }
 
@@ -395,7 +391,7 @@ class AcquiringReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество строк в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -404,10 +400,6 @@ class AcquiringReportsDetailedReq implements ModelInterface, ArrayAccess, \JsonS
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 100000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling AcquiringReportsDetailedReq., must be smaller than or equal to 100000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

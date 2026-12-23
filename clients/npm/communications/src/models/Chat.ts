@@ -50,11 +50,11 @@ export interface Chat {
     /**
      * 
      */
-    goodCard?: Listing;
+    goodCard?: Listing | undefined;
     /**
      * Последнее сообщение в чате
      */
-    lastMessage?: LastMessage;
+    lastMessage?: LastMessage | undefined;
 }
 
 /**

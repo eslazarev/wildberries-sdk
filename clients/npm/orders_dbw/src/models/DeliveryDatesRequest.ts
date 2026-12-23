@@ -22,7 +22,7 @@ export interface DeliveryDatesRequest {
     /**
      * Список ID сборочных заданий
      */
-    orders?: Array<number>;
+    orders?: Array<number> | undefined;
 }
 
 /**

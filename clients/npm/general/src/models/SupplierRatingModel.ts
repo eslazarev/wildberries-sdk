@@ -22,11 +22,11 @@ export interface SupplierRatingModel {
     /**
      * Количество отзывов
      */
-    feedbackCount?: number;
+    feedbackCount?: number | undefined;
     /**
      * Рейтинг продавца
      */
-    valuation?: number;
+    valuation?: number | undefined;
 }
 
 /**

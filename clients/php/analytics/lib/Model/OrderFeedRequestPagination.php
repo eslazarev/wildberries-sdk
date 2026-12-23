@@ -72,8 +72,8 @@ class OrderFeedRequestPagination implements ModelInterface, ArrayAccess, \JsonSe
      */
     protected static $openAPIFormats = [
         'snapshot_time' => 'date-time',
-        'offset' => 'int32',
-        'limit' => 'int32'
+        'offset' => null,
+        'limit' => null
     ];
 
     /**
@@ -289,10 +289,6 @@ class OrderFeedRequestPagination implements ModelInterface, ArrayAccess, \JsonSe
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['limit']) && ($this->container['limit'] > 10000)) {
-            $invalidProperties[] = "invalid value for 'limit', must be smaller than or equal to 10000.";
-        }
-
         return $invalidProperties;
     }
 
@@ -348,7 +344,7 @@ class OrderFeedRequestPagination implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets offset
      *
-     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+     * @param int|null $offset Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
      *
      * @return self
      */
@@ -375,7 +371,7 @@ class OrderFeedRequestPagination implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets limit
      *
-     * @param int|null $limit Количество заказов в ответе
+     * @param int|null $limit Количество элементов на одной странице (пагинация)
      *
      * @return self
      */
@@ -384,10 +380,6 @@ class OrderFeedRequestPagination implements ModelInterface, ArrayAccess, \JsonSe
         if (is_null($limit)) {
             throw new \InvalidArgumentException('non-nullable limit cannot be null');
         }
-        if (($limit > 10000)) {
-            throw new \InvalidArgumentException('invalid value for $limit when calling OrderFeedRequestPagination., must be smaller than or equal to 10000.');
-        }
-
         $this->container['limit'] = $limit;
 
         return $this;

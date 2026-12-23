@@ -19,7 +19,7 @@ pub struct StocksWarehouseErrorInner {
     /// Код ошибки
     #[serde(rename = "code")]
     pub code: String,
-    /// Детали ошибки
+    /// Описание ошибки
     #[serde(rename = "message")]
     pub message: String,
 }

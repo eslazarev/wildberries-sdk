@@ -64,9 +64,9 @@ export interface ItemReturns200ResponseReportInner {
      */
     readyToReturnDt: string | null;
     /**
-     * Причина возврата.<br> Поле возвращается только при `"returnType":"Возврат неопознанного товара"`
+     * Причина возврата.<br>Поле возвращается только при `"returnType":"Возврат неопознанного товара"`
      */
-    returnReason?: string;
+    returnReason?: string | undefined;
     /**
      * Тип возврата
      */
@@ -98,11 +98,11 @@ export interface ItemReturns200ResponseReportInner {
     /**
      * Способ возврата. Только для трансграничных возвратов
      */
-    repaymentMethod?: string;
+    repaymentMethod?: string | undefined;
     /**
      * Трек-номер. Только для трансграничных возвратов
      */
-    trackingNumber?: string;
+    trackingNumber?: string | undefined;
 }
 
 /**

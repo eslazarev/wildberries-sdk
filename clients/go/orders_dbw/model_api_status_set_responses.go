@@ -21,7 +21,7 @@ var _ MappedNullable = &ApiStatusSetResponses{}
 
 // ApiStatusSetResponses struct for ApiStatusSetResponses
 type ApiStatusSetResponses struct {
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId string `json:"requestId"`
 	Results []ApiStatusSetResponse `json:"results"`
 }

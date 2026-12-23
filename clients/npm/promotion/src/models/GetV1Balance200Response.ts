@@ -30,23 +30,23 @@ export interface GetV1Balance200Response {
     /**
      * Счёт в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    balance?: number;
+    balance?: number | undefined;
     /**
      * Баланс в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    net?: number;
+    net?: number | undefined;
     /**
      * Валюта [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    currency?: string;
+    currency?: string | undefined;
     /**
      * Бонусы в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
      */
-    bonus?: number;
+    bonus?: number | undefined;
     /**
      * Промо-бонусы
      */
-    cashbacks?: Array<GetV1Balance200ResponseCashbacksInner>;
+    cashbacks?: Array<GetV1Balance200ResponseCashbacksInner> | undefined;
 }
 
 /**

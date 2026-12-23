@@ -28,21 +28,43 @@ pub struct InventorySellerResponseItemsInner {
     /// Регион отгрузки
     #[serde(rename = "regionName")]
     pub region_name: String,
+    /// Страна отгрузки
+    #[serde(rename = "countryName")]
+    pub country_name: String,
+    /// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+    #[serde(rename = "cargoType")]
+    pub cargo_type: CargoType,
     /// Количество товара на складе, доступное покупателям для добавления в корзину
     #[serde(rename = "quantity")]
     pub quantity: u64,
 }
 
 impl InventorySellerResponseItemsInner {
-    pub fn new(nm_id: i64, chrt_id: u64, warehouse_id: i64, warehouse_name: String, region_name: String, quantity: u64) -> InventorySellerResponseItemsInner {
+    pub fn new(nm_id: i64, chrt_id: u64, warehouse_id: i64, warehouse_name: String, region_name: String, country_name: String, cargo_type: CargoType, quantity: u64) -> InventorySellerResponseItemsInner {
         InventorySellerResponseItemsInner {
             nm_id,
             chrt_id,
             warehouse_id,
             warehouse_name,
             region_name,
+            country_name,
+            cargo_type,
             quantity,
         }
+    }
+}
+/// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CargoType {
+    #[serde(rename = "XLRG")]
+    Xlrg,
+    #[serde(rename = "")]
+    Empty,
+}
+
+impl Default for CargoType {
+    fn default() -> CargoType {
+        Self::Xlrg
     }
 }
 

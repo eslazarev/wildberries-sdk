@@ -357,7 +357,7 @@ class ModelsErrorModel implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets title
      *
-     * @param string|null $title ID ошибки
+     * @param string|null $title Заголовок ошибки
      *
      * @return self
      */
@@ -384,7 +384,7 @@ class ModelsErrorModel implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets detail
      *
-     * @param string|null $detail Описание ошибки
+     * @param string|null $detail Детали ошибки
      *
      * @return self
      */
@@ -438,7 +438,7 @@ class ModelsErrorModel implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets origin
      *
-     * @param string|null $origin Сервис, вернувший ошибку
+     * @param string|null $origin ID внутреннего сервиса WB
      *
      * @return self
      */

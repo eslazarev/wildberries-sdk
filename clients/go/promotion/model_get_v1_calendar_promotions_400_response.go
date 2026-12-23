@@ -19,7 +19,7 @@ var _ MappedNullable = &GetV1CalendarPromotions400Response{}
 
 // GetV1CalendarPromotions400Response struct for GetV1CalendarPromotions400Response
 type GetV1CalendarPromotions400Response struct {
-	// Текст ошибки
+	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 }
 

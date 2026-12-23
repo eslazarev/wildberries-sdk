@@ -30,7 +30,7 @@ export interface PostV1CalendarPromotionsUpload200Response {
     /**
      * 
      */
-    data?: PostV1CalendarPromotionsUpload200ResponseData;
+    data?: PostV1CalendarPromotionsUpload200ResponseData | undefined;
 }
 
 /**

@@ -11,8 +11,6 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-use serde_repr::{Serialize_repr,Deserialize_repr};
-
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsSupply {
     /// Телефон пользователя, создавшего поставку
@@ -36,19 +34,18 @@ pub struct ModelsSupply {
     /// Дата изменения поставки
     #[serde(rename = "updatedDate", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub updated_date: Option<Option<String>>,
-    /// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
     #[serde(rename = "statusID")]
-    pub status_id: StatusId,
+    pub status_id: Box<i32>,
     /// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф 
-    #[serde(rename = "boxTypeID", deserialize_with = "Option::deserialize")]
-    pub box_type_id: Option<serde_json::Value>,
+    #[serde(rename = "boxTypeID")]
+    pub box_type_id: i32,
     /// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2` 
     #[serde(rename = "isBoxOnPallet", skip_serializing_if = "Option::is_none")]
     pub is_box_on_pallet: Option<bool>,
 }
 
 impl ModelsSupply {
-    pub fn new(phone: String, preorder_id: i32, status_id: StatusId, box_type_id: Option<serde_json::Value>) -> ModelsSupply {
+    pub fn new(phone: String, preorder_id: i32, status_id: i32, box_type_id: i32) -> ModelsSupply {
         ModelsSupply {
             phone,
             supply_id: None,
@@ -57,40 +54,10 @@ impl ModelsSupply {
             supply_date: None,
             fact_date: None,
             updated_date: None,
-            status_id,
+            status_id: Box::new(status_id),
             box_type_id,
             is_box_on_pallet: None,
         }
-    }
-}
-/// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах 
-#[repr(i64)]
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr)]
-pub enum StatusId {
-    Variant1 = 1,
-    Variant2 = 2,
-    Variant3 = 3,
-    Variant4 = 4,
-    Variant5 = 5,
-    Variant6 = 6,
-}
-
-impl std::fmt::Display for StatusId {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", match self {
-            Self::Variant1 => "1",
-            Self::Variant2 => "2",
-            Self::Variant3 => "3",
-            Self::Variant4 => "4",
-            Self::Variant5 => "5",
-            Self::Variant6 => "6",
-        })
-    }
-}
-
-impl Default for StatusId {
-    fn default() -> StatusId {
-        Self::Variant1
     }
 }
 

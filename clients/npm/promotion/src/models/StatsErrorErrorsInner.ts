@@ -24,13 +24,13 @@ export interface StatsErrorErrorsInner {
      */
     location: string;
     /**
-     * Текст ошибки
+     * Описание ошибки
      */
     message: string;
     /**
      * Значение параметра, где произошла ошибка
      */
-    value?: any | null;
+    value?: any | null | undefined;
 }
 
 /**

@@ -46,7 +46,7 @@ export interface SellerNotificationsError {
     /**
      * Список ошибок
      */
-    errors?: Array<SellerNotificationsErrorErrorsInner>;
+    errors?: Array<SellerNotificationsErrorErrorsInner> | undefined;
     /**
      * Внутренний код ошибки
      */

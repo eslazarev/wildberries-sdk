@@ -27,8 +27,8 @@ class ApiB2bClientInfoResponseErrorsInner(BaseModel):
     """
     ApiB2bClientInfoResponseErrorsInner
     """ # noqa: E501
-    code: Optional[StrictInt] = Field(default=None, description="Код ошибки")
-    detail: Optional[StrictStr] = Field(default=None, description="Описание ошибки")
+    code: Optional[StrictInt] = Field(default=None, description="Внутренний код ошибки", json_schema_extra={"examples": [404]})
+    detail: Optional[StrictStr] = Field(default=None, description="Детали ошибки", json_schema_extra={"examples": ["scope is not allowed for this resource"]})
     __properties: ClassVar[List[str]] = ["code", "detail"]
 
     model_config = ConfigDict(

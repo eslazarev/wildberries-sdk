@@ -26,7 +26,7 @@ export interface TableSearchTextItemAllOfAddToCart {
     /**
      * Динамика по сравнению с предыдущим периодом, %
      */
-    dynamics?: number;
+    dynamics?: number | undefined;
     /**
      * Процент, на который показатель добавлений в корзину выше, чем у карточек других продавцов по поисковому запросу
      */

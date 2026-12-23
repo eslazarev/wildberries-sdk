@@ -15,8 +15,10 @@ use serde::{Deserialize, Serialize};
 pub struct ApiError {
     #[serde(rename = "code")]
     pub code: String,
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<serde_json::Value>,
+    /// Данные ответа
+    #[serde(rename = "data", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub data: Option<Option<serde_json::Value>>,
+    /// Описание ошибки
     #[serde(rename = "message", skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
 }

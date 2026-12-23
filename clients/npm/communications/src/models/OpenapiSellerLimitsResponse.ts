@@ -30,7 +30,7 @@ export interface OpenapiSellerLimitsResponse {
     /**
      * 
      */
-    data?: OpenapiSellerLimitsResponseData;
+    data?: OpenapiSellerLimitsResponseData | undefined;
 }
 
 /**

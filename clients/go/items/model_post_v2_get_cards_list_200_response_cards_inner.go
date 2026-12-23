@@ -12,6 +12,7 @@ package items
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the PostV2GetCardsList200ResponseCardsInner type satisfies the MappedNullable interface at compile time
@@ -57,9 +58,9 @@ type PostV2GetCardsList200ResponseCardsInner struct {
 	// Ярлыки
 	Tags []PostV2GetCardsList200ResponseCardsInnerTagsInner `json:"tags,omitempty"`
 	// Дата и время создания
-	CreatedAt *string `json:"createdAt,omitempty"`
-	// Дата и время изменения
-	UpdatedAt *string `json:"updatedAt,omitempty"`
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
+	// Дата и время обновления
+	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 }
 
 // NewPostV2GetCardsList200ResponseCardsInner instantiates a new PostV2GetCardsList200ResponseCardsInner object
@@ -724,9 +725,9 @@ func (o *PostV2GetCardsList200ResponseCardsInner) SetTags(v []PostV2GetCardsList
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
-func (o *PostV2GetCardsList200ResponseCardsInner) GetCreatedAt() string {
+func (o *PostV2GetCardsList200ResponseCardsInner) GetCreatedAt() time.Time {
 	if o == nil || IsNil(o.CreatedAt) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.CreatedAt
@@ -734,7 +735,7 @@ func (o *PostV2GetCardsList200ResponseCardsInner) GetCreatedAt() string {
 
 // GetCreatedAtOk returns a tuple with the CreatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PostV2GetCardsList200ResponseCardsInner) GetCreatedAtOk() (*string, bool) {
+func (o *PostV2GetCardsList200ResponseCardsInner) GetCreatedAtOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.CreatedAt) {
 		return nil, false
 	}
@@ -750,15 +751,15 @@ func (o *PostV2GetCardsList200ResponseCardsInner) HasCreatedAt() bool {
 	return false
 }
 
-// SetCreatedAt gets a reference to the given string and assigns it to the CreatedAt field.
-func (o *PostV2GetCardsList200ResponseCardsInner) SetCreatedAt(v string) {
+// SetCreatedAt gets a reference to the given time.Time and assigns it to the CreatedAt field.
+func (o *PostV2GetCardsList200ResponseCardsInner) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
-func (o *PostV2GetCardsList200ResponseCardsInner) GetUpdatedAt() string {
+func (o *PostV2GetCardsList200ResponseCardsInner) GetUpdatedAt() time.Time {
 	if o == nil || IsNil(o.UpdatedAt) {
-		var ret string
+		var ret time.Time
 		return ret
 	}
 	return *o.UpdatedAt
@@ -766,7 +767,7 @@ func (o *PostV2GetCardsList200ResponseCardsInner) GetUpdatedAt() string {
 
 // GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PostV2GetCardsList200ResponseCardsInner) GetUpdatedAtOk() (*string, bool) {
+func (o *PostV2GetCardsList200ResponseCardsInner) GetUpdatedAtOk() (*time.Time, bool) {
 	if o == nil || IsNil(o.UpdatedAt) {
 		return nil, false
 	}
@@ -782,8 +783,8 @@ func (o *PostV2GetCardsList200ResponseCardsInner) HasUpdatedAt() bool {
 	return false
 }
 
-// SetUpdatedAt gets a reference to the given string and assigns it to the UpdatedAt field.
-func (o *PostV2GetCardsList200ResponseCardsInner) SetUpdatedAt(v string) {
+// SetUpdatedAt gets a reference to the given time.Time and assigns it to the UpdatedAt field.
+func (o *PostV2GetCardsList200ResponseCardsInner) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt = &v
 }
 

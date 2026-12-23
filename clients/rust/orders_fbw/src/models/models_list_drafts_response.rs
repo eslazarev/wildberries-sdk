@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ModelsListDraftsResponse {
-    /// Общее количество черновиков
+    /// Количество элементов в ответе
     #[serde(rename = "total")]
     pub total: i32,
     /// Список черновиков

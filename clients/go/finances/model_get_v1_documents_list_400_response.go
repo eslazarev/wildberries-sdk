@@ -22,10 +22,10 @@ type GetV1DocumentsList400Response struct {
 	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
 	// HTTP статус-код
-	Status *float32 `json:"status,omitempty"`
-	// Детализация ошибки
+	Status *int32 `json:"status,omitempty"`
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
@@ -81,9 +81,9 @@ func (o *GetV1DocumentsList400Response) SetTitle(v string) {
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
-func (o *GetV1DocumentsList400Response) GetStatus() float32 {
+func (o *GetV1DocumentsList400Response) GetStatus() int32 {
 	if o == nil || IsNil(o.Status) {
-		var ret float32
+		var ret int32
 		return ret
 	}
 	return *o.Status
@@ -91,7 +91,7 @@ func (o *GetV1DocumentsList400Response) GetStatus() float32 {
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetV1DocumentsList400Response) GetStatusOk() (*float32, bool) {
+func (o *GetV1DocumentsList400Response) GetStatusOk() (*int32, bool) {
 	if o == nil || IsNil(o.Status) {
 		return nil, false
 	}
@@ -107,8 +107,8 @@ func (o *GetV1DocumentsList400Response) HasStatus() bool {
 	return false
 }
 
-// SetStatus gets a reference to the given float32 and assigns it to the Status field.
-func (o *GetV1DocumentsList400Response) SetStatus(v float32) {
+// SetStatus gets a reference to the given int32 and assigns it to the Status field.
+func (o *GetV1DocumentsList400Response) SetStatus(v int32) {
 	o.Status = &v
 }
 

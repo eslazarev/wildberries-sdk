@@ -30,7 +30,7 @@ export interface GetV2News200Response {
     /**
      * Новости
      */
-    data?: Array<GetV2News200ResponseDataInner>;
+    data?: Array<GetV2News200ResponseDataInner> | undefined;
 }
 
 /**

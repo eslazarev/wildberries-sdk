@@ -31,6 +31,10 @@ type InventorySellerResponseItemsInner struct {
 	WarehouseName string `json:"warehouseName"`
 	// Регион отгрузки
 	RegionName string `json:"regionName"`
+	// Страна отгрузки
+	CountryName string `json:"countryName"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ 
+	CargoType string `json:"cargoType"`
 	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity int32 `json:"quantity"`
 }
@@ -41,13 +45,15 @@ type _InventorySellerResponseItemsInner InventorySellerResponseItemsInner
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInventorySellerResponseItemsInner(nmId int64, chrtId int32, warehouseId int64, warehouseName string, regionName string, quantity int32) *InventorySellerResponseItemsInner {
+func NewInventorySellerResponseItemsInner(nmId int64, chrtId int32, warehouseId int64, warehouseName string, regionName string, countryName string, cargoType string, quantity int32) *InventorySellerResponseItemsInner {
 	this := InventorySellerResponseItemsInner{}
 	this.NmId = nmId
 	this.ChrtId = chrtId
 	this.WarehouseId = warehouseId
 	this.WarehouseName = warehouseName
 	this.RegionName = regionName
+	this.CountryName = countryName
+	this.CargoType = cargoType
 	this.Quantity = quantity
 	return &this
 }
@@ -180,6 +186,54 @@ func (o *InventorySellerResponseItemsInner) SetRegionName(v string) {
 	o.RegionName = v
 }
 
+// GetCountryName returns the CountryName field value
+func (o *InventorySellerResponseItemsInner) GetCountryName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value
+// and a boolean to check if the value has been set.
+func (o *InventorySellerResponseItemsInner) GetCountryNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CountryName, true
+}
+
+// SetCountryName sets field value
+func (o *InventorySellerResponseItemsInner) SetCountryName(v string) {
+	o.CountryName = v
+}
+
+// GetCargoType returns the CargoType field value
+func (o *InventorySellerResponseItemsInner) GetCargoType() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value
+// and a boolean to check if the value has been set.
+func (o *InventorySellerResponseItemsInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CargoType, true
+}
+
+// SetCargoType sets field value
+func (o *InventorySellerResponseItemsInner) SetCargoType(v string) {
+	o.CargoType = v
+}
+
 // GetQuantity returns the Quantity field value
 func (o *InventorySellerResponseItemsInner) GetQuantity() int32 {
 	if o == nil {
@@ -219,6 +273,8 @@ func (o InventorySellerResponseItemsInner) ToMap() (map[string]interface{}, erro
 	toSerialize["warehouseId"] = o.WarehouseId
 	toSerialize["warehouseName"] = o.WarehouseName
 	toSerialize["regionName"] = o.RegionName
+	toSerialize["countryName"] = o.CountryName
+	toSerialize["cargoType"] = o.CargoType
 	toSerialize["quantity"] = o.Quantity
 	return toSerialize, nil
 }
@@ -233,6 +289,8 @@ func (o *InventorySellerResponseItemsInner) UnmarshalJSON(data []byte) (err erro
 		"warehouseId",
 		"warehouseName",
 		"regionName",
+		"countryName",
+		"cargoType",
 		"quantity",
 	}
 

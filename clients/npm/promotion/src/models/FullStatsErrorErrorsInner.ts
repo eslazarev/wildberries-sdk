@@ -22,11 +22,11 @@ export interface FullStatsErrorErrorsInner {
     /**
      * Детали ошибки
      */
-    detail?: string;
+    detail?: string | undefined;
     /**
      * Параметр с ошибкой
      */
-    field?: string;
+    field?: string | undefined;
 }
 
 /**

@@ -41,7 +41,7 @@ export interface PostV1UploadTaskB2bWholesale200ResponseResultsInner {
     /**
      * 
      */
-    error?: PostV1UploadTaskB2bWholesale200ResponseResultsInnerError;
+    error?: PostV1UploadTaskB2bWholesale200ResponseResultsInnerError | undefined;
 }
 
 /**

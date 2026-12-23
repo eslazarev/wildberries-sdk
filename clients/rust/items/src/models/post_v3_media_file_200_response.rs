@@ -13,26 +13,26 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PostV3MediaFile200Response {
-    #[serde(rename = "data", skip_serializing_if = "Option::is_none")]
-    pub data: Option<serde_json::Value>,
+    #[serde(rename = "data")]
+    pub data: Box<models::PostV3MediaFile200ResponseData>,
     /// Флаг ошибки
-    #[serde(rename = "error", skip_serializing_if = "Option::is_none")]
-    pub error: Option<bool>,
+    #[serde(rename = "error")]
+    pub error: bool,
     /// Описание ошибки
-    #[serde(rename = "errorText", skip_serializing_if = "Option::is_none")]
-    pub error_text: Option<String>,
+    #[serde(rename = "errorText")]
+    pub error_text: String,
     /// Дополнительные ошибки
-    #[serde(rename = "additionalErrors", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
-    pub additional_errors: Option<Option<serde_json::Value>>,
+    #[serde(rename = "additionalErrors", deserialize_with = "Option::deserialize")]
+    pub additional_errors: Option<String>,
 }
 
 impl PostV3MediaFile200Response {
-    pub fn new() -> PostV3MediaFile200Response {
+    pub fn new(data: models::PostV3MediaFile200ResponseData, error: bool, error_text: String, additional_errors: Option<String>) -> PostV3MediaFile200Response {
         PostV3MediaFile200Response {
-            data: None,
-            error: None,
-            error_text: None,
-            additional_errors: None,
+            data: Box::new(data),
+            error,
+            error_text,
+            additional_errors,
         }
     }
 }

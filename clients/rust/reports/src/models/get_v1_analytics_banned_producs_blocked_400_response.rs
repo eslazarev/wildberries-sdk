@@ -22,7 +22,7 @@ pub struct GetV1AnalyticsBannedProducsBlocked400Response {
     /// Детали ошибки
     #[serde(rename = "detail", skip_serializing_if = "Option::is_none")]
     pub detail: Option<String>,
-    /// Уникальный ID запроса
+    /// ID запроса
     #[serde(rename = "requestId", skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
     /// ID внутреннего сервиса WB

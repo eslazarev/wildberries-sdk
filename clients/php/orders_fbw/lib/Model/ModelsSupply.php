@@ -64,8 +64,8 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
         'supply_date' => 'string',
         'fact_date' => 'string',
         'updated_date' => 'string',
-        'status_id' => 'int',
-        'box_type_id' => 'mixed',
+        'status_id' => 'IntFloat',
+        'box_type_id' => 'int',
         'is_box_on_pallet' => 'bool'
     ];
 
@@ -103,7 +103,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
         'fact_date' => true,
         'updated_date' => true,
         'status_id' => false,
-        'box_type_id' => true,
+        'box_type_id' => false,
         'is_box_on_pallet' => false
     ];
 
@@ -282,29 +282,6 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const STATUS_ID_NUMBER_1 = 1;
-    public const STATUS_ID_NUMBER_2 = 2;
-    public const STATUS_ID_NUMBER_3 = 3;
-    public const STATUS_ID_NUMBER_4 = 4;
-    public const STATUS_ID_NUMBER_5 = 5;
-    public const STATUS_ID_NUMBER_6 = 6;
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getStatusIdAllowableValues()
-    {
-        return [
-            self::STATUS_ID_NUMBER_1,
-            self::STATUS_ID_NUMBER_2,
-            self::STATUS_ID_NUMBER_3,
-            self::STATUS_ID_NUMBER_4,
-            self::STATUS_ID_NUMBER_5,
-            self::STATUS_ID_NUMBER_6,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -369,17 +346,8 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['status_id'] === null) {
             $invalidProperties[] = "'status_id' can't be null";
         }
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!is_null($this->container['status_id']) && !in_array($this->container['status_id'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'status_id', must be one of '%s'",
-                $this->container['status_id'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['box_type_id'] === null && !$this->isNullableSetToNull('box_type_id')) {
-            $invalidProperties[] = "'box_type_id' is required";
+        if ($this->container['box_type_id'] === null) {
+            $invalidProperties[] = "'box_type_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -616,7 +584,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets status_id
      *
-     * @return int
+     * @return IntFloat
      */
     public function getStatusId()
     {
@@ -626,7 +594,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets status_id
      *
-     * @param int $status_id ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
+     * @param IntFloat $status_id status_id
      *
      * @return self
      */
@@ -634,16 +602,6 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($status_id)) {
             throw new \InvalidArgumentException('non-nullable status_id cannot be null');
-        }
-        $allowedValues = $this->getStatusIdAllowableValues();
-        if (!in_array($status_id, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status_id', must be one of '%s'",
-                    $status_id,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['status_id'] = $status_id;
 
@@ -653,7 +611,7 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets box_type_id
      *
-     * @return mixed|null
+     * @return int
      */
     public function getBoxTypeId()
     {
@@ -663,21 +621,14 @@ class ModelsSupply implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets box_type_id
      *
-     * @param mixed|null $box_type_id ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
+     * @param int $box_type_id ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
      *
      * @return self
      */
     public function setBoxTypeId($box_type_id)
     {
         if (is_null($box_type_id)) {
-            array_push($this->openAPINullablesSetToNull, 'box_type_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('box_type_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable box_type_id cannot be null');
         }
         $this->container['box_type_id'] = $box_type_id;
 

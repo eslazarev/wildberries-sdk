@@ -30,7 +30,7 @@ export interface FeeUzbekistan {
     /**
      * Список комиссий
      */
-    report?: Array<FeeUzbekistanReportInner>;
+    report?: Array<FeeUzbekistanReportInner> | undefined;
 }
 
 /**
