@@ -2,6 +2,68 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-23",
+      "anchor": "changed-20261223",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261223",
+      "sections": [
+        "Прочее"
+      ],
+      "changes": [
+        {
+          "section": "Прочее",
+          "text": "Общие"
+        },
+        {
+          "section": "Прочее",
+          "text": "Товары (Контент / Item management)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Заказы FBS"
+        },
+        {
+          "section": "Прочее",
+          "text": "Заказы DBW"
+        },
+        {
+          "section": "Прочее",
+          "text": "Заказы DBS"
+        },
+        {
+          "section": "Прочее",
+          "text": "Самовывоз из магазина (In-store pickup)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Заказы FBW"
+        },
+        {
+          "section": "Прочее",
+          "text": "Продвижение (Promotion)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Коммуникации (Вопросы/Отзывы/Чаты/Претензии)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Тарифы/Коэффициенты (Rates)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Аналитика (Analytics)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Отчёты (Reports)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Финансы (Finances)"
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "anchor": "changed-20261219",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261219",

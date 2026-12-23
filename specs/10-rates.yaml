@@ -656,20 +656,16 @@ components:
       type: object
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
+          $ref: '#/components/schemas/Status'
         title:
           type: string
           description: ID ошибки
         detail:
-          type: string
-          description: Описание ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Сервис, вернувший ошибку
+          $ref: '#/components/schemas/Origin'
     models.AcceptanceCoefficient:
       type: object
       properties:
@@ -705,28 +701,19 @@ components:
               - `6` — Суперсейф
             <br>Для типа поставки **QR-поставка с коробами** поле не возвращается
         storageCoef:
-          type: string
-          nullable: true
-          description: Коэффициент хранения
+          $ref: '#/components/schemas/StorageCoef'
         deliveryCoef:
           type: string
           nullable: true
           description: Коэффициент логистики
         deliveryBaseLiter:
-          type: string
-          nullable: true
-          description: Стоимость логистики первого литра
+          $ref: '#/components/schemas/DeliveryBaseLiter'
         deliveryAdditionalLiter:
           type: string
           nullable: true
           description: Стоимость логистики каждого следующего литра
         storageBaseLiter:
-          type: string
-          nullable: true
-          description: |
-            Стоимость хранения:
-              - для паллет — стоимость за одну паллету
-              - для коробов — стоимость хранения за первый литр
+          $ref: '#/components/schemas/StorageBaseLiter'
         storageAdditionalLiter:
           type: string
           nullable: true
@@ -794,8 +781,7 @@ components:
                 type: integer
                 description: ID предмета
               subjectName:
-                type: string
-                description: Название предмета
+                $ref: '#/components/schemas/SubjectName'
     FeeChina:
       type: object
       properties:
@@ -818,8 +804,7 @@ components:
                 type: integer
                 description: ID предмета
               subjectName:
-                type: string
-                description: Название предмета
+                $ref: '#/components/schemas/SubjectName'
     FeeTurkey:
       type: object
       properties:
@@ -842,8 +827,7 @@ components:
                 type: integer
                 description: ID предмета
               subjectName:
-                type: string
-                description: Название предмета
+                $ref: '#/components/schemas/SubjectName'
     FeeUzbekistan:
       type: object
       properties:
@@ -872,8 +856,7 @@ components:
                 type: integer
                 description: ID предмета
               subjectName:
-                type: string
-                description: Название предмета
+                $ref: '#/components/schemas/SubjectName'
     FeeUAE:
       type: object
       properties:
@@ -896,23 +879,60 @@ components:
                 type: integer
                 description: ID предмета
               subjectName:
-                type: string
-                description: Название предмета
+                $ref: '#/components/schemas/SubjectName'
     BadRequest:
       type: object
       properties:
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
+    SubjectName:
+      type: string
+      description: Название предмета
+      example: Пазлы
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    StorageCoef:
+      type: string
+      nullable: true
+      description: Коэффициент хранения
+      example: '215'
+    DeliveryBaseLiter:
+      type: string
+      nullable: true
+      description: Стоимость логистики первого литра
+      example: '12.5'
+    StorageBaseLiter:
+      type: string
+      nullable: true
+      description: |
+        Стоимость хранения:
+          - **Для паллет** — стоимость за одну паллету
+          - **Для коробов** — стоимость хранения за первый литр
+      example: '0.35'
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
   responses:
     '401':
       description: Не авторизован
@@ -932,7 +952,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -989,7 +1009,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB

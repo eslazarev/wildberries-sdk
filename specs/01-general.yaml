@@ -1027,9 +1027,6 @@ paths:
                         phone: '79998888888'
                         email: ''
                         isOwner: false
-                        firstName: ''
-                        secondName: ''
-                        patronymic: ''
                         goodsReturn: false
                         isInvitee: true
                         inviteeInfo:
@@ -1085,9 +1082,6 @@ paths:
                         phone: 7999XXXX102
                         email: ''
                         isOwner: false
-                        firstName: ''
-                        secondName: ''
-                        patronymic: ''
                         goodsReturn: false
                         isInvitee: true
                         inviteeInfo:
@@ -1150,9 +1144,6 @@ paths:
                         phone: '79999999999'
                         email: user1@example.com
                         isOwner: true
-                        firstName: Иван
-                        secondName: Иванов
-                        patronymic: ''
                         goodsReturn: true
                         isInvitee: false
                         inviteeInfo: null
@@ -1203,9 +1194,6 @@ paths:
                         phone: '79997777777'
                         email: user2@example.com
                         isOwner: false
-                        firstName: Владимир
-                        secondName: Смирнов
-                        patronymic: ''
                         goodsReturn: true
                         isInvitee: true
                         inviteeInfo:
@@ -1505,9 +1493,6 @@ components:
               - phone
               - email
               - isOwner
-              - firstName
-              - secondName
-              - patronymic
               - goodsReturn
               - isInvitee
               - inviteeInfo
@@ -1537,18 +1522,6 @@ components:
               isOwner:
                 type: boolean
                 description: Является ли пользователь владельцем профиля продавца
-              firstName:
-                deprecated: true
-                type: string
-                description: Имя пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-              secondName:
-                deprecated: true
-                type: string
-                description: Фамилия пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
-              patronymic:
-                deprecated: true
-                type: string
-                description: Отчество пользователя. Поле будет отключено [21 декабря](/release-notes?id=619)
               goodsReturn:
                 type: boolean
                 description: Может ли пользователь одобрять возвраты товаров
@@ -1693,17 +1666,13 @@ components:
         - status
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: Название внутреннего сервиса
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP статус-код
@@ -1947,20 +1916,16 @@ components:
       type: object
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         code:
           type: string
           description: Внутренний код ошибки
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         status:
           type: number
           description: HTTP статус-код
@@ -2019,17 +1984,13 @@ components:
         - requestId
       properties:
         status:
-          type: integer
-          description: HTTP статус-код
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         errors:
           type: array
           description: Список ошибок
@@ -2044,15 +2005,36 @@ components:
                 description: Параметр запроса, вызвавший ошибку
                 example: body.name
               message:
-                type: string
-                description: Описание ошибки
-                example: expected string
+                $ref: '#/components/schemas/Message'
         code:
           type: string
           description: Внутренний код ошибки
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
     Response4XX:
       type: object
       required:
@@ -2225,7 +2207,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2325,7 +2307,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB

@@ -5204,30 +5204,23 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Заголовок ошибки
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
+                $ref: '#/components/schemas/Detail'
               code:
                 type: string
                 description: Внутренний код ошибки
               requestId:
-                type: string
-                description: Уникальный ID запроса
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
+                $ref: '#/components/schemas/Origin'
               status:
                 type: number
                 description: HTTP статус-код
               statusText:
-                type: string
-                description: Расшифровка HTTP статус-кода
+                $ref: '#/components/schemas/StatusText'
               timestamp:
-                type: string
-                format: date-time
-                description: Дата и время запроса
+                $ref: '#/components/schemas/Timestamp'
           example:
             title: unauthorized
             detail: 'token problem; token is malformed: could not base64 decode signature: illegal base64 data at input byte 84'
@@ -5304,30 +5297,23 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Заголовок ошибки
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
+                $ref: '#/components/schemas/Detail'
               code:
                 type: string
                 description: Внутренний код ошибки
               requestId:
-                type: string
-                description: Уникальный ID запроса
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
+                $ref: '#/components/schemas/Origin'
               status:
                 type: number
                 description: HTTP статус-код
               statusText:
-                type: string
-                description: Расшифровка HTTP статус-кода
+                $ref: '#/components/schemas/StatusText'
               timestamp:
-                type: string
-                format: date-time
-                description: Дата и время запроса
+                $ref: '#/components/schemas/Timestamp'
           example:
             title: too many requests
             detail: limited by c122a060-a7fb-4bb4-abb0-32fd4e18d489
@@ -5364,7 +5350,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -5405,7 +5391,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -5527,9 +5513,7 @@ components:
           example: RAL 3017
           nullable: true
         createdAt:
-          description: Дата создания заказа
-          type: string
-          example: '2022-05-04'
+          $ref: '#/components/schemas/CreatedAt'
         crossBorder:
           description: Информация о трансграничной поставке
           type: object
@@ -5733,13 +5717,15 @@ components:
           description: Код ошибки
           nullable: false
         message:
+          allOf:
+            - $ref: '#/components/schemas/Message'
           type: string
-          description: Описание ошибки
           nullable: false
         data:
-          type: object
-          description: Дополнительные данные ошибки
+          allOf:
+            - $ref: '#/components/schemas/Data'
           nullable: true
+          type: object
     ArhiveOrderError400:
       required:
         - title
@@ -5749,8 +5735,7 @@ components:
           description: Код ошибки
           type: string
         detail:
-          description: Детали ошибки
-          type: string
+          $ref: '#/components/schemas/Detail'
         errors:
           description: Информация об ошибке
           items:
@@ -5759,24 +5744,19 @@ components:
                 description: Параметр, где произошла ошибка
                 type: string
               message:
-                description: Текст ошибки
-                type: string
+                $ref: '#/components/schemas/Message'
               value:
                 description: Значение параметра, где произошла ошибка
             type: object
           type: array
         origin:
-          description: ID внутреннего сервиса WB
-          type: string
+          $ref: '#/components/schemas/Origin'
         requestId:
-          description: Уникальный ID запроса
-          type: string
+          $ref: '#/components/schemas/RequestId'
         status:
-          description: HTTP статус-код ответа
-          type: integer
+          $ref: '#/components/schemas/Status'
         title:
-          description: Заголовок ошибки
-          type: string
+          $ref: '#/components/schemas/Title'
       type: object
     ApiErrorV3:
       required:
@@ -5784,11 +5764,9 @@ components:
         - detail
       properties:
         title:
-          description: Заголовок ошибки
-          type: string
+          $ref: '#/components/schemas/Title'
         detail:
-          description: Детали ошибки
-          type: string
+          $ref: '#/components/schemas/Detail'
       type: object
     409SupplyDeliverError:
       type: object
@@ -5799,8 +5777,9 @@ components:
           description: Код ошибки
           nullable: false
         message:
+          allOf:
+            - $ref: '#/components/schemas/Message'
           type: string
-          description: Описание ошибки
           nullable: false
         data:
           type: object
@@ -5983,11 +5962,10 @@ components:
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Дата создания сборочного задания (RFC3339). Часовой пояс — UTC
-          example: '2022-05-04T07:56:29Z'
         offices:
           type: array
           nullable: true
@@ -6162,11 +6140,10 @@ components:
               - `true` — закрыта
               - `false` — открыта
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Дата создания поставки (RFC3339)
-          example: '2022-05-04T07:56:29Z'
         closedAt:
           type: string
           format: date-time
@@ -6405,11 +6382,10 @@ components:
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
           example: f884001e44e511edb8780242ac120002
         createdAt:
+          allOf:
+            - $ref: '#/components/schemas/CreatedAt'
           type: string
-          format: date-time
           nullable: false
-          description: Дата создания сборочного задания (RFC3339)
-          example: '2022-05-04T07:56:29Z'
         offices:
           type: array
           nullable: true
@@ -6837,11 +6813,9 @@ components:
           type: string
           description: Код ошибки
         message:
-          type: string
-          description: Описание ошибки
+          $ref: '#/components/schemas/Message'
         data:
-          type: object
-          description: Дополнительные данные ошибки
+          $ref: '#/components/schemas/Data'
     UpdateSuppliesDispatchMethodRequest:
       type: object
       required:
@@ -6909,7 +6883,7 @@ components:
           type: string
           example: '2026-08-31'
         shippingPointId:
-          description: ID пункта отгрузки. Можно получить с помощью [отдельного метода](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
+          description: ID пункта отгрузки. Можно получить в [списке пунктов отгрузки поставки](./orders-fbs#tag/fbsSupplies/operation/getV3FbsSuppliesSupplyIdShippingPoints)
           type: integer
           example: 100
         shippingType:
@@ -7151,6 +7125,37 @@ components:
           description: ID ЭТрН
           format: uuid
           example: 550e8400-e29b-41d4-a716-445676543567
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    StatusText:
+      type: string
+      description: Расшифровка HTTP статус-кода
+      example: Forbidden
+    Timestamp:
+      type: string
+      format: date-time
+      description: Дата и время запроса
+      example: '2024-09-30T06:52:38Z'
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    Data:
+      description: Данные ответа
     Response4XX:
       type: object
       required:
@@ -7187,3 +7192,12 @@ components:
           type: string
           format: date-time
           description: Дата и время запроса
+    CreatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время создания
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
