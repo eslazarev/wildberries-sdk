@@ -3093,7 +3093,8 @@ paths:
         - HeaderApiKey: []
       summary: Количество медиакампаний
       description: |
-        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+        Метод возвращает количество [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.<br>
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -3173,20 +3174,7 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Список медиакампаний
-      description: |
-        Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
-
-        <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
-
-
-        | Тип | Период | Лимит | Интервал | Всплеск |
-        | --- | --- | --- | --- | --- |
-        | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |
-        </div>
+      description: "Метод возвращает список всех [медиакампаний](/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.\nТолько для кампаний сервиса [WB Медиа](\_https://cmp.wildberries.ru/cmpf).\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:\n\n\n| Тип | Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- | --- |\n| Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый | 1 ч | 1 запрос | 1 ч | 1 запрос |\n</div>\n"
       tags:
         - Медиа
       parameters:
@@ -3328,20 +3316,7 @@ paths:
       security:
         - HeaderApiKey: []
       summary: Информация о медиакампании
-      description: |
-        Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
-
-        <div class="description_limit">
-        <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
-
-
-        | Тип | Период | Лимит | Интервал | Всплеск |
-        | --- | --- | --- | --- | --- |
-        | Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |
-        | Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос |
-        </div>
+      description: "Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.<br>\nТолько для кампаний сервиса [WB Медиа](\_https://cmp.wildberries.ru/cmpf).\n\n<div class=\"description_limit\">\n<a href=\"/openapi/api-information#tag/introduction/Limity-zaprosov\">Лимит запросов</a> на один профиль продавца:\n\n\n| Тип | Период | Лимит | Интервал | Всплеск |\n| --- | --- | --- | --- | --- |\n| Персональный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Сервисный | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый с секретом | 1 сек | 10 запросов | 100 мс | 10 запросов |\n| Базовый | 1 ч | 5 запросов | 12 мин | 1 запрос |\n</div>\n"
       tags:
         - Медиа
       parameters:
@@ -4052,6 +4027,7 @@ paths:
         - HeaderApiKey: []
       summary: Статистика медиакампаний
       description: |
+        Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf). <br>
         Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
         <div class="description_limit">
@@ -5045,7 +5021,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5212,6 +5188,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -5251,7 +5229,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5376,6 +5354,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -5415,7 +5395,7 @@ paths:
                 <strong>Базовому</strong> токену <strong>с секретом</strong>
         </div>
 
-        Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+        Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
         <div class="description_limit">
         <a href="/openapi/api-information#tag/introduction/Limity-zaprosov">Лимит запросов</a> на один профиль продавца:
@@ -5546,6 +5526,8 @@ paths:
                   $ref: '#/components/examples/SupplierAccess'
                 Response403TokenCategory:
                   $ref: '#/components/examples/Response403TokenCategory'
+                Response403TokenType:
+                  $ref: '#/components/examples/Response403TokenType'
         '422':
           description: Неправильный запрос
           content:
@@ -6285,6 +6267,17 @@ components:
           example:
             - 1234567
             - 63453471
+    PlacementType:
+      type: string
+      enum:
+        - combined
+        - search
+        - recommendation
+      description: |
+        Места размещения:
+          - `search` — поиск
+          - `recommendation` — рекомендации
+          - `combined` — поиск и рекомендации
     V1SetNormQueryBidsRequestItem:
       type: object
       required:
@@ -6799,17 +6792,6 @@ components:
       properties:
         error:
           type: string
-    PlacementType:
-      type: string
-      enum:
-        - combined
-        - search
-        - recommendation
-      description: |
-        Места размещения:
-          - `search` — поиск
-          - `recommendation` — рекомендации
-          - `combined` — поиск и рекомендации
     V0GetNormQueryStatsRequest:
       type: object
       required:
@@ -7121,25 +7103,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Детали ошибки
-          example: some nms are not belong to advert
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          description: Уникальный ID запроса
-          type: string
-          example: 123e4567-e89b-12d3-a456-426614174000
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
-          example: 400
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: Invalid Params
+          $ref: '#/components/schemas/Title'
       required:
         - title
         - detail
@@ -7399,24 +7371,15 @@ components:
       type: object
       properties:
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: camp-api-public-cache
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: Уникальный ID запроса
-          example: 6023d2950af564838f9b44a279d2140c
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
-          example: 400
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: invalid payload
+          $ref: '#/components/schemas/Title'
       required:
         - detail
         - title
@@ -8052,26 +8015,20 @@ components:
             type: object
             properties:
               detail:
-                type: string
-                description: Детали ошибки
+                $ref: '#/components/schemas/Detail'
               field:
                 type: string
                 description: Параметр с ошибкой
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         request_id:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         status:
-          type: integer
-          description: HTTP статус-код
+          $ref: '#/components/schemas/Status'
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         type:
           type: string
           description: Тип ошибки
@@ -8091,20 +8048,15 @@ components:
         - requestId
       properties:
         title:
-          type: string
-          description: Заголовок ошибки
+          $ref: '#/components/schemas/Title'
         status:
-          type: integer
-          description: HTTP статус-код
+          $ref: '#/components/schemas/Status'
         detail:
-          type: string
-          description: Детали ошибки
+          $ref: '#/components/schemas/Detail'
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: ID запроса
+          $ref: '#/components/schemas/RequestId'
         errors:
           type: array
           items:
@@ -8117,8 +8069,7 @@ components:
                 type: string
                 description: Параметр, где произошла ошибка
               message:
-                type: string
-                description: Текст ошибки
+                $ref: '#/components/schemas/Message'
               value:
                 description: Значение параметра, где произошла ошибка
     VideoStats:
@@ -8270,6 +8221,26 @@ components:
           type: number
           format: double
           description: Доля рекламных расходов, %
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
     Response4XX:
       type: object
       required:
@@ -8306,6 +8277,14 @@ components:
           type: string
           format: date-time
           description: Дата и время запроса
+    ErrorText:
+      type: string
+      description: Описание ошибки
+      example: Error text
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
   parameters:
     inAction:
       in: query
@@ -8481,7 +8460,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -8581,7 +8560,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -8612,8 +8591,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
+                $ref: '#/components/schemas/ErrorText'
           examples:
             PromoCompletedOrNotExist:
               description: Акция завершена, или акция с данным ID не существует
@@ -8627,9 +8605,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
-                example: Invalid query params
+                $ref: '#/components/schemas/ErrorText'
     ResponsePromoItemsLists:
       description: Успешно
       content:
@@ -8673,9 +8649,7 @@ components:
             type: object
             properties:
               errorText:
-                description: Текст ошибки
-                type: string
-                example: Unprocessable entity
+                $ref: '#/components/schemas/ErrorText'
     PromosGetByIDSuccessResponse:
       description: Успешно
       content:
@@ -8844,9 +8818,7 @@ components:
             type: object
             properties:
               errorText:
-                type: string
-                description: Текст ошибки
-                example: Failed to parse data
+                $ref: '#/components/schemas/ErrorText'
   examples:
     V2GetConfigResponseExmpl:
       value:

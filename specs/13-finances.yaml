@@ -996,16 +996,14 @@ components:
               - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 1000
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 1000
-          description: Количество отчётов в ответе
-          example: 211
+          maximum: 1000
         offset:
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           default: 0
-          description: Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
-          example: 345
         period:
           type: string
           enum:
@@ -1139,11 +1137,10 @@ components:
       description: Параметры запроса
       properties:
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1187,11 +1184,10 @@ components:
               - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1740,16 +1736,14 @@ components:
               - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 1000
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 1000
-          description: Количество отчётов в ответе
-          example: 211
+          maximum: 1000
         offset:
-          type: integer
+          allOf:
+            - $ref: '#/components/schemas/Offset'
           default: 0
-          description: Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
-          example: 345
     AcquiringReportListRes:
       type: object
       description: Список отчётов об издержках на приём платежей
@@ -1825,11 +1819,10 @@ components:
               - `2025-06-20T00:00:00`
           example: '2026-03-20'
         limit:
-          type: integer
-          maximum: 100000
+          allOf:
+            - $ref: '#/components/schemas/Limit'
           default: 100000
-          description: Количество строк в ответе
-          example: 21100
+          maximum: 100000
         rrdId:
           type: integer
           default: 0
@@ -1939,6 +1932,34 @@ components:
           type: string
           description: Валюта отчёта
           example: RUB
+    Limit:
+      type: integer
+      description: Количество элементов на одной странице (пагинация)
+      example: 1000
+    Offset:
+      type: integer
+      description: Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
+      example: 10
+    Status:
+      type: integer
+      description: HTTP статус-код
+      example: 403
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
     Response4XX:
       type: object
       required:
@@ -1994,7 +2015,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2094,7 +2115,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2131,25 +2152,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP статус-код
-                example: 400
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Заголовок ошибки
-                example: GetReportDetailByPeriodNBAndNNB decode error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
-                example: 'GetReportDetailByPeriodNBAndNNB decode error: Key: ''FinancialDetailedByPeriodRequestV4.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: ID запроса
-                example: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 400
+            title: GetReportDetailByPeriodNBAndNNB decode error
+            detail: 'GetReportDetailByPeriodNBAndNNB decode error: Key: ''FinancialDetailedByPeriodRequestV4.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+            requestId: b065c204-c5f7-431b-b12c-d4c2cc6347ec
+            origin: open-api-finreports
     response400AcquiringReports:
       description: Неправильный запрос
       content:
@@ -2164,25 +2181,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP статус-код
-                example: 400
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Заголовок ошибки
-                example: GetAcquiringGeneralReport decode error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
-                example: 'GetAcquiringGeneralReport decode error: Key: ''AcquiringGeneralReportRequestV2.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: ID запроса
-                example: 4950c661-9056-4baa-a0ed-c7e498c4a557
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 400
+            title: GetAcquiringGeneralReport decode error
+            detail: 'GetAcquiringGeneralReport decode error: Key: ''AcquiringGeneralReportRequestV2.DateTo'' Error:Field validation for ''DateTo'' failed on the ''required'' tag'
+            requestId: 4950c661-9056-4baa-a0ed-c7e498c4a557
+            origin: open-api-finreports
     response404SalesReports:
       description: Не найдено
       content:
@@ -2197,25 +2210,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP статус-код
-                example: 404
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Заголовок ошибки
-                example: GetDetailsByReportID error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
-                example: 'GetDetailsByReportID error: generate meta key: get report data: report id not found'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: ID запроса
-                example: 4565feab-860b-493c-ad8d-6eda4d1902db
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 404
+            title: GetDetailsByReportID error
+            detail: 'GetDetailsByReportID error: generate meta key: get report data: report id not found'
+            requestId: 4565feab-860b-493c-ad8d-6eda4d1902db
+            origin: open-api-finreports
     response404AcquiringReports:
       description: Не найдено
       content:
@@ -2230,25 +2239,21 @@ components:
             type: object
             properties:
               status:
-                type: integer
-                description: HTTP статус-код
-                example: 404
+                $ref: '#/components/schemas/Status'
               title:
-                type: string
-                description: Заголовок ошибки
-                example: GetAcquiringReportByReportID usecase error
+                $ref: '#/components/schemas/Title'
               detail:
-                type: string
-                description: Детали ошибки
-                example: 'GetAcquiringReportByReportID usecase error: generate meta key: get report data: report id not found'
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: ID запроса
-                example: b8c4a3db-2860-4df6-99dc-10602ddbc003
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
-                example: open-api-finreports
+                $ref: '#/components/schemas/Origin'
+          example:
+            status: 404
+            title: GetAcquiringReportByReportID usecase error
+            detail: 'GetAcquiringReportByReportID usecase error: generate meta key: get report data: report id not found'
+            requestId: b8c4a3db-2860-4df6-99dc-10602ddbc003
+            origin: open-api-finreports
     Responses400List:
       description: Неправильный запрос
       content:
@@ -2257,20 +2262,15 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Заголовок ошибки
+                $ref: '#/components/schemas/Title'
               status:
-                type: number
-                description: HTTP статус-код
+                $ref: '#/components/schemas/Status'
               detail:
-                type: string
-                description: Детализация ошибки
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Уникальный ID запроса
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
+                $ref: '#/components/schemas/Origin'
           examples:
             BadSort&Orders:
               description: Параметры sort и order нельзя указывать по отдельности
@@ -2296,20 +2296,16 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Заголовок ошибки
+                $ref: '#/components/schemas/Title'
               status:
                 type: number
                 description: HTTP статус-код
               detail:
-                type: string
-                description: Детализация ошибки
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Уникальный ID запроса
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
+                $ref: '#/components/schemas/Origin'
           example:
             title: Bad Request
             status: 400
@@ -2324,20 +2320,16 @@ components:
             type: object
             properties:
               title:
-                type: string
-                description: Заголовок ошибки
+                $ref: '#/components/schemas/Title'
               status:
                 type: number
                 description: HTTP статус-код
               detail:
-                type: string
-                description: Детализация ошибки
+                $ref: '#/components/schemas/Detail'
               requestId:
-                type: string
-                description: Уникальный ID запроса
+                $ref: '#/components/schemas/RequestId'
               origin:
-                type: string
-                description: ID внутреннего сервиса WB
+                $ref: '#/components/schemas/Origin'
           examples:
             badRequestBodyElement:
               description: Некорректное тело запроса

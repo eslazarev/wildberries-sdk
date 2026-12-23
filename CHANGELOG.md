@@ -1,6 +1,65 @@
 # Changelog
 
 ## Unreleased
+### Changed (2026.12.23)
+- Общие
+  - Удалены поля пользователя `firstName`, `secondName`, `patronymic` из схемы и примеров (ранее помечены как deprecated).
+  - Унифицированы схемы ошибок: поля `title`, `detail`, `requestId`, `origin`, `status`, `message` переведены на переиспользуемые `$ref`-схемы (`Title`, `Detail`, `RequestId`, `Origin`, `Status`, `Message`); описание `requestId` приведено к «ID запроса».
+
+- Товары (Контент / Item management)
+  - Медиафайлы: добавлен новый endpoint `GET /api/content/v3/media/{taskId}/status` для проверки статуса загрузки (возвращает `data.status=success`), лимит 200 req/min (интервал 300 мс, всплеск 5).
+  - Медиафайлы: ответы `POST /api/content/v3/media/file` и `POST /api/content/v3/media/save` изменены — теперь `200` возвращает `data.taskId` (UUID задания на загрузку); добавлены компоненты `MediaFilesUpload` и `MediaFilesTaskIdStatus`.
+  - Медиафайлы: для `POST /api/content/v3/media/save` обновлена обработка ошибок — `409` переименован в «Конфликт» и добавлены примеры; добавлен `429 Too Many Requests`; удалён `422 Отсутствует параметр nmId` (валидация перенесена в `400` с примером).
+  - Медиафайлы: тела запросов вынесены в `requestBodies` (`MediaFilesFile` для multipart с обязательным `uploadfile`, `MediaFilesSave` с обязательными `nmId` и `data`).
+  - Листинги/проверки документов: в ответах добавлено поле `issues[]` (код ошибки + `documentTypes[]` с перечислением типов документов) для списка документов с ошибками.
+  - Множественные ответы контента: поля `error`, `errorText`, `additionalErrors`, `data` унифицированы через новые схемы (`fieldsErrors_Error`, `ErrorText`, `AdditionalErrors`, `Data`); добавлены общие схемы `CreatedAt`, `UpdatedAt`, `Total`, `Limit`, `StatusText`.
+
+- Заказы FBS
+  - Унификация схем ошибок: добавлены общие схемы (`Title`, `Detail`, `RequestId`, `Origin`, `StatusText`, `Timestamp`, `Message`, `Data`, `Status`, `CreatedAt`) и переведены существующие ответы/модели на `$ref`.
+  - Документация: в `UpdateSuppliesDispatchMethodRequest.shippingPointId` обновлена ссылка на метод получения пунктов отгрузки (на `getV3FbsSuppliesSupplyIdShippingPoints`).
+
+- Заказы DBW
+  - Унификация ошибок/идентификаторов: `requestId` и коды ошибок переведены на `$ref` (`RequestId`, `Code`, `Origin`, `Title`, `Message`, `AdditionalErrors`, `CreatedAt`); описание `requestId` приведено к «ID запроса».
+
+- Заказы DBS
+  - Унификация ошибок/идентификаторов: `requestId`, `code`, `message`, `data`, `createdAt` переведены на общие `$ref`-схемы (`RequestId`, `Code`, `Message`, `Data`, `CreatedAt`, `Origin`, `Title`, `Detail`).
+
+- Самовывоз из магазина (In-store pickup)
+  - Унификация ошибок/идентификаторов: `requestId`, `code`, `detail`, `title`, `origin`, `message`, `createdAt` переведены на общие `$ref`-схемы (`RequestId`, `Code`, `Detail`, `Title`, `Origin`, `Message`, `CreatedAt`, `AdditionalErrors`).
+
+- Заказы FBW
+  - Поставки/расхождения: уточнено описание метода расхождений — исключены поставки на ПВЗ и ПФЦ; уточнена формулировка про период «не позднее года назад».
+  - Поставки: уточнено поведение поля расхождений — возвращается только для `boxTypeID=5` (монопаллеты) в СЦ/склады и может изменяться при выявлении расхождений после приёмки.
+  - Унификация схем: вынесены общие типы (`StatusId`, `BoxTypeId`, `NeedKiz`, `VendorCode`, `NmId`, `StorageCoef`, `DraftId`, `CreatedAt`, `UpdatedAt`, `Total`, `DateFrom`, `DateTo`, `TechSize`) и переведены поля моделей на `$ref`.
+
+- Продвижение (Promotion)
+  - Медиакампании: в описаниях методов (`количество`, `список`, `информация`, `статистика`) добавлено/уточнено ограничение «только для кампаний сервиса WB Медиа»; метод статистики помечен как отключаемый 15 февраля (уточнение текста).
+  - Статистика WB Медиа: для нескольких `403`-ответов добавлен пример `Response403TokenType`.
+  - Схемы: `PlacementType` перенесён/нормализован в общем разделе компонентов; унифицированы схемы ошибок через `$ref` (`Title`, `Detail`, `RequestId`, `Origin`, `Status`, `Message`, `ErrorText`).
+
+- Коммуникации (Вопросы/Отзывы/Чаты/Претензии)
+  - Унификация ответов: поля `error`, `errorText`, `requestId`, `title`, `detail`, `origin`, `status`, `total` переведены на общие `$ref`-схемы (`Error`, `ErrorText`, `RequestId`, `Title`, `Detail`, `Origin`, `Status`, `Total`, `Data`); в ряде ответов добавлен `example: null` для `additionalErrors`.
+  - Тексты: `productDetails` описание локализовано на русский («Информация о товаре»).
+
+- Тарифы/Коэффициенты (Rates)
+  - Унификация схем: `storageCoef`, `deliveryBaseLiter`, `storageBaseLiter`, `subjectName` и ошибки (`status`, `detail`, `requestId`, `origin`, `title`) переведены на общие `$ref`-схемы; добавлены новые общие схемы (`SubjectName`, `StorageCoef`, `DeliveryBaseLiter`, `StorageBaseLiter`, `Status`, `Title`, `Detail`, `Origin`, `RequestId`).
+
+- Аналитика (Analytics)
+  - Остатки/склады: расширены модели складов — добавлены `countryName` и `cargoType` (enum `XLRG`/`""`), обновлены описания `regionName` как «регион отгрузки» и ссылки на релиз-ноты `id=628`; обновлены обязательные поля (`required`) в `TableOfficeItem`, `TableDispatchOfficeItem`, `InventoryWbResponse.items[]`, `InventorySellerResponse.items[]`.
+  - Остатки: в описаниях методов уточнено, что агрегированные данные возвращаются отдельно для складов продавца и ПФЦ (значения `regionName/officeName`).
+  - Пагинация: параметры `limit/offset` во множестве запросов переведены на общие схемы `Limit`/`Offset` (с сохранением default/maximum).
+  - Унификация ошибок: ответы ошибок переведены на `$ref`-схемы (`Title`, `Detail`, `RequestId`, `Origin`, `StatusText`, `Timestamp`, `Data`); для `ErrorObject400` добавлен явный `example`.
+  - CSV-описания: обновлены ссылки на релиз-ноты для полей `RegionName/OfficeName` (с `id=605` на `id=628`) и примеры значений складов.
+
+- Отчёты (Reports)
+  - Retentions: для `400` и `403` добавлены именованные `examples` (`Response400Retentions`, `Response403Retentions`) и сами примеры в components.
+  - Унификация ошибок: `Response400Retentions`/`Response403Retentions` и прочие ошибки переведены на `$ref`-схемы (`Title`, `Detail`, `RequestId`, `Origin`, `Status`); описание `requestId` приведено к «ID запроса».
+  - Мелкие правки: форматирование описаний (`returnReason`, порядок `nullable` у `kiz`) без изменения контракта.
+
+- Финансы (Finances)
+  - Пагинация: параметры `limit` и `offset` в запросах отчётов переведены на общие схемы `Limit`/`Offset` (с сохранением `default` и `maximum`).
+  - Унификация ошибок: добавлены общие схемы (`Status`, `Title`, `Detail`, `RequestId`, `Origin`) и переведены ответы ошибок на `$ref`; для нескольких `4xx`-ответов добавлены явные `example`-объекты.
+
 ### Changed (2026.12.19)
 - Orders FBS: обновлено описание установки параметров отгрузки/ЭТрН — указывать до передачи поставки в доставку (`patchV3SuppliesSupplyIdDeliver`); при сканировании поставки ошибка `409` теперь возвращается в объектах поставок внутри ответа `200`, статус обработки ЭТрН проверять через `postV3FbsSuppliesWaybillStatus`
 - Orders FBS: удалён пример ошибки `WaybillUUIDConflict` (409) из ответов и из `components/examples`

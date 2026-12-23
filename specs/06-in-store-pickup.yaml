@@ -1504,8 +1504,7 @@ components:
         - results
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса
+          $ref: '#/components/schemas/RequestId'
         results:
           type: array
           description: Данные ответа
@@ -1592,13 +1591,15 @@ components:
           description: Код ошибки
           nullable: false
         message:
+          allOf:
+            - $ref: '#/components/schemas/Message'
           type: string
-          description: Описание ошибки
           nullable: false
         data:
-          type: object
-          description: Дополнительные данные, обогащающие ошибку
+          allOf:
+            - $ref: '#/components/schemas/AdditionalErrors'
           nullable: true
+          type: object
     api.CheckIdentityRequest:
       type: object
       properties:
@@ -1619,9 +1620,11 @@ components:
         code:
           type: string
         data:
+          allOf:
+            - $ref: '#/components/schemas/Data'
           type: object
         message:
-          type: string
+          $ref: '#/components/schemas/Message'
     api.NewOrder:
       type: object
       required:
@@ -1683,9 +1686,7 @@ components:
               - [Детализации к отчётам об издержках на приём платежей по ID отчётов](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailedReportId)
               - [Детализации к отчётам об издержках на приём платежей за период](./documents-and-accounting#tag/financialReports/operation/postV1AcquiringDetailed)
         createdAt:
-          type: string
-          description: Дата и время создания сборочного задания
-          format: date-time
+          $ref: '#/components/schemas/CreatedAt'
         warehouseAddress:
           type: string
           description: |
@@ -1856,10 +1857,7 @@ components:
           description: ID размера товара в системе WB
           example: 12345676
         createdAt:
-          type: string
-          description: Дата и время создания сборочного задания
-          format: date-time
-          example: '2025-03-21T09:53:31Z'
+          $ref: '#/components/schemas/CreatedAt'
         price:
           type: integer
           description: |
@@ -2160,34 +2158,21 @@ components:
       properties:
         detail:
           type: object
-          nullable: true
           description: Детали ошибки
-          example: {}
+          nullable: true
         origin:
-          type: string
-          description: ID внутреннего сервиса WB
-          example: market-public-api
+          $ref: '#/components/schemas/Origin'
         requestId:
-          type: string
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         title:
-          type: string
-          description: Заголовок ошибки
-          example: IncorrectRequest
+          $ref: '#/components/schemas/Title'
     api.BatchErrorResponse:
       required:
         - code
         - detail
       properties:
         code:
-          type: integer
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-              - `400`
-          example: 404
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2204,13 +2189,7 @@ components:
         - detail
       properties:
         code:
-          type: integer
-          description: |
-            Код ошибки:
-              - `404` — `NotFound`
-              - `400` — `StatusMismatch`
-              - `422` — `PriceNotCalculated`
-          example: 404
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2225,13 +2204,7 @@ components:
         - detail
       properties:
         code:
-          type: integer
-          description: |
-            Код ошибки:
-              - `404`
-              - `409`
-              - `400`
-          example: 404
+          $ref: '#/components/schemas/Code'
         detail:
           type: string
           description: |
@@ -2247,16 +2220,9 @@ components:
         - detail
       properties:
         code:
-          type: integer
-          description: Код ошибки
-          example: 404
+          $ref: '#/components/schemas/Code'
         detail:
-          type: string
-          description: |
-            - `NotFound` — сборочное задание не найдено
-            - `IncorrectRequestBody` — неправильный запрос
-            - `IncorrectRequest` — передан некорректный параметр
-          example: NotFound
+          $ref: '#/components/schemas/Detail'
       type: object
     api.OrdersErrorResponse:
       required:
@@ -2264,14 +2230,9 @@ components:
         - detail
       properties:
         code:
-          type: integer
-          description: Код ошибки
-          example: 404
+          $ref: '#/components/schemas/Code'
         detail:
-          type: string
-          description: |
-            - `NotFound` — сборочное задание не найдено
-          example: NotFound
+          $ref: '#/components/schemas/Detail'
       type: object
     api.OrdersRequestV2:
       type: object
@@ -2301,8 +2262,7 @@ components:
             isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.StatusSetResponse'
@@ -2324,8 +2284,7 @@ components:
             isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.StatusSetCustomsDeclarationResponse'
@@ -2394,8 +2353,7 @@ components:
                     decision: imeiAlreadySold
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             type: object
@@ -2416,8 +2374,7 @@ components:
                     - detail
                   properties:
                     code:
-                      type: integer
-                      description: Код ошибки
+                      $ref: '#/components/schemas/Code'
                     detail:
                       type: string
                       description: |
@@ -2494,8 +2451,7 @@ components:
             isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.OrdersResponse'
@@ -2536,8 +2492,7 @@ components:
             isError: false
       properties:
         requestId:
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         results:
           items:
             $ref: '#/components/schemas/api.MetaSetResponse'
@@ -2616,9 +2571,7 @@ components:
         - orders
       properties:
         requestId:
-          type: string
-          description: Уникальный ID запроса
-          example: f1787bd2d1fdс35d6f537316514у4a05
+          $ref: '#/components/schemas/RequestId'
         orders:
           type: array
           description: Идентификаторы маркировки сборочных заданий и статусы их валидации
@@ -2751,6 +2704,18 @@ components:
             - 234567
           items:
             type: integer
+    CreatedAt:
+      type: string
+      format: date-time
+      example: '2026-05-28T18:10:43.375306+03:00'
+      description: Дата и время создания
+    Message:
+      type: string
+      description: Описание ошибки
+      example: Error description
+    AdditionalErrors:
+      description: Дополнительные ошибки
+      example: Additional errors
     Response4XX:
       type: object
       required:
@@ -2787,6 +2752,28 @@ components:
           type: string
           format: date-time
           description: Дата и время запроса
+    RequestId:
+      type: string
+      description: ID запроса
+      example: 2dbf6fc9-bad8-4ef9-a058-c938a8553ba5
+    Code:
+      type: integer
+      description: Внутренний код ошибки
+      example: 404
+    Origin:
+      type: string
+      description: ID внутреннего сервиса WB
+      example: ag-marketplace
+    Title:
+      type: string
+      description: Заголовок ошибки
+      example: Forbidden
+    Data:
+      description: Данные ответа
+    Detail:
+      type: string
+      description: Детали ошибки
+      example: scope is not allowed for this resource
   responses:
     '401':
       description: Не авторизован
@@ -2806,7 +2793,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
@@ -2863,7 +2850,7 @@ components:
                 description: Внутренний код ошибки
               requestId:
                 type: string
-                description: Уникальный ID запроса
+                description: ID запроса
               origin:
                 type: string
                 description: ID внутреннего сервиса WB
