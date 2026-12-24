@@ -4186,7 +4186,6 @@ components:
         data:
           allOf:
             - $ref: '#/components/schemas/Data'
-          type: object
       required:
         - data
     Error:
