@@ -25,16 +25,17 @@ from pydantic_core import to_jsonable_python
 
 class Warehouse(BaseModel):
     """
-    Данные о складе продавца
+    Данные склада продавца
     """ # noqa: E501
-    name: Optional[StrictStr] = Field(default=None, description="Название склада продавца", json_schema_extra={"examples": ["ул. Троицкая, Подольск, Московская обл."]})
-    office_id: Optional[StrictInt] = Field(default=None, description="ID склада WB", alias="officeId", json_schema_extra={"examples": [15]})
-    id: Optional[StrictInt] = Field(default=None, description="ID склада продавца", json_schema_extra={"examples": [1]})
+    name: Optional[StrictStr] = Field(default=None, description="Название склада", json_schema_extra={"examples": ["EDBS тест ред"]})
+    office_id: Optional[StrictInt] = Field(default=None, description="ID склада WB", alias="officeId", json_schema_extra={"examples": [3090175]})
+    store_id: Optional[StrictInt] = Field(default=None, description="Внутренний технический ID склада", alias="storeId", json_schema_extra={"examples": [50238052]})
+    id: Optional[StrictInt] = Field(default=None, description="ID склада", json_schema_extra={"examples": [1749474]})
     cargo_type: Optional[StrictInt] = Field(default=None, description="Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) ", alias="cargoType", json_schema_extra={"examples": [1]})
-    delivery_type: Optional[StrictInt] = Field(default=None, description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) ", alias="deliveryType", json_schema_extra={"examples": [1]})
+    delivery_type: Optional[StrictInt] = Field(default=None, description="Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) ", alias="deliveryType", json_schema_extra={"examples": [6]})
     is_deleting: Optional[StrictBool] = Field(default=None, description="Склад удаляется:   - `false` — нет   - `true` — да  После удаления склад пропадёт из списка ", alias="isDeleting", json_schema_extra={"examples": [False]})
     is_processing: Optional[StrictBool] = Field(default=None, description="Данные склада обновляются:   - `false` — нет   - `true` — да, обновление и удаление остатков недоступно  Обновление данных может занимать несколько минут ", alias="isProcessing", json_schema_extra={"examples": [True]})
-    __properties: ClassVar[List[str]] = ["name", "officeId", "id", "cargoType", "deliveryType", "isDeleting", "isProcessing"]
+    __properties: ClassVar[List[str]] = ["name", "officeId", "storeId", "id", "cargoType", "deliveryType", "isDeleting", "isProcessing"]
 
     @field_validator('cargo_type')
     def cargo_type_validate_enum(cls, value):
@@ -109,6 +110,7 @@ class Warehouse(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "officeId": obj.get("officeId"),
+            "storeId": obj.get("storeId"),
             "id": obj.get("id"),
             "cargoType": obj.get("cargoType"),
             "deliveryType": obj.get("deliveryType"),

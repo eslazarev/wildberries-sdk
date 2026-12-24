@@ -35,7 +35,7 @@ use \Wildberries\Sdk\Items\ObjectSerializer;
  * Warehouse Class Doc Comment
  *
  * @category Class
- * @description Данные о складе продавца
+ * @description Данные склада продавца
  * @package  Wildberries\Sdk\Items
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'name' => 'string',
         'office_id' => 'int',
+        'store_id' => 'int',
         'id' => 'int',
         'cargo_type' => 'int',
         'delivery_type' => 'int',
@@ -77,6 +78,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'name' => null,
         'office_id' => 'int64',
+        'store_id' => 'int64',
         'id' => 'int64',
         'cargo_type' => null,
         'delivery_type' => null,
@@ -92,6 +94,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'name' => false,
         'office_id' => false,
+        'store_id' => false,
         'id' => false,
         'cargo_type' => false,
         'delivery_type' => false,
@@ -187,6 +190,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'name' => 'name',
         'office_id' => 'officeId',
+        'store_id' => 'storeId',
         'id' => 'id',
         'cargo_type' => 'cargoType',
         'delivery_type' => 'deliveryType',
@@ -202,6 +206,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'name' => 'setName',
         'office_id' => 'setOfficeId',
+        'store_id' => 'setStoreId',
         'id' => 'setId',
         'cargo_type' => 'setCargoType',
         'delivery_type' => 'setDeliveryType',
@@ -217,6 +222,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'name' => 'getName',
         'office_id' => 'getOfficeId',
+        'store_id' => 'getStoreId',
         'id' => 'getId',
         'cargo_type' => 'getCargoType',
         'delivery_type' => 'getDeliveryType',
@@ -321,6 +327,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('office_id', $data ?? [], null);
+        $this->setIfExists('store_id', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('cargo_type', $data ?? [], null);
         $this->setIfExists('delivery_type', $data ?? [], null);
@@ -401,7 +408,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param string|null $name Название склада продавца
+     * @param string|null $name Название склада
      *
      * @return self
      */
@@ -443,6 +450,33 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets store_id
+     *
+     * @return int|null
+     */
+    public function getStoreId()
+    {
+        return $this->container['store_id'];
+    }
+
+    /**
+     * Sets store_id
+     *
+     * @param int|null $store_id Внутренний технический ID склада
+     *
+     * @return self
+     */
+    public function setStoreId($store_id)
+    {
+        if (is_null($store_id)) {
+            throw new \InvalidArgumentException('non-nullable store_id cannot be null');
+        }
+        $this->container['store_id'] = $store_id;
+
+        return $this;
+    }
+
+    /**
      * Gets id
      *
      * @return int|null
@@ -455,7 +489,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param int|null $id ID склада продавца
+     * @param int|null $id ID склада
      *
      * @return self
      */
@@ -519,7 +553,7 @@ class Warehouse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets delivery_type
      *
-     * @param int|null $delivery_type Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS)
+     * @param int|null $delivery_type Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS)
      *
      * @return self
      */

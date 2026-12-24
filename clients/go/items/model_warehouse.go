@@ -17,17 +17,19 @@ import (
 // checks if the Warehouse type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Warehouse{}
 
-// Warehouse Данные о складе продавца
+// Warehouse Данные склада продавца
 type Warehouse struct {
-	// Название склада продавца
+	// Название склада
 	Name *string `json:"name,omitempty"`
 	// ID склада WB
 	OfficeId *int64 `json:"officeId,omitempty"`
-	// ID склада продавца
+	// Внутренний технический ID склада
+	StoreId *int64 `json:"storeId,omitempty"`
+	// ID склада
 	Id *int64 `json:"id,omitempty"`
 	// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
 	CargoType *int32 `json:"cargoType,omitempty"`
-	// Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) 
+	// Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) 
 	DeliveryType *int32 `json:"deliveryType,omitempty"`
 	// Склад удаляется:   - `false` — нет   - `true` — да  После удаления склад пропадёт из списка 
 	IsDeleting *bool `json:"isDeleting,omitempty"`
@@ -114,6 +116,38 @@ func (o *Warehouse) HasOfficeId() bool {
 // SetOfficeId gets a reference to the given int64 and assigns it to the OfficeId field.
 func (o *Warehouse) SetOfficeId(v int64) {
 	o.OfficeId = &v
+}
+
+// GetStoreId returns the StoreId field value if set, zero value otherwise.
+func (o *Warehouse) GetStoreId() int64 {
+	if o == nil || IsNil(o.StoreId) {
+		var ret int64
+		return ret
+	}
+	return *o.StoreId
+}
+
+// GetStoreIdOk returns a tuple with the StoreId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Warehouse) GetStoreIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.StoreId) {
+		return nil, false
+	}
+	return o.StoreId, true
+}
+
+// HasStoreId returns a boolean if a field has been set.
+func (o *Warehouse) HasStoreId() bool {
+	if o != nil && !IsNil(o.StoreId) {
+		return true
+	}
+
+	return false
+}
+
+// SetStoreId gets a reference to the given int64 and assigns it to the StoreId field.
+func (o *Warehouse) SetStoreId(v int64) {
+	o.StoreId = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -291,6 +325,9 @@ func (o Warehouse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OfficeId) {
 		toSerialize["officeId"] = o.OfficeId
+	}
+	if !IsNil(o.StoreId) {
+		toSerialize["storeId"] = o.StoreId
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id

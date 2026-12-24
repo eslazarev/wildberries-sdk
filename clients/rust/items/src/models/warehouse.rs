@@ -13,22 +13,25 @@ use serde::{Deserialize, Serialize};
 
 use serde_repr::{Serialize_repr,Deserialize_repr};
 
-/// Warehouse : Данные о складе продавца
+/// Warehouse : Данные склада продавца
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Warehouse {
-    /// Название склада продавца
+    /// Название склада
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     /// ID склада WB
     #[serde(rename = "officeId", skip_serializing_if = "Option::is_none")]
     pub office_id: Option<i64>,
-    /// ID склада продавца
+    /// Внутренний технический ID склада
+    #[serde(rename = "storeId", skip_serializing_if = "Option::is_none")]
+    pub store_id: Option<i64>,
+    /// ID склада
     #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     /// Тип товара:   - `1` — малогабаритный товар (МГТ)   - `2` — сверхгабаритный товар (СГТ)   - `3` — крупногабаритный товар (КГТ+) 
     #[serde(rename = "cargoType", skip_serializing_if = "Option::is_none")]
     pub cargo_type: Option<CargoType>,
-    /// Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) 
+    /// Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) 
     #[serde(rename = "deliveryType", skip_serializing_if = "Option::is_none")]
     pub delivery_type: Option<DeliveryType>,
     /// Склад удаляется:   - `false` — нет   - `true` — да  После удаления склад пропадёт из списка 
@@ -40,11 +43,12 @@ pub struct Warehouse {
 }
 
 impl Warehouse {
-    /// Данные о складе продавца
+    /// Данные склада продавца
     pub fn new() -> Warehouse {
         Warehouse {
             name: None,
             office_id: None,
+            store_id: None,
             id: None,
             cargo_type: None,
             delivery_type: None,
@@ -77,7 +81,7 @@ impl Default for CargoType {
         Self::Variant1
     }
 }
-/// Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) 
+/// Тип доставки:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) 
 #[repr(i64)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr)]
 pub enum DeliveryType {

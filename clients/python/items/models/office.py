@@ -35,7 +35,7 @@ class Office(BaseModel):
     longitude: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Долгота", json_schema_extra={"examples": [55.386871]})
     latitude: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Широта", json_schema_extra={"examples": [37.588898]})
     cargo_type: Optional[StrictInt] = Field(default=None, description="Тип товара, который принимает склад:   - `1` — малогабаритный товар (МГТ)   - `3` — крупногабаритный товар (КГТ+) ", alias="cargoType", json_schema_extra={"examples": [1]})
-    delivery_type: Optional[StrictInt] = Field(default=None, description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (ЕDBS) ", alias="deliveryType", json_schema_extra={"examples": [1]})
+    delivery_type: Optional[StrictInt] = Field(default=None, description="Тип доставки, который принимает склад:   - `1` — доставка на склад WB (FBS)   - `2` — доставка силами продавца (DBS)   - `3` — Деливери WB (DBW)   - `5` — самовывоз (C&C)   - `6` — экспресс-доставка силами продавца (EDBS) ", alias="deliveryType", json_schema_extra={"examples": [1]})
     selected: Optional[StrictBool] = Field(default=None, description="Признак того, что склад уже выбран продавцом")
     __properties: ClassVar[List[str]] = ["federalDistrict", "address", "name", "city", "id", "longitude", "latitude", "cargoType", "deliveryType", "selected"]
 

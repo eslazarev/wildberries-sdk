@@ -60,7 +60,7 @@ export interface Office {
      *   - `2` — доставка силами продавца (DBS)
      *   - `3` — Деливери WB (DBW)
      *   - `5` — самовывоз (C&C)
-     *   - `6` — экспресс-доставка силами продавца (ЕDBS)
+     *   - `6` — экспресс-доставка силами продавца (EDBS)
      * 
      */
     deliveryType?: OfficeDeliveryTypeEnum | undefined;

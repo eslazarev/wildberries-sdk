@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * Данные о складе продавца
+ * Данные склада продавца
  * @export
  * @interface Warehouse
  */
 export interface Warehouse {
     /**
-     * Название склада продавца
+     * Название склада
      */
     name?: string | undefined;
     /**
@@ -28,7 +28,11 @@ export interface Warehouse {
      */
     officeId?: number | undefined;
     /**
-     * ID склада продавца
+     * Внутренний технический ID склада
+     */
+    storeId?: number | undefined;
+    /**
+     * ID склада
      */
     id?: number | undefined;
     /**
@@ -40,12 +44,12 @@ export interface Warehouse {
      */
     cargoType?: WarehouseCargoTypeEnum | undefined;
     /**
-     * Тип доставки, который принимает склад:
+     * Тип доставки:
      *   - `1` — доставка на склад WB (FBS)
      *   - `2` — доставка силами продавца (DBS)
      *   - `3` — Деливери WB (DBW)
      *   - `5` — самовывоз (C&C)
-     *   - `6` — экспресс-доставка силами продавца (ЕDBS)
+     *   - `6` — экспресс-доставка силами продавца (EDBS)
      * 
      */
     deliveryType?: WarehouseDeliveryTypeEnum | undefined;
@@ -112,6 +116,7 @@ export function WarehouseFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         
         'name': json['name'] == null ? undefined : json['name'],
         'officeId': json['officeId'] == null ? undefined : json['officeId'],
+        'storeId': json['storeId'] == null ? undefined : json['storeId'],
         'id': json['id'] == null ? undefined : json['id'],
         'cargoType': json['cargoType'] == null ? undefined : json['cargoType'],
         'deliveryType': json['deliveryType'] == null ? undefined : json['deliveryType'],
@@ -133,6 +138,7 @@ export function WarehouseToJSONTyped(value?: Warehouse | null, ignoreDiscriminat
         
         'name': value['name'],
         'officeId': value['officeId'],
+        'storeId': value['storeId'],
         'id': value['id'],
         'cargoType': value['cargoType'],
         'deliveryType': value['deliveryType'],
