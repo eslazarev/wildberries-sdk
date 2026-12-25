@@ -6950,7 +6950,7 @@ components:
                 - некорректный ID поставки
                 - склад назначения находится не в РФ
               - `404 NotFound` — поставка не найдена
-              - `404 LogisticsWaybillNotFound` — ЭТрН не найдена
+              - `409 LogisticsWaybillNotFound` — ЭТрН не найдена
               - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки
               - `409 SupplyShippingRequired` — не указан пункт отгрузки поставки
               - `409 UnsuitableShippingType` — не указан способ доставки либо способ доставки не `transportCompany`

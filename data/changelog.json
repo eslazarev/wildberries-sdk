@@ -2,6 +2,38 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-25",
+      "anchor": "changed-20261225",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261225",
+      "sections": [
+        "Товары (Items)",
+        "Заказы FBS",
+        "Продвижение (Promotion)"
+      ],
+      "changes": [
+        {
+          "section": "Товары (Items)",
+          "text": "в двух методах снижён параметр «Всплеск» rate limit с 20 до 2 запросов при лимите 300 запросов/мин и интервале 200 мс."
+        },
+        {
+          "section": "Заказы FBS",
+          "text": "для операции, где возможна ошибка `LogisticsWaybillNotFound`, изменён HTTP-код ответа с `404` на `409` (ЭТрН не найдена)."
+        },
+        {
+          "section": "Продвижение (Promotion)",
+          "text": "уточнено описание поля `sum` в статистике — теперь явно указано, что сумма затрат в рублях включает промо-бонусы (1 бонус = 1 ₽)."
+        },
+        {
+          "section": "Продвижение (Promotion)",
+          "text": "уточнено описание поля `cost` — добавлено примечание, что значение может отличаться от фактических списаний в методе получения истории затрат (`getV1Upd`)."
+        },
+        {
+          "section": "Продвижение (Promotion)",
+          "text": "в нескольких схемах для массивов исправлено ограничение размера — вместо `maximum: 100` указано `maxItems: 100`."
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "anchor": "changed-20261224",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261224",
