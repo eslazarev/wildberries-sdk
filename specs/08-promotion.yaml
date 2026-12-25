@@ -5092,7 +5092,7 @@ paths:
                           description: Количество уникальных пользователей, увидевших рекламу
                         sum:
                           type: string
-                          description: Затраты, ₽
+                          description: Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
                         currency:
                           type: string
                           description: Валюта
@@ -5900,7 +5900,9 @@ components:
           nullable: false
           type: number
           format: double
-          description: Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`
+          description: |
+            Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`.<br>
+            Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
         atbs:
           nullable: false
           type: integer
@@ -8122,7 +8124,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
         dateFrom:
           type: string
           format: date
@@ -8145,7 +8147,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
     MediaCreativesStats:
       type: object
       properties:
@@ -8156,7 +8158,7 @@ components:
             type: integer
             format: int64
             minimum: 1
-            maximum: 100
+            maxItems: 100
     Attribution:
       type: object
       required:
