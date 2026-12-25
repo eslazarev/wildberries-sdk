@@ -1,5 +1,5 @@
 {
-  "last_30_days": 17,
+  "last_30_days": 16,
   "longest_gap_days": 7,
   "median_interval_days": 1.07,
   "releases": [
@@ -782,18 +782,22 @@
     {
       "at": "2026-12-24T04:22:46+00:00",
       "version": "v0.1.208"
+    },
+    {
+      "at": "2026-12-25T10:09:18+00:00",
+      "version": "v0.1.209"
     }
   ],
-  "total": 195,
+  "total": 196,
   "weekday_counts": [
     2,
     29,
     45,
     36,
-    45,
+    46,
     36,
     2
   ],
-  "window_end": "2026-12-24",
+  "window_end": "2026-12-25",
   "window_start": "2025-12-22"
 }
