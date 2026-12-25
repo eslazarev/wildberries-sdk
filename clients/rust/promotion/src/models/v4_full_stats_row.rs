@@ -41,7 +41,7 @@ pub struct V4FullStatsRow {
     /// Стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
     #[serde(rename = "cpc")]
     pub cpc: f64,
-    /// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`
+    /// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`.<br> Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd) 
     #[serde(rename = "sum")]
     pub sum: f64,
     /// Сколько раз товар добавили в корзину

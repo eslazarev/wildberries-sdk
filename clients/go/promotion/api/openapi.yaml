@@ -8161,8 +8161,9 @@ components:
           nullable: false
           type: number
         sum:
-          description: "Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances).\
-            \ Только для `\"conversionType\":\"direct\"`"
+          description: |
+            Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`.<br>
+            Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
           format: double
           nullable: false
           type: number
@@ -11130,8 +11131,8 @@ components:
     MediaStatsBaseRequest:
       example:
         campaignIds:
-        - 8
-        - 8
+        - 1
+        - 1
         dateFrom: 2000-01-23
         dateTo: 2000-01-23
       properties:
@@ -11139,7 +11140,7 @@ components:
           description: ID кампаний
           items:
             format: int64
-            maximum: 100
+            maxItems: 100
             minimum: 1
             type: integer
           type: array
@@ -11165,7 +11166,7 @@ components:
           description: ID групп объявлений
           items:
             format: int64
-            maximum: 100
+            maxItems: 100
             minimum: 1
             type: integer
           type: array
@@ -11176,7 +11177,7 @@ components:
           description: ID креативов
           items:
             format: int64
-            maximum: 100
+            maxItems: 100
             minimum: 1
             type: integer
           type: array
@@ -13003,7 +13004,8 @@ components:
           format: int64
           type: integer
         sum:
-          description: "Затраты, ₽"
+          description: Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус
+            равен 1₽
           type: string
         currency:
           description: Валюта

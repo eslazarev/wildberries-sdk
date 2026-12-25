@@ -31,7 +31,7 @@ type PostV1MediaCampaignsStats200ResponseDataInner struct {
 	Ctr float64 `json:"ctr"`
 	// Количество уникальных пользователей, увидевших рекламу
 	Reach int64 `json:"reach"`
-	// Затраты, ₽
+	// Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
 	Sum string `json:"sum"`
 	// Валюта
 	Currency string `json:"currency"`

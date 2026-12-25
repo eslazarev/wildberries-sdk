@@ -29,10 +29,10 @@ class PostV1MediaCreativesStatsRequest(BaseModel):
     """
     PostV1MediaCreativesStatsRequest
     """ # noqa: E501
-    campaign_ids: Optional[List[Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(default=None, description="ID кампаний", alias="campaignIds")
+    campaign_ids: Optional[List[Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="ID кампаний", alias="campaignIds")
     date_from: date = Field(description="Дата начала периода, включительно. <br> В запросах с пагинацией указывайте то же значение, которое передано в первом запросе ", alias="dateFrom")
     date_to: date = Field(description="Дата окончания периода, включительно. В запросах с пагинацией указывайте то же значение, которое передано в первом запросе ", alias="dateTo")
-    creative_ids: Optional[List[Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(default=None, description="ID креативов", alias="creativeIds")
+    creative_ids: Optional[List[Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="ID креативов", alias="creativeIds")
     __properties: ClassVar[List[str]] = ["campaignIds", "dateFrom", "dateTo", "creativeIds"]
 
     model_config = ConfigDict(

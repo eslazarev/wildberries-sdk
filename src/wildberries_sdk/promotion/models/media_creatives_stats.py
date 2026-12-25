@@ -28,7 +28,7 @@ class MediaCreativesStats(BaseModel):
     """
     MediaCreativesStats
     """ # noqa: E501
-    creative_ids: Optional[List[Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(default=None, description="ID креативов", alias="creativeIds")
+    creative_ids: Optional[List[Annotated[int, Field(strict=True, ge=1)]]] = Field(default=None, description="ID креативов", alias="creativeIds")
     __properties: ClassVar[List[str]] = ["creativeIds"]
 
     model_config = ConfigDict(

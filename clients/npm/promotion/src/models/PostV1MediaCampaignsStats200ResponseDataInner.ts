@@ -55,7 +55,7 @@ export interface PostV1MediaCampaignsStats200ResponseDataInner {
      */
     reach: number;
     /**
-     * Затраты, ₽
+     * Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
      */
     sum: string;
     /**

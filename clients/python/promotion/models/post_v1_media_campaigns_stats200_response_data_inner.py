@@ -34,7 +34,7 @@ class PostV1MediaCampaignsStats200ResponseDataInner(BaseModel):
     clicks: StrictInt = Field(description="Количество кликов")
     ctr: Union[StrictFloat, StrictInt] = Field(description="Кликабельность — отношение числа кликов к количеству показов, %")
     reach: StrictInt = Field(description="Количество уникальных пользователей, увидевших рекламу")
-    sum: StrictStr = Field(description="Затраты, ₽")
+    sum: StrictStr = Field(description="Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽")
     currency: StrictStr = Field(description="Валюта")
     cpc: StrictStr = Field(description="Стоимость клика, ₽")
     cpm: Optional[StrictStr] = Field(default=None, description="Стоимость за 1000 показов, ₽. <br> Возвращается для кампаний с оплатой CPM ")

@@ -40,7 +40,7 @@ class V4FullStatsRow(BaseModel):
     clicks: StrictInt = Field(description="Количество кликов. Только для `\"conversionType\":\"direct\"`")
     ctr: Union[StrictFloat, StrictInt] = Field(description="Кликабельность — отношение числа кликов к количеству показов, %")
     cpc: Union[StrictFloat, StrictInt] = Field(description="Стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)")
-    sum: Union[StrictFloat, StrictInt] = Field(description="Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`")
+    sum: Union[StrictFloat, StrictInt] = Field(description="Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`.<br> Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd) ")
     atbs: StrictInt = Field(description="Сколько раз товар добавили в корзину")
     orders: StrictInt = Field(description="Количество заказов")
     cr: Union[StrictFloat, StrictInt] = Field(description="Отношение количества заказов к общему количеству кликов")

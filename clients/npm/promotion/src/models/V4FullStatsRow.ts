@@ -78,7 +78,9 @@ export interface V4FullStatsRow {
      */
     cpc: number;
     /**
-     * Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`
+     * Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`.<br>
+     * Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
+     * 
      */
     sum: number;
     /**

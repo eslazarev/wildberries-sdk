@@ -28,7 +28,7 @@ pub struct PostV1MediaCampaignsStats200ResponseDataInner {
     /// Количество уникальных пользователей, увидевших рекламу
     #[serde(rename = "reach")]
     pub reach: i64,
-    /// Затраты, ₽
+    /// Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
     #[serde(rename = "sum")]
     pub sum: String,
     /// Валюта
