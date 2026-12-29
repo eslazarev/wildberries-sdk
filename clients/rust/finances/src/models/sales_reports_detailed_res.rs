@@ -214,7 +214,7 @@ pub struct SalesReportsDetailedRes {
     /// Удержания
     #[serde(rename = "deduction")]
     pub deduction: String,
-    /// Операции на приёмке
+    /// Операции при приёмке
     #[serde(rename = "paidAcceptance")]
     pub paid_acceptance: String,
     /// ID сборочного задания
@@ -274,9 +274,6 @@ pub struct SalesReportsDetailedRes {
     /// Скидка по подменному артикулу, %
     #[serde(rename = "salePriceAffiliatedDiscountPrc")]
     pub sale_price_affiliated_discount_prc: f64,
-    /// Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-    #[serde(rename = "agencyVat", skip_serializing_if = "Option::is_none")]
-    pub agency_vat: Option<f64>,
     /// Оптовая скидка для бизнеса, %
     #[serde(rename = "salePriceWholesaleDiscountPrc")]
     pub sale_price_wholesale_discount_prc: f64,
@@ -298,6 +295,9 @@ pub struct SalesReportsDetailedRes {
     /// Дата УПД или УКД
     #[serde(rename = "utdUcdDate")]
     pub utd_ucd_date: chrono::NaiveDate,
+    /// Удержание Агентского НДС
+    #[serde(rename = "agencyVatAmount", skip_serializing_if = "Option::is_none")]
+    pub agency_vat_amount: Option<String>,
     /// ID корзины заказа — транзакции.<br>Заказы в одной корзине покупателя будут иметь одинаковый `orderUid` 
     #[serde(rename = "orderUid")]
     pub order_uid: String,
@@ -396,7 +396,6 @@ impl SalesReportsDetailedRes {
             sale_price_promocode_discount_prc,
             article_substitution,
             sale_price_affiliated_discount_prc,
-            agency_vat: None,
             sale_price_wholesale_discount_prc,
             b2b_customer_tin,
             paid_with_social_certificate,
@@ -404,6 +403,7 @@ impl SalesReportsDetailedRes {
             buyer_tax_registration_reason_code,
             utd_ucd_number,
             utd_ucd_date,
+            agency_vat_amount: None,
             order_uid,
             srid,
         }

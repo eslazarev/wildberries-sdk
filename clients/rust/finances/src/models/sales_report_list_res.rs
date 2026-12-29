@@ -34,7 +34,7 @@ pub struct SalesReportListRes {
     /// Валюта отчёта
     #[serde(rename = "currency")]
     pub currency: String,
-    /// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
+    /// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
     #[serde(rename = "reportType")]
     pub report_type: ReportType,
     /// Продажа
@@ -52,7 +52,7 @@ pub struct SalesReportListRes {
     /// Стоимость хранения
     #[serde(rename = "paidStorageSum")]
     pub paid_storage_sum: String,
-    /// Стоимость операций при приёмке
+    /// Стоимость обработки товара
     #[serde(rename = "paidAcceptanceSum")]
     pub paid_acceptance_sum: String,
     /// Прочие удержания/выплаты
@@ -67,7 +67,7 @@ pub struct SalesReportListRes {
     /// Сумма баллов, удержанных по программе лояльности
     #[serde(rename = "cashbackAmountSum")]
     pub cashback_amount_sum: String,
-    /// Компенсация скидки по программе лояльности
+    /// В том числе Компенсация скидки по программе лояльности
     #[serde(rename = "cashbackDiscountSum")]
     pub cashback_discount_sum: String,
     /// Стоимость участия в программе лояльности
@@ -76,6 +76,9 @@ pub struct SalesReportListRes {
     /// Разовое изменение срока перечисления денежных средств
     #[serde(rename = "paymentSchedule")]
     pub payment_schedule: String,
+    /// Удержание Агентского НДС
+    #[serde(rename = "agencyVatSum", skip_serializing_if = "Option::is_none")]
+    pub agency_vat_sum: Option<String>,
     /// Итого к оплате
     #[serde(rename = "bankPaymentSum")]
     pub bank_payment_sum: String,
@@ -105,11 +108,12 @@ impl SalesReportListRes {
             cashback_discount_sum,
             cashback_commission_change_sum,
             payment_schedule,
+            agency_vat_sum: None,
             bank_payment_sum,
         }
     }
 }
-/// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
+/// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
 #[repr(i64)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr)]
 pub enum ReportType {

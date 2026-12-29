@@ -28,7 +28,7 @@ class PostV2GetCardsList200ResponseCardsInnerWholesale(BaseModel):
     B2B-продажа
     """ # noqa: E501
     enabled: Optional[StrictBool] = Field(default=None, description="Предназначен ли товар для продажи только B2B-покупателям:   - `true` — товар предназначен для продажи только B2B-покупателям   - `false` — товар предназначен для продажи B2B и B2C-покупателям ")
-    quantum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enable\":true`")
+    quantum: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enabled\":true`")
     __properties: ClassVar[List[str]] = ["enabled", "quantum"]
 
     model_config = ConfigDict(

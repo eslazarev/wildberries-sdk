@@ -94,7 +94,7 @@ class SalesReportsDetailedRes(BaseModel):
     rebill_logistic_org: Optional[StrictStr] = Field(default=None, description="Организатор перевозки", alias="rebillLogisticOrg", json_schema_extra={"examples": ["ИП Иванов Иван Иванович(123456789012)"]})
     paid_storage: StrictStr = Field(description="Хранение", alias="paidStorage", json_schema_extra={"examples": ["12647.29"]})
     deduction: StrictStr = Field(description="Удержания", json_schema_extra={"examples": ["6354"]})
-    paid_acceptance: StrictStr = Field(description="Операции на приёмке", alias="paidAcceptance", json_schema_extra={"examples": ["865"]})
+    paid_acceptance: StrictStr = Field(description="Операции при приёмке", alias="paidAcceptance", json_schema_extra={"examples": ["865"]})
     order_id: StrictInt = Field(description="ID сборочного задания", alias="orderId", json_schema_extra={"examples": [2816993144]})
     kiz: Optional[StrictStr] = Field(default=None, description="Код маркировки [Честного знака](https://честныйзнак.рф)", json_schema_extra={"examples": ["0102900000376311210G2CIS?ehge)S\u001D91002A\u001D92F9Qof4FDo/31Icm14kmtuVYQzLypxm3HWkC1vQ/+pVVjm1dNAth1laFMoAGn7yEMWlTjxIe7lQnJqZ7TRZhlHQ=="]})
     is_b2b: StrictBool = Field(description="Признак B2B-продажи", alias="isB2b", json_schema_extra={"examples": [False]})
@@ -114,7 +114,6 @@ class SalesReportsDetailedRes(BaseModel):
     sale_price_promocode_discount_prc: Union[StrictFloat, StrictInt] = Field(description="Скидка за промокод, %", alias="salePricePromocodeDiscountPrc", json_schema_extra={"examples": [0]})
     article_substitution: StrictStr = Field(description="ID подменного артикула", alias="articleSubstitution", json_schema_extra={"examples": [""]})
     sale_price_affiliated_discount_prc: Union[StrictFloat, StrictInt] = Field(description="Скидка по подменному артикулу, %", alias="salePriceAffiliatedDiscountPrc", json_schema_extra={"examples": [0]})
-    agency_vat: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана", alias="agencyVat", json_schema_extra={"examples": [0]})
     sale_price_wholesale_discount_prc: Union[StrictFloat, StrictInt] = Field(description="Оптовая скидка для бизнеса, %", alias="salePriceWholesaleDiscountPrc", json_schema_extra={"examples": [0]})
     b2b_customer_tin: StrictStr = Field(description="ИНН B2B-покупателя", alias="b2bCustomerTin", json_schema_extra={"examples": ["010101010101"]})
     paid_with_social_certificate: StrictBool = Field(description="Оплата социальным сертификатом", alias="paidWithSocialCertificate", json_schema_extra={"examples": [False]})
@@ -122,9 +121,10 @@ class SalesReportsDetailedRes(BaseModel):
     buyer_tax_registration_reason_code: StrictStr = Field(description="КПП B2B-покупателя", alias="buyerTaxRegistrationReasonCode", json_schema_extra={"examples": ["7701123301"]})
     utd_ucd_number: StrictStr = Field(description="Номер УПД или УКД", alias="utdUcdNumber", json_schema_extra={"examples": ["12356856523"]})
     utd_ucd_date: date = Field(description="Дата УПД или УКД", alias="utdUcdDate", json_schema_extra={"examples": ["2026-10-12"]})
+    agency_vat_amount: Optional[StrictStr] = Field(default=None, description="Удержание Агентского НДС", alias="agencyVatAmount", json_schema_extra={"examples": ["12.33"]})
     order_uid: StrictStr = Field(description="ID корзины заказа — транзакции.<br>Заказы в одной корзине покупателя будут иметь одинаковый `orderUid` ", alias="orderUid", json_schema_extra={"examples": ["id375f16c4bec295d9995393af803ff7b"]})
     srid: StrictStr = Field(description="ID заказа.<br>В ответах методов сборочных заданий [FBS](./orders-fbs#tag/fbsAssemblyOrders), [DBW](./orders-dbw#tag/dbwAssemblyOrders), [DBS](./dbs#tag/dbsAssemblyOrders) и [Самовывоз](./in-store-pickup#tag/inStorePickupAssemblyOrders) `srid` равен `rid` ", json_schema_extra={"examples": ["0f1c3999172603062979867564654dac5b702849"]})
-    __properties: ClassVar[List[str]] = ["reportId", "dateFrom", "dateTo", "createDate", "currency", "reportType", "rrdId", "giId", "dlvPrc", "fixTariffDateFrom", "fixTariffDateTo", "subjectName", "nmId", "brandName", "vendorCode", "title", "techSize", "sku", "docTypeName", "quantity", "retailPrice", "retailAmount", "salePercent", "commissionPercent", "officeName", "sellerOperName", "orderDt", "saleDt", "rrDate", "shkId", "retailPriceWithDisc", "deliveryAmount", "returnAmount", "deliveryService", "giBoxTypeName", "productDiscountForReport", "sellerPromo", "spp", "kvwBase", "kvw", "supRatingUp", "isKgvpV2", "ppvzSalesCommission", "forPay", "ppvzReward", "acquiringFee", "acquiringPercent", "paymentProcessing", "acquiringBank", "vw", "vwNds", "ppvzOfficeName", "ppvzOfficeId", "ppvzSupplierName", "ppvzSupplierInn", "declarationNumber", "bonusTypeName", "stickerId", "country", "srvDbs", "penalty", "additionalPayment", "rebillLogisticCost", "rebillLogisticOrg", "paidStorage", "deduction", "paidAcceptance", "orderId", "kiz", "isB2b", "trbxId", "installmentCofinancingAmount", "wibesDiscountPercent", "cashbackAmount", "cashbackDiscount", "cashbackCommissionChange", "paymentSchedule", "deliveryMethod", "sellerPromoId", "sellerPromoDiscount", "loyaltyId", "loyaltyDiscount", "uuidPromocode", "salePricePromocodeDiscountPrc", "articleSubstitution", "salePriceAffiliatedDiscountPrc", "agencyVat", "salePriceWholesaleDiscountPrc", "b2bCustomerTin", "paidWithSocialCertificate", "warehouseLogisticsCoeff", "buyerTaxRegistrationReasonCode", "utdUcdNumber", "utdUcdDate", "orderUid", "srid"]
+    __properties: ClassVar[List[str]] = ["reportId", "dateFrom", "dateTo", "createDate", "currency", "reportType", "rrdId", "giId", "dlvPrc", "fixTariffDateFrom", "fixTariffDateTo", "subjectName", "nmId", "brandName", "vendorCode", "title", "techSize", "sku", "docTypeName", "quantity", "retailPrice", "retailAmount", "salePercent", "commissionPercent", "officeName", "sellerOperName", "orderDt", "saleDt", "rrDate", "shkId", "retailPriceWithDisc", "deliveryAmount", "returnAmount", "deliveryService", "giBoxTypeName", "productDiscountForReport", "sellerPromo", "spp", "kvwBase", "kvw", "supRatingUp", "isKgvpV2", "ppvzSalesCommission", "forPay", "ppvzReward", "acquiringFee", "acquiringPercent", "paymentProcessing", "acquiringBank", "vw", "vwNds", "ppvzOfficeName", "ppvzOfficeId", "ppvzSupplierName", "ppvzSupplierInn", "declarationNumber", "bonusTypeName", "stickerId", "country", "srvDbs", "penalty", "additionalPayment", "rebillLogisticCost", "rebillLogisticOrg", "paidStorage", "deduction", "paidAcceptance", "orderId", "kiz", "isB2b", "trbxId", "installmentCofinancingAmount", "wibesDiscountPercent", "cashbackAmount", "cashbackDiscount", "cashbackCommissionChange", "paymentSchedule", "deliveryMethod", "sellerPromoId", "sellerPromoDiscount", "loyaltyId", "loyaltyDiscount", "uuidPromocode", "salePricePromocodeDiscountPrc", "articleSubstitution", "salePriceAffiliatedDiscountPrc", "salePriceWholesaleDiscountPrc", "b2bCustomerTin", "paidWithSocialCertificate", "warehouseLogisticsCoeff", "buyerTaxRegistrationReasonCode", "utdUcdNumber", "utdUcdDate", "agencyVatAmount", "orderUid", "srid"]
 
     @field_validator('report_type')
     def report_type_validate_enum(cls, value):
@@ -270,7 +270,6 @@ class SalesReportsDetailedRes(BaseModel):
             "salePricePromocodeDiscountPrc": obj.get("salePricePromocodeDiscountPrc"),
             "articleSubstitution": obj.get("articleSubstitution"),
             "salePriceAffiliatedDiscountPrc": obj.get("salePriceAffiliatedDiscountPrc"),
-            "agencyVat": obj.get("agencyVat"),
             "salePriceWholesaleDiscountPrc": obj.get("salePriceWholesaleDiscountPrc"),
             "b2bCustomerTin": obj.get("b2bCustomerTin"),
             "paidWithSocialCertificate": obj.get("paidWithSocialCertificate"),
@@ -278,6 +277,7 @@ class SalesReportsDetailedRes(BaseModel):
             "buyerTaxRegistrationReasonCode": obj.get("buyerTaxRegistrationReasonCode"),
             "utdUcdNumber": obj.get("utdUcdNumber"),
             "utdUcdDate": obj.get("utdUcdDate"),
+            "agencyVatAmount": obj.get("agencyVatAmount"),
             "orderUid": obj.get("orderUid"),
             "srid": obj.get("srid")
         })

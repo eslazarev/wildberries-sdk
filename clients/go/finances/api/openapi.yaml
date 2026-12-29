@@ -1800,6 +1800,7 @@ components:
         cashbackDiscountSum: "19"
         cashbackCommissionChangeSum: "0.2"
         paymentSchedule: "-1"
+        agencyVatSum: "24.68"
         bankPaymentSum: "5172.94"
       properties:
         reportId:
@@ -1833,8 +1834,8 @@ components:
         reportType:
           description: |
             Тип отчёта:
-              - `1` — основной
-              - `2` — по выкупам
+              - `1` — основной
+              - `2` — по выкупам
           enum:
           - 1
           - 2
@@ -1861,7 +1862,7 @@ components:
           example: "626.84"
           type: string
         paidAcceptanceSum:
-          description: Стоимость операций при приёмке
+          description: Стоимость обработки товара
           example: "243.81"
           type: string
         deductionSum:
@@ -1881,7 +1882,7 @@ components:
           example: "2"
           type: string
         cashbackDiscountSum:
-          description: Компенсация скидки по программе лояльности
+          description: В том числе Компенсация скидки по программе лояльности
           example: "19"
           type: string
         cashbackCommissionChangeSum:
@@ -1891,6 +1892,10 @@ components:
         paymentSchedule:
           description: Разовое изменение срока перечисления денежных средств
           example: "-1"
+          type: string
+        agencyVatSum:
+          description: Удержание Агентского НДС
+          example: "24.68"
           type: string
         bankPaymentSum:
           description: Итого к оплате
@@ -2117,7 +2122,6 @@ components:
         salePricePromocodeDiscountPrc: 0
         articleSubstitution: ""
         salePriceAffiliatedDiscountPrc: 0
-        agencyVat: 0
         salePriceWholesaleDiscountPrc: 0
         b2bCustomerTin: "010101010101"
         paidWithSocialCertificate: false
@@ -2125,6 +2129,7 @@ components:
         buyerTaxRegistrationReasonCode: "7701123301"
         utdUcdNumber: "12356856523"
         utdUcdDate: 2026-10-12
+        agencyVatAmount: "12.33"
         orderUid: id375f16c4bec295d9995393af803ff7b
         srid: 0f1c3999172603062979867564654dac5b702849
       properties:
@@ -2411,7 +2416,7 @@ components:
           example: "6354"
           type: string
         paidAcceptance:
-          description: Операции на приёмке
+          description: Операции при приёмке
           example: "865"
           type: string
         orderId:
@@ -2491,11 +2496,6 @@ components:
           description: "Скидка по подменному артикулу, %"
           example: 0
           type: number
-        agencyVat:
-          description: "Удержание Агентского НДС, %.<br>Только для продавцов из Кы\
-            ргызстана"
-          example: 0
-          type: number
         salePriceWholesaleDiscountPrc:
           description: "Оптовая скидка для бизнеса, %"
           example: 0
@@ -2524,6 +2524,10 @@ components:
           description: Дата УПД или УКД
           example: 2026-10-12
           format: date
+          type: string
+        agencyVatAmount:
+          description: Удержание Агентского НДС
+          example: "12.33"
           type: string
         orderUid:
           description: |

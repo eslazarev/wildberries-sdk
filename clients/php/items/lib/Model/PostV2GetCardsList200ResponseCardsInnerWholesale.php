@@ -337,7 +337,7 @@ class PostV2GetCardsList200ResponseCardsInnerWholesale implements ModelInterface
     /**
      * Sets quantum
      *
-     * @param float|null $quantum Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enable\":true`
+     * @param float|null $quantum Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enabled\":true`
      *
      * @return self
      */

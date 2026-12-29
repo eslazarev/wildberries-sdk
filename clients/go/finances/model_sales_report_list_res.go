@@ -33,7 +33,7 @@ type SalesReportListRes struct {
 	CreateDate string `json:"createDate"`
 	// Валюта отчёта
 	Currency string `json:"currency"`
-	// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
+	// Тип отчёта:   - `1` — основной   - `2` — по выкупам 
 	ReportType int32 `json:"reportType"`
 	// Продажа
 	RetailAmountSum string `json:"retailAmountSum"`
@@ -45,7 +45,7 @@ type SalesReportListRes struct {
 	DeliveryServiceSum string `json:"deliveryServiceSum"`
 	// Стоимость хранения
 	PaidStorageSum string `json:"paidStorageSum"`
-	// Стоимость операций при приёмке
+	// Стоимость обработки товара
 	PaidAcceptanceSum string `json:"paidAcceptanceSum"`
 	// Прочие удержания/выплаты
 	DeductionSum string `json:"deductionSum"`
@@ -55,12 +55,14 @@ type SalesReportListRes struct {
 	AdditionalPaymentSum string `json:"additionalPaymentSum"`
 	// Сумма баллов, удержанных по программе лояльности
 	CashbackAmountSum string `json:"cashbackAmountSum"`
-	// Компенсация скидки по программе лояльности
+	// В том числе Компенсация скидки по программе лояльности
 	CashbackDiscountSum string `json:"cashbackDiscountSum"`
 	// Стоимость участия в программе лояльности
 	CashbackCommissionChangeSum string `json:"cashbackCommissionChangeSum"`
 	// Разовое изменение срока перечисления денежных средств
 	PaymentSchedule string `json:"paymentSchedule"`
+	// Удержание Агентского НДС
+	AgencyVatSum *string `json:"agencyVatSum,omitempty"`
 	// Итого к оплате
 	BankPaymentSum string `json:"bankPaymentSum"`
 }
@@ -585,6 +587,38 @@ func (o *SalesReportListRes) SetPaymentSchedule(v string) {
 	o.PaymentSchedule = v
 }
 
+// GetAgencyVatSum returns the AgencyVatSum field value if set, zero value otherwise.
+func (o *SalesReportListRes) GetAgencyVatSum() string {
+	if o == nil || IsNil(o.AgencyVatSum) {
+		var ret string
+		return ret
+	}
+	return *o.AgencyVatSum
+}
+
+// GetAgencyVatSumOk returns a tuple with the AgencyVatSum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SalesReportListRes) GetAgencyVatSumOk() (*string, bool) {
+	if o == nil || IsNil(o.AgencyVatSum) {
+		return nil, false
+	}
+	return o.AgencyVatSum, true
+}
+
+// HasAgencyVatSum returns a boolean if a field has been set.
+func (o *SalesReportListRes) HasAgencyVatSum() bool {
+	if o != nil && !IsNil(o.AgencyVatSum) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgencyVatSum gets a reference to the given string and assigns it to the AgencyVatSum field.
+func (o *SalesReportListRes) SetAgencyVatSum(v string) {
+	o.AgencyVatSum = &v
+}
+
 // GetBankPaymentSum returns the BankPaymentSum field value
 func (o *SalesReportListRes) GetBankPaymentSum() string {
 	if o == nil {
@@ -639,6 +673,9 @@ func (o SalesReportListRes) ToMap() (map[string]interface{}, error) {
 	toSerialize["cashbackDiscountSum"] = o.CashbackDiscountSum
 	toSerialize["cashbackCommissionChangeSum"] = o.CashbackCommissionChangeSum
 	toSerialize["paymentSchedule"] = o.PaymentSchedule
+	if !IsNil(o.AgencyVatSum) {
+		toSerialize["agencyVatSum"] = o.AgencyVatSum
+	}
 	toSerialize["bankPaymentSum"] = o.BankPaymentSum
 	return toSerialize, nil
 }

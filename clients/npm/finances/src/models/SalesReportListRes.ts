@@ -45,8 +45,8 @@ export interface SalesReportListRes {
     currency: string;
     /**
      * Тип отчёта:
-     *   - `1` — основной
-     *   - `2` — по выкупам
+     *   - `1` — основной
+     *   - `2` — по выкупам
      * 
      */
     reportType: SalesReportListResReportTypeEnum;
@@ -71,7 +71,7 @@ export interface SalesReportListRes {
      */
     paidStorageSum: string;
     /**
-     * Стоимость операций при приёмке
+     * Стоимость обработки товара
      */
     paidAcceptanceSum: string;
     /**
@@ -91,7 +91,7 @@ export interface SalesReportListRes {
      */
     cashbackAmountSum: string;
     /**
-     * Компенсация скидки по программе лояльности
+     * В том числе Компенсация скидки по программе лояльности
      */
     cashbackDiscountSum: string;
     /**
@@ -102,6 +102,10 @@ export interface SalesReportListRes {
      * Разовое изменение срока перечисления денежных средств
      */
     paymentSchedule: string;
+    /**
+     * Удержание Агентского НДС
+     */
+    agencyVatSum?: string | undefined;
     /**
      * Итого к оплате
      */
@@ -177,6 +181,7 @@ export function SalesReportListResFromJSONTyped(json: any, ignoreDiscriminator: 
         'cashbackDiscountSum': json['cashbackDiscountSum'],
         'cashbackCommissionChangeSum': json['cashbackCommissionChangeSum'],
         'paymentSchedule': json['paymentSchedule'],
+        'agencyVatSum': json['agencyVatSum'] == null ? undefined : json['agencyVatSum'],
         'bankPaymentSum': json['bankPaymentSum'],
     };
 }
@@ -212,6 +217,7 @@ export function SalesReportListResToJSONTyped(value?: SalesReportListRes | null,
         'cashbackDiscountSum': value['cashbackDiscountSum'],
         'cashbackCommissionChangeSum': value['cashbackCommissionChangeSum'],
         'paymentSchedule': value['paymentSchedule'],
+        'agencyVatSum': value['agencyVatSum'],
         'bankPaymentSum': value['bankPaymentSum'],
     };
 }

@@ -19,7 +19,7 @@ import json
 
 from datetime import date
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,22 +34,23 @@ class SalesReportListRes(BaseModel):
     date_to: date = Field(description="Дата конца отчётного периода", alias="dateTo", json_schema_extra={"examples": ["2026-03-22"]})
     create_date: date = Field(description="Дата формирования отчёта", alias="createDate", json_schema_extra={"examples": ["2026-03-23"]})
     currency: StrictStr = Field(description="Валюта отчёта", json_schema_extra={"examples": ["RUB"]})
-    report_type: StrictInt = Field(description="Тип отчёта:   - `1` — основной   - `2` — по выкупам ", alias="reportType", json_schema_extra={"examples": [1]})
+    report_type: StrictInt = Field(description="Тип отчёта:   - `1` — основной   - `2` — по выкупам ", alias="reportType", json_schema_extra={"examples": [1]})
     retail_amount_sum: StrictStr = Field(description="Продажа", alias="retailAmountSum", json_schema_extra={"examples": ["258"]})
     for_pay_sum: StrictStr = Field(description="К перечислению за товар", alias="forPaySum", json_schema_extra={"examples": ["183.79"]})
     avg_sale_percent: Union[StrictFloat, StrictInt] = Field(description="Согласованная скидка, %", alias="avgSalePercent", json_schema_extra={"examples": [0]})
     delivery_service_sum: StrictStr = Field(description="Стоимость доставки", alias="deliveryServiceSum", json_schema_extra={"examples": ["2558.47"]})
     paid_storage_sum: StrictStr = Field(description="Стоимость хранения", alias="paidStorageSum", json_schema_extra={"examples": ["626.84"]})
-    paid_acceptance_sum: StrictStr = Field(description="Стоимость операций при приёмке", alias="paidAcceptanceSum", json_schema_extra={"examples": ["243.81"]})
+    paid_acceptance_sum: StrictStr = Field(description="Стоимость обработки товара", alias="paidAcceptanceSum", json_schema_extra={"examples": ["243.81"]})
     deduction_sum: StrictStr = Field(description="Прочие удержания/выплаты", alias="deductionSum", json_schema_extra={"examples": ["150"]})
     penalty_sum: StrictStr = Field(description="Общая сумма штрафов", alias="penaltySum", json_schema_extra={"examples": ["1457.61"]})
     additional_payment_sum: StrictStr = Field(description="Корректировка Вознаграждения Wildberries (ВВ)", alias="additionalPaymentSum", json_schema_extra={"examples": ["9509.71"]})
     cashback_amount_sum: StrictStr = Field(description="Сумма баллов, удержанных по программе лояльности", alias="cashbackAmountSum", json_schema_extra={"examples": ["2"]})
-    cashback_discount_sum: StrictStr = Field(description="Компенсация скидки по программе лояльности", alias="cashbackDiscountSum", json_schema_extra={"examples": ["19"]})
+    cashback_discount_sum: StrictStr = Field(description="В том числе Компенсация скидки по программе лояльности", alias="cashbackDiscountSum", json_schema_extra={"examples": ["19"]})
     cashback_commission_change_sum: StrictStr = Field(description="Стоимость участия в программе лояльности", alias="cashbackCommissionChangeSum", json_schema_extra={"examples": ["0.2"]})
     payment_schedule: StrictStr = Field(description="Разовое изменение срока перечисления денежных средств", alias="paymentSchedule", json_schema_extra={"examples": ["-1"]})
+    agency_vat_sum: Optional[StrictStr] = Field(default=None, description="Удержание Агентского НДС", alias="agencyVatSum", json_schema_extra={"examples": ["24.68"]})
     bank_payment_sum: StrictStr = Field(description="Итого к оплате", alias="bankPaymentSum", json_schema_extra={"examples": ["5172.94"]})
-    __properties: ClassVar[List[str]] = ["reportId", "sellerFinanceName", "dateFrom", "dateTo", "createDate", "currency", "reportType", "retailAmountSum", "forPaySum", "avgSalePercent", "deliveryServiceSum", "paidStorageSum", "paidAcceptanceSum", "deductionSum", "penaltySum", "additionalPaymentSum", "cashbackAmountSum", "cashbackDiscountSum", "cashbackCommissionChangeSum", "paymentSchedule", "bankPaymentSum"]
+    __properties: ClassVar[List[str]] = ["reportId", "sellerFinanceName", "dateFrom", "dateTo", "createDate", "currency", "reportType", "retailAmountSum", "forPaySum", "avgSalePercent", "deliveryServiceSum", "paidStorageSum", "paidAcceptanceSum", "deductionSum", "penaltySum", "additionalPaymentSum", "cashbackAmountSum", "cashbackDiscountSum", "cashbackCommissionChangeSum", "paymentSchedule", "agencyVatSum", "bankPaymentSum"]
 
     @field_validator('report_type')
     def report_type_validate_enum(cls, value):
@@ -129,6 +130,7 @@ class SalesReportListRes(BaseModel):
             "cashbackDiscountSum": obj.get("cashbackDiscountSum"),
             "cashbackCommissionChangeSum": obj.get("cashbackCommissionChangeSum"),
             "paymentSchedule": obj.get("paymentSchedule"),
+            "agencyVatSum": obj.get("agencyVatSum"),
             "bankPaymentSum": obj.get("bankPaymentSum")
         })
         return _obj

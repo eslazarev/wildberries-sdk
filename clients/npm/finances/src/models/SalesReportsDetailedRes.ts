@@ -287,7 +287,7 @@ export interface SalesReportsDetailedRes {
      */
     deduction: string;
     /**
-     * Операции на приёмке
+     * Операции при приёмке
      */
     paidAcceptance: string;
     /**
@@ -367,10 +367,6 @@ export interface SalesReportsDetailedRes {
      */
     salePriceAffiliatedDiscountPrc: number;
     /**
-     * Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-     */
-    agencyVat?: number | undefined;
-    /**
      * Оптовая скидка для бизнеса, %
      */
     salePriceWholesaleDiscountPrc: number;
@@ -398,6 +394,10 @@ export interface SalesReportsDetailedRes {
      * Дата УПД или УКД
      */
     utdUcdDate: Date;
+    /**
+     * Удержание Агентского НДС
+     */
+    agencyVatAmount?: string | undefined;
     /**
      * ID корзины заказа — транзакции.<br>Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
      * 
@@ -616,7 +616,6 @@ export function SalesReportsDetailedResFromJSONTyped(json: any, ignoreDiscrimina
         'salePricePromocodeDiscountPrc': json['salePricePromocodeDiscountPrc'],
         'articleSubstitution': json['articleSubstitution'],
         'salePriceAffiliatedDiscountPrc': json['salePriceAffiliatedDiscountPrc'],
-        'agencyVat': json['agencyVat'] == null ? undefined : json['agencyVat'],
         'salePriceWholesaleDiscountPrc': json['salePriceWholesaleDiscountPrc'],
         'b2bCustomerTin': json['b2bCustomerTin'],
         'paidWithSocialCertificate': json['paidWithSocialCertificate'],
@@ -624,6 +623,7 @@ export function SalesReportsDetailedResFromJSONTyped(json: any, ignoreDiscrimina
         'buyerTaxRegistrationReasonCode': json['buyerTaxRegistrationReasonCode'],
         'utdUcdNumber': json['utdUcdNumber'],
         'utdUcdDate': (json['utdUcdDate'] == null ? json['utdUcdDate'] : parseDate(json['utdUcdDate'])),
+        'agencyVatAmount': json['agencyVatAmount'] == null ? undefined : json['agencyVatAmount'],
         'orderUid': json['orderUid'],
         'srid': json['srid'],
     };
@@ -726,7 +726,6 @@ export function SalesReportsDetailedResToJSONTyped(value?: SalesReportsDetailedR
         'salePricePromocodeDiscountPrc': value['salePricePromocodeDiscountPrc'],
         'articleSubstitution': value['articleSubstitution'],
         'salePriceAffiliatedDiscountPrc': value['salePriceAffiliatedDiscountPrc'],
-        'agencyVat': value['agencyVat'],
         'salePriceWholesaleDiscountPrc': value['salePriceWholesaleDiscountPrc'],
         'b2bCustomerTin': value['b2bCustomerTin'],
         'paidWithSocialCertificate': value['paidWithSocialCertificate'],
@@ -734,6 +733,7 @@ export function SalesReportsDetailedResToJSONTyped(value?: SalesReportsDetailedR
         'buyerTaxRegistrationReasonCode': value['buyerTaxRegistrationReasonCode'],
         'utdUcdNumber': value['utdUcdNumber'],
         'utdUcdDate': value['utdUcdDate'] == null ? value['utdUcdDate'] : serializeDate(value['utdUcdDate']),
+        'agencyVatAmount': value['agencyVatAmount'],
         'orderUid': value['orderUid'],
         'srid': value['srid'],
     };

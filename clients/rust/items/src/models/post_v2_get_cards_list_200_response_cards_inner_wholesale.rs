@@ -17,7 +17,7 @@ pub struct PostV2GetCardsList200ResponseCardsInnerWholesale {
     /// Предназначен ли товар для продажи только B2B-покупателям:   - `true` — товар предназначен для продажи только B2B-покупателям   - `false` — товар предназначен для продажи B2B и B2C-покупателям 
     #[serde(rename = "enabled", skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
-    /// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enable\":true`
+    /// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enabled\":true`
     #[serde(rename = "quantum", skip_serializing_if = "Option::is_none")]
     pub quantum: Option<f64>,
 }

@@ -144,7 +144,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => 'float',
         'article_substitution' => 'string',
         'sale_price_affiliated_discount_prc' => 'float',
-        'agency_vat' => 'float',
         'sale_price_wholesale_discount_prc' => 'float',
         'b2b_customer_tin' => 'string',
         'paid_with_social_certificate' => 'bool',
@@ -152,6 +151,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => 'string',
         'utd_ucd_number' => 'string',
         'utd_ucd_date' => '\DateTime',
+        'agency_vat_amount' => 'string',
         'order_uid' => 'string',
         'srid' => 'string'
     ];
@@ -250,7 +250,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => null,
         'article_substitution' => null,
         'sale_price_affiliated_discount_prc' => null,
-        'agency_vat' => null,
         'sale_price_wholesale_discount_prc' => null,
         'b2b_customer_tin' => null,
         'paid_with_social_certificate' => null,
@@ -258,6 +257,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => null,
         'utd_ucd_number' => null,
         'utd_ucd_date' => 'date',
+        'agency_vat_amount' => null,
         'order_uid' => null,
         'srid' => null
     ];
@@ -354,7 +354,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => false,
         'article_substitution' => false,
         'sale_price_affiliated_discount_prc' => false,
-        'agency_vat' => false,
         'sale_price_wholesale_discount_prc' => false,
         'b2b_customer_tin' => false,
         'paid_with_social_certificate' => false,
@@ -362,6 +361,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => false,
         'utd_ucd_number' => false,
         'utd_ucd_date' => false,
+        'agency_vat_amount' => false,
         'order_uid' => false,
         'srid' => false
     ];
@@ -538,7 +538,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => 'salePricePromocodeDiscountPrc',
         'article_substitution' => 'articleSubstitution',
         'sale_price_affiliated_discount_prc' => 'salePriceAffiliatedDiscountPrc',
-        'agency_vat' => 'agencyVat',
         'sale_price_wholesale_discount_prc' => 'salePriceWholesaleDiscountPrc',
         'b2b_customer_tin' => 'b2bCustomerTin',
         'paid_with_social_certificate' => 'paidWithSocialCertificate',
@@ -546,6 +545,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => 'buyerTaxRegistrationReasonCode',
         'utd_ucd_number' => 'utdUcdNumber',
         'utd_ucd_date' => 'utdUcdDate',
+        'agency_vat_amount' => 'agencyVatAmount',
         'order_uid' => 'orderUid',
         'srid' => 'srid'
     ];
@@ -642,7 +642,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => 'setSalePricePromocodeDiscountPrc',
         'article_substitution' => 'setArticleSubstitution',
         'sale_price_affiliated_discount_prc' => 'setSalePriceAffiliatedDiscountPrc',
-        'agency_vat' => 'setAgencyVat',
         'sale_price_wholesale_discount_prc' => 'setSalePriceWholesaleDiscountPrc',
         'b2b_customer_tin' => 'setB2bCustomerTin',
         'paid_with_social_certificate' => 'setPaidWithSocialCertificate',
@@ -650,6 +649,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => 'setBuyerTaxRegistrationReasonCode',
         'utd_ucd_number' => 'setUtdUcdNumber',
         'utd_ucd_date' => 'setUtdUcdDate',
+        'agency_vat_amount' => 'setAgencyVatAmount',
         'order_uid' => 'setOrderUid',
         'srid' => 'setSrid'
     ];
@@ -746,7 +746,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'sale_price_promocode_discount_prc' => 'getSalePricePromocodeDiscountPrc',
         'article_substitution' => 'getArticleSubstitution',
         'sale_price_affiliated_discount_prc' => 'getSalePriceAffiliatedDiscountPrc',
-        'agency_vat' => 'getAgencyVat',
         'sale_price_wholesale_discount_prc' => 'getSalePriceWholesaleDiscountPrc',
         'b2b_customer_tin' => 'getB2bCustomerTin',
         'paid_with_social_certificate' => 'getPaidWithSocialCertificate',
@@ -754,6 +753,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         'buyer_tax_registration_reason_code' => 'getBuyerTaxRegistrationReasonCode',
         'utd_ucd_number' => 'getUtdUcdNumber',
         'utd_ucd_date' => 'getUtdUcdDate',
+        'agency_vat_amount' => 'getAgencyVatAmount',
         'order_uid' => 'getOrderUid',
         'srid' => 'getSrid'
     ];
@@ -916,7 +916,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('sale_price_promocode_discount_prc', $data ?? [], null);
         $this->setIfExists('article_substitution', $data ?? [], null);
         $this->setIfExists('sale_price_affiliated_discount_prc', $data ?? [], null);
-        $this->setIfExists('agency_vat', $data ?? [], null);
         $this->setIfExists('sale_price_wholesale_discount_prc', $data ?? [], null);
         $this->setIfExists('b2b_customer_tin', $data ?? [], null);
         $this->setIfExists('paid_with_social_certificate', $data ?? [], null);
@@ -924,6 +923,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('buyer_tax_registration_reason_code', $data ?? [], null);
         $this->setIfExists('utd_ucd_number', $data ?? [], null);
         $this->setIfExists('utd_ucd_date', $data ?? [], null);
+        $this->setIfExists('agency_vat_amount', $data ?? [], null);
         $this->setIfExists('order_uid', $data ?? [], null);
         $this->setIfExists('srid', $data ?? [], null);
     }
@@ -3060,7 +3060,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets paid_acceptance
      *
-     * @param string $paid_acceptance Операции на приёмке
+     * @param string $paid_acceptance Операции при приёмке
      *
      * @return self
      */
@@ -3588,33 +3588,6 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
-     * Gets agency_vat
-     *
-     * @return float|null
-     */
-    public function getAgencyVat()
-    {
-        return $this->container['agency_vat'];
-    }
-
-    /**
-     * Sets agency_vat
-     *
-     * @param float|null $agency_vat Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-     *
-     * @return self
-     */
-    public function setAgencyVat($agency_vat)
-    {
-        if (is_null($agency_vat)) {
-            throw new \InvalidArgumentException('non-nullable agency_vat cannot be null');
-        }
-        $this->container['agency_vat'] = $agency_vat;
-
-        return $this;
-    }
-
-    /**
      * Gets sale_price_wholesale_discount_prc
      *
      * @return float
@@ -3799,6 +3772,33 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable utd_ucd_date cannot be null');
         }
         $this->container['utd_ucd_date'] = $utd_ucd_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets agency_vat_amount
+     *
+     * @return string|null
+     */
+    public function getAgencyVatAmount()
+    {
+        return $this->container['agency_vat_amount'];
+    }
+
+    /**
+     * Sets agency_vat_amount
+     *
+     * @param string|null $agency_vat_amount Удержание Агентского НДС
+     *
+     * @return self
+     */
+    public function setAgencyVatAmount($agency_vat_amount)
+    {
+        if (is_null($agency_vat_amount)) {
+            throw new \InvalidArgumentException('non-nullable agency_vat_amount cannot be null');
+        }
+        $this->container['agency_vat_amount'] = $agency_vat_amount;
 
         return $this;
     }

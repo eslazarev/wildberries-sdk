@@ -21,7 +21,7 @@ var _ MappedNullable = &PostV2CardsUploadRequestInnerVariantsInnerWholesale{}
 type PostV2CardsUploadRequestInnerVariantsInnerWholesale struct {
 	// Предназначен ли товар для продажи только B2B-покупателям:   - `true` — товар предназначен для продажи только B2B-покупателям   - `false` — товар предназначен для продажи B2B и B2C-покупателям 
 	Enabled *bool `json:"enabled,omitempty"`
-	// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enable\":true`
+	// Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `\"enabled\":true`
 	Quantum *float32 `json:"quantum,omitempty"`
 }
 

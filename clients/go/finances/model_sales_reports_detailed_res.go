@@ -154,7 +154,7 @@ type SalesReportsDetailedRes struct {
 	PaidStorage string `json:"paidStorage"`
 	// Удержания
 	Deduction string `json:"deduction"`
-	// Операции на приёмке
+	// Операции при приёмке
 	PaidAcceptance string `json:"paidAcceptance"`
 	// ID сборочного задания
 	OrderId int32 `json:"orderId"`
@@ -194,8 +194,6 @@ type SalesReportsDetailedRes struct {
 	ArticleSubstitution string `json:"articleSubstitution"`
 	// Скидка по подменному артикулу, %
 	SalePriceAffiliatedDiscountPrc float32 `json:"salePriceAffiliatedDiscountPrc"`
-	// Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-	AgencyVat *float32 `json:"agencyVat,omitempty"`
 	// Оптовая скидка для бизнеса, %
 	SalePriceWholesaleDiscountPrc float32 `json:"salePriceWholesaleDiscountPrc"`
 	// ИНН B2B-покупателя
@@ -210,6 +208,8 @@ type SalesReportsDetailedRes struct {
 	UtdUcdNumber string `json:"utdUcdNumber"`
 	// Дата УПД или УКД
 	UtdUcdDate string `json:"utdUcdDate"`
+	// Удержание Агентского НДС
+	AgencyVatAmount *string `json:"agencyVatAmount,omitempty"`
 	// ID корзины заказа — транзакции.<br>Заказы в одной корзине покупателя будут иметь одинаковый `orderUid` 
 	OrderUid string `json:"orderUid"`
 	// ID заказа.<br>В ответах методов сборочных заданий [FBS](./orders-fbs#tag/fbsAssemblyOrders), [DBW](./orders-dbw#tag/dbwAssemblyOrders), [DBS](./dbs#tag/dbsAssemblyOrders) и [Самовывоз](./in-store-pickup#tag/inStorePickupAssemblyOrders) `srid` равен `rid` 
@@ -2415,38 +2415,6 @@ func (o *SalesReportsDetailedRes) SetSalePriceAffiliatedDiscountPrc(v float32) {
 	o.SalePriceAffiliatedDiscountPrc = v
 }
 
-// GetAgencyVat returns the AgencyVat field value if set, zero value otherwise.
-func (o *SalesReportsDetailedRes) GetAgencyVat() float32 {
-	if o == nil || IsNil(o.AgencyVat) {
-		var ret float32
-		return ret
-	}
-	return *o.AgencyVat
-}
-
-// GetAgencyVatOk returns a tuple with the AgencyVat field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SalesReportsDetailedRes) GetAgencyVatOk() (*float32, bool) {
-	if o == nil || IsNil(o.AgencyVat) {
-		return nil, false
-	}
-	return o.AgencyVat, true
-}
-
-// HasAgencyVat returns a boolean if a field has been set.
-func (o *SalesReportsDetailedRes) HasAgencyVat() bool {
-	if o != nil && !IsNil(o.AgencyVat) {
-		return true
-	}
-
-	return false
-}
-
-// SetAgencyVat gets a reference to the given float32 and assigns it to the AgencyVat field.
-func (o *SalesReportsDetailedRes) SetAgencyVat(v float32) {
-	o.AgencyVat = &v
-}
-
 // GetSalePriceWholesaleDiscountPrc returns the SalePriceWholesaleDiscountPrc field value
 func (o *SalesReportsDetailedRes) GetSalePriceWholesaleDiscountPrc() float32 {
 	if o == nil {
@@ -2615,6 +2583,38 @@ func (o *SalesReportsDetailedRes) SetUtdUcdDate(v string) {
 	o.UtdUcdDate = v
 }
 
+// GetAgencyVatAmount returns the AgencyVatAmount field value if set, zero value otherwise.
+func (o *SalesReportsDetailedRes) GetAgencyVatAmount() string {
+	if o == nil || IsNil(o.AgencyVatAmount) {
+		var ret string
+		return ret
+	}
+	return *o.AgencyVatAmount
+}
+
+// GetAgencyVatAmountOk returns a tuple with the AgencyVatAmount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SalesReportsDetailedRes) GetAgencyVatAmountOk() (*string, bool) {
+	if o == nil || IsNil(o.AgencyVatAmount) {
+		return nil, false
+	}
+	return o.AgencyVatAmount, true
+}
+
+// HasAgencyVatAmount returns a boolean if a field has been set.
+func (o *SalesReportsDetailedRes) HasAgencyVatAmount() bool {
+	if o != nil && !IsNil(o.AgencyVatAmount) {
+		return true
+	}
+
+	return false
+}
+
+// SetAgencyVatAmount gets a reference to the given string and assigns it to the AgencyVatAmount field.
+func (o *SalesReportsDetailedRes) SetAgencyVatAmount(v string) {
+	o.AgencyVatAmount = &v
+}
+
 // GetOrderUid returns the OrderUid field value
 func (o *SalesReportsDetailedRes) GetOrderUid() string {
 	if o == nil {
@@ -2765,9 +2765,6 @@ func (o SalesReportsDetailedRes) ToMap() (map[string]interface{}, error) {
 	toSerialize["salePricePromocodeDiscountPrc"] = o.SalePricePromocodeDiscountPrc
 	toSerialize["articleSubstitution"] = o.ArticleSubstitution
 	toSerialize["salePriceAffiliatedDiscountPrc"] = o.SalePriceAffiliatedDiscountPrc
-	if !IsNil(o.AgencyVat) {
-		toSerialize["agencyVat"] = o.AgencyVat
-	}
 	toSerialize["salePriceWholesaleDiscountPrc"] = o.SalePriceWholesaleDiscountPrc
 	toSerialize["b2bCustomerTin"] = o.B2bCustomerTin
 	toSerialize["paidWithSocialCertificate"] = o.PaidWithSocialCertificate
@@ -2775,6 +2772,9 @@ func (o SalesReportsDetailedRes) ToMap() (map[string]interface{}, error) {
 	toSerialize["buyerTaxRegistrationReasonCode"] = o.BuyerTaxRegistrationReasonCode
 	toSerialize["utdUcdNumber"] = o.UtdUcdNumber
 	toSerialize["utdUcdDate"] = o.UtdUcdDate
+	if !IsNil(o.AgencyVatAmount) {
+		toSerialize["agencyVatAmount"] = o.AgencyVatAmount
+	}
 	toSerialize["orderUid"] = o.OrderUid
 	toSerialize["srid"] = o.Srid
 	return toSerialize, nil
