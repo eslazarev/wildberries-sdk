@@ -1074,7 +1074,10 @@ components:
           enum:
             - 1
             - 2
-          description: "Тип отчёта:\n  - `1`\_— основной\n  - `2`\_— по\_выкупам\n"
+          description: |
+            Тип отчёта:
+              - `1` — основной
+              - `2` — по выкупам
           example: 1
         retailAmountSum:
           type: string
@@ -1098,7 +1101,7 @@ components:
           example: '626.84'
         paidAcceptanceSum:
           type: string
-          description: Стоимость операций при приёмке
+          description: Стоимость обработки товара
           example: '243.81'
         deductionSum:
           type: string
@@ -1118,7 +1121,7 @@ components:
           example: '2'
         cashbackDiscountSum:
           type: string
-          description: Компенсация скидки по программе лояльности
+          description: В том числе Компенсация скидки по программе лояльности
           example: '19'
         cashbackCommissionChangeSum:
           type: string
@@ -1128,6 +1131,10 @@ components:
           type: string
           description: Разовое изменение срока перечисления денежных средств
           example: '-1'
+        agencyVatSum:
+          type: string
+          description: Удержание Агентского НДС
+          example: '24.68'
         bankPaymentSum:
           type: string
           description: Итого к оплате
@@ -1589,7 +1596,7 @@ components:
           example: '6354'
         paidAcceptance:
           type: string
-          description: Операции на приёмке
+          description: Операции при приёмке
           example: '865'
         orderId:
           type: integer
@@ -1667,10 +1674,6 @@ components:
           type: number
           description: Скидка по подменному артикулу, %
           example: 0
-        agencyVat:
-          type: number
-          description: Удержание Агентского НДС, %.<br>Только для продавцов из Кыргызстана
-          example: 0
         salePriceWholesaleDiscountPrc:
           type: number
           description: Оптовая скидка для бизнеса, %
@@ -1700,6 +1703,10 @@ components:
           format: date
           description: Дата УПД или УКД
           example: '2026-10-12'
+        agencyVatAmount:
+          type: string
+          description: Удержание Агентского НДС
+          example: '12.33'
         orderUid:
           type: string
           description: |
