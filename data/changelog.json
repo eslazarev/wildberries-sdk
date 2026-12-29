@@ -2,6 +2,24 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-29",
+      "anchor": "changed-20261229",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261229",
+      "sections": [
+        "Прочее"
+      ],
+      "changes": [
+        {
+          "section": "Прочее",
+          "text": "Контент (Items)"
+        },
+        {
+          "section": "Прочее",
+          "text": "Финансы (Finances)"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "anchor": "changed-20261225",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261225",
