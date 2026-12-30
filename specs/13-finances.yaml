@@ -1487,7 +1487,7 @@ components:
         kvwBase:
           example: 24.15
           type: number
-          description: Размер кВВ без НДС, % базовый
+          description: Размер кВВ без НДС, % Базовый
         kvw:
           example: 1.81
           type: number
@@ -1505,7 +1505,7 @@ components:
         forPay:
           example: '376.99'
           type: string
-          description: К перечислению продавцу за реализованный товар
+          description: К перечислению Продавцу за реализованный Товар
         ppvzReward:
           example: '0'
           type: string
@@ -1533,7 +1533,7 @@ components:
         vwNds:
           example: '4.45'
           type: string
-          description: НДС с вознаграждения Wildberries
+          description: НДС с Вознаграждения Wildberries
         ppvzOfficeName:
           example: Москва Москва Очаковское шоссе 6к2
           type: string
@@ -1565,7 +1565,7 @@ components:
         country:
           example: Россия
           type: string
-          description: Страна продажи
+          description: Страна доставки
         srvDbs:
           example: true
           type: boolean
@@ -1918,7 +1918,7 @@ components:
         acquiringFee:
           example: '14.89'
           type: string
-          description: Размер комиссии за эквайринг, в том числе НДС
+          description: Размер комиссии за эквайринг, в т.ч. НДС
         acquiringFeeVat:
           example: '4.06'
           type: string

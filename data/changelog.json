@@ -2,6 +2,25 @@
   "source": "CHANGELOG.md",
   "entries": [
     {
+      "date": "2026-12-30",
+      "anchor": "changed-20261230",
+      "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261230",
+      "sections": [
+        "Цены и скидки",
+        "Финансы"
+      ],
+      "changes": [
+        {
+          "section": "Цены и скидки",
+          "text": "снижены лимиты запросов для методов категории — для Персонального/Сервисного/«Базовый с секретом» с 10 запросов за 6 сек (интервал 600 мс) до 5 запросов за 6 сек (интервал 1200 мс); всплеск 5 запросов без изменений."
+        },
+        {
+          "section": "Финансы",
+          "text": "уточнены описания полей в схемах — `kvwBase` («% Базовый»), `forPay` («К перечислению Продавцу за реализованный Товар»), `vwNds` («НДС с Вознаграждения Wildberries»), `country` теперь «Страна доставки» (вместо «Страна продажи»), `acquiringFee` («в т.ч. НДС»)."
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "anchor": "changed-20261229",
       "url": "https://github.com/eslazarev/wildberries-sdk/blob/main/CHANGELOG.md#changed-20261229",
