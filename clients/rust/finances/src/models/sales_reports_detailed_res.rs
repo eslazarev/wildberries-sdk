@@ -130,7 +130,7 @@ pub struct SalesReportsDetailedRes {
     /// Платформенные скидки, %
     #[serde(rename = "spp")]
     pub spp: f64,
-    /// Размер кВВ без НДС, % базовый
+    /// Размер кВВ без НДС, % Базовый
     #[serde(rename = "kvwBase")]
     pub kvw_base: f64,
     /// Итоговый кВВ без НДС, %
@@ -145,7 +145,7 @@ pub struct SalesReportsDetailedRes {
     /// Вознаграждение с продаж до вычета услуг поверенного, без НДС
     #[serde(rename = "ppvzSalesCommission")]
     pub ppvz_sales_commission: String,
-    /// К перечислению продавцу за реализованный товар
+    /// К перечислению Продавцу за реализованный Товар
     #[serde(rename = "forPay")]
     pub for_pay: String,
     /// Возмещение за выдачу и возврат товаров на ПВЗ
@@ -166,7 +166,7 @@ pub struct SalesReportsDetailedRes {
     /// Вознаграждение Wildberries (ВВ), без НДС
     #[serde(rename = "vw")]
     pub vw: String,
-    /// НДС с вознаграждения Wildberries
+    /// НДС с Вознаграждения Wildberries
     #[serde(rename = "vwNds")]
     pub vw_nds: String,
     /// Наименование офиса доставки
@@ -190,7 +190,7 @@ pub struct SalesReportsDetailedRes {
     /// Стикер МП
     #[serde(rename = "stickerId")]
     pub sticker_id: String,
-    /// Страна продажи
+    /// Страна доставки
     #[serde(rename = "country")]
     pub country: String,
     /// Признак услуги платной доставки

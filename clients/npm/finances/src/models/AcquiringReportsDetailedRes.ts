@@ -65,7 +65,7 @@ export interface AcquiringReportsDetailedRes {
      */
     retailAmount: string;
     /**
-     * Размер комиссии за эквайринг, в том числе НДС
+     * Размер комиссии за эквайринг, в т.ч. НДС
      */
     acquiringFee: string;
     /**

@@ -763,7 +763,7 @@ class AcquiringReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets acquiring_fee
      *
-     * @param string $acquiring_fee Размер комиссии за эквайринг, в том числе НДС
+     * @param string $acquiring_fee Размер комиссии за эквайринг, в т.ч. НДС
      *
      * @return self
      */

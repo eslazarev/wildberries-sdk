@@ -47,7 +47,7 @@ pub struct AcquiringReportsDetailedRes {
     /// Wildberries реализовал Товар (Пр)
     #[serde(rename = "retailAmount")]
     pub retail_amount: String,
-    /// Размер комиссии за эквайринг, в том числе НДС
+    /// Размер комиссии за эквайринг, в т.ч. НДС
     #[serde(rename = "acquiringFee")]
     pub acquiring_fee: String,
     /// Сумма НДС

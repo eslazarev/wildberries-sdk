@@ -38,7 +38,7 @@ class AcquiringReportsDetailedRes(BaseModel):
     document_type: StrictStr = Field(description="Тип документа", alias="documentType", json_schema_extra={"examples": ["Продажа"]})
     nm_id: StrictInt = Field(description="Артикул WB", alias="nmId", json_schema_extra={"examples": [1234567]})
     retail_amount: StrictStr = Field(description="Wildberries реализовал Товар (Пр)", alias="retailAmount", json_schema_extra={"examples": ["367"]})
-    acquiring_fee: StrictStr = Field(description="Размер комиссии за эквайринг, в том числе НДС", alias="acquiringFee", json_schema_extra={"examples": ["14.89"]})
+    acquiring_fee: StrictStr = Field(description="Размер комиссии за эквайринг, в т.ч. НДС", alias="acquiringFee", json_schema_extra={"examples": ["14.89"]})
     acquiring_fee_vat: StrictStr = Field(description="Сумма НДС", alias="acquiringFeeVat", json_schema_extra={"examples": ["4.06"]})
     invoice_number: StrictStr = Field(description="Номер счёта-фактуры", alias="invoiceNumber", json_schema_extra={"examples": ["С/Ф 123"]})
     invoice_date: StrictStr = Field(description="Дата счёта-фактуры", alias="invoiceDate", json_schema_extra={"examples": ["2026-03-20"]})

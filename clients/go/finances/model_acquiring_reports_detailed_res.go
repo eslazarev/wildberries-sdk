@@ -43,7 +43,7 @@ type AcquiringReportsDetailedRes struct {
 	NmId int32 `json:"nmId"`
 	// Wildberries реализовал Товар (Пр)
 	RetailAmount string `json:"retailAmount"`
-	// Размер комиссии за эквайринг, в том числе НДС
+	// Размер комиссии за эквайринг, в т.ч. НДС
 	AcquiringFee string `json:"acquiringFee"`
 	// Сумма НДС
 	AcquiringFeeVat string `json:"acquiringFeeVat"`

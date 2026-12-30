@@ -2301,7 +2301,7 @@ components:
           example: 25.31
           type: number
         kvwBase:
-          description: "Размер кВВ без НДС, % базовый"
+          description: "Размер кВВ без НДС, % Базовый"
           example: 24.15
           type: number
         kvw:
@@ -2320,7 +2320,7 @@ components:
           example: "23.74"
           type: string
         forPay:
-          description: К перечислению продавцу за реализованный товар
+          description: К перечислению Продавцу за реализованный Товар
           example: "376.99"
           type: string
         ppvzReward:
@@ -2351,7 +2351,7 @@ components:
           example: "22.25"
           type: string
         vwNds:
-          description: НДС с вознаграждения Wildberries
+          description: НДС с Вознаграждения Wildberries
           example: "4.45"
           type: string
         ppvzOfficeName:
@@ -2383,7 +2383,7 @@ components:
           example: "1964038895"
           type: string
         country:
-          description: Страна продажи
+          description: Страна доставки
           example: Россия
           type: string
         srvDbs:
@@ -2858,7 +2858,7 @@ components:
           example: "367"
           type: string
         acquiringFee:
-          description: "Размер комиссии за эквайринг, в том числе НДС"
+          description: "Размер комиссии за эквайринг, в т.ч. НДС"
           example: "14.89"
           type: string
         acquiringFeeVat:

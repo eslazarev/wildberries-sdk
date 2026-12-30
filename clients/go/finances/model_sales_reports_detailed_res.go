@@ -98,7 +98,7 @@ type SalesReportsDetailedRes struct {
 	SellerPromo float32 `json:"sellerPromo"`
 	// Платформенные скидки, %
 	Spp float32 `json:"spp"`
-	// Размер кВВ без НДС, % базовый
+	// Размер кВВ без НДС, % Базовый
 	KvwBase float32 `json:"kvwBase"`
 	// Итоговый кВВ без НДС, %
 	Kvw float32 `json:"kvw"`
@@ -108,7 +108,7 @@ type SalesReportsDetailedRes struct {
 	IsKgvpV2 float32 `json:"isKgvpV2"`
 	// Вознаграждение с продаж до вычета услуг поверенного, без НДС
 	PpvzSalesCommission string `json:"ppvzSalesCommission"`
-	// К перечислению продавцу за реализованный товар
+	// К перечислению Продавцу за реализованный Товар
 	ForPay string `json:"forPay"`
 	// Возмещение за выдачу и возврат товаров на ПВЗ
 	PpvzReward string `json:"ppvzReward"`
@@ -122,7 +122,7 @@ type SalesReportsDetailedRes struct {
 	AcquiringBank string `json:"acquiringBank"`
 	// Вознаграждение Wildberries (ВВ), без НДС
 	Vw string `json:"vw"`
-	// НДС с вознаграждения Wildberries
+	// НДС с Вознаграждения Wildberries
 	VwNds string `json:"vwNds"`
 	// Наименование офиса доставки
 	PpvzOfficeName string `json:"ppvzOfficeName"`
@@ -138,7 +138,7 @@ type SalesReportsDetailedRes struct {
 	BonusTypeName *string `json:"bonusTypeName,omitempty"`
 	// Стикер МП
 	StickerId string `json:"stickerId"`
-	// Страна продажи
+	// Страна доставки
 	Country string `json:"country"`
 	// Признак услуги платной доставки
 	SrvDbs bool `json:"srvDbs"`

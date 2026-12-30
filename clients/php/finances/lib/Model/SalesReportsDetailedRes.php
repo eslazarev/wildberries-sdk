@@ -2304,7 +2304,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets kvw_base
      *
-     * @param float $kvw_base Размер кВВ без НДС, % базовый
+     * @param float $kvw_base Размер кВВ без НДС, % Базовый
      *
      * @return self
      */
@@ -2439,7 +2439,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets for_pay
      *
-     * @param string $for_pay К перечислению продавцу за реализованный товар
+     * @param string $for_pay К перечислению Продавцу за реализованный Товар
      *
      * @return self
      */
@@ -2628,7 +2628,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets vw_nds
      *
-     * @param string $vw_nds НДС с вознаграждения Wildberries
+     * @param string $vw_nds НДС с Вознаграждения Wildberries
      *
      * @return self
      */
@@ -2844,7 +2844,7 @@ class SalesReportsDetailedRes implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets country
      *
-     * @param string $country Страна продажи
+     * @param string $country Страна доставки
      *
      * @return self
      */
